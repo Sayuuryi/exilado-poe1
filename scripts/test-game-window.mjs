@@ -1,4 +1,5 @@
-// Game window recognition: the app only sends keys and reads the clipboard with the PoE1 client in the foreground.
+// Game window recognition (the app only sends keys and reads the clipboard with the PoE1 client in the foreground)
+// and the PoE2 features kept off in this copy.
 // Run: npm run test:window
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
@@ -8,10 +9,10 @@ const { matchGame, matchExePath, setExtraTitle } = require('../main/src/app/win3
 
 let checked = 0;
 let errors = 0;
-const test = (name, fn) => {
+const test = async (name, fn) => {
   checked++;
   try {
-    fn();
+    await fn();
   } catch (err) {
     errors++;
     console.error(`FALHOU: ${name}\n  ${err.message}`);
@@ -61,6 +62,20 @@ test('executable: PoE1 folders count, PoE2 folders and other programs do not', (
   assert.equal(matchExePath('C:\\Games\\PoE\\PathOfExile.exe', 'Path of Exile 2'), '');
   assert.equal(matchExePath('C:\\Windows\\notepad.exe', 'Path of Exile'), '');
   assert.equal(matchExePath('', 'Path of Exile'), '');
+});
+
+await test('features off: same list in the main process and the interface, forced off in any saved config', async () => {
+  const { FEATURES_OFF, applyFeaturesOff } = require('../main/src/app/game.cjs');
+  const fs = await import('node:fs');
+  const ts = fs.readFileSync(new URL('../renderer/src/web/game.ts', import.meta.url), 'utf8');
+  const m = /export const FEATURES_OFF[^=]*= new Set\((\[[^\]]*\])\)/.exec(ts);
+  assert.ok(m, 'FEATURES_OFF not found in game.ts');
+  assert.deepEqual(JSON.parse(m[1].replace(/'/g, '"')), FEATURES_OFF);
+  const cfg = applyFeaturesOff({ runes: { enabled: true, pos: { x: 1 } }, price: { enabled: true } });
+  for (const k of FEATURES_OFF) assert.equal(cfg[k].enabled, false, k);
+  assert.deepEqual(cfg.runes.pos, { x: 1 });
+  assert.equal(cfg.price.enabled, true);
+  assert.equal(applyFeaturesOff(null).pob.enabled, false);
 });
 
 if (errors) {

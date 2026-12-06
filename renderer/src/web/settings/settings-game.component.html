@@ -64,4 +64,6 @@
   </div>
 </div>
 
-<app-settings-pob />
+@if (!off.has('pob')) {
+  <app-settings-pob />
+}

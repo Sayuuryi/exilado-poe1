@@ -27,6 +27,7 @@ interface Block {
 // --- slot: stash ---
 type StashBlock = 'stash';
 import { StashSettings } from '../stash-prices/stash-settings';
+import { FEATURES_OFF } from '../game';
 /** The stash block carries its own controls (merged into Block below, so the shared component code stays untouched). */
 interface Block {
   ctl?: StashSettings;
@@ -67,6 +68,8 @@ export class SettingsOverlaysComponent {
   protected readonly sizeMin = SIZE_MIN;
   protected readonly sizeMax = SIZE_MAX;
 
+  /** Features not offered in PoE1 yet: their blocks stay hidden. */
+  protected readonly off = FEATURES_OFF;
   protected readonly blocks: Record<BlockId, Block> = {
     hud: { id: 'hud', icon: 'map', title: 'set.ov.hud' },
     layouts: { id: 'layouts', icon: 'route', title: 'set.ov.layouts' },

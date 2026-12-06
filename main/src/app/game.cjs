@@ -35,7 +35,24 @@ const FILTER_OTHER_REALM = 'poe2';
  */
 const UPDATE_REPO = '';
 
+/**
+ * Features of the PoE2 app that do not work in PoE1 yet (their data or engine is PoE2's): always off, whatever the
+ * saved config says. Same list as FEATURES_OFF in renderer/src/web/game.ts.
+ *  - layouts: PoE2 area drawings; tree, pob: Path of Building 2; gems: PoB2 gem groups; stash: PoE2 stash tab grids;
+ *    runes: runeshape rewards (PoE2 only).
+ */
+const FEATURES_OFF = ['layouts', 'gems', 'tree', 'stash', 'runes', 'pob'];
+
+/** Copy of the config with the features of FEATURES_OFF turned off. */
+function applyFeaturesOff(config) {
+  const out = { ...(config || {}) };
+  for (const k of FEATURES_OFF) out[k] = { ...(out[k] && typeof out[k] === 'object' ? out[k] : {}), enabled: false };
+  return out;
+}
+
 module.exports = {
+  FEATURES_OFF,
+  applyFeaturesOff,
   GAME_NAME,
   GAME_TITLE_RE,
   OTHER_GAME_RE,

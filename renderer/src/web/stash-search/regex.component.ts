@@ -15,14 +15,17 @@ import { RegexVendorEquipComponent } from './regex-vendor-equip.component';
 import { RegexVendorModsComponent } from './regex-vendor-mods.component';
 import { RegexVendorSummaryComponent } from './regex-vendor-summary.component';
 import { RegexState } from './regex.state';
+import { REGEX_OFF } from '../game';
 
-const CATEGORIES: (SideNavItem & { id: RegexCategory })[] = [
+const CATEGORIES: (SideNavItem & { id: RegexCategory })[] = (
+  [
   { id: 'vendor', icon: 'swords', label: 'regex.cat.vendor' },
   { id: 'maps', icon: 'map', label: 'regex.cat.maps' },
   { id: 'tablet', icon: 'layers', label: 'regex.cat.tablet' },
   { id: 'relic', icon: 'gem', label: 'regex.cat.relic' },
   { id: 'base', icon: 'shield', label: 'regex.cat.base' },
-];
+  ] as (SideNavItem & { id: RegexCategory })[]
+).filter((c) => !REGEX_OFF.has(c.id));
 
 /**
  * Regex module: generates searches and only copies them to the clipboard.

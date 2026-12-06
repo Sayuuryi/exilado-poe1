@@ -17,6 +17,7 @@ import { IconComponent } from '../ui/icon.component';
 import { EmblemComponent } from '../ui/emblem.component';
 import { HelpDialogComponent } from '../ui/help-dialog.component';
 import { IntroComponent } from '../ui/intro.component';
+import { NAV_OFF } from '../game';
 
 @Component({
   selector: 'app-shell',
@@ -64,7 +65,7 @@ export class ShellComponent {
     { path: '/guias', icon: 'book', label: 'nav.guides' },
     { path: '/builds', icon: 'swords', label: 'nav.builds' },
     { path: '/ferramentas', icon: 'sliders', label: 'nav.tools' },
-  ];
+  ].filter((item) => !NAV_OFF.has(item.path));
 
   constructor() {
     inject(HudSyncService).init(() => void this.router.navigateByUrl('/campanha'));

@@ -12,10 +12,11 @@ import { NotesComponent } from '../notes/notes.component';
 import { TradesComponent } from './trades.component';
 // --- slot: anoints --- (import the Anoints tab component here and add it to `imports`)
 import { AnointsComponent } from '../anoints/anoints.component';
+import { NAV_OFF, TOOLS_OFF } from '../game';
 
 // --- slot: anoints --- (add 'anoints' to Tab and TAB_IDS)
 type Tab = 'alarm' | 'notes' | 'trades' | 'macros' | 'craft' | 'anoints' | 'profit';
-const TAB_IDS: Tab[] = ['macros', 'craft', 'anoints', 'profit', 'alarm', 'notes', 'trades'];
+const TAB_IDS: Tab[] = (['macros', 'craft', 'anoints', 'profit', 'alarm', 'notes', 'trades'] as Tab[]).filter((t) => !TOOLS_OFF.has(t));
 
 /** Tools tab: side menu (shared app-side-nav) with Macros, Craft, Profit Calculator, Alarms, Notes and Trades. Opens on one of them with ?tab=alarm etc. */
 @Component({
@@ -30,7 +31,8 @@ export class ToolsComponent {
   protected tools = inject(ToolsService);
 
   protected readonly tab = signal<Tab>('macros');
-  protected readonly tabs: readonly (SideNavItem & { id: Tab })[] = [
+  protected readonly tabs: readonly (SideNavItem & { id: Tab })[] = (
+    [
     { id: 'macros', icon: 'chat', label: 'tools.tab.macros' },
     { id: 'craft', icon: 'hammer', label: 'tools.tab.craft' },
     // --- slot: anoints --- ({ id: 'anoints', icon: ..., label: 'anoints.title' })
@@ -39,7 +41,8 @@ export class ToolsComponent {
     { id: 'alarm', icon: 'timer', label: 'tools.tab.alarm' },
     { id: 'notes', icon: 'book', label: 'tools.tab.notes' },
     { id: 'trades', icon: 'swap', label: 'tools.tab.trades' },
-  ];
+    ] as (SideNavItem & { id: Tab })[]
+  ).filter((t) => TAB_IDS.includes(t.id));
 
   protected open(id: string): void {
     if (TAB_IDS.includes(id as Tab)) this.tab.set(id as Tab);
@@ -48,13 +51,13 @@ export class ToolsComponent {
   constructor() {
     const router = inject(Router);
     // Craft icons and prices start arriving as soon as the Tools tab opens (Craft is usually the next tab).
-    inject(CraftDataService).loadPrices();
+    if (TAB_IDS.includes('craft')) inject(CraftDataService).loadPrices();
     inject(ActivatedRoute)
       .queryParamMap.pipe(takeUntilDestroyed(inject(DestroyRef)))
       .subscribe((p) => {
         const t = p.get('tab');
         // The PoB2 Upgrader is its own top tab now; old links (?tab=pob) go there, keeping the page (?sub=).
-        if (t === 'pob') {
+        if (t === 'pob' && !NAV_OFF.has('/upgrader')) {
           const sub = p.get('sub');
           void router.navigate(['/upgrader'], { queryParams: sub ? { sub } : {}, replaceUrl: true });
           return;

@@ -7,6 +7,7 @@ const { app, ipcMain, clipboard, shell } = require('electron');
 const fs = require('node:fs');
 const shared = require('./shared.cjs');
 const { tr } = require('./lang.cjs');
+const { applyFeaturesOff } = require('./game.cjs');
 const { applyZoom, hudSize, appZoom } = require('../windowing/zoom.cjs');
 const logSession = require('../host-files/log-session.cjs');
 const obsMirror = require('../server/obs-mirror.cjs');
@@ -70,7 +71,7 @@ function registerAppIpc() {
       next.anoints = { ...next.anoints, stock: prev?.anoints?.stock ?? {} };
     }
 
-    shared.config = next;
+    shared.config = applyFeaturesOff(next);
     // A failed write is reported to the player by the store; the app keeps working with the new settings.
     shared.configStore.write(shared.config);
     if (prev?.ui?.lang !== shared.config?.ui?.lang) trayMenu.applyLang();

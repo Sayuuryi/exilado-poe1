@@ -7,6 +7,7 @@ import { IconComponent } from '../ui/icon.component';
 import { SelectComponent, type SelectOption } from '../ui/select.component';
 import { TPipe } from '../i18n/i18n';
 import { SettingsPobComponent } from './settings-pob.component';
+import { FEATURES_OFF } from '../game';
 import { SettingsState } from './settings.state';
 import { shortPath } from './short-path';
 
@@ -22,6 +23,8 @@ export class SettingsGameComponent {
   protected readonly state = inject(SettingsState);
   protected readonly log = inject(LogWatcherService);
   private cfg = inject(ConfigService);
+  /** Path of Building 2 integration is not offered in PoE1 yet. */
+  protected readonly off = FEATURES_OFF;
 
   protected readonly candidates = signal<{ file: string; mtime: number }[]>([]);
   protected readonly logFileOptions = computed<SelectOption[]>(() => {

@@ -23,6 +23,7 @@ const { foregroundInfo, watchForeground } = require('./app/win32.cjs');
 const { TradeClient } = require('./trade/trade.cjs');
 const { Updater } = require('./app/updater.cjs');
 const shared = require('./app/shared.cjs');
+const { applyFeaturesOff } = require('./app/game.cjs');
 const { dlog } = require('./app/debug-log.cjs');
 const appIpc = require('./app/ipc.cjs');
 const snapshot = require('./app/snapshot.cjs');
@@ -175,7 +176,7 @@ app.whenReady().then(() => {
   shared.configStore = new JsonStore(dataDir, 'config', storeProblem.report);
   shared.stateStore = new JsonStore(dataDir, 'state', storeProblem.report);
   widgets.loadWidgetPositions(dataDir);
-  shared.config = shared.configStore.read() || {};
+  shared.config = applyFeaturesOff(shared.configStore.read() || {});
   trayMenu.applyLang();
   storeProblem.ready();
   dlog('inicio', { version: app.getVersion(), focus: foregroundInfo().available });

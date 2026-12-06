@@ -132,7 +132,7 @@
 </section>
 
 <!-- Zone layouts (opened by their key) -->
-<section class="ov-block" [class.open]="isOpen('layouts')">
+<section class="ov-block" [class.open]="isOpen('layouts')" [hidden]="off.has('layouts')">
   <ng-container *ngTemplateOutlet="blockHead; context: { $implicit: blocks.layouts }" />
   @if (isOpen('layouts')) {
     <div class="ov-body">
@@ -154,7 +154,7 @@
 <!-- Phase 1 overlays: one ov-block per feature, each only inside its own slot -->
 <!-- slot: gems -->
 <!-- Build gems (omnikey on a gem or an uncut gem) -->
-<section class="ov-block" [class.open]="isOpen('gems')">
+<section class="ov-block" [class.open]="isOpen('gems')" [hidden]="off.has('gems')">
   <ng-container *ngTemplateOutlet="blockHead; context: { $implicit: blocks.gems }" />
   @if (isOpen('gems')) {
     <div class="ov-body">
@@ -175,7 +175,7 @@
 
 <!-- slot: tree -->
 <!-- PoB2 passive tree (opened by its key) -->
-<section class="ov-block" [class.open]="isOpen('tree')">
+<section class="ov-block" [class.open]="isOpen('tree')" [hidden]="off.has('tree')">
   <ng-container *ngTemplateOutlet="blockHead; context: { $implicit: blocks.tree }" />
   @if (isOpen('tree')) {
     @let ta = blocks.tree.treeActions!;
@@ -220,7 +220,7 @@
 <!-- slot: stash -->
 <!-- Stash prices (held key) -->
 @if (blocks.stash.ctl; as st) {
-  <section class="ov-block" [class.open]="isOpen('stash')">
+  <section class="ov-block" [class.open]="isOpen('stash')" [hidden]="off.has('stash')">
     <ng-container *ngTemplateOutlet="blockHead; context: { $implicit: blocks.stash }" />
     @if (isOpen('stash')) {
       <div class="ov-body">
@@ -293,7 +293,7 @@
 }
 
 <!-- slot: runes -->
-<section class="ov-block" [class.open]="isOpen('runes')">
+<section class="ov-block" [class.open]="isOpen('runes')" [hidden]="off.has('runes')">
   <ng-container *ngTemplateOutlet="blockHead; context: { $implicit: blocks.runes }" />
   @if (isOpen('runes')) {
     <div class="ov-body">
@@ -313,7 +313,7 @@
 </section>
 
 <!-- PoB2 card -->
-<section class="ov-block" [class.open]="isOpen('compare')">
+<section class="ov-block" [class.open]="isOpen('compare')" [hidden]="off.has('pob')">
   <ng-container *ngTemplateOutlet="blockHead; context: { $implicit: blocks.compare }" />
   @if (isOpen('compare')) {
     <div class="ov-body">

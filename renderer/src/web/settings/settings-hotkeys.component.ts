@@ -4,6 +4,10 @@ import { IconComponent } from '../ui/icon.component';
 import { HotkeyFieldComponent, type HotkeyName } from '../ui/hotkey-field.component';
 import { TPipe } from '../i18n/i18n';
 import { SettingsState } from './settings.state';
+import { FEATURES_OFF } from '../game';
+
+/** Keys that belong to a feature that can be off in PoE1 (game.ts FEATURES_OFF). */
+const KEY_FEATURE: Partial<Record<string, string>> = { zoneLayouts: 'layouts', passiveTree: 'tree', stashPrices: 'stash', runeshape: 'runes', pobCompare: 'pob' };
 
 @Component({
   selector: 'app-settings-hotkeys',
@@ -19,7 +23,7 @@ export class SettingsHotkeysComponent {
 
   protected readonly hotkeyGroups: { id: string; keys: HotkeyName[] }[] = [
     { id: 'campaign', keys: ['next', 'prev', 'pause', 'toggleHud'] },
-    { id: 'game', keys: ['omnikey', 'zoneLayouts', 'passiveTree', 'stashPrices', 'runeshape', 'pobCompare', 'priceLocked', 'priceCheck', 'regexMenu', 'macroMenu', 'hideout'] },
+    { id: 'game', keys: (['omnikey', 'zoneLayouts', 'passiveTree', 'stashPrices', 'runeshape', 'pobCompare', 'priceLocked', 'priceCheck', 'regexMenu', 'macroMenu', 'hideout'] as HotkeyName[]).filter((k) => !FEATURES_OFF.has(KEY_FEATURE[k] ?? '')) },
   ];
 
   /** Short explanation under some keys (what the key does beyond its name). */
