@@ -750,11 +750,6 @@ export interface ExiladoBridge {
     openExports(): Promise<string>;
     openExternal(url: string): Promise<boolean>;
   };
-  channel: {
-    get(): Promise<ChannelStatus | null>;
-    refresh(): Promise<ChannelStatus | null>;
-    onStatus(cb: (s: ChannelStatus) => void): Unsub;
-  };
   obs: {
     status(): Promise<ObsStatus>;
     /** OBS wants to see the open app (on/off): the main window records its own DOM only while this holds. */
@@ -849,14 +844,6 @@ export interface ExiladoBridge {
     dragEnd(): void;
     resetPosition(): void;
   };
-}
-
-/** Status of the author's live stream (comes from the public status file on GitHub). */
-export interface ChannelStatus {
-  live: boolean;
-  title: string;
-  game: string;
-  viewers: number;
 }
 
 /* ---------- Phase 1 features: one interface per feature, each filled only by its own feature ---------- */

@@ -52,7 +52,6 @@ function browserFallback(): ExiladoBridge {
       openExports: async () => '',
       openExternal: async (url) => (window.open(url, '_blank'), true),
     },
-    channel: { get: async () => null, refresh: async () => null, onStatus: noop },
     obs: {
       status: async () => ({ running: false, port: 0, error: '' }),
       onAppView: noop,

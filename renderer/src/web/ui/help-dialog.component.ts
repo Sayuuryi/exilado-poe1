@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, HostListener, computed, effect, inj
 import { Router } from '@angular/router';
 import { bridge } from '../background/bridge';
 import { ConfigService } from '../background/config.service';
-import { DISCORD_URL, DOCS_URL, GITHUB_URL } from '../background/channel.service';
 import { HelpService } from '../background/help.service';
 import { I18n, TPipe } from '../i18n/i18n';
 import type { AppConfig } from '../background/models';
@@ -63,15 +62,6 @@ const pretty = (k: string): string => (k.toLowerCase() === 'capslock' ? 'Caps Lo
               <button class="more" type="button" (click)="customize()"><app-icon name="gear" [size]="16" /> {{ 'help.customize' | t }} →</button>
             </div>
 
-            <div class="col">
-              <h3><app-icon name="chat" [size]="20" /> {{ 'help.need' | t }}</h3>
-              <button class="link" type="button" (click)="url(discord)"><app-icon name="chat" [size]="18" /><span><b>{{ 'help.discord' | t }}</b><small>{{ 'help.discord.d' | t }}</small></span><i>↗</i></button>
-              <button class="link" type="button" (click)="url(discord)"><app-icon name="bell" [size]="18" /><span><b>{{ 'help.bug' | t }}</b><small>{{ 'help.bug.d' | t }}</small></span><i>↗</i></button>
-              <button class="link" type="button" (click)="url(discord)"><app-icon name="spark" [size]="18" /><span><b>{{ 'help.idea' | t }}</b><small>{{ 'help.idea.d' | t }}</small></span><i>↗</i></button>
-              <button class="link" type="button" (click)="url(docs)"><app-icon name="book" [size]="18" /><span><b>{{ 'help.docs' | t }}</b></span><i>↗</i></button>
-              <button class="link" type="button" (click)="url(github)"><app-icon name="branch" [size]="18" /><span><b>{{ 'help.github' | t }}</b></span><i>↗</i></button>
-              <p class="note"><app-icon name="info" [size]="16" /> {{ 'help.supportNote' | t }}</p>
-            </div>
           </div>
 
           <footer>
@@ -138,12 +128,9 @@ const pretty = (k: string): string => (k.toLowerCase() === 'capslock' ? 'Caps Lo
       min-height: 0;
       overflow: auto;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr);
       gap: 36px;
       padding: 14px 0;
-      @media (max-width: 760px) {
-        grid-template-columns: minmax(0, 1fr);
-      }
     }
     h3 {
       display: flex;
@@ -265,10 +252,6 @@ export class HelpDialogComponent {
   private router = inject(Router);
   private updates = inject(UpdateService);
   private readonly closeBtn = viewChild<ElementRef<HTMLButtonElement>>('closeBtn');
-
-  protected readonly discord = DISCORD_URL;
-  protected readonly docs = DOCS_URL;
-  protected readonly github = GITHUB_URL;
 
   protected readonly version = computed(() => this.updates.status()?.current || '—');
 

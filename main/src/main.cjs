@@ -22,7 +22,6 @@ const storeProblem = require('./host-files/store-problem.cjs');
 const { foregroundInfo, watchForeground } = require('./app/win32.cjs');
 const { TradeClient } = require('./trade/trade.cjs');
 const { Updater } = require('./app/updater.cjs');
-const { ChannelWatcher } = require('./app/channel.cjs');
 const shared = require('./app/shared.cjs');
 const { dlog } = require('./app/debug-log.cjs');
 const appIpc = require('./app/ipc.cjs');
@@ -202,9 +201,6 @@ app.whenReady().then(() => {
   };
   setTimeout(autoCheck, 8000);
   updateTimer = setInterval(autoCheck, 6 * 60 * 60 * 1000);
-  // Live badge in the footer (always visible): only reads a public JSON from GitHub.
-  shared.channel = new ChannelWatcher((st) => overlays.send(shared.mainWin, 'channel:status', st), dlog, () => true);
-  shared.channel.start();
   obsMirror.startObs();
   clipboardWatch.startClipboardWatch();
 
@@ -225,7 +221,6 @@ app.on('will-quit', () => {
   if (focusTimer) clearInterval(focusTimer);
   clipboardWatch.stopClipboardWatch();
   if (updateTimer) clearInterval(updateTimer);
-  shared.channel?.stop();
   shared.obs?.stop();
   obsMirror.stopObsMirror();
   logSession.stopWatcher();
