@@ -6,6 +6,16 @@
 - [ExileLens](https://github.com/arewoz/ExileLens)
 - [Path of Building Community (PoE2)](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2)
 
+Versão PoE1 (cópia separada do Guia do Exilado, feita com autorização do autor):
+
+- Guia do Exilado (PoE2), de zahduk: o app original de onde esta cópia partiu.
+- [Exile-UI](https://github.com/Lailloken/Exile-UI) (MIT): áreas da campanha e modificadores de mapa do PoE1
+  (`[leveltracker] areas.json`, `map-info.txt`).
+- [poedb.tw](https://poedb.tw): modificadores das bases de itens, nomes em português, livros de habilidade e pontos
+  de respec das quests (consultados e resumidos; nenhum texto de guia copiado).
+- Site de trade do Path of Exile e [poe.ninja](https://poe.ninja): filtros, categorias, modificadores e preços (consultados
+  pelo app em tempo real).
+
 ## Exile-UI (MIT)
 
 ```
