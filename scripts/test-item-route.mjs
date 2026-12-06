@@ -69,7 +69,9 @@ for (const [en, pt] of Object.entries(all)) {
   same(emotionOf(pt), e, `${en} = ${pt}`);
   ptFound++;
 }
-ok(ptFound >= 10, `poucas emoções em português no names-pt.json (${ptFound})`);
+// PoE1 has no Liquid emotions (anoints use oils and the anoints tab is off), so the PoE1 names-pt.json brings none;
+// any it does bring must still map right (loop above).
+ok(ptFound === 0 || ptFound >= 10, `poucas emoções em português no names-pt.json (${ptFound})`);
 // Every base name and prefix the game uses (PoB2 Data/LiquidEmotions.lua).
 const ladder = { Ire: 'Diluted ', Guilt: 'Diluted ', Greed: 'Diluted ', Paranoia: '', Envy: '', Disgust: '', Despair: '', Fear: 'Concentrated ', Suffering: 'Concentrated ', Isolation: 'Concentrated ', Melancholy: 'Potent ', Ferocity: 'Potent ', Contempt: 'Potent ' };
 for (const [emo, prefix] of Object.entries(ladder)) {

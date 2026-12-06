@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const BASE = 'https://poedb.tw/pt/';
+const BASE = 'https://poedb.tw/';
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; guia-do-exilado-poe1-import)' };
 const cacheDir = path.join(import.meta.dirname, '.cache-poedb');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -32,21 +32,29 @@ const decode = (s) =>
     .replace(/&amp;/g, '&')
     .replace(/&quot;/g, '"')
     .trim();
-const slugToName = (slug) => decodeURIComponent(slug).replace(/^\/pt\//, '').replace(/_/g, ' ').trim();
+const slugToName = (slug) => decodeURIComponent(slug).replace(/^\/(pt|us)\//, '').replace(/_/g, ' ').trim();
+const slugKey = (slug) => decodeURIComponent(slug).replace(/^\/(pt|us)\//, '');
+/** The address drops apostrophes (Lycia's → Lycias): the English name comes from the same link on the English page. */
+const enBySlug = new Map();
+const learnEnglish = (html, rx) => {
+  for (const m of (html ?? '').matchAll(rx)) if (!enBySlug.has(slugKey(m[1]))) enBySlug.set(slugKey(m[1]), decode(m[2]));
+};
+const english = (slug) => enBySlug.get(slugKey(slug)) ?? slugToName(slug);
 
-async function get(page) {
+async function get(page, lang = 'pt') {
   fs.mkdirSync(cacheDir, { recursive: true });
-  const file = path.join(cacheDir, 'names_pt_' + page.replace(/[^\w-]/g, '_') + '.html');
+  const file = path.join(cacheDir, `names_${lang}_` + page.replace(/[^\w-]/g, '_') + '.html');
   if (fs.existsSync(file)) return fs.readFileSync(file, 'utf8') || null;
   await sleep(700);
-  const res = await fetch(BASE + page, { headers: UA });
+  const res = await fetch(BASE + lang + '/' + page, { headers: UA });
   const html = res.ok ? await res.text() : '';
   fs.writeFileSync(file, html);
   return html || null;
 }
 
 const titleOf = (html) => /<title>([^<]+?) - PoEDB/.exec(html ?? '')?.[1];
-const LINK = /<a class="(?:whiteitem|uniqueitem|currencyitem|gemitem|item_currency|divination)[^"]*"[^>]*href="([^"#?]+)"[^>]*>([^<]{2,80})<\/a>/g;
+// Currency links carry a small icon before the name (<a ...><img .../>Orbe do Caos</a>); gem links use gem_red/green/blue.
+const LINK = /<a class="(?:whiteitem|uniqueitem|currencyitem|gemitem|item_currency|divination|gem_(?:red|green|blue|white))[^"]*"[^>]*href="([^"#?]+)"[^>]*>(?:<img[^>]*>)?([^<]{2,80})<\/a>/g;
 
 const classes = {};
 const bases = {};
@@ -66,9 +74,10 @@ for (const [pages, target] of [
     }
     const title = titleOf(html);
     if (title) classes[slugToName(cat)] = decode(title);
+    learnEnglish(await get(cat, 'us'), LINK);
     let n = 0;
     for (const m of html.matchAll(LINK)) {
-      const en = slugToName(m[1]);
+      const en = english(m[1]);
       const pt = decode(m[2]);
       if (en && pt && !target[en] && !bases[en] && !items[en]) {
         target[en] = pt;
@@ -80,9 +89,11 @@ for (const [pages, target] of [
 }
 
 // Uniques: <a class="UniqueItem" href="/pt/Headhunter"><span class="uniqueName">Caçador de Cabeças</span>
+const UNIQUE = /href="\/(?:pt|us)\/([^"#?]+)"[^>]*>\s*<span class="uniqueName">([^<]+)<\/span>/g;
 const uhtml = await get('Unique_item');
-for (const m of (uhtml ?? '').matchAll(/href="\/pt\/([^"#?]+)"[^>]*>\s*<span class="uniqueName">([^<]+)<\/span>/g)) {
-  const en = slugToName(m[1]);
+learnEnglish(await get('Unique_item', 'us'), UNIQUE);
+for (const m of (uhtml ?? '').matchAll(UNIQUE)) {
+  const en = english(m[1]);
   if (!uniques[en]) uniques[en] = decode(m[2]);
 }
 console.log('únicos', Object.keys(uniques).length);
@@ -92,7 +103,10 @@ const areaData = JSON.parse(fs.readFileSync(path.resolve('renderer/public/data/a
 const slug = (name) => encodeURIComponent(name.replace(/'/g, '').replace(/ /g, '_'));
 for (const a of areaData.areas) {
   if (areas[a.name]) continue;
-  for (const candidate of [a.name, 'The ' + a.name, a.name.replace(/^The /, '')]) {
+  // Two-level areas: "The Mines (1)" in areas.json, "The Mines Level 1" on poedb.
+  const lv = /^(.+) \((\d)\)$/.exec(a.name);
+  const plain = lv ? `${lv[1]} Level ${lv[2]}` : a.name;
+  for (const candidate of [plain, 'The ' + plain, plain.replace(/^The /, '')]) {
     const title = titleOf(await get(slug(candidate)));
     if (title) {
       areas[a.name] = decode(title);
