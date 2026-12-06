@@ -15,7 +15,7 @@ export function buildPlan(rawItem: ParsedItem, data: PriceDataService, range: nu
 
   const exchange = createExchangePlan(item, data, base);
   if (exchange) return exchange;
-  if (item.rarity === 'Gem' || /Gems$/.test(item.itemClass)) return createGemPlan(item, base);
+  if (item.rarity === 'Gem' || /Gems$/.test(item.itemClass)) return createGemPlan(item, base, data.transfigured(item.name));
 
   const plan = createItemPlan(item, data, base);
   if (plan.mode === 'unsupported') return plan;

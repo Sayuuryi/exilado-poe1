@@ -1,6 +1,6 @@
 // The empty plan of any item, and the item filters of equipment, uniques and waystones (name, base, rarity, tier).
 import type { PricePlan } from './interfaces';
-import { CLASS_TO_CATEGORY, augCategoryOf, baseRuneSockets } from './item-classes';
+import { categoryOf } from './item-classes';
 import { nf } from './util';
 import type { ParsedItem } from '../../../parser/item-parser';
 import type { PriceDataService } from '../trade/price-data.service';
@@ -8,14 +8,14 @@ import type { PriceDataService } from '../trade/price-data.service';
 export function createBasePlan(item: ParsedItem): PricePlan {
   const rarity = item.rarity;
   const cls = item.itemClass.replace(/s$/, '');
-  const socketCount = (item.sockets?.match(/S/g) ?? []).length;
+  const socketCount = item.socketCount;
   const base: PricePlan = {
     mode: 'search',
     title: item.name || item.base,
     // A normal item's name is already its base: no second line repeating it.
     subtitle: item.name && item.base && item.base !== item.name ? item.base : '',
     rarity,
-    category: CLASS_TO_CATEGORY[item.itemClass] ?? null,
+    category: categoryOf(item.itemClass, item.base || item.name),
     categoryLabel: cls,
     isWaystone: false,
     canToggleBase: false,
@@ -31,8 +31,9 @@ export function createBasePlan(item: ParsedItem): PricePlan {
       quality: nf(item.quality),
       gemLevel: nf(null),
       tier: nf(null),
-      // Like EE2: the filter turns on if the item has more sockets than normal for the class, or if it is corrupted (can no longer change).
-      sockets: nf(socketCount || null, socketCount > baseRuneSockets(item.itemClass) || (item.corrupted && socketCount > 0)),
+      // PoE1: six sockets and five or six links are what change the price of a piece of equipment.
+      sockets: nf(socketCount || null, socketCount >= 6),
+      links: nf(item.links >= 5 ? item.links : null, item.links >= 5),
       gemSockets: nf(null),
       reqLevel: { enabled: false, min: null, max: item.levelReq ?? null },
       corrupted: 'any',
@@ -45,8 +46,9 @@ export function createBasePlan(item: ParsedItem): PricePlan {
       currency: '',
     },
     stats: [],
-    sockets: { total: socketCount, empty: Math.max(0, socketCount - item.mods.filter((m) => m.kind === 'rune').length) },
-    augCategory: augCategoryOf(item.itemClass),
+    // PoE1 has no rune sockets: the rune editor stays closed.
+    sockets: { total: 0, empty: 0 },
+    augCategory: null,
     candidates: [],
     simQuality: null,
     itemQuality: item.quality ?? 0,
@@ -63,8 +65,8 @@ export function createItemPlan(item: ParsedItem, data: PriceDataService, base: P
   const prop = (label: string) => item.properties.find((p) => p.label === label)?.value;
 
   const isUnique = rarity === 'Unique';
-  const isWaystone = base.category === 'map.waystone';
-  const tier = Number(/(\d+)/.exec(prop('Waystone Tier') ?? '')?.[1]) || null;
+  const isWaystone = base.category === 'map';
+  const tier = Number(/(\d+)/.exec(prop('Map Tier') ?? '')?.[1]) || null;
   const plan: PricePlan = { ...base };
   if (item.unidentified) {
     plan.filters.byBase = true;
@@ -78,8 +80,11 @@ export function createItemPlan(item: ParsedItem, data: PriceDataService, base: P
   }
   if (isWaystone) {
     plan.isWaystone = true;
-    plan.title = tier ? `Waystone (Tier ${tier})` : 'Waystone';
-    plan.subtitle = '';
+    // PoE1 map: unique maps keep their name; the others are priced by tier and properties, whatever the base.
+    if (!isUnique) {
+      plan.title = tier ? `${item.base || item.name} (Tier ${tier})` : item.base || item.name;
+      plan.subtitle = '';
+    }
     plan.fixedLabel = `${plan.categoryLabel}`;
   }
   if (isWaystone && tier) {

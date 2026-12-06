@@ -1,0 +1,126 @@
+Item Class: Body Armours
+Rarity: Rare
+Doom Shell
+Astral Plate
+--------
+Quality: +20% (augmented)
+Armour: 1265 (augmented)
+--------
+Requirements:
+Level: 62
+Str: 180
+--------
+Sockets: R-R-R-R-B-G
+--------
+Item Level: 86
+--------
+{ Implicit Modifier — Elemental, Fire, Cold, Lightning, Resistance }
++12(8-12)% to all Elemental Resistances
+--------
+{ Prefix Modifier "Prime" (Tier: 1) — Life }
++120(110-119)% to maximum Life
+{ Suffix Modifier "of the Rainbow" (Tier: 2) — Elemental, Fire, Cold, Lightning, Resistance }
++14(13-15)% to all Elemental Resistances
+{ Master Crafted Suffix Modifier "of Craft" (Rank: 3) — Chaos, Resistance }
++20(16-20)% to Chaos Resistance (crafted)
+--------
+Shaper Item
+Elder Item
+=====
+Item Class: Rings
+Rarity: Rare
+Storm Loop
+Two-Stone Ring
+--------
+Requirements:
+Level: 54
+--------
+Item Level: 84
+--------
+{ Implicit Modifier — Elemental, Fire, Cold, Resistance }
++14(12-16)% to Fire and Cold Resistances
+{ Searing Exarch Implicit Modifier (Greater) — Damage }
+6% increased Damage
+{ Eater of Worlds Implicit Modifier (Lesser) — Life }
+Regenerate 0.4% of Life per second
+--------
+{ Prefix Modifier "Athlete's" (Tier: 3) — Life }
++65(60-69) to maximum Life
+--------
+Searing Exarch Item
+Eater of Worlds Item
+=====
+Item Class: Two Hand Swords
+Rarity: Unique
+Starforge
+Infernal Sword
+--------
+Two Hand Sword
+Physical Damage: 213-431 (augmented)
+Critical Strike Chance: 5.00%
+Attacks per Second: 1.30
+Weapon Range: 1.3 metres
+--------
+Requirements:
+Level: 67
+Str: 113
+Dex: 113
+--------
+Sockets: R-R-R-G-G-B
+--------
+Item Level: 85
+--------
+{ Implicit Modifier — Attack }
+30% increased Elemental Damage with Attack Skills
+--------
+{ Unique Modifier — Damage, Physical, Attack }
+443(400-500)% increased Physical Damage
+--------
+Corrupted
+=====
+Item Class: Skill Gems
+Rarity: Gem
+Lightning Arrow of Electrocution
+--------
+Attack, Projectile, Lightning
+Level: 21 (Max)
+Quality: +23% (augmented)
+--------
+Corrupted
+=====
+Item Class: Maps
+Rarity: Rare
+Shrieking Valley
+Strand Map
+--------
+Map Tier: 16
+Item Quantity: +98% (augmented)
+Item Rarity: +60% (augmented)
+Monster Pack Size: +36% (augmented)
+--------
+Item Level: 83
+--------
+{ Prefix Modifier "Savage" }
+44% increased Monster Damage
+--------
+Corrupted
+=====
+Item Class: Jewels
+Rarity: Magic
+Large Cluster Jewel of Potency
+--------
+Requirements:
+Level: 54
+--------
+Item Level: 84
+--------
+{ Enchant Modifier }
+Adds 8 Passive Skills (enchant)
+1 Added Passive Skill is a Jewel Socket (enchant)
+--------
+{ Suffix Modifier "of Potency" (Tier: 1) — Damage }
+Added Small Passive Skills have 25% increased Effect
+--------
+Synthesised Item
+--------
+Fractured Item

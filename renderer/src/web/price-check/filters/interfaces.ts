@@ -1,8 +1,8 @@
 // Types of the price search: the plan, its filters and the choices shown in the window.
 export type Listing = 'securable' | 'available' | 'online' | 'any';
 
-/** Filter type: item modifier, base property (defense/damage) or waystone property. */
-export type StatKind = 'stat' | 'prop' | 'map';
+/** Filter type: item modifier, base property (defense/damage), map property or a yes/no item flag (misc_filters). */
+export type StatKind = 'stat' | 'prop' | 'map' | 'misc';
 
 export interface StatFilter {
   key: string;
@@ -87,7 +87,7 @@ export const LISTED_OPTIONS: ListedOption[] = [
   '2months',
 ];
 /** Currencies accepted in the site price filter ('' = any). */
-export const CURRENCY_OPTIONS = ['', 'exalted', 'chaos', 'divine', 'exalted_divine'];
+export const CURRENCY_OPTIONS = ['', 'chaos', 'divine', 'chaos_divine'];
 
 export interface ItemFilterState {
   /** Search by base (type) instead of only category. */
@@ -97,8 +97,9 @@ export interface ItemFilterState {
   quality: NumFilter;
   gemLevel: NumFilter;
   tier: NumFilter;
-  /** Rune sockets (rune_sockets filter). */
+  /** Sockets and linked sockets (socket_filters). */
   sockets: NumFilter;
+  links: NumFilter;
   /** Gem support sockets (gem_sockets filter). */
   gemSockets: NumFilter;
   /** Required level (only the maximum counts). */
@@ -141,6 +142,8 @@ export interface PricePlan {
   /** The item is a Foil unique (shows the "Foil" chip). */
   foilItem?: boolean;
   gem: string | null;
+  /** Transfigured gem ("Lightning Arrow of Electrocution"): the site searches the base gem with this discriminator. */
+  gemType?: { option: string; discriminator: string };
   baseType: string | null;
   /** Currency/fragment etc. (exchange market). */
   bulk: { id: string; text: string; image: string; group: string; stack: number } | null;

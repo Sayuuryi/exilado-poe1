@@ -2,15 +2,12 @@ import type { StatFilter } from '../interfaces';
 import { num, withRange } from '../util';
 import type { ParsedItem } from '../../../../parser/item-parser';
 
-/** Waystone properties → site filters (item rarity, monster rarity...). */
+/** PoE1 map properties → site filters (map_filters of /api/trade/data/filters). */
 const MAP_PROPS: { label: RegExp; key: string; text: string; on: boolean }[] = [
-  { label: /^Item Rarity$/, key: 'map_iir', text: 'Item Rarity', on: true },
-  { label: /^(Monster )?Pack Size$/, key: 'map_packsize', text: 'Pack Size', on: false },
-  { label: /^Monster Rarity$/, key: 'map_rare_monsters', text: 'Monster Rarity', on: true },
-  { label: /^Monster Effectiveness$/, key: 'map_magic_monsters', text: 'Monster Effectiveness', on: false },
-  { label: /^Waystone Drop Chance$/, key: 'map_bonus', text: 'Waystone Drop Chance', on: false },
-  { label: /^(Increased )?Gold Found$/, key: 'map_gold', text: 'Gold Found', on: false },
-  { label: /^Revives Available$/, key: 'map_revives', text: 'Revives Available', on: false },
+  { label: /^Item Quantity$/, key: 'map_iiq', text: 'Item Quantity', on: true },
+  { label: /^Item Rarity$/, key: 'map_iir', text: 'Item Rarity', on: false },
+  { label: /^Monster Pack Size$/, key: 'map_packsize', text: 'Monster Pack Size', on: true },
+  { label: /^Area Level$/, key: 'area_level', text: 'Area Level', on: false },
 ];
 
 export function mapFilters(item: ParsedItem, range: number): StatFilter[] {

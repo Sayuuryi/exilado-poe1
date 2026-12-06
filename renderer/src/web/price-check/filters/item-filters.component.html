@@ -59,12 +59,6 @@
         }
         {{ 'price.mirrored.' + p.filters.mirrored | t }}
       </button>
-      <button class="cp" [class.on]="p.filters.sanctified !== 'any'" [class.red]="p.filters.sanctified === 'yes'" [class.grn]="p.filters.sanctified === 'no'" (click)="cycleFlag('sanctified')" [title]="'price.flagHint' | t">
-        @if (icon('Omen of Sanctification'); as v) {
-          <img [src]="v" alt="" class="ico s" />
-        }
-        {{ 'price.sanctified.' + p.filters.sanctified | t }}
-      </button>
     }
   </div>
   @if (state.totalCount()) {

@@ -80,10 +80,10 @@
   @if (svc.simplified()) {
     <p class="note">{{ 'price.simplifiedNote' | t }}</p>
   }
-  @if (svc.likelyFixed() && plan().filters.currency !== 'exalted_divine') {
+  @if (svc.likelyFixed() && plan().filters.currency !== 'chaos_divine') {
     <p class="note fixed">
       {{ 'price.fixedNote' | t }}
-      <button class="lnk" (click)="currency.emit('exalted_divine')">{{ 'price.fixedBtn' | t }}</button>
+      <button class="lnk" (click)="currency.emit('chaos_divine')">{{ 'price.fixedBtn' | t }}</button>
     </p>
   }
   @if (extraction(); as ex) {

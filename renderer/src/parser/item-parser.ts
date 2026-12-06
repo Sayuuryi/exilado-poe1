@@ -1,5 +1,5 @@
 /**
- * Reads the text PoE2 puts in the clipboard when an item is copied.
+ * Reads the text Path of Exile puts in the clipboard when an item is copied.
  * - Ctrl+C: basic text (no tiers).
  * - Ctrl+Alt+C: advanced text, with { Prefix Modifier "Name" (Tier: N) — Tags } headers and 45(40-49) ranges.
  */
@@ -16,6 +16,23 @@ export interface ModPart {
 }
 
 export type ModOrigin = 'crafted' | 'desecrated' | 'fractured' | 'essence' | 'corrupted' | null;
+
+/** PoE1 influences, from the lines "Shaper Item", "Searing Exarch Item"... at the end of the item. */
+export type Influence = 'shaper' | 'elder' | 'crusader' | 'redeemer' | 'hunter' | 'warlord' | 'searing' | 'eater';
+
+const INFLUENCE_LINES: Record<string, Influence> = {
+  'Shaper Item': 'shaper',
+  'Elder Item': 'elder',
+  'Crusader Item': 'crusader',
+  'Redeemer Item': 'redeemer',
+  'Hunter Item': 'hunter',
+  'Warlord Item': 'warlord',
+  'Searing Exarch Item': 'searing',
+  'Eater of Worlds Item': 'eater',
+};
+
+/** Lines that alone mark a state of the item (they may share a section: "Shaper Item" and "Elder Item"). */
+const FLAG_LINE = /^(Corrupted|Twice Corrupted|Unidentified|Mirrored|Split|Sanctified|Foil Unique|Synthesised Item|Fractured Item|Shaper Item|Elder Item|Crusader Item|Redeemer Item|Hunter Item|Warlord Item|Searing Exarch Item|Eater of Worlds Item)$/;
 
 export interface ItemMod {
   kind: ModKind;
@@ -44,6 +61,13 @@ export interface ParsedItem {
   attrs: { label: string; value: string }[];
   properties: { label: string; value: string }[];
   sockets?: string;
+  /** Number of sockets and size of the largest linked group ("R-G-B B" = 4 sockets, 3 links). */
+  socketCount: number;
+  links: number;
+  influences: Influence[];
+  synthesised: boolean;
+  fractured: boolean;
+  split: boolean;
   mods: ItemMod[];
   corrupted: boolean;
   /** "Twice Corrupted": corrupted twice (also sets `corrupted`). */
@@ -65,7 +89,8 @@ const SEP = /^-{8}$/;
  * { Prefix Modifier "Name" (Tier: 1) — Tags }, { Crafted Suffix Modifier "of X" }, { Desecrated Prefix Modifier ... },
  * { Fractured Prefix Modifier ... }, { Implicit Modifier — Charm }, { Unique Modifier }...
  */
-const HEADER = /^\{\s*([A-Za-z ]*?)\s*Modifier(?:\s+"([^"]+)")?(?:\s*\((?:Tier|Rank):\s*(\d+)\))?(?:\s*—\s*(.+?))?\s*\}$/i;
+const HEADER =
+  /^\{\s*([A-Za-z ]*?)\s*Modifier(?:\s+"([^"]+)")?(?:\s*\((?:Tier|Rank):\s*(\d+)\))?(?:\s*\((?:Lesser|Greater|Grand|Exceptional|Exquisite|Perfect)\))?(?:\s*—\s*(.+?))?\s*\}$/i;
 
 function headerKind(words: string): { kind: ModKind; origin: ModOrigin } {
   const w = words.toLowerCase();
@@ -170,6 +195,12 @@ export function parseItem(raw: string): ParsedItem | null {
     base: names[1] ?? '',
     attrs: [],
     properties: [],
+    socketCount: 0,
+    links: 0,
+    influences: [],
+    synthesised: false,
+    fractured: false,
+    split: false,
     mods: [],
     corrupted: false,
     twiceCorrupted: false,
@@ -186,13 +217,20 @@ export function parseItem(raw: string): ParsedItem | null {
   let afterItemLevel = false;
   for (const sec of sections.slice(1)) {
     const first = sec[0];
-    if (sec.length === 1 && /^(Corrupted|Twice Corrupted|Unidentified|Mirrored|Sanctified|Foil Unique)$/.test(first)) {
-      if (first === 'Corrupted') item.corrupted = true;
-      if (first === 'Twice Corrupted') item.corrupted = item.twiceCorrupted = true;
-      if (first === 'Unidentified') item.unidentified = true;
-      if (first === 'Mirrored') item.mirrored = true;
-      if (first === 'Sanctified') item.sanctified = true;
-      if (first === 'Foil Unique') item.foil = true;
+    if (sec.every((l) => FLAG_LINE.test(l))) {
+      for (const l of sec) {
+        if (l === 'Corrupted') item.corrupted = true;
+        if (l === 'Twice Corrupted') item.corrupted = item.twiceCorrupted = true;
+        if (l === 'Unidentified') item.unidentified = true;
+        if (l === 'Mirrored') item.mirrored = true;
+        if (l === 'Split') item.split = true;
+        if (l === 'Sanctified') item.sanctified = true;
+        if (l === 'Foil Unique') item.foil = true;
+        if (l === 'Synthesised Item') item.synthesised = true;
+        if (l === 'Fractured Item') item.fractured = true;
+        const inf = INFLUENCE_LINES[l];
+        if (inf && !item.influences.includes(inf)) item.influences.push(inf);
+      }
       continue;
     }
     if (first.startsWith('Item Level: ')) {
@@ -221,6 +259,9 @@ export function parseItem(raw: string): ParsedItem | null {
     }
     if (first.startsWith('Sockets: ')) {
       item.sockets = first.slice(9).trim();
+      const s = readSockets(item.sockets);
+      item.socketCount = s.count;
+      item.links = s.links;
       continue;
     }
     if (first.startsWith('Note: ')) continue;
@@ -292,6 +333,7 @@ export function parseItem(raw: string): ParsedItem | null {
     }
   }
 
+  if (item.mods.some((m) => m.origin === 'fractured')) item.fractured = true;
   item.prefixes = item.mods.filter((m) => m.kind === 'prefix').length;
   item.suffixes = item.mods.filter((m) => m.kind === 'suffix').length;
   item.maxAffixes = item.rarity === 'Rare' ? 3 : item.rarity === 'Magic' ? 1 : 0;
@@ -301,11 +343,27 @@ export function parseItem(raw: string): ParsedItem | null {
 }
 
 /**
+ * "R-G-B B W": sockets are letters (R, G, B, W white, A abyss, D delve); a dash links two of them, a space breaks the link.
+ * PoE2's rune sockets ("S S S") have no links.
+ */
+export function readSockets(text: string): { count: number; links: number } {
+  const groups = text.trim().split(/\s+/).filter(Boolean);
+  let count = 0;
+  let links = 0;
+  for (const g of groups) {
+    const n = g.split('-').filter((x) => /^[RGBWADS]$/i.test(x)).length;
+    count += n;
+    if (n > 1 || g.includes('-')) links = Math.max(links, n);
+  }
+  return { count, links };
+}
+
+/**
  * Normal and unidentified items have a single name line, and it is the base. "Superior" (quality) and "Exceptional"
  * only show in the name, not in the base the trade site knows (like Exiled Exchange 2).
  */
 function singleLineBase(name: string): string {
-  return name.replace(/^(Superior|Exceptional) /, '').trim();
+  return name.replace(/^(Superior|Exceptional|Synthesised) /, '').trim();
 }
 
 /** A magic item has a single name line ("Prefix Base of Suffix"): strips the affix names. */

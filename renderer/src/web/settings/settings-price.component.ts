@@ -38,7 +38,6 @@ export class SettingsPriceComponent {
   protected readonly coreOptions = computed<SelectOption[]>(() => {
     this.priceData.loaded();
     return [
-      { value: 'exalted', label: 'Exalted Orb', image: this.priceData.currency('exalted')?.image || undefined },
       { value: 'chaos', label: 'Chaos Orb', image: this.priceData.currency('chaos')?.image || undefined },
     ];
   });

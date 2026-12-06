@@ -91,12 +91,11 @@ export class EconomyState {
   readonly quotes = computed(() => {
     const cur = this.currencyRows();
     const find = (id: string) => cur.find((r) => r.id === id);
-    const exRate = this.rates['exalted'] ?? 0;
+    // PoE1: prices are quoted in Chaos (chaos per Divine).
+    const exRate = this.rates['chaos'] ?? 0;
     const out: { name: string; icon: string; text: string }[] = [];
     const div = find('divine');
-    if (div && exRate) out.push({ name: this.game.gameName(div.name), icon: div.icon, text: `${this.fmt(exRate)} ex` });
-    const chaos = find('chaos');
-    if (chaos && exRate) out.push({ name: this.game.gameName(chaos.name), icon: chaos.icon, text: `${this.fmt(chaos.div * exRate)} ex` });
+    if (div && exRate) out.push({ name: this.game.gameName(div.name), icon: div.icon, text: `${this.fmt(exRate)} c` });
     const mirror = cur.find((r) => /^mirror/i.test(r.id));
     if (mirror) out.push({ name: this.game.gameName(mirror.name), icon: mirror.icon, text: `${this.fmt(mirror.div)} div` });
     return out;
@@ -111,7 +110,7 @@ export class EconomyState {
   });
 
   readonly convFrom = signal('divine');
-  readonly convTo = signal('exalted');
+  readonly convTo = signal('chaos');
   readonly convAmount = signal(1);
 
   async start(): Promise<void> {
@@ -154,7 +153,7 @@ export class EconomyState {
     if (!r.ok) throw new Error(r.error);
     if (!r.data || league !== this.league()) return;
     const at = r.data.at;
-    const exRate = r.data.rates['exalted'];
+    const exRate = r.data.rates['chaos'];
     if (kind === 'Currency' || !Object.keys(this.rates).length) this.rates = r.data.rates;
     const rows: Row[] = Object.entries(r.data.lines).map(([id, l]) => ({
       kind,

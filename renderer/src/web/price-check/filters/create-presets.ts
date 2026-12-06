@@ -5,6 +5,7 @@ import { pseudoFilters } from './pseudo/pseudo-mods';
 import { emptyModifierFilter } from './pseudo/empty-modifiers';
 import { applyQuality, propertyFilters } from './pseudo/item-property';
 import { mapFilters } from './pseudo/map-property';
+import { influenceFilters } from './pseudo/influence';
 import type { ParsedItem } from '../../../parser/item-parser';
 
 export function applyPreset(item: ParsedItem, plan: PricePlan, stats: StatFilter[], unmatched: string[], range: number, preset: PricePreset): PricePlan {
@@ -23,7 +24,7 @@ export function applyPreset(item: ParsedItem, plan: PricePlan, stats: StatFilter
   // Uniques do not use pseudo mods (the price depends on each mod); waystones only use the properties; the base sums nothing.
   const pseudo = isWaystone || isUnique || baseMode || item.itemClass === 'Tablets' ? [] : pseudoFilters(stats, range);
   const props = isWaystone ? mapFilters(item, range) : baseMode ? [] : propertyFilters(item, range);
-  plan.stats = [...pseudo, ...props, ...stats];
+  plan.stats = [...influenceFilters(item), ...pseudo, ...props, ...stats];
   const empty = emptyModifierFilter(item, stats, isWaystone, baseMode);
   if (empty) plan.stats.push(empty);
   if (baseMode) {

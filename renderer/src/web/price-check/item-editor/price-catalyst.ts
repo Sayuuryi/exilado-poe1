@@ -27,14 +27,14 @@ export const CATALYSTS: CatalystType[] = [
   { id: 'minion', tags: ['Minion'], normal: 'necrotic-catalyst', refined: 'refined-necrotic-catalyst' },
 ];
 
-/** Quality amounts the editor offers (jewels only 0 or 20). */
-export function catalystAmounts(itemClass: string): number[] {
-  return itemClass === 'Jewels' ? [0, 20] : [0, 20, 30, 40, 50];
+/** Quality amounts the editor offers (PoE1 catalysts go up to 20%). */
+export function catalystAmounts(_itemClass: string): number[] {
+  return [0, 20];
 }
 
-/** The item accepts a catalyst (EE2): ring, amulet or jewel, not unique and still modifiable. */
+/** The item accepts a catalyst (PoE1): ring, amulet or belt, not unique and still modifiable. */
 export function canCatalyst(item: ParsedItem): boolean {
-  return /^(Rings|Amulets|Jewels)$/.test(item.itemClass) && item.rarity !== 'Unique' && item.rarity !== 'Normal' && !item.corrupted && !item.mirrored && !item.sanctified && !item.unidentified;
+  return /^(Rings|Amulets|Belts)$/.test(item.itemClass) && item.rarity !== 'Unique' && item.rarity !== 'Normal' && !item.corrupted && !item.mirrored && !item.sanctified && !item.unidentified;
 }
 
 /** Tags of the modifier header ("Damage, Fire — 40% Increased" → ["Damage", "Fire"]). */

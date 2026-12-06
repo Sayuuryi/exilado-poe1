@@ -9,7 +9,7 @@ import type { ItemFilterState, NumFilter } from './interfaces';
 import { NumFieldComponent } from './num-field.component';
 
 /** Editable numeric filters (min/max) of the chip strip. */
-type NumKey = 'ilvl' | 'quality' | 'gemLevel' | 'tier' | 'sockets' | 'gemSockets' | 'reqLevel';
+type NumKey = 'ilvl' | 'quality' | 'gemLevel' | 'tier' | 'sockets' | 'links' | 'gemSockets' | 'reqLevel';
 
 interface NumChip {
   key: NumKey;
@@ -45,6 +45,7 @@ export class ItemFiltersComponent {
     if (p.gem && f.gemSockets.min) out.push({ key: 'gemSockets', label: 'price.gemSockets', max: false });
     if (f.quality.min) out.push({ key: 'quality', label: 'price.quality', max: false });
     if (!p.gem && f.sockets.min) out.push({ key: 'sockets', label: 'price.sockets', max: false });
+    if (!p.gem && f.links.min) out.push({ key: 'links', label: 'price.links', max: false });
     if (f.reqLevel.max && !p.gem && !p.unique && !p.isWaystone) out.push({ key: 'reqLevel', label: 'price.reqLevel', max: false, maxOnly: true });
     return out;
   });

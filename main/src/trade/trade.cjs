@@ -45,6 +45,22 @@ const NINJA_ALIASES = { Fragments: 'Fragment', Oils: 'Oil', Essences: 'Essence',
 
 const { tr } = require('../app/lang.cjs');
 
+
+/**
+ * Factor that turns a poe.ninja value into Divine, and the rates per Divine. PoE1 sends primary "chaos" and
+ * rates { divine: 0.005 } (divines per chaos); a Divine-based answer (PoE2 format) passes through unchanged.
+ */
+function divineBase(core) {
+  const primary = core?.primary || 'divine';
+  const raw = core?.rates || {};
+  if (primary === 'divine') return { toDiv: 1, rates: raw };
+  const divPerPrimary = Number(raw.divine) || 0;
+  if (!divPerPrimary) return { toDiv: 1, rates: raw };
+  const rates = { divine: 1, [primary]: 1 / divPerPrimary };
+  for (const [id, r] of Object.entries(raw)) if (id !== 'divine' && Number(r)) rates[id] = Number(r) / divPerPrimary;
+  return { toDiv: divPerPrimary, rates };
+}
+
 class TradeError extends Error {
   constructor(message, extra = {}) {
     super(message);
@@ -397,12 +413,15 @@ class TradeClient {
     // Always revalidated with the site: our memory is the cache, so `at` is the real time of the prices.
     const j = await this.http(`${NINJA}/${NINJA_GAME}/api/economy/exchange/current/overview?league=${encodeURIComponent(league)}&type=${encodeURIComponent(type)}`, { fresh: true });
     const names = new Map((j.items || []).map((i) => [i.id, i]));
+    // PoE1: poe.ninja prices in Chaos (primary "chaos", rates { divine: divines per chaos }). The app works in Divine,
+    // as in PoE2: every value is turned into Divine and the rates become "how many of each currency per Divine".
+    const { toDiv, rates } = divineBase(j.core);
     const lines = {};
     for (const l of j.lines || []) {
       const it = names.get(l.id);
       lines[l.id] = {
         name: it?.name || l.id,
-        value: l.primaryValue,
+        value: l.primaryValue * toDiv,
         change: l.sparkline?.totalChange ?? null,
         volume: l.volumePrimaryValue ?? null,
         detailsId: it?.detailsId || '',
@@ -410,14 +429,14 @@ class TradeClient {
         spark: Array.isArray(l.sparkline?.data) ? l.sparkline.data : [],
       };
     }
-    // The primary currency (Divine) has no line of its own: it enters with value 1 for the converter and the cards.
+    // The primary currency has no line of its own: it enters with its value in Divine for the converter and the cards.
     const primary = j.core?.primary || 'divine';
     const pit = names.get(primary);
-    if (pit && !lines[primary]) lines[primary] = { name: pit.name, value: 1, change: null, volume: null, detailsId: pit.detailsId || '', image: pit.image || '', spark: [] };
+    if (pit && !lines[primary]) lines[primary] = { name: pit.name, value: toDiv, change: null, volume: null, detailsId: pit.detailsId || '', image: pit.image || '', spark: [] };
     // Items the site knows but has no price for this league (e.g. Mirror): a favorite of one still shows up, without price.
     const unpriced = {};
     for (const [id, it] of names) if (!lines[id]) unpriced[id] = { name: it.name || id, image: it.image || '' };
-    return { rates: j.core?.rates || {}, primary, lines, unpriced, at: Date.now() };
+    return { rates, primary: 'divine', lines, unpriced, at: Date.now() };
   }
 
   // ---- PoB2 upgrade search (port of PoB2's TradeQueryRequests) ----

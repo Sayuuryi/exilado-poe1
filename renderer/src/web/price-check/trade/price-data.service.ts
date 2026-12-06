@@ -37,7 +37,7 @@ interface RawStatGroup {
   entries: RawStat[];
 }
 interface RawItemGroup {
-  entries: { name?: string; type?: string; flags?: { unique?: boolean } }[];
+  entries: { name?: string; type?: string; text?: string; disc?: string; flags?: { unique?: boolean } }[];
 }
 interface RawStaticGroup {
   id: string;
@@ -83,6 +83,7 @@ export class PriceDataService {
   private optionStats: OptionStat[] = [];
   private uniqueByBase = new Map<string, string[]>();
   private baseTypes = new Set<string>();
+  private transfiguredByName = new Map<string, { option: string; discriminator: string }>();
   private augmentList: Promise<Augment[]> | null = null;
   private anointData: Promise<AnointData> | undefined;
   private loading: Promise<string | null> | null = null;
@@ -120,6 +121,8 @@ export class PriceDataService {
     for (const g of r.data.items as RawItemGroup[]) {
       for (const e of g.entries ?? []) {
         if (e.type) this.baseTypes.add(e.type.toLowerCase());
+        // Transfigured gem: the site lists it as its base gem plus a discriminator ("Lightning Arrow" + "alt_x").
+        if (e.disc && e.text && e.type) this.transfiguredByName.set(e.text.toLowerCase(), { option: e.type, discriminator: e.disc });
         if (!e.flags?.unique || !e.name || !e.type) continue;
         const k = e.type.toLowerCase();
         const list = this.uniqueByBase.get(k) ?? [];
@@ -177,6 +180,11 @@ export class PriceDataService {
   /** The trade site knows this base (any item it sells, even without a category of its own in the app). */
   hasType(base: string): boolean {
     return this.baseTypes.has(base.toLowerCase());
+  }
+
+  /** Transfigured gem name → base gem and discriminator for the search, or undefined for a normal gem. */
+  transfigured(name: string): { option: string; discriminator: string } | undefined {
+    return this.transfiguredByName.get(name.toLowerCase());
   }
 
   /** Possible uniques for a base (resolver of unidentified items). */
