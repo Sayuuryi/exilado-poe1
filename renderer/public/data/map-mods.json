@@ -4,348 +4,194 @@
   {
    "id": "000",
    "type": "area",
+   "label": "unknown mods:",
    "patterns": []
   },
   {
    "id": "001",
-   "type": "area",
+   "type": "monsters",
+   "label": "rares reflect ele:",
    "patterns": [
     [
-     "# increased Quantity of Items found in this Area"
+     "Rare Monsters have Elemental Thorns reflecting Elemental Damage"
     ]
    ]
   },
   {
    "id": "002",
-   "type": "area",
+   "type": "monsters",
+   "label": "rares reflect phys:",
    "patterns": [
     [
-     "# increased Rarity of Items found in this Area"
+     "Rare Monsters have Physical Thorns reflecting Physical Damage"
     ]
    ]
   },
   {
    "id": "003",
-   "type": "area",
+   "type": "player",
+   "label": "no regen",
    "patterns": [
     [
-     "# increased Gold found in this Area"
+     "players cannot regenerate life, mana or energy shield"
     ]
    ],
    "ptPatterns": [
     [
-     "Ouro encontrado nesta área aumentado em #%"
+     "Jogadores não podem Regenerar Vida, Mana ou Escudo de Energia"
     ]
    ]
   },
   {
    "id": "004",
    "type": "player",
+   "label": "no leech",
    "patterns": [
     [
-     "# increased Experience gain"
+     "monsters cannot be leeched from"
     ]
    ],
    "ptPatterns": [
     [
-     "Ganho de experiência aumentado em #%"
+     "Impossível Drenar dos Monstros"
     ]
    ]
   },
   {
    "id": "005",
-   "type": "monsters",
+   "type": "player",
+   "label": "temp chains",
    "patterns": [
     [
-     "# increased Pack size"
+     "players are cursed with temporal chains"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Jogadores são Amaldiçoados com Grilhões Temporais"
     ]
    ]
   },
   {
    "id": "006",
-   "type": "monsters",
+   "type": "player",
+   "label": "all max res: -%",
    "patterns": [
     [
-     "# increased number of Monster Packs"
+     "players have # to all maximum resistances"
     ]
    ],
    "ptPatterns": [
     [
-     "Quantidade de grupos de monstros aumentada em #%"
+     "Jogadores têm #% de todos os máximos de Resistências"
     ]
    ]
   },
   {
    "id": "007",
-   "type": "area",
+   "type": "player",
+   "label": "less recovery: %",
    "patterns": [
     [
-     "# increased amount of Chests"
+     "players have # less recovery rate of life and energy shield"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Jogadores têm #% menos Velocidade de Recuperação de Vida e Escudo de Energia"
     ]
    ]
   },
   {
    "id": "008",
    "type": "monsters",
+   "label": "hexproof",
    "patterns": [
     [
-     "# increased Magic Monsters"
+     "monsters are hexproof"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Monstros são Resistentes a Maldições"
+    ]
+   ]
+  },
+  {
+   "id": "009",
+   "type": "bosses",
+   "label": "possessed",
+   "patterns": [
+    [
+     "unique bosses are possessed"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Chefes Únicos são Possuídos"
     ]
    ]
   },
   {
    "id": "010",
-   "type": "area",
+   "type": "player",
+   "label": "aura effect: -%",
    "patterns": [
     [
-     "# increased amount of Magic Chests"
-    ],
-    [
-     "area contains # additional magic chests"
+     "players have # reduced effect of non-curse auras from skills"
     ]
    ]
   },
   {
    "id": "011",
-   "type": "area",
+   "type": "player",
+   "label": "enfeeble",
    "patterns": [
     [
-     "# increased amount of Rare Chests"
-    ],
+     "players are cursed with enfeeble"
+    ]
+   ],
+   "ptPatterns": [
     [
-     "area contains # additional rare chests"
+     "Jogadores são Amaldiçoados com Debilitar"
     ]
    ]
   },
   {
    "id": "012",
    "type": "monsters",
+   "label": "crit/multi: +%",
    "patterns": [
     [
-     "# increased Magic Pack Size"
+     "monsters have # increased critical strike chance",
+     "# to monster critical strike multiplier"
     ]
    ],
    "ptPatterns": [
     [
-     "Tamanho de grupos mágicos aumentado em #%"
+     "Monstros têm a Chance de Crítico aumentada em #%",
+     "+#% ao Multiplicador de Crítico do Monstro"
     ]
    ]
   },
   {
    "id": "013",
-   "type": "monsters",
+   "type": "bosses",
+   "label": "dmg/speed: +%",
    "patterns": [
     [
-     "Rare Monsters have # additional Modifier"
-    ]
-   ],
-   "ptPatterns": [
-    [
-     "Monstros raros têm # modificador adicional"
+     "unique boss deals # increased damage",
+     "unique boss has # increased attack and cast speed"
     ]
    ]
   },
   {
    "id": "014",
-   "type": "area",
-   "patterns": [
-    [
-     "Area contains an additional Shrine"
-    ]
-   ]
-  },
-  {
-   "id": "015",
-   "type": "area",
-   "patterns": [
-    [
-     "Area contains an additional Strongbox"
-    ]
-   ]
-  },
-  {
-   "id": "016",
-   "type": "area",
-   "patterns": [
-    [
-     "Area contains an additional Essence"
-    ]
-   ]
-  },
-  {
-   "id": "017",
    "type": "monsters",
+   "label": "damage: +%",
    "patterns": [
     [
-     "Area contains # additional packs of Undead"
-    ]
-   ],
-   "ptPatterns": [
-    [
-     "Área contém # grupos de Mortos-vivos adicionais"
-    ]
-   ]
-  },
-  {
-   "id": "018",
-   "type": "monsters",
-   "patterns": [
-    [
-     "Area contains # additional packs of Beasts"
-    ]
-   ],
-   "ptPatterns": [
-    [
-     "Área contém # grupos de Feras adicionais"
-    ]
-   ]
-  },
-  {
-   "id": "019",
-   "type": "monsters",
-   "patterns": [
-    [
-     "Area contains # additional packs of Ezomyte Monsters"
-    ]
-   ],
-   "ptPatterns": [
-    [
-     "Área contém # grupos de Monstros Ezomytas adicionais"
-    ]
-   ]
-  },
-  {
-   "id": "020",
-   "type": "monsters",
-   "patterns": [
-    [
-     "Area contains # additional packs of Faridun Monsters"
-    ]
-   ],
-   "ptPatterns": [
-    [
-     "Área contém # grupos de Monstros Faridunianos adicionais"
-    ]
-   ]
-  },
-  {
-   "id": "021",
-   "type": "monsters",
-   "patterns": [
-    [
-     "Area contains # additional packs of Vaal Monsters"
-    ]
-   ],
-   "ptPatterns": [
-    [
-     "Área contém # grupos de Monstros Vaal adicionais"
-    ]
-   ]
-  },
-  {
-   "id": "022",
-   "type": "monsters",
-   "patterns": [
-    [
-     "Area contains # additional packs of Iron Guards"
-    ]
-   ],
-   "ptPatterns": [
-    [
-     "Área contém # grupos de Guardas de Ferro adicionais"
-    ]
-   ]
-  },
-  {
-   "id": "023",
-   "type": "monsters",
-   "patterns": [
-    [
-     "Area contains # additional packs of Plagued Monsters"
-    ]
-   ],
-   "ptPatterns": [
-    [
-     "Área contém # grupos de Monstros Empestados adicionais"
-    ]
-   ]
-  },
-  {
-   "id": "024",
-   "type": "monsters",
-   "patterns": [
-    [
-     "Area contains # additional packs of Transcended Monsters"
-    ]
-   ],
-   "ptPatterns": [
-    [
-     "Área contém # grupos de Monstros Transcendentais adicionais"
-    ]
-   ]
-  },
-  {
-   "id": "025",
-   "type": "monsters",
-   "patterns": [
-    [
-     "Area contains # additional packs of Bramble Monsters"
-    ]
-   ],
-   "ptPatterns": [
-    [
-     "Área contém # grupos de Monstros Espinhosos adicionais"
-    ]
-   ]
-  },
-  {
-   "id": "026",
-   "type": "monsters",
-   "patterns": [
-    [
-     "Monsters deal # of Damage as Extra Fire"
-    ]
-   ],
-   "ptPatterns": [
-    [
-     "Monstros causam #% do dano como dano de fogo adicional"
-    ]
-   ]
-  },
-  {
-   "id": "027",
-   "type": "monsters",
-   "patterns": [
-    [
-     "Monsters deal # of Damage as Extra Cold"
-    ]
-   ],
-   "ptPatterns": [
-    [
-     "Monstros causam #% do dano como dano de frio adicional"
-    ]
-   ]
-  },
-  {
-   "id": "028",
-   "type": "monsters",
-   "patterns": [
-    [
-     "Monsters deal # of Damage as Extra Lightning"
-    ]
-   ],
-   "ptPatterns": [
-    [
-     "Monstros causam #% do dano como dano elétrico adicional"
-    ]
-   ]
-  },
-  {
-   "id": "029",
-   "type": "monsters",
-   "patterns": [
-    [
-     "# increased Monster Damage"
+     "# increased monster damage"
     ]
    ],
    "ptPatterns": [
@@ -355,245 +201,176 @@
    ]
   },
   {
-   "id": "030",
+   "id": "015",
    "type": "monsters",
+   "label": "phys as cold: %",
    "patterns": [
     [
-     "Monsters have # increased Attack, Cast and Movement Speed"
+     "monsters deal # extra physical damage as cold"
     ]
    ],
    "ptPatterns": [
     [
-     "Monstros têm a velocidade de ataque, de conjuração e de movimento aumentada em #%"
+     "Monstros causam #% de Dano Físico como Dano de Gelo extra"
     ]
    ]
   },
   {
-   "id": "031",
+   "id": "016",
    "type": "monsters",
+   "label": "phys as fire: %",
    "patterns": [
     [
-     "Monsters have # increased Critical Hit Chance",
-     "Monsters have # Critical Damage Bonus"
+     "monsters deal # extra physical damage as fire"
     ]
    ],
    "ptPatterns": [
     [
-     "Monstros têm uma chance de golpe crítico aumentada em #%",
-     "#% ao bônus de dano crítico de monstros"
+     "Monstros causam #% de Dano Físico como Dano de Fogo extra"
     ]
    ]
   },
   {
-   "id": "032",
+   "id": "017",
    "type": "monsters",
+   "label": "phys as light: %",
    "patterns": [
     [
-     "# more Monster Life"
+     "monsters deal # extra physical damage as lightning"
     ]
    ],
    "ptPatterns": [
     [
-     "+#% de vida de monstro"
+     "Monstros causam #% de Dano Físico como Dano de Raio extra"
     ]
    ]
   },
   {
-   "id": "033",
-   "type": "monsters",
+   "id": "018",
+   "type": "area",
+   "label": "shocked ground: %",
    "patterns": [
     [
-     "# Monster Elemental Resistances"
+     "area has patches of shocked ground which increase damage taken by #"
     ]
    ],
    "ptPatterns": [
     [
-     "+#% de resistências elementais para monstros"
+     "Área possui poças de Solo Eletrizado que aumenta o Dano sofrido em #%"
     ]
    ]
   },
   {
-   "id": "034",
+   "id": "019",
    "type": "monsters",
+   "label": "ignite conflux",
    "patterns": [
     [
-     "Monsters are Armoured"
+     "all monster damage from hits always ignites"
     ]
    ],
    "ptPatterns": [
     [
-     "Monstros são blindados"
+     "Todo Dano de Acertos dos Monstros Incendeiam"
     ]
    ]
   },
   {
-   "id": "035",
+   "id": "020",
    "type": "monsters",
+   "label": "stun immune",
    "patterns": [
     [
-     "Monsters are Evasive"
+     "monsters cannot be stunned"
     ]
    ],
    "ptPatterns": [
     [
-     "Monstros são evasivos"
+     "Monstros não podem ser atordoados"
     ]
    ]
   },
   {
-   "id": "036",
+   "id": "021",
    "type": "monsters",
+   "label": "speed: +%",
    "patterns": [
     [
-     "Monsters gain # of Maximum Life as Extra Maximum Energy Shield"
+     "# increased monster movement speed",
+     "# increased monster attack speed",
+     "# increased monster cast speed"
     ]
    ],
    "ptPatterns": [
     [
-     "Monstros ganham #% de vida máxima como escudo de energia máximo adicional"
+     "Velocidade de movimento de monstro aumentada em #%",
+     "Velocidade de Ataque dos Monstros aumentada em #%",
+     "Velocidade de conjuração de monstro aumentada em #%"
     ]
    ]
   },
   {
-   "id": "037",
+   "id": "022",
    "type": "monsters",
+   "label": "e-ailment chance: %",
    "patterns": [
     [
-     "Monsters have # chance to Poison on Hit"
+     "monsters have a # chance to cause elemental ailments on hit"
+    ]
+   ]
+  },
+  {
+   "id": "023",
+   "type": "monsters",
+   "label": "hits poison",
+   "patterns": [
+    [
+     "monsters poison on hit"
     ]
    ],
    "ptPatterns": [
     [
-     "Monstros têm uma chance de envenenar ao atingir"
+     "Monstros Envenenam ao Acertar"
     ]
    ]
   },
   {
-   "id": "038",
+   "id": "024",
    "type": "monsters",
+   "label": "taunt immune",
    "patterns": [
     [
-     "Monsters have # chance to inflict Bleeding on Hit"
+     "monsters cannot be taunted"
     ]
    ],
    "ptPatterns": [
     [
-     "Monstros têm #% de chance de infligir sangramento ao atingir"
+     "Monstros não podem ser provocados"
     ]
    ]
   },
   {
-   "id": "039",
+   "id": "025",
    "type": "monsters",
+   "label": "impale chance: %",
    "patterns": [
     [
-     "Monsters have # increased Ailment Threshold",
-     "Monsters have # increased Stun Threshold"
+     "monsters' attacks have # chance to impale on hit"
     ]
    ],
    "ptPatterns": [
     [
-     "Monstros têm a resistência-limite a afecções aumentada em #%",
-     "Monstros têm a resistência-limite a atordoamento aumentada em #%"
+     "Ataques dos Monstros têm #% de chance de Empalar ao Acertar"
     ]
    ]
   },
   {
-   "id": "040",
+   "id": "026",
    "type": "monsters",
+   "label": "area of effect: +%",
    "patterns": [
     [
-     "Monsters Break Armour equal to # of Physical Damage dealt"
-    ]
-   ],
-   "ptPatterns": [
-    [
-     "Monstros quebram a armadura equivalente a #% do dano físico causado"
-    ]
-   ]
-  },
-  {
-   "id": "041",
-   "type": "monsters",
-   "patterns": [
-    [
-     "Monsters have # increased Accuracy Rating"
-    ]
-   ],
-   "ptPatterns": [
-    [
-     "Monstros têm a precisão aumentada em #%"
-    ]
-   ]
-  },
-  {
-   "id": "042",
-   "type": "monsters",
-   "patterns": [
-    [
-     "Monsters deal # of Damage as Extra Chaos"
-    ]
-   ],
-   "ptPatterns": [
-    [
-     "Monstros causam #% do dano como dano de caos adicional"
-    ]
-   ]
-  },
-  {
-   "id": "043",
-   "type": "monsters",
-   "patterns": [
-    [
-     "Monsters have # increased Stun Buildup"
-    ]
-   ],
-   "ptPatterns": [
-    [
-     "Monstros têm o acúmulo de atordoamento aumentado em #%"
-    ]
-   ]
-  },
-  {
-   "id": "044",
-   "type": "monsters",
-   "patterns": [
-    [
-     "Monsters have # increased Elemental Ailment Application"
-    ],
-    [
-     "Monster have # increased Elemental Ailment Application"
-    ]
-   ],
-   "ptPatterns": [
-    [
-     "Monstros têm a aplicação de afecção elemental aumentada em #%"
-    ],
-    [
-     "Monstros têm a aplicação de afecção elemental aumentada em #%"
-    ]
-   ]
-  },
-  {
-   "id": "045",
-   "type": "monsters",
-   "patterns": [
-    [
-     "Monsters fire # additional Projectiles"
-    ]
-   ],
-   "ptPatterns": [
-    [
-     "Monstros disparam # projéteis adicionais"
-    ]
-   ]
-  },
-  {
-   "id": "046",
-   "type": "monsters",
-   "patterns": [
-    [
-     "Monsters have # increased Area of Effect"
+     "monsters have # increased area of effect"
     ]
    ],
    "ptPatterns": [
@@ -603,95 +380,1311 @@
    ]
   },
   {
-   "id": "047",
-   "type": "player",
+   "id": "027",
+   "type": "area",
+   "label": "consecrated ground",
    "patterns": [
     [
-     "Players are periodically Cursed with Enfeeble"
+     "area has patches of consecrated ground"
     ]
    ],
    "ptPatterns": [
     [
-     "Jogadores são periodicamente amaldiçoados com Enfraquecimento"
+     "Área tem trechos de chão consagrado"
+    ]
+   ]
+  },
+  {
+   "id": "028",
+   "type": "monsters",
+   "label": "life as es: %",
+   "patterns": [
+    [
+     "monsters gain # of maximum life as extra maximum energy shield"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Monstros ganham #% da Vida Máxima como Escudo de Energia Máximo Extra"
+    ]
+   ]
+  },
+  {
+   "id": "029",
+   "type": "bosses",
+   "label": "life/aoe: +%",
+   "patterns": [
+    [
+     "unique boss has # increased life",
+     "unique boss has # increased area of effect"
+    ]
+   ]
+  },
+  {
+   "id": "030",
+   "type": "monsters",
+   "label": "more life: %",
+   "patterns": [
+    [
+     "# more monster life"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "+#% de vida de monstro"
+    ]
+   ]
+  },
+  {
+   "id": "031",
+   "type": "player",
+   "label": "no exposure",
+   "patterns": [
+    [
+     "players cannot inflict exposure"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Jogadores não podem infligir Exposição"
+    ]
+   ]
+  },
+  {
+   "id": "032",
+   "type": "monsters",
+   "label": "phys reduction: +%",
+   "patterns": [
+    [
+     "# monster physical damage reduction"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "+#% de redução de dano físico para monstros"
+    ]
+   ]
+  },
+  {
+   "id": "033",
+   "type": "monsters",
+   "label": "c/e resists: +%",
+   "patterns": [
+    [
+     "# monster chaos resistance",
+     "# monster elemental resistances"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "+#% de resistência a dano de caos para monstros",
+     "+#% de resistências elementais para monstros"
+    ]
+   ]
+  },
+  {
+   "id": "034",
+   "type": "monsters",
+   "label": "less curse eff: %",
+   "patterns": [
+    [
+     "# less effect of curses on monsters"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "#% menos efeito de Maldições em Monstros"
+    ]
+   ]
+  },
+  {
+   "id": "035",
+   "type": "monsters",
+   "label": "suppress chance: +%",
+   "patterns": [
+    [
+     "monsters have # chance to suppress spell damage"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Monstros têm +#% de chance de Suprimor Dano Mágico"
+    ]
+   ]
+  },
+  {
+   "id": "036",
+   "type": "player",
+   "label": "reduced block: %",
+   "patterns": [
+    [
+     "players have # reduced chance to block"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Jogadores têm uma chance bloqueio reduzida em #%"
+    ]
+   ]
+  },
+  {
+   "id": "037",
+   "type": "player",
+   "label": "less armor: %",
+   "patterns": [
+    [
+     "players have # less armour"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Jogadores têm #% menos Armadura"
+    ]
+   ]
+  },
+  {
+   "id": "038",
+   "type": "player",
+   "label": "suppressed dmg: -%",
+   "patterns": [
+    [
+     "players have # to amount of suppressed spell damage prevented"
+    ]
+   ]
+  },
+  {
+   "id": "039",
+   "type": "monsters",
+   "label": "accuracy: +%",
+   "patterns": [
+    [
+     "monsters have # increased accuracy rating"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Monstros têm a precisão aumentada em #%"
+    ]
+   ]
+  },
+  {
+   "id": "040",
+   "type": "monsters",
+   "label": "e-ailment avoid: %",
+   "patterns": [
+    [
+     "monsters have # chance to avoid elemental ailments"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Monstros têm #% de chance de Evitarem Afecções Elementais"
+    ]
+   ]
+  },
+  {
+   "id": "041",
+   "type": "monsters",
+   "label": "crit resist: %",
+   "patterns": [
+    [
+     "monsters take # reduced extra damage from critical strikes"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Monstros têm #% de redução do Dano Extra de Golpes Críticos"
+    ]
+   ]
+  },
+  {
+   "id": "042",
+   "type": "monsters",
+   "label": "beyond",
+   "patterns": [
+    [
+     "slaying enemies close together can attract monsters from beyond this realm"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Matar inimigos agrupados atrairá monstros do Além deste plano"
+    ]
+   ]
+  },
+  {
+   "id": "043",
+   "type": "player",
+   "label": "buff expiration: +%",
+   "patterns": [
+    [
+     "buffs on players expire # faster"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Buff em jogadores expiram #% mais rápido"
+    ]
+   ]
+  },
+  {
+   "id": "044",
+   "type": "player",
+   "label": "flask charges: -%",
+   "patterns": [
+    [
+     "players gain # reduced flask charges"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Jogadores ganham #% de Cargas de Frasco reduzidas"
+    ]
+   ]
+  },
+  {
+   "id": "045",
+   "type": "player",
+   "label": "less area: %",
+   "patterns": [
+    [
+     "players have # less area of effect"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Jogadores têm -#% de área de efeito"
+    ]
+   ]
+  },
+  {
+   "id": "046",
+   "type": "player",
+   "label": "less cd recovery: %",
+   "patterns": [
+    [
+     "players have # less cooldown recovery rate"
+    ]
+   ]
+  },
+  {
+   "id": "047",
+   "type": "player",
+   "label": "less accuracy: %",
+   "patterns": [
+    [
+     "players have # less accuracy rating"
     ]
    ]
   },
   {
    "id": "048",
    "type": "player",
+   "label": "vulnerability",
    "patterns": [
     [
-     "Players are periodically Cursed with Temporal Chains"
+     "players are cursed with vulnerability"
     ]
    ],
    "ptPatterns": [
     [
-     "Jogadores são periodicamente amaldiçoados com Grilhões Temporais"
+     "Jogadores são Amaldiçoados com Vulnerabilidade"
     ]
    ]
   },
   {
    "id": "049",
    "type": "player",
+   "label": "ele weakness",
    "patterns": [
     [
-     "Players are periodically Cursed with Elemental Weakness"
+     "players are cursed with elemental weakness"
     ]
    ],
    "ptPatterns": [
     [
-     "Jogadores são periodicamente amaldiçoados com fraqueza elemental"
+     "Jogadores são Amaldiçoados com Fraqueza Elemental"
     ]
    ]
   },
   {
    "id": "050",
-   "type": "area",
+   "type": "monsters",
+   "label": "chains: +",
    "patterns": [
     [
-     "Area has patches of Ignited Ground"
+     "monsters' skills chain # additional times"
     ]
    ],
    "ptPatterns": [
     [
-     "Área tem trechos de chão incendiado"
+     "Habilidades dos monstros se propagam mais # vezes"
     ]
    ]
   },
   {
    "id": "051",
-   "type": "area",
+   "type": "monsters",
+   "label": "projectiles: +",
    "patterns": [
     [
-     "Area has patches of Chilled Ground"
+     "monsters fire # additional projectiles"
     ]
    ],
    "ptPatterns": [
     [
-     "Área tem trechos de chão congelado"
+     "Monstros disparam # projéteis adicionais"
     ]
    ]
   },
   {
    "id": "052",
-   "type": "area",
+   "type": "monsters",
+   "label": "psn/imp/bld avoid: %",
    "patterns": [
     [
-     "Area has patches of Shocked Ground"
+     "monsters have a # chance to avoid poison, impale, and bleeding"
     ]
    ],
    "ptPatterns": [
     [
-     "Área tem trechos de chão eletrificado"
+     "Monstros têm #% de chance de evitar envenenamento, empalamento e sangramento"
     ]
    ]
   },
   {
    "id": "053",
    "type": "monsters",
+   "label": "e-charge on hit",
    "patterns": [
     [
-     "Monster Damage Penetrates # Elemental Resistances"
+     "monsters gain an endurance charge on hit"
+    ],
+    [
+     "monsters gain an endurance charge when hit"
+    ]
+   ]
+  },
+  {
+   "id": "054",
+   "type": "monsters",
+   "label": "f-charge on hit",
+   "patterns": [
+    [
+     "monsters gain a frenzy charge on hit"
+    ]
+   ]
+  },
+  {
+   "id": "055",
+   "type": "monsters",
+   "label": "p-charge on hit",
+   "patterns": [
+    [
+     "monsters gain a power charge on hit"
+    ]
+   ]
+  },
+  {
+   "id": "056",
+   "type": "monsters",
+   "label": "hits blind",
+   "patterns": [
+    [
+     "monsters blind on hit"
+    ]
+   ]
+  },
+  {
+   "id": "057",
+   "type": "monsters",
+   "label": "attacks maim",
+   "patterns": [
+    [
+     "monsters maim on hit with attacks"
+    ]
+   ]
+  },
+  {
+   "id": "058",
+   "type": "monsters",
+   "label": "spells hinder",
+   "patterns": [
+    [
+     "monsters hinder on hit with spells"
+    ]
+   ]
+  },
+  {
+   "id": "059",
+   "type": "monsters",
+   "label": "steal charges",
+   "patterns": [
+    [
+     "monsters steal power, frenzy and endurance charges on hit"
+    ]
+   ]
+  },
+  {
+   "id": "060",
+   "type": "area",
+   "label": "burning ground",
+   "patterns": [
+    [
+     "area has patches of burning ground"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área tem trechos de chão ardente"
+    ]
+   ]
+  },
+  {
+   "id": "061",
+   "type": "area",
+   "label": "chilled ground",
+   "patterns": [
+    [
+     "area has patches of chilled ground"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área possui trechos de solo congelado"
+    ]
+   ]
+  },
+  {
+   "id": "062",
+   "type": "area",
+   "label": "desecrated ground",
+   "patterns": [
+    [
+     "area has patches of desecrated ground"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área tem trechos de chão profanado"
+    ]
+   ]
+  },
+  {
+   "id": "063",
+   "type": "monsters",
+   "label": "increased variety",
+   "patterns": [
+    [
+     "area has increased monster variety"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área tem variedade de monstros aumentada"
+    ]
+   ]
+  },
+  {
+   "id": "064",
+   "type": "monsters",
+   "label": "undead",
+   "patterns": [
+    [
+     "area is inhabited by undead"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área é habitada por Mortos-Vivos"
+    ]
+   ]
+  },
+  {
+   "id": "065",
+   "type": "monsters",
+   "label": "sea witches",
+   "patterns": [
+    [
+     "area is inhabited by sea witches and their spawn"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área é habitada por bruxas do mar e suas crias"
+    ]
+   ]
+  },
+  {
+   "id": "066",
+   "type": "monsters",
+   "label": "solaris fanatics",
+   "patterns": [
+    [
+     "area is inhabited by solaris fanatics"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área é habitada por fanáticos de Solaris"
+    ]
+   ]
+  },
+  {
+   "id": "067",
+   "type": "monsters",
+   "label": "skeletons",
+   "patterns": [
+    [
+     "area is inhabited by skeletons"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área é habitada por esqueletos"
+    ]
+   ]
+  },
+  {
+   "id": "068",
+   "type": "monsters",
+   "label": "ranged",
+   "patterns": [
+    [
+     "area is inhabited by ranged monsters"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área é habitada por monstros que atacam a distância"
+    ]
+   ]
+  },
+  {
+   "id": "069",
+   "type": "monsters",
+   "label": "lunaris fanatics",
+   "patterns": [
+    [
+     "area is inhabited by lunaris fanatics"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área é habitada por fanáticos de Lunaris"
+    ]
+   ]
+  },
+  {
+   "id": "070",
+   "type": "monsters",
+   "label": "kitava cultists",
+   "patterns": [
+    [
+     "area is inhabited by cultists of kitava"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área é habitada por Cultistas de Kitava"
+    ]
+   ]
+  },
+  {
+   "id": "071",
+   "type": "monsters",
+   "label": "humanoids",
+   "patterns": [
+    [
+     "area is inhabited by humanoids"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área é habitada por humanoides"
+    ]
+   ]
+  },
+  {
+   "id": "072",
+   "type": "monsters",
+   "label": "goatmen",
+   "patterns": [
+    [
+     "area is inhabited by goatmen"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área é habitada por homens-cabra"
+    ]
+   ]
+  },
+  {
+   "id": "073",
+   "type": "monsters",
+   "label": "ghosts",
+   "patterns": [
+    [
+     "area is inhabited by ghosts"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área é habitada por Fantasmas"
+    ]
+   ]
+  },
+  {
+   "id": "074",
+   "type": "monsters",
+   "label": "demons",
+   "patterns": [
+    [
+     "area is inhabited by demons"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área é habitada por demônios"
+    ]
+   ]
+  },
+  {
+   "id": "075",
+   "type": "monsters",
+   "label": "animals (porcupines)",
+   "patterns": [
+    [
+     "area is inhabited by animals"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área é habitada por animais"
+    ]
+   ]
+  },
+  {
+   "id": "076",
+   "type": "monsters",
+   "label": "abominations",
+   "patterns": [
+    [
+     "area is inhabited by abominations"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área é habitada por Abominações"
+    ]
+   ]
+  },
+  {
+   "id": "077",
+   "type": "area",
+   "label": "many totems",
+   "patterns": [
+    [
+     "area contains many totems"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área tem muitos totens"
+    ]
+   ]
+  },
+  {
+   "id": "078",
+   "type": "area",
+   "label": "rogue exiles: +",
+   "patterns": [
+    [
+     "area is inhabited by # additional rogue exiles"
+    ]
+   ]
+  },
+  {
+   "id": "079",
+   "type": "monsters",
+   "label": "magic: +%",
+   "patterns": [
+    [
+     "# increased magic monsters"
+    ]
+   ]
+  },
+  {
+   "id": "080",
+   "type": "bosses",
+   "label": "twinned",
+   "patterns": [
+    [
+     "area contains two unique bosses"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área contém dois chefes únicos"
+    ]
+   ]
+  },
+  {
+   "id": "081",
+   "type": "monsters",
+   "label": "inc rares: +%",
+   "patterns": [
+    [
+     "# increased number of rare monsters"
+    ]
+   ]
+  },
+  {
+   "id": "082",
+   "type": "monsters",
+   "label": "phys as chaos: %",
+   "patterns": [
+    [
+     "monsters gain # of their physical damage as extra chaos damage"
+    ],
+    [
+     "monsters gain # of their physical damage as extra chaos damage",
+     "monsters inflict withered for # seconds on hit"
+    ]
+   ]
+  },
+  {
+   "id": "084",
+   "type": "player",
+   "label": "delirious: %",
+   "patterns": [
+    [
+     "players in area are delirious"
+    ]
+   ]
+  },
+  {
+   "id": "085",
+   "type": "bosses",
+   "label": "all at once",
+   "patterns": [
+    [
+     "maven releases all bosses at once"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "A Conhecedora libera todos os chefes ao mesmo tempo"
+    ]
+   ]
+  },
+  {
+   "id": "086",
+   "type": "monsters",
+   "label": "triple conflux: %",
+   "patterns": [
+    [
+     "monsters have a # chance ignite, freeze and shock on hit"
+    ],
+    [
+     "monsters have a # chance to ignite, freeze and shock on hit"
+    ]
+   ]
+  },
+  {
+   "id": "087",
+   "type": "monsters",
+   "label": "slow immune",
+   "patterns": [
+    [
+     "monsters' action speed cannot be modified to below base value",
+     "monsters' movement speed cannot be modified to below base value"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Velocidade de Ação dos Monstros não pode ser modificada para abaixo do Valor Base",
+     "Velocidade de Movimento dos Monstros não pode ser modificada para abaixo do Valor Base"
+    ]
+   ]
+  },
+  {
+   "id": "088",
+   "type": "area",
+   "label": "corr. drops: %",
+   "patterns": [
+    [
+     "area is inhabited by the vaal",
+     "found items have # chance to drop corrupted in area"
+    ]
+   ]
+  },
+  {
+   "id": "089",
+   "type": "monsters",
+   "label": "rares fracture: %",
+   "patterns": [
+    [
+     "chance for rare monsters to fracture on death"
+    ]
+   ]
+  },
+  {
+   "id": "090",
+   "type": "player",
+   "label": "reduced leech: %",
+   "patterns": [
+    [
+     "Players have # reduced Maximum total Life, Mana and Energy Shield Recovery per second from Leech"
+    ]
+   ]
+  },
+  {
+   "id": "091",
+   "type": "area",
+   "label": "pand. sentinel",
+   "patterns": [
+    [
+     "Area contains a buried Pandemonium Sentinel"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área contém uma Sentinela do Pandemônio enterrada"
+    ]
+   ]
+  },
+  {
+   "id": "092",
+   "type": "area",
+   "label": "apex sentinel",
+   "patterns": [
+    [
+     "Area contains a buried Apex Sentinel"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área contém uma Sentinela Suprema enterrada"
+    ]
+   ]
+  },
+  {
+   "id": "093",
+   "type": "area",
+   "label": "stalker sentinel",
+   "patterns": [
+    [
+     "Area contains a buried Stalker Sentinel"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área contém uma Sentinela Espreitadora enterrada"
+    ]
+   ]
+  },
+  {
+   "id": "094",
+   "type": "area",
+   "label": "mirage",
+   "patterns": [
+    [
+     "Area contains a Mirage"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área contém uma Miragem"
+    ]
+   ]
+  },
+  {
+   "id": "095",
+   "type": "area",
+   "label": "wildwood",
+   "patterns": [
+    [
+     "Area contains the Viridian Wildwood"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área contém a Selva Viridiana"
+    ]
+   ]
+  },
+  {
+   "id": "096",
+   "type": "area",
+   "label": "beidat evocator",
+   "patterns": [
+    [
+     "Area contains an Evocator of Beidat"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área contém 1 Evocador de Beidat"
+    ]
+   ]
+  },
+  {
+   "id": "097",
+   "type": "area",
+   "label": "k'tash evocator",
+   "patterns": [
+    [
+     "Area contains an Evocator of K'Tash"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área contém 1 Evocador de K'tash"
+    ]
+   ]
+  },
+  {
+   "id": "098",
+   "type": "area",
+   "label": "ghorr evocator",
+   "patterns": [
+    [
+     "Area contains an Evocator of Ghorr"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área contém 1 Evocador de Ghorr"
+    ]
+   ]
+  },
+  {
+   "id": "099",
+   "type": "area",
+   "label": "delirium",
+   "patterns": [
+    [
+     "Area contains a Mirror of Delirium"
+    ]
+   ]
+  },
+  {
+   "id": "153",
+   "type": "monsters",
+   "label": "rares temp revive",
+   "patterns": [
+    [
+     "Rare monsters in area Temporarily Revive on death"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Monstros raros na área revivem temporariamente ao morrer"
+    ]
+   ]
+  },
+  {
+   "id": "154",
+   "type": "player",
+   "label": "flask effect: -%",
+   "patterns": [
+    [
+     "Players have # less effect of Flasks applied to them"
+    ]
+   ]
+  },
+  {
+   "id": "155",
+   "type": "player",
+   "label": "hostile auras",
+   "patterns": [
+    [
+     "Auras from Player Skills which affect Allies also affect Enemies"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Auras das habilidades do jogador que afetam os aliados também afetam os inimigos"
+    ]
+   ]
+  },
+  {
+   "id": "156",
+   "type": "area",
+   "label": "marked ground",
+   "patterns": [
+    [
+     "Area contains patches of moving Marked Ground, inflicting random Marks"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área contém trechos de chão marcado movente, que infligem marcas aleatórias"
+    ]
+   ]
+  },
+  {
+   "id": "157",
+   "type": "area",
+   "label": "lab hazards",
+   "patterns": [
+    [
+     "area contains labyrinth hazards"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área contém Ameaças de Labirinto"
+    ]
+   ]
+  },
+  {
+   "id": "158",
+   "type": "player",
+   "label": "vuln | chains | ele weak",
+   "patterns": [
+    [
+     "players are cursed with vulnerability",
+     "players are cursed with temporal chains",
+     "players are cursed with elemental weakness"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Jogadores são Amaldiçoados com Vulnerabilidade",
+     "Jogadores são Amaldiçoados com Grilhões Temporais",
+     "Jogadores são Amaldiçoados com Fraqueza Elemental"
+    ]
+   ]
+  },
+  {
+   "id": "159",
+   "type": "monsters",
+   "label": "inc rares | extra mods",
+   "patterns": [
+    [
+     "increased number of rare monsters",
+     "rare monsters each have # additional modifier"
+    ]
+   ]
+  },
+  {
+   "id": "160",
+   "type": "area",
+   "label": "drowning orbs",
+   "patterns": [
+    [
+     "area contains drowning orbs"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área contém Orbes Afogadores"
+    ]
+   ]
+  },
+  {
+   "id": "161",
+   "type": "player",
+   "label": "maven interferes",
+   "patterns": [
+    [
+     "the maven interferes with players"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "A Maven interfere com os Jogadores"
+    ]
+   ]
+  },
+  {
+   "id": "162",
+   "type": "area",
+   "label": "exarch runes",
+   "patterns": [
+    [
+     "area contains runes of the searing exarch"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área contém Runas do Exarca Cauterizado"
+    ]
+   ]
+  },
+  {
+   "id": "163",
+   "type": "monsters",
+   "label": "debuff expiration: +%",
+   "patterns": [
+    [
+     "debuffs on monsters expire # faster"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Debuffs nos Monstros expiram #% mais rápido"
+    ]
+   ]
+  },
+  {
+   "id": "164",
+   "type": "bosses",
+   "label": "added synth. boss",
+   "patterns": [
+    [
+     "map boss is accompanied by a synthesis boss"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Chefe do Mapa é acompanhado por um Chefe Sintetizado"
+    ]
+   ]
+  },
+  {
+   "id": "165",
+   "type": "player",
+   "label": "less minion spd: %",
+   "patterns": [
+    [
+     "players' minions have # less attack speed",
+     "players' minions have # less cast speed",
+     "players' minions have # less movement speed"
+    ]
+   ]
+  },
+  {
+   "id": "166",
+   "type": "player",
+   "label": "dmg taken per ally: +%",
+   "patterns": [
+    [
+     "players in area take # increased damage per nearby ally"
+    ]
+   ]
+  },
+  {
+   "id": "167",
+   "type": "monsters",
+   "label": "ll rare+ spawn spirits",
+   "patterns": [
+    [
+     "rare and unique monsters spawn a tormented spirit on reaching low life"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Monstros Raros e Únicos criam um Espírito Atormentado ao atingirem Vida Baixa"
+    ]
+   ]
+  },
+  {
+   "id": "168",
+   "type": "player",
+   "label": "tank totem dmg: %",
+   "patterns": [
+    [
+     "# of damage players' totems take from hits is taken from their summoner's life instead"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "#% do Dano que os Totens dos Jogadores sofrem de Acertos é sofrido na Vida de seu Convocador ao invés"
+    ]
+   ]
+  },
+  {
+   "id": "169",
+   "type": "area",
+   "label": "sirus puddles",
+   "patterns": [
+    [
+     "area has patches of awakeners' desolation"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área têm poças de Desolação Desperta"
+    ]
+   ]
+  },
+  {
+   "id": "170",
+   "type": "player",
+   "label": "mines/traps: -",
+   "patterns": [
+    [
+     "player skills which throw mines throw # fewer mine",
+     "player skills which throw traps throw # fewer trap"
+    ]
+   ]
+  },
+  {
+   "id": "171",
+   "type": "area",
+   "label": "tentacle fiends",
+   "patterns": [
+    [
+     "area contains unstable tentacle fiends"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área contém Diabretes Tentaculares Instáveis"
+    ]
+   ]
+  },
+  {
+   "id": "172",
+   "type": "player",
+   "label": "max totems: -",
+   "patterns": [
+    [
+     "players have # to maximum number of summoned totems"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Jogadores têm +# ao número Máximo de Totens Convocados"
+    ]
+   ]
+  },
+  {
+   "id": "173",
+   "type": "player",
+   "label": "speed per skill: -%",
+   "patterns": [
+    [
+     "players have # reduced action speed for each time they've used a skill recently"
+    ]
+   ]
+  },
+  {
+   "id": "174",
+   "type": "monsters",
+   "label": "rares are shapered",
+   "patterns": [
+    [
+     "rare monsters in area are shaper-touched"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Monstros Raros na área são Tocados pelo Criador"
+    ]
+   ]
+  },
+  {
+   "id": "175",
+   "type": "monsters",
+   "label": "ele pen: %",
+   "patterns": [
+    [
+     "monster damage penetrates # elemental resistances"
     ]
    ],
    "ptPatterns": [
@@ -701,159 +1694,951 @@
    ]
   },
   {
-   "id": "054",
-   "type": "player",
-   "patterns": [
-    [
-     "# maximum Player Resistances"
-    ]
-   ],
-   "ptPatterns": [
-    [
-     "#% de resistências máximas do jogador"
-    ]
-   ]
-  },
-  {
-   "id": "055",
-   "type": "player",
-   "patterns": [
-    [
-     "Players gain # reduced Flask Charges"
-    ]
-   ],
-   "ptPatterns": [
-    [
-     "Jogadores ganham #% menos cargas de frasco"
-    ]
-   ]
-  },
-  {
-   "id": "056",
-   "type": "player",
-   "patterns": [
-    [
-     "Players have # less Recovery Rate of Life and Energy Shield"
-    ]
-   ],
-   "ptPatterns": [
-    [
-     "Jogadores têm -#% de recuperação de vida e de escudo de energia"
-    ]
-   ]
-  },
-  {
-   "id": "057",
-   "type": "player",
-   "patterns": [
-    [
-     "Players have # less Cooldown Recovery Rate"
-    ]
-   ],
-   "ptPatterns": [
-    [
-     "Jogadores têm -#% de velocidade de recarga"
-    ]
-   ]
-  },
-  {
-   "id": "058",
+   "id": "176",
    "type": "monsters",
+   "label": "impale | 5 stacks pop",
    "patterns": [
     [
-     "Monsters take # reduced Extra Damage from Critical Hits"
-    ]
-   ],
-   "ptPatterns": [
+     "monsters' attacks impale on hit",
+     "when a fifth impale is inflicted on a player, impales are removed to reflect thier physical damage multiplied by their remaining hits to that player and their allies within # metres"
+    ],
     [
-     "Monstros sofrem dano adicional de golpes críticos reduzido em #"
+     "monsters' attacks impale on hit",
+     "when a fifth impale is inflicted on a player, impales are removed to reflect their physical damage multiplied by their remaining hits to that player and their allies within # metres"
     ]
    ]
   },
   {
-   "id": "059",
-   "type": "player",
-   "patterns": [
-    [
-     "less effect of Curses on Monsters"
-    ]
-   ],
-   "ptPatterns": [
-    [
-     "-#% de efeito de maldições em monstros"
-    ]
-   ]
-  },
-  {
-   "id": "060",
+   "id": "177",
    "type": "monsters",
+   "label": "rare+ remove l/m/es: %",
    "patterns": [
     [
-     "Monsters have # chance to steal Power, Frenzy and Endurance charges on Hit"
+     "rare and unique monsters remove # of life, mana and energy shield from players or their minions on hit"
     ]
    ],
    "ptPatterns": [
     [
-     "Monstros têm #% de chance de roubar cargas de frenesi, poder e tolerância ao atingir"
+     "Monstros Raros e Únicos removem #% da Vida, Mana e Escudo de Energia dos Jogadores ou seus Lacaios ao Acertar"
+    ]
+   ]
+  },
+  {
+   "id": "178",
+   "type": "player",
+   "label": "marked for death",
+   "patterns": [
+    [
+     "players are marked for death for # seconds",
+     "after killing a rare or unique monster"
+    ]
+   ]
+  },
+  {
+   "id": "179",
+   "type": "monsters",
+   "label": "triple conflux",
+   "patterns": [
+    [
+     "all monster damage can ignite, freeze and shock",
+     "monsters ignite, freeze and shock on hit"
+    ]
+   ]
+  },
+  {
+   "id": "180",
+   "type": "player",
+   "label": "can't block/suppress",
+   "patterns": [
+    [
+     "players cannot block",
+     "players cannot suppress spell damage"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Jogadores não podem Bloquear",
+     "Jogadores não Podem Suprimir Dano Mágico"
+    ]
+   ]
+  },
+  {
+   "id": "181",
+   "type": "player",
+   "label": "no regen/recharge",
+   "patterns": [
+    [
+     "players cannot recharge energy shield",
+     "players cannot regenerate life, mana or energy shield"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Jogadores não podem Recarregar o Escudo de Energia",
+     "Jogadores não podem Regenerar Vida, Mana ou Escudo de Energia"
+    ]
+   ]
+  },
+  {
+   "id": "182",
+   "type": "player",
+   "label": "less defences: %",
+   "patterns": [
+    [
+     "players have # less defences"
+    ]
+   ]
+  },
+  {
+   "id": "183",
+   "type": "monsters",
+   "label": "red. curse eff: %",
+   "patterns": [
+    [
+     "# reduced effect of curses on monsters"
+    ]
+   ]
+  },
+  {
+   "id": "184",
+   "type": "player",
+   "label": "meteor on flask",
+   "patterns": [
+    [
+     "players are targeted by a meteor when they use a flask"
+    ]
+   ]
+  },
+  {
+   "id": "185",
+   "type": "player",
+   "label": "sawblade assault",
+   "patterns": [
+    [
+     "players are assaulted by bloodstained sawblades"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Jogadores são atacados por Serras Manchadas de Sangue"
+    ]
+   ]
+  },
+  {
+   "id": "186",
+   "type": "player",
+   "label": "can't gain charges",
+   "patterns": [
+    [
+     "players cannot gain endurance charges",
+     "players cannot gain frenzy charges",
+     "players cannot gain power charges"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Jogadores não podem ganhar cargas de tolerância",
+     "Jogadores não podem ganhar cargas de frenesi",
+     "Jogadores não podem ganhar cargas de poder"
+    ]
+   ]
+  },
+  {
+   "id": "187",
+   "type": "area",
+   "label": "volatile barrels: +",
+   "patterns": [
+    [
+     "area contains # additional clusters of highly volatile barrels"
+    ]
+   ]
+  },
+  {
+   "id": "188",
+   "type": "monsters",
+   "label": "phys as ele: %",
+   "patterns": [
+    [
+     "monsters gain # of their physical damage as extra damage of a random element"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Monstros ganham #% de seu Dano Físico como Dano Extra de um Elemento aleatório"
+    ]
+   ]
+  },
+  {
+   "id": "189",
+   "type": "area",
+   "label": "petrify statues",
+   "patterns": [
+    [
+     "area contains petrification statues"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área contém Estátuas da Petrificação"
+    ]
+   ]
+  },
+  {
+   "id": "190",
+   "type": "monsters",
+   "label": "rares are volatile",
+   "patterns": [
+    [
+     "rare monsters have volatile cores"
+    ]
+   ]
+  },
+  {
+   "id": "191",
+   "type": "monsters",
+   "label": "uniques are shrined",
+   "patterns": [
+    [
+     "unique monsters have a random shrine buff"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Monstros Únicos têm um Buff de Altar aleatório"
+    ]
+   ]
+  },
+  {
+   "id": "192",
+   "type": "monsters",
+   "label": "grasping vines",
+   "patterns": [
+    [
+     "monsters inflict # grasping vines on hit"
+    ],
+    [
+     "monsters inflict # grasping vine on hit"
+    ]
+   ]
+  },
+  {
+   "id": "193",
+   "type": "monsters",
+   "label": "attack-block: +%",
+   "patterns": [
+    [
+     "monsters have # chance to block attack damage"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Monstros têm +#% de Chance de Bloquear Dano de Ataques"
+    ]
+   ]
+  },
+  {
+   "id": "194",
+   "type": "monsters",
+   "label": "psn conflux/duration",
+   "patterns": [
+    [
+     "monsters poison on hit",
+     "all damage from monsters' hits can poison",
+     "monsters have # increased poison duration"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Monstros Envenenam ao Acertar",
+     "Todo o Dano dos Acertos dos Monstros pode Envenenar",
+     "Monstros têm Duração do Envenenamento aumentada em #%"
+    ]
+   ]
+  },
+  {
+   "id": "195",
+   "type": "monsters",
+   "label": "e-charge on hit | +max",
+   "patterns": [
+    [
+     "monsters have # to maximum endurance charges",
+     "monsters gain an endurance charge when hit"
+    ],
+    [
+     "monsters have # to maximum endurance charges",
+     "monsters gain an endurance charge on hit"
+    ]
+   ]
+  },
+  {
+   "id": "196",
+   "type": "monsters",
+   "label": "f-charge on hit | +max",
+   "patterns": [
+    [
+     "monsters have # to maximum frenzy charges",
+     "monsters gain a frenzy charge on hit"
+    ]
+   ]
+  },
+  {
+   "id": "197",
+   "type": "monsters",
+   "label": "p-charge on hit | +max",
+   "patterns": [
+    [
+     "monsters have # to maximum power charges",
+     "monsters gain a power charge on hit"
+    ]
+   ]
+  },
+  {
+   "id": "198",
+   "type": "player",
+   "label": "zdps intervals",
+   "patterns": [
+    [
+     "players and their minions deal no damage for # out of every # seconds"
+    ]
+   ]
+  },
+  {
+   "id": "199",
+   "type": "monsters",
+   "label": "union of souls",
+   "patterns": [
+    [
+     "all magic and normal monsters in area are in a union of souls"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Todos os Monstros Mágicos e Normais na Área estão em uma União das Almas"
+    ]
+   ]
+  },
+  {
+   "id": "200",
+   "type": "monsters",
+   "label": "(terrain) chains: +",
+   "patterns": [
+    [
+     "monsters' skills chain # additional times",
+     "monsters' projectiles can chain when colliding with terrain"
     ]
    ]
   },
   {
    "id": "201",
-   "type": "player",
+   "type": "monsters",
+   "label": "f-charge on hit: %",
    "patterns": [
     [
-     "Players in Area are # Delirious"
+     "monsters have # chance to gain a frenzy charge on hit"
     ]
    ],
    "ptPatterns": [
     [
-     "Jogadores na área são #% delirantes"
+     "Monstros têm #% de chance de ganhar uma carga de frenesi ao atingir"
     ]
    ]
   },
   {
    "id": "202",
-   "type": "area",
+   "type": "monsters",
+   "label": "e-charge on hit: %",
    "patterns": [
     [
-     "# increased Waystones found in Area"
+     "monsters have # chance to gain an endurance charge on hit"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Monstros têm #% de chance de ganhar uma carga de tolerância ao atingir"
     ]
    ]
   },
   {
    "id": "203",
-   "type": "area",
+   "type": "monsters",
+   "label": "p-charge on hit: %",
    "patterns": [
     [
-     "# increased Precursor Tablets found in Area"
+     "monsters have # chance to gain a power charge on hit"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Monstros têm #% de chance de ganhar uma carga de poder ao atingir"
     ]
    ]
   },
   {
    "id": "204",
-   "type": "area",
+   "type": "player",
+   "label": "less es rec per al: %",
    "patterns": [
     [
-     "# increased Stack size of Simulacrum Splinters found in Area"
+     "players have # less energy shield recovery rate per # alert level"
     ]
    ]
   },
   {
    "id": "205",
-   "type": "monsters",
+   "type": "player",
+   "label": "less life rec per al: %",
    "patterns": [
     [
-     "Rare Monsters have a # chance to have an additional Modifier"
+     "players have # less life recovery rate per # alert level"
     ]
    ]
   },
   {
    "id": "206",
-   "type": "monsters",
+   "type": "player",
+   "label": "less mana rec per al: %",
    "patterns": [
     [
-     "Unique Monsters have # additional Modifier"
+     "players have # less mana recovery rate per # alert level"
+    ]
+   ]
+  },
+  {
+   "id": "207",
+   "type": "monsters",
+   "label": "elite patrol packs: +%",
+   "patterns": [
+    [
+     "patrol packs have # increased chance to be replaced by an elite patrol pack"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Grupos de patrulha têm uma chance de ser substituído por um grupo de patrulha elite aumentada em #%"
+    ]
+   ]
+  },
+  {
+   "id": "208",
+   "type": "monsters",
+   "label": "patrol monster dmg: +%",
+   "patterns": [
+    [
+     "patrolling monsters deal # increased damage"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Monstros patrulheiros causam dano aumentado em #%"
+    ]
+   ]
+  },
+  {
+   "id": "209",
+   "type": "monsters",
+   "label": "patrol packs dmg taken: -%",
+   "patterns": [
+    [
+     "patrol packs take # reduced damage"
+    ]
+   ]
+  },
+  {
+   "id": "210",
+   "type": "monsters",
+   "label": "rr monster dmg: +%",
+   "patterns": [
+    [
+     "reward room monsters deal # increased damage"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Monstros da sala de recompensa causam dano aumentado em #%"
+    ]
+   ]
+  },
+  {
+   "id": "211",
+   "type": "player",
+   "label": "max res per al: -%",
+   "patterns": [
+    [
+     "# maximum player resistances per # alert level"
+    ]
+   ]
+  },
+  {
+   "id": "212",
+   "type": "monsters",
+   "label": "rr monsters dmg taken: -%",
+   "patterns": [
+    [
+     "reward room monsters take # reduced damage"
+    ]
+   ]
+  },
+  {
+   "id": "213",
+   "type": "monsters",
+   "label": "guard damage: +%",
+   "patterns": [
+    [
+     "guards deal # increased damage"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Guardas causam dano aumentado em #%"
+    ]
+   ]
+  },
+  {
+   "id": "214",
+   "type": "monsters",
+   "label": "guards dmg taken: -%",
+   "patterns": [
+    [
+     "guards take # reduced damage"
+    ]
+   ]
+  },
+  {
+   "id": "215",
+   "type": "heist",
+   "label": "job speed: -%",
+   "patterns": [
+    [
+     "# reduced job speed"
+    ]
+   ]
+  },
+  {
+   "id": "216",
+   "type": "monsters",
+   "label": "rr monsters: +%",
+   "patterns": [
+    [
+     "reward rooms have # increased monsters"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Salas de recompensa têm a quantidade de monstros aumentada em #%"
+    ]
+   ]
+  },
+  {
+   "id": "217",
+   "type": "player",
+   "label": "flasks per al: -%",
+   "patterns": [
+    [
+     "players gain # reduced flask charges per # alert level"
+    ]
+   ]
+  },
+  {
+   "id": "218",
+   "type": "monsters",
+   "label": "r-force speed: +%",
+   "patterns": [
+    [
+     "reinforcements have # increased attack speed",
+     "reinforcements have # increased cast speed",
+     "reinforcements have # increased movement speed"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Reforços têm Velocidade de Ataque aumentada em #%",
+     "Reforços têm a velocidade de conjuração aumentada em #%",
+     "Reforços têm a velocidade de movimento aumentada em #%"
+    ]
+   ]
+  },
+  {
+   "id": "219",
+   "type": "heist",
+   "label": "insta-lockdown on full al",
+   "patterns": [
+    [
+     "lockdown occurs immediately when alert level is full"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Confinamento ocorre imediatamente quando o nível de alerta está cheio"
+    ]
+   ]
+  },
+  {
+   "id": "220",
+   "type": "player",
+   "label": "less armor per al: %",
+   "patterns": [
+    [
+     "players have # less armour per # alert level"
+    ]
+   ]
+  },
+  {
+   "id": "221",
+   "type": "player",
+   "label": "less evasion per al: %",
+   "patterns": [
+    [
+     "players have # less evasion per # alert level"
+    ]
+   ]
+  },
+  {
+   "id": "222",
+   "type": "heist",
+   "label": "total fee: +%",
+   "patterns": [
+    [
+     "# increased total heist fee"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Custo total do Assalto aumentado em #%"
+    ]
+   ]
+  },
+  {
+   "id": "223",
+   "type": "heist",
+   "label": "ring takes no cut",
+   "patterns": [
+    [
+     "the ring takes no cut"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "O Círculo não recebe uma parte"
+    ]
+   ]
+  },
+  {
+   "id": "224",
+   "type": "heist",
+   "label": "no travel cost",
+   "patterns": [
+    [
+     "no travel cost"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Sem custo de deslocamento"
+    ]
+   ]
+  },
+  {
+   "id": "225",
+   "type": "heist",
+   "label": "al per second: +%",
+   "patterns": [
+    [
+     "alert level increases by # per second"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Nível de alerta aumentado em #% por segundo"
+    ]
+   ]
+  },
+  {
+   "id": "226",
+   "type": "player",
+   "label": "fire res per al: -%",
+   "patterns": [
+    [
+     "# player fire resistance per # alert level"
+    ]
+   ]
+  },
+  {
+   "id": "227",
+   "type": "player",
+   "label": "cold res per al: -%",
+   "patterns": [
+    [
+     "player cold resistance per # alert level"
+    ]
+   ]
+  },
+  {
+   "id": "228",
+   "type": "player",
+   "label": "light res per al: -%",
+   "patterns": [
+    [
+     "player lightning resistance per # alert level"
+    ]
+   ]
+  },
+  {
+   "id": "301",
+   "type": "expedition",
+   "label": "tujen",
+   "patterns": [
+    [
+     "black scythe mercenaries"
+    ]
+   ]
+  },
+  {
+   "id": "302",
+   "type": "expedition",
+   "label": "rog",
+   "patterns": [
+    [
+     "order of the chalice"
+    ]
+   ]
+  },
+  {
+   "id": "303",
+   "type": "expedition",
+   "label": "gwennen",
+   "patterns": [
+    [
+     "druids of the broken circle"
+    ]
+   ]
+  },
+  {
+   "id": "304",
+   "type": "expedition",
+   "label": "dannig",
+   "patterns": [
+    [
+     "knights of the sun"
+    ]
+   ]
+  },
+  {
+   "id": "305",
+   "type": "expedition",
+   "label": "increased remnants: %",
+   "patterns": [
+    [
+     "area contains # increased number of remnants"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Quantidade de vestígios na área aumentada em #%"
+    ]
+   ]
+  },
+  {
+   "id": "306",
+   "type": "expedition",
+   "label": "explosives radius: +%",
+   "patterns": [
+    [
+     "# increased explosive radius"
+    ]
+   ]
+  },
+  {
+   "id": "307",
+   "type": "expedition",
+   "label": "explosives count: +%",
+   "patterns": [
+    [
+     "# increased number of explosives"
+    ]
+   ]
+  },
+  {
+   "id": "308",
+   "type": "expedition",
+   "label": "2x chest-reward chance: %",
+   "patterns": [
+    [
+     "excavated chests have a # chance to contain twice as many items"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Baús Escavados têm #% de chance de conter o dobro de itens"
+    ]
+   ]
+  },
+  {
+   "id": "309",
+   "type": "expedition",
+   "label": "extra remnant suffix: %",
+   "patterns": [
+    [
+     "remnants have # chance to have an additional suffix modifier"
+    ]
+   ]
+  },
+  {
+   "id": "310",
+   "type": "expedition",
+   "label": "placement range: +%",
+   "patterns": [
+    [
+     "# increased explosive placement range"
+    ]
+   ]
+  },
+  {
+   "id": "311",
+   "type": "expedition",
+   "label": "monster markers: +%",
+   "patterns": [
+    [
+     "area contains # increased number of monster markers"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Quantidade de marcadores de monstros na área aumentada em #%"
+    ]
+   ]
+  },
+  {
+   "id": "312",
+   "type": "expedition",
+   "label": "extra underground area",
+   "patterns": [
+    [
+     "area contains an additional underground area"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área contém uma Área Subterrânea adicional"
+    ]
+   ]
+  },
+  {
+   "id": "313",
+   "type": "expedition",
+   "label": "runic markers: +%",
+   "patterns": [
+    [
+     "area contains # increased number of runic monster markers"
+    ]
+   ]
+  },
+  {
+   "id": "314",
+   "type": "expedition",
+   "label": "chest markers: +",
+   "patterns": [
+    [
+     "area contains # additional chest markers"
+    ]
+   ]
+  },
+  {
+   "id": "315",
+   "type": "expedition",
+   "label": "artifact-drops: +%",
+   "patterns": [
+    [
+     "# increased quantity of artifacts dropped by monsters"
+    ]
+   ]
+  },
+  {
+   "id": "316",
+   "type": "expedition",
+   "label": "medved (boss)",
+   "patterns": [
+    [
+     "area contains medved, feller of heroes"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área contém Medved, Abatedor de Heróis"
+    ]
+   ]
+  },
+  {
+   "id": "317",
+   "type": "expedition",
+   "label": "vorana (boss)",
+   "patterns": [
+    [
+     "area contains vorana, last to fall"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área contém Vorana, a Última a Cair"
+    ]
+   ]
+  },
+  {
+   "id": "318",
+   "type": "expedition",
+   "label": "uhtred (boss)",
+   "patterns": [
+    [
+     "area contains uhtred, covetous traitor"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área contém Uhtred, Traidor Ambicioso"
+    ]
+   ]
+  },
+  {
+   "id": "319",
+   "type": "expedition",
+   "label": "olroth (boss)",
+   "patterns": [
+    [
+     "area contains olroth, origin of the fall"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Área contém Olroth, Origem da Queda"
+    ]
+   ]
+  },
+  {
+   "id": "400",
+   "type": "area",
+   "label": "sulphur: +%",
+   "patterns": [
+    [
+     "# increased Dead Man's Sulphur found in this Area"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "Enxofre do Homem Morto encontrado nesta área aumentado em #%"
+    ]
+   ]
+  },
+  {
+   "id": "401",
+   "type": "monsters",
+   "label": "ele res: +%",
+   "patterns": [
+    [
+     "# Monster Elemental Resistances"
+    ]
+   ],
+   "ptPatterns": [
+    [
+     "+#% de resistências elementais para monstros"
     ]
    ]
   }

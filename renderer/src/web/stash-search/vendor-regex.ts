@@ -1,5 +1,5 @@
 /**
- * Vendor regex generator (PoE2 search: Ctrl+F at the vendor/stash).
+ * Vendor regex generator (PoE1 search: Ctrl+F at the vendor/stash). Modifier texts checked on poedb.tw (en and pt).
  * Game syntax: terms in quotes; "a|b" = OR; space separated terms = AND; accepts regex.
  * The patterns are short snippets of the text the game shows on the item. The search compares with the client text, so each
  * option has the English pattern (`pattern`) and the Portuguese client one (`ptPattern`, pt-BR texts from PoE2DB/trade).
@@ -54,8 +54,6 @@ export const VENDOR_CLASSES: VendorGroup[] = [
     pt: 'Mão secundária',
     options: [
       o('shields', 'Shields', 'Escudos', 's: sh', 'm: esc'),
-      o('bucklers', 'Bucklers', 'Broquéis', 's: bu', 'm: br'),
-      o('foci', 'Foci', 'Focos', 's: fo', 'm: fo'),
       o('quivers', 'Quivers', 'Aljavas', 's: qui', 'm: al'),
     ],
   },
@@ -69,10 +67,8 @@ export const VENDOR_CLASSES: VendorGroup[] = [
       o('swords1', 'One Hand Swords', 'Espadas de Uma Mão', 's: one hand sw', 'm: espadas de u'),
       o('axes1', 'One Hand Axes', 'Machados de Uma Mão', 's: one hand ax', 'm: machados de u'),
       o('maces1', 'One Hand Maces', 'Maças de Uma Mão', 's: one hand m', 'm: ma.as de u'),
-      o('spears', 'Spears', 'Lanças', 's: spe', 'm: la'),
       o('claws', 'Claws', 'Garras', 's: cl', 'm: ga'),
-      o('daggers', 'Daggers', 'Adagas', 's: da', 'm: ad'),
-      o('flails', 'Flails', 'Manguais', 's: fl', 'm: man'),
+      o('daggers', 'Daggers', 'Adagas', 's: (rune )?da', 'm: ad'),
     ],
   },
   {
@@ -81,14 +77,10 @@ export const VENDOR_CLASSES: VendorGroup[] = [
     pt: 'Armas de duas mãos',
     options: [
       o('bows', 'Bows', 'Arcos', 's: bow', 'm: arc'),
-      o('crossbows', 'Crossbows', 'Bestas', 's: cr', 'm: be'),
-      o('staves', 'Staves', 'Cajados', 's: stav', 'm: ca'),
-      o('qstaves', 'Quarterstaves', 'Bastões', 's: qua', 'm: ba'),
+      o('staves', 'Staves', 'Cajados', 's: (stav|warst)', 'm: ca'),
       o('swords2', 'Two Hand Swords', 'Espadas de Duas Mãos', 's: two hand sw', 'm: espadas de d'),
       o('axes2', 'Two Hand Axes', 'Machados de Duas Mãos', 's: two hand ax', 'm: machados de d'),
       o('maces2', 'Two Hand Maces', 'Maças de Duas Mãos', 's: two hand m', 'm: ma.as de d'),
-      o('talismans', 'Talismans', 'Talismãs', 's: ta', 'm: tal'),
-      o('traps', 'Traps', 'Armadilhas', 's: tra', 'm: arm'),
     ],
   },
   {
@@ -126,7 +118,9 @@ export const VENDOR_GROUPS: VendorGroup[] = [
     en: 'Additional features',
     pt: 'Características adicionais',
     options: [
-      o('sockets', 'Sockets', 'Soquetes', 'ts: s', 'es: s'),
+      o('link3', '3 linked sockets', '3 soquetes ligados', '\\w-\\w-\\w'),
+      o('link4', '4 linked sockets', '4 soquetes ligados', '\\w-\\w-\\w-\\w'),
+      o('rgb', 'Red, green and blue linked (Chromatic)', 'Vermelho, verde e azul ligados (Cromático)', '(r-g-b|r-b-g|g-r-b|g-b-r|b-r-g|b-g-r)'),
       o('quality', 'Quality', 'Qualidade', 'y: \\+', 'de: \\+'),
     ],
   },
@@ -135,29 +129,28 @@ export const VENDOR_GROUPS: VendorGroup[] = [
     en: 'Resistances',
     pt: 'Resistências',
     options: [
-      o('fire', 'Fire Resistance', 'Resist. a fogo', 're res', 'ia a dano de fogo'),
-      o('cold', 'Cold Resistance', 'Resist. a gelo', 'ld res', 'ia a dano de frio'),
-      o('light', 'Lightning Resistance', 'Resist. a raio', 'ng res', 'ia a dano el.trico'),
-      o('chaos', 'Chaos Resistance', 'Resist. a caos', 'os res', 'ia a dano de caos'),
-      o('allres', 'All Elemental Resistances', 'Todas as resist. elementais', 'l ele', 'todas as resist.*elementais$'),
+      o('fire', 'Fire Resistance', 'Resist. a fogo', 're res', 'ia a fogo'),
+      o('cold', 'Cold Resistance', 'Resist. a gelo', 'ld res', 'ia a gelo'),
+      o('light', 'Lightning Resistance', 'Resist. a raio', 'ng res', 'ia a raio'),
+      o('chaos', 'Chaos Resistance', 'Resist. a caos', 'os res', 'ia a caos'),
+      o('allres', 'All Elemental Resistances', 'Todas as resist. elementais', 'l ele', 'todas resist.ncias elementais'),
     ],
   },
   {
     id: 'defmods',
-    en: 'Life, Mana & Spirit',
-    pt: 'Vida, Mana e Spirit',
+    en: 'Life, Mana & Energy Shield',
+    pt: 'Vida, Mana e Escudo de Energia',
     options: [
       o('life', 'Maximum Life', 'Vida máxima', 'm life', 'vida m.xima'),
       o('mana', 'Maximum Mana', 'Mana máxima', 'm mana', 'mana m.xim'),
       o('esmod', 'Maximum Energy Shield', 'Escudo de energia máximo', 'm ene', 'escudo de energia m.xim'),
-      o('spirit', '+# to Spirit', '+# de Espírito', 'o spi', '\\+\\d+ de esp.rito$'),
     ],
   },
   {
     id: 'other',
     en: 'Other',
     pt: 'Outros',
-    options: [o('rarity', 'Increased Rarity of Items', 'Raridade de itens', 'd rari', 'raridade de itens')],
+    options: [o('rarity', 'Increased Rarity of Items', 'Raridade de itens', 'rarit', 'raridade de itens')],
   },
   {
     id: 'damage',
@@ -165,11 +158,11 @@ export const VENDOR_GROUPS: VendorGroup[] = [
     pt: 'Dano',
     options: [
       o('flatphys', 'Adds Physical Damage', 'Dano físico adicional', 'adds.*phy', 'adiciona.*f.sico'),
-      o('flatele', 'Adds Elemental Damage', 'Dano elemental adicional', 'adds.*(fi|co|li)', 'adiciona.*(fogo|frio|el.tric)'),
+      o('flatele', 'Adds Elemental Damage', 'Dano elemental adicional', 'adds.*(fi|co|li)', 'adiciona.*(fogo|frio|gelo|el.tric|raio)'),
       o('flatfire', 'Adds Fire Damage', 'Dano de fogo adicional', 'adds.*fire', 'adiciona.*fogo'),
-      o('flatcold', 'Adds Cold Damage', 'Dano de gelo adicional', 'adds.*cold', 'adiciona.*frio'),
-      o('flatlight', 'Adds Lightning Damage', 'Dano de raio adicional', 'adds.*lig', 'adiciona.*el.tric'),
-      o('incphys', 'Increased Physical Damage', 'Dano físico aumentado', 'd phy', 'dano f.sico aumentado'),
+      o('flatcold', 'Adds Cold Damage', 'Dano de gelo adicional', 'adds.*cold', 'adiciona.*(frio|gelo)'),
+      o('flatlight', 'Adds Lightning Damage', 'Dano de raio adicional', 'adds.*lig', 'adiciona.*(el.tric|raio)'),
+      o('incphys', 'Increased Physical Damage', 'Dano físico aumentado', 'd phy', 'f.sico aumentado'),
       o('spelldmg', 'Spell Damage', 'Dano de feitiço', 'ell da', 'dano m.gico'),
     ],
   },
@@ -180,7 +173,7 @@ export const VENDOR_GROUPS: VendorGroup[] = [
     options: [
       o('aspd', 'Attack Speed', 'Velocidade de ataque', 'ck sp', 'velocidade de ataque'),
       o('cspd', 'Cast Speed', 'Velocidade de conjuração', 'st sp', 'velocidade.*conjura'),
-      o('crit', 'Critical Hit Chance', 'Chance de acerto crítico', 'l hit c', 'chance de golpe cr.tico'),
+      o('crit', 'Critical Strike Chance', 'Chance de crítico', 'ike ch', 'cr.tico.*aumentada'),
     ],
   },
   {
@@ -188,16 +181,14 @@ export const VENDOR_GROUPS: VendorGroup[] = [
     en: '+# to level of skills',
     pt: '+# nível de habilidades',
     options: [
-      o('anyskill', 'Any skills', 'Qualquer habilidade', '^\\+.*ills$', '\\+\\d+ ao n.vel de todas as habilidades'),
-      o('spell', 'All spell skills', 'Todos os feitiços', '^\\+.*all sp.*ls$', '\\+\\d+ ao n.vel de todas as habilidades de magia$'),
-      o('fire', 'Fire spell skills', 'Feitiços de fogo', '^\\+.*re sp.*ls$', '\\+\\d+ ao n.vel de todas as habilidades de magia de fogo$'),
-      o('cold', 'Cold spell skills', 'Feitiços de gelo', '^\\+.*ld sp.*ls$', '\\+\\d+ ao n.vel de todas as habilidades de magia de frio$'),
-      o('light', 'Lightning spell skills', 'Feitiços de raio', '^\\+.*ng sp.*ls$', '\\+\\d+ ao n.vel de todas as habilidades de magia el.trica$'),
-      o('chaos', 'Chaos spell skills', 'Feitiços de caos', '^\\+.*os sp.*ls$', '\\+\\d+ ao n.vel de todas as habilidades de magia de caos$'),
-      o('phys', 'Physical spell skills', 'Feitiços físicos', '^\\+.*al sp.*ls$', '\\+\\d+ ao n.vel de todas as habilidades de magias f.sicas$'),
-      o('melee', 'Melee skills', 'Habilidades corpo a corpo', '^\\+.*ee sk.*ls$', '\\+\\d+ ao n.vel de todas as habilidades corpo a corpo$'),
-      o('proj', 'Projectile skills', 'Habilidades de projétil', '^\\+.*ile sk.*ls$', '\\+\\d+ ao n.vel de todas as habilidades de proj.til$'),
-      o('minion', 'Minion skills', 'Habilidades de lacaios', '^\\+.*ion sk.*ls$', '\\+\\d+ ao n.vel de todas as habilidades de lacaio$'),
+      o('anyskill', 'Any skill gems', 'Qualquer gema', '^\\+.*gems$', '\\+\\d+ ao n.vel de todas as gemas'),
+      o('spell', 'All spell skill gems', 'Gemas de magia', '^\\+.*all spell sk.*gems$', 'gemas (de )?habilidades m.gicas$'),
+      o('fire', 'Fire skill gems', 'Gemas de fogo', '^\\+.*all fire .*gems$', 'magias de fogo$'),
+      o('cold', 'Cold skill gems', 'Gemas de gelo', '^\\+.*all cold .*gems$', 'magias de gelo$'),
+      o('light', 'Lightning skill gems', 'Gemas de raio', '^\\+.*all lightning .*gems$', 'magias de raio$'),
+      o('chaos', 'Chaos skill gems', 'Gemas de caos', '^\\+.*all chaos .*gems$', 'magias de caos$'),
+      o('phys', 'Physical skill gems', 'Gemas físicas', '^\\+.*all physical .*gems$', 'magias f.sicas$'),
+      o('socketed', 'Socketed gems', 'Gemas encaixadas', '^\\+.*socketed', 'gemas encaixadas'),
     ],
   },
   {
@@ -213,11 +204,11 @@ export const VENDOR_GROUPS: VendorGroup[] = [
 ];
 
 const ARM = ['helmets', 'body', 'gloves', 'boots'];
-const SH = ['shields', 'bucklers'];
+const SH = ['shields'];
 const JEW = ['amulets', 'rings', 'belts'];
 const SPELLW = ['wands', 'sceptres', 'staves'];
-const MELEEW = ['swords1', 'axes1', 'maces1', 'spears', 'claws', 'daggers', 'flails', 'qstaves', 'swords2', 'axes2', 'maces2', 'talismans'];
-const RANGEDW = ['bows', 'crossbows', 'traps'];
+const MELEEW = ['swords1', 'axes1', 'maces1', 'claws', 'daggers', 'swords2', 'axes2', 'maces2', 'staves'];
+const RANGEDW = ['bows'];
 const ATTACKW = [...MELEEW, ...RANGEDW];
 const ALLW = [...ATTACKW, ...SPELLW];
 
@@ -229,17 +220,18 @@ const ALLW = [...ATTACKW, ...SPELLW];
 const ALLOWED: Record<string, string[]> = {
   'defence:ar': [...ARM, ...SH],
   'defence:ev': [...ARM, ...SH],
-  'defence:es': [...ARM, ...SH, 'foci'],
-  'props:sockets': [...ARM, ...SH, ...ALLW],
-  'res:fire': [...ARM, ...SH, 'foci', 'quivers', ...JEW],
-  'res:cold': [...ARM, ...SH, 'foci', 'quivers', ...JEW],
-  'res:light': [...ARM, ...SH, 'foci', 'quivers', ...JEW],
-  'res:chaos': [...ARM, ...SH, 'foci', 'quivers', ...JEW],
-  'res:allres': [...ARM, ...SH, 'foci', 'quivers', 'amulets', 'rings'],
-  'defmods:life': [...ARM, ...SH, 'foci', ...JEW],
-  'defmods:mana': [...ARM, ...SH, 'foci', ...JEW],
-  'defmods:esmod': [...ARM, ...SH, 'foci', 'amulets'],
-  'defmods:spirit': ['body', 'amulets', 'sceptres'],
+  'defence:es': [...ARM, ...SH],
+  'props:link3': [...ARM, ...SH, ...ALLW],
+  'props:link4': [...ARM, ...SH, ...ALLW],
+  'props:rgb': [...ARM, ...SH, ...ALLW],
+  'res:fire': [...ARM, ...SH, 'quivers', ...JEW],
+  'res:cold': [...ARM, ...SH, 'quivers', ...JEW],
+  'res:light': [...ARM, ...SH, 'quivers', ...JEW],
+  'res:chaos': [...ARM, ...SH, 'quivers', ...JEW],
+  'res:allres': [...ARM, ...SH, 'quivers', 'amulets', 'rings'],
+  'defmods:life': [...ARM, ...SH, ...JEW],
+  'defmods:mana': [...ARM, ...SH, ...JEW],
+  'defmods:esmod': [...ARM, ...SH, 'amulets'],
   'other:rarity': [...ARM, 'amulets', 'rings'],
   'damage:flatphys': [...ALLW, 'gloves', 'quivers', 'rings'],
   'damage:flatele': [...ALLW, 'gloves', 'quivers', 'rings'],
@@ -247,10 +239,10 @@ const ALLOWED: Record<string, string[]> = {
   'damage:flatcold': [...ALLW, 'gloves', 'quivers', 'rings'],
   'damage:flatlight': [...ALLW, 'gloves', 'quivers', 'rings'],
   'damage:incphys': [...ATTACKW],
-  'damage:spelldmg': [...SPELLW, 'foci', 'amulets'],
+  'damage:spelldmg': [...SPELLW, 'amulets'],
   'speed:aspd': [...ATTACKW, 'gloves', 'quivers'],
-  'speed:cspd': [...SPELLW, 'foci', 'rings', 'amulets'],
-  'speed:crit': [...ALLW, 'quivers', 'amulets', 'foci'],
+  'speed:cspd': [...SPELLW, 'rings', 'amulets'],
+  'speed:crit': [...ALLW, 'quivers', 'amulets'],
   'skills:anyskill': [...ALLW, 'amulets'],
   'skills:spell': [...SPELLW, 'amulets'],
   'skills:fire': [...SPELLW, 'amulets'],
@@ -258,9 +250,7 @@ const ALLOWED: Record<string, string[]> = {
   'skills:light': [...SPELLW, 'amulets'],
   'skills:chaos': [...SPELLW, 'amulets'],
   'skills:phys': [...SPELLW, 'amulets'],
-  'skills:melee': [...MELEEW, 'amulets'],
-  'skills:proj': [...RANGEDW, 'spears', 'amulets'],
-  'skills:minion': ['sceptres', 'staves', 'amulets'],
+  'skills:socketed': [...ARM, ...SH, ...ALLW],
 };
 
 /** Can the option appear on the chosen classes? With no class chosen, everything shows. */
@@ -334,7 +324,8 @@ export function buildVendorRegex(sel: VendorSelection): { terms: string[]; text:
   }
   if (modPieces.length) terms.push(modPieces.join('|'));
   if (sel.minItemLevel > 0) terms.push(pt ? `do item: ${atLeast(sel.minItemLevel)}` : `m level: ${atLeast(sel.minItemLevel)}`);
-  if (sel.maxReqLevel > 0) terms.push(pt ? `r: n.vel ${atMost(sel.maxReqLevel)}\\b` : `s: level ${atMost(sel.maxReqLevel)}\\b`);
+  // PoE1 tooltip: "Requires Level 54, 32 Str".
+  if (sel.maxReqLevel > 0) terms.push(pt ? `r n.vel ${atMost(sel.maxReqLevel)}\\b` : `es level ${atMost(sel.maxReqLevel)}\\b`);
 
   const text = terms.map((t) => `"${t}"`).join(' ');
   return { terms, text, over: text.length > SEARCH_LIMIT };

@@ -13,14 +13,12 @@ import { ModKind, ModRegexStore, emptySelection } from './mod-regex.store';
 import { ModRegexSavedComponent } from './mod-regex-saved.component';
 import { VENDOR_CLASSES, VENDOR_GROUPS, VendorOption, optPattern } from './vendor-regex';
 
-const ATTRS = ['str', 'dex', 'int', 'str_dex', 'str_int', 'dex_int'];
+const ATTRS = ['str', 'dex', 'int', 'str_dex', 'str_int', 'dex_int', 'str_dex_int'];
 /** Item classes of the base builder: the vendor ones plus those only found as drops. */
 const BASE_CLASSES: VendorOption[] = [
   ...VENDOR_CLASSES.flatMap((g) => g.options),
-  { id: 'jewels', en: 'Jewels', pt: 'Joias', pattern: 's: je', ptPattern: 'm: jo' },
   { id: 'lflasks', en: 'Life Flasks', pt: 'Frascos de Vida', pattern: 's: life f', ptPattern: 'm: frascos de v' },
   { id: 'mflasks', en: 'Mana Flasks', pt: 'Frascos de Mana', pattern: 's: mana f', ptPattern: 'm: frascos de m' },
-  { id: 'charms', en: 'Charms', pt: 'Patuás', pattern: 's: char', ptPattern: 'm: patu' },
 ];
 const RARITIES: Record<ModKind, string[]> = { tablet: ['rare', 'magic', 'normal'], relic: [], base: ['rare', 'magic', 'normal'] };
 

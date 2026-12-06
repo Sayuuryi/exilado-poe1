@@ -52,15 +52,15 @@ export class RegexVendorModsComponent {
    */
   private readonly ctx = computed(() => {
     const cls = this.state.classes();
-    const spell = ['wands', 'sceptres', 'staves', 'foci'].some((c) => cls.has(c));
-    const attack = ['bows', 'crossbows', 'spears', 'claws', 'daggers', 'flails', 'maces1', 'maces2', 'qstaves', 'talismans', 'swords1', 'swords2', 'axes1', 'axes2'].some((c) => cls.has(c));
-    const armour = ['helmets', 'body', 'gloves', 'boots', 'shields', 'bucklers'].some((c) => cls.has(c));
+    const spell = ['wands', 'sceptres', 'staves'].some((c) => cls.has(c));
+    const attack = ['bows', 'claws', 'daggers', 'maces1', 'maces2', 'swords1', 'swords2', 'axes1', 'axes2'].some((c) => cls.has(c));
+    const armour = ['helmets', 'body', 'gloves', 'boots', 'shields'].some((c) => cls.has(c));
     const jewel = ['amulets', 'rings', 'belts'].some((c) => cls.has(c));
     const hot = new Set<string>();
-    if (spell) ['damage:spelldmg', 'speed:cspd', 'skills:spell', 'skills:anyskill', 'defmods:mana', 'defmods:spirit'].forEach((k) => hot.add(k));
+    if (spell) ['damage:spelldmg', 'speed:cspd', 'skills:spell', 'skills:anyskill', 'defmods:mana'].forEach((k) => hot.add(k));
     if (attack) ['damage:flatphys', 'damage:flatele', 'damage:incphys', 'speed:aspd', 'speed:crit', 'skills:anyskill'].forEach((k) => hot.add(k));
     if (armour) ['defence:ar', 'defence:ev', 'defence:es', 'defmods:life', 'defmods:esmod'].forEach((k) => hot.add(k));
-    if (jewel) ['defmods:life', 'defmods:spirit', 'attr:str', 'attr:dex', 'attr:int'].forEach((k) => hot.add(k));
+    if (jewel) ['defmods:life', 'attr:str', 'attr:dex', 'attr:int'].forEach((k) => hot.add(k));
     if (armour || jewel) ['res:fire', 'res:cold', 'res:light', 'res:chaos', 'res:allres'].forEach((k) => hot.add(k));
     if (cls.has('boots')) hot.add('move');
     return hot;

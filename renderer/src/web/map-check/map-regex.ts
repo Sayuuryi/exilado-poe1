@@ -4,66 +4,51 @@ import type { MapModDef } from '../../parser/map-parser';
 export type MapLang = 'en' | 'pt';
 
 /**
- * Waystone search for the stash/vendor (idea from poe2.re/waystone; tokens computed here).
+ * Map search for the stash/vendor (idea from poe.re; tokens computed here).
  *
- * PoE2 search syntax: quoted terms separated by a space = AND; "a|b" = OR;
+ * PoE1 search syntax: quoted terms separated by a space = AND; "a|b" = OR;
  * "!a|b" = NOT (neither a nor b). 250 character limit.
  *
  * For each modifier we pick the shortest snippet of the English text that does not appear in
- * any other modifier, in the lines every waystone has, or in the extra lines that
- * current mods bring ("#% more Waystones found in Area", "#% more Pack size"...).
+ * any other modifier or in the lines every map has.
  */
 
 export const SEARCH_LIMIT = 250;
 
-/** Text that appears on (almost) every waystone and that a token must not hit by mistake. */
+/** Text that appears on (almost) every PoE1 map and that a token must not hit by mistake. */
 const COMMON = [
-  'waystone tier',
-  'waystone drop chance',
+  'map tier',
   'item quantity',
   'item rarity',
   'monster pack size',
-  'monster rarity',
-  'monster effectiveness',
-  'revives available',
+  'more scarabs',
+  'more currency',
+  'more maps',
+  'more divination cards',
   'item level',
   'corrupted',
   'unidentified',
-  'waystone',
-  'can be used in a map device',
-  'allowing you to enter a map',
-  // Extra lines of the current mods (poe2db, Waystones):
-  '# more waystones found in area',
-  '# more rarity of items found in this area',
-  '# more pack size',
-  '# more magic and rare monsters',
-  'rare monsters have # more chance of monster modifiers',
-  'monsters have # more effectiveness',
-  '# increased rare monsters',
-  '# increased waystones found in area',
+  'travel to this map by using it in a personal map device',
+  'maps can only be used once',
+  'area level',
+  'quality',
 ];
 
 /** The same, in the Portuguese client text (only so the token does not hit these lines by mistake). */
 const COMMON_PT = [
-  'nível da pedra-guia',
-  'chance de obtenção de pedra-guia',
+  'tier do mapa',
+  'nível do mapa',
   'quantidade de itens',
   'raridade de itens',
+  'tamanho do grupo de monstros',
   'tamanho de grupos de monstros',
-  'raridade de monstros',
-  'efetividade do monstro',
-  'renascimentos disponíveis',
   'nível do item',
+  'nível da área',
   'corrompido',
   'não identificado',
-  'pedra-guia',
-  'pedras-guia encontradas na área',
-  'raridade de itens encontrados nesta área',
-  'tamanho de grupos',
-  'monstros mágicos e raros',
-  'modificadores de monstros',
-  'efetividade',
-  'monstros raros',
+  'qualidade',
+  'mapas',
+  'dispositivo de mapa',
 ];
 
 /** Pattern text in lowercase; "#" marks where the item has a number. */
@@ -85,20 +70,23 @@ function segments(line: string): string[] {
  * Tokens of at least 4 characters (Portuguese words are long and short ones hit too much text).
  */
 function buildMapTokensPt(defs: MapModDef[]): Map<string, string> {
-  const texts = defs.map((d) => ({ id: d.id, lines: (d.ptPatterns ?? []).map((p) => p.map(plain)).flat() }));
+  const texts = defs.map((d) => ({ id: d.id, variants: (d.ptPatterns ?? []).map((p) => p.map(plain)), lines: (d.ptPatterns ?? []).map((p) => p.map(plain)).flat() }));
   const out = new Map<string, string>();
   const dotted = (seg: string) => seg.replace(/[^a-z' #-]/g, '.');
-  for (const { id, lines } of texts) {
+  for (const { id, variants, lines } of texts) {
     if (!lines.length) continue;
-    const banned = [...texts.filter((t) => t.id !== id).flatMap((t) => t.lines), ...COMMON_PT].map((b) => b.replace(/#/g, ' '));
+    // Same rules as the English tokens: lines shared word for word with another mod do not count, and one line of a
+    // multi-line variation is enough.
+    const own = new Set(lines);
+    const banned = [...texts.filter((t) => t.id !== id).flatMap((t) => t.lines).filter((l) => !own.has(l)), ...COMMON_PT].map((b) => b.replace(/#/g, ' '));
     const ok = (tok: string) => {
       if (!/^[a-z][a-z.' -]*[a-z]$/.test(tok) || (tok.match(/\./g) ?? []).length > 2) return false;
       // Snippet that crosses a space: each piece with at least 2 letters ("da d" hits too much text).
       if (tok.split(' ').some((w) => w.length === 1)) return false;
       const rx = new RegExp(tok);
-      return lines.every((l) => segments(l).some((s) => rx.test(s))) && !banned.some((b) => rx.test(b));
+      return variants.every((v) => v.some((l) => segments(l).some((s) => rx.test(s)))) && !banned.some((b) => rx.test(b));
     };
-    const segs = segments(lines[0]);
+    const segs = variants[0].flatMap(segments);
     const pick = (allowSpace: boolean) => {
       for (let len = 4; len <= 24; len++) {
         for (const seg of segs) {
@@ -121,17 +109,21 @@ function buildMapTokensPt(defs: MapModDef[]): Map<string, string> {
 /** Token of each modifier (id → short snippet). Mods without a unique token are left out. */
 export function buildMapTokens(defs: MapModDef[], lang: MapLang = 'en'): Map<string, string> {
   if (lang === 'pt') return buildMapTokensPt(defs);
-  const texts = defs.map((d) => ({ id: d.id, lines: d.patterns.map((p) => p.map(plain)).flat() }));
+  const texts = defs.map((d) => ({ id: d.id, variants: d.patterns.map((p) => p.map(plain)), lines: d.patterns.map((p) => p.map(plain)).flat() }));
   const out = new Map<string, string>();
-  for (const { id, lines } of texts) {
+  for (const { id, variants, lines } of texts) {
     if (!lines.length) continue;
-    const banned = [...texts.filter((t) => t.id !== id).flatMap((t) => t.lines), ...COMMON].map((b) => b.replace(/#/g, ' '));
+    // A line another mod shows word for word (PoE1 has the same line in a mod and in its "+ maximum" version) does not
+    // count against the token: a search that hits both is what the player wants.
+    const own = new Set(lines);
+    const banned = [...texts.filter((t) => t.id !== id).flatMap((t) => t.lines).filter((l) => !own.has(l)), ...COMMON].map((b) => b.replace(/#/g, ' '));
     const ok = (tok: string) =>
       /^[a-z][a-z' ]*[a-z]$/.test(tok) &&
-      // must appear in ALL variations of the modifier (e.g. "increased" and "additional")
-      lines.every((l) => segments(l).some((s) => s.includes(tok))) &&
+      // Must appear in every variation of the modifier (e.g. "increased" and "additional"); in a variation of several
+      // lines (all shown on the item) one line is enough.
+      variants.every((v) => v.some((l) => segments(l).some((s) => s.includes(tok)))) &&
       !banned.some((b) => b.includes(tok));
-    const segs = segments(lines[0]);
+    const segs = variants[0].flatMap(segments);
     const pick = (allowSpace: boolean) => {
       for (let len = 3; len <= 24; len++) {
         for (const seg of segs) {
@@ -156,9 +148,10 @@ export const MAP_PROPS: { key: string; label: string; prefix: string; ptPrefix: 
   { key: 'rarity', label: 'Item Rarity', prefix: 'em rarity: \\+?', ptPrefix: 'raridade de itens: \\+?' },
   { key: 'quantity', label: 'Item Quantity', prefix: 'tity: \\+?', ptPrefix: 'quantidade de itens: \\+?' },
   { key: 'pack', label: 'Monster Pack Size', prefix: 'ck size: \\+?', ptPrefix: 'grupos de monstros: \\+?' },
-  { key: 'monsterRarity', label: 'Monster Rarity', prefix: 'er rarity: \\+?', ptPrefix: 'raridade de monstros: \\+?' },
-  { key: 'waystones', label: 'Waystone Drop Chance', prefix: 'op chance: \\+?', ptPrefix: 'o de pedra-guia: \\+?' },
-  { key: 'effectiveness', label: 'Monster Effectiveness', prefix: 'ness: \\+?', ptPrefix: 'efetividade do monstro: \\+?' },
+  { key: 'currency', label: 'More Currency', prefix: 'e currency: \\+?', ptPrefix: 'mais moedas: \\+?' },
+  { key: 'scarabs', label: 'More Scarabs', prefix: 'e scarabs: \\+?', ptPrefix: 'mais escaravelhos: \\+?' },
+  { key: 'maps', label: 'More Maps', prefix: 'e maps: \\+?', ptPrefix: 'mais mapas: \\+?' },
+  { key: 'cards', label: 'More Divination Cards', prefix: 'n cards: \\+?', ptPrefix: 'mais cartas: \\+?' },
 ];
 
 /** Integers >= n (1..199), including 3 digits: 45 → "(4[5-9]|[5-9]\d|\d{3})". */

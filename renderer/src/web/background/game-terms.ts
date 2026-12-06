@@ -71,7 +71,8 @@ export const GAME_TERMS: Record<string, GameTerm> = {
   'kind.Astrolabe': { en: 'Astrolabes', pt: 'Astrolábios' },
   'kind.Artifact': { en: 'Expedition Artifacts', pt: 'Artefatos de Expedição' },
   // Game words used inside interface sentences and labels.
-  waystone: { en: 'Waystone', pt: 'Pedra-guia', enPl: 'Waystones', ptPl: 'Pedras-guia', g: 'f' },
+  // PoE1: the map item (the PoE2 app called it Waystone; the key stays so the interface texts need no change).
+  waystone: { en: 'Map', pt: 'Mapa', enPl: 'Maps', ptPl: 'Mapas' },
   currency: { en: 'Currency', pt: 'Moeda', enPl: 'Currencies', ptPl: 'Moedas', g: 'f', ge: 'f' },
   gem: { en: 'Gem', pt: 'Gema', g: 'f' },
   rune: { en: 'Rune', pt: 'Runa', g: 'f' },

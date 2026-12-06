@@ -1,5 +1,5 @@
 /**
- * Generates renderer/public/data/map-mods.json from the Exile-UI "data/english/map-info 2.txt"
+ * Generates renderer/public/data/map-mods.json from the Exile-UI "data/english/map-info.txt" (Path of Exile 1)
  * (MIT, (c) 2022 Lailloken). Only the text patterns (in English, as in game) and the type
  * of each modifier come from there; pt-BR labels and default ratings live in renderer/src/web/map-check/map-mods-pt.ts.
  *
@@ -13,7 +13,8 @@ if (!src) {
   console.error('Informe a pasta do Exile-UI.');
   process.exit(1);
 }
-const text = fs.readFileSync(path.join(src, 'data/english/map-info 2.txt'), 'utf8');
+// PoE1: "map-info.txt" (the "map-info 2.txt" file is the PoE2 one).
+const text = fs.readFileSync(path.join(src, 'data/english/map-info.txt'), 'utf8');
 
 const byId = new Map();
 let section = null;
@@ -33,9 +34,10 @@ for (const raw of text.split(/\r?\n/)) {
   const kv = /^(\w+)\s*=\s*(.*)$/.exec(line);
   if (!kv) continue;
   if (kv[1] === 'type') cur.type = kv[2].trim();
+  if (kv[1] === 'text') cur.text = kv[2].trim();
   if (kv[1] === 'ID') {
     cur.id = kv[2].trim().padStart(3, '0');
-    const entry = byId.get(cur.id) ?? { id: cur.id, type: cur.type, patterns: [] };
+    const entry = byId.get(cur.id) ?? { id: cur.id, type: cur.type, label: cur.text ?? '', patterns: [] };
     if (cur.pattern !== 'unknown mod') entry.patterns.push(cur.pattern.split('|'));
     byId.set(cur.id, entry);
   }

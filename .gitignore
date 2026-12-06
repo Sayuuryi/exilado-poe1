@@ -64,3 +64,4 @@ docs/*
 claude.md
 cloudflare/twitch-status/README.md
 release-poe1/
+dataParser/.cache-poedb/

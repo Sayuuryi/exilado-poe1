@@ -388,8 +388,8 @@ export class MapInfoService {
  * Modifier ids: renderer/public/data/map-mods.json.
  */
 export const FARM_PRESETS: { id: string; interest: Record<string, number>; mins: Record<string, number> }[] = [
-  { id: 'currency', interest: { 'p-quantity': 3, 'p-rarity': 2, 'p-monsterRarity': 2 }, mins: {} },
-  { id: 'sustain', interest: { 'p-waystones': 3, 'p-pack': 2 }, mins: {} },
-  { id: 'rares', interest: { 'p-monsterRarity': 3, '013': 3, 'p-pack': 2 }, mins: {} },
+  { id: 'currency', interest: { 'p-quantity': 3, 'p-currency': 3, 'p-rarity': 2, 'p-pack': 2 }, mins: {} },
+  { id: 'sustain', interest: { 'p-maps': 3, 'p-quantity': 2, 'p-pack': 2 }, mins: {} },
+  { id: 'rares', interest: { 'p-pack': 3, '081': 3, '079': 2, 'p-scarabs': 2 }, mins: {} },
   { id: 'custom', interest: {}, mins: {} },
 ];

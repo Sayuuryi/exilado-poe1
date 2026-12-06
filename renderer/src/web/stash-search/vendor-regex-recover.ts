@@ -53,7 +53,7 @@ function readTerms(terms: string[], lang: RegexLang): Omit<SavedVendorSel, 'modM
   const sel = { classes: [] as string[], options: [] as string[], moveSpeed: 0, minItemLevel: 0, maxReqLevel: 0 };
   for (const term of terms) {
     const ilvl = term.match(pt ? /^do item: (.+)$/ : /^m level: (.+)$/);
-    const req = term.match(pt ? /^r: n\.vel (.+)\\b$/ : /^s: level (.+)\\b$/);
+    const req = term.match(pt ? /^r n\.vel (.+)\\b$/ : /^es level (.+)\\b$/);
     if (ilvl) sel.minItemLevel = numberOf(ilvl[1], atLeast);
     else if (req) sel.maxReqLevel = numberOf(req[1], atMost);
     else

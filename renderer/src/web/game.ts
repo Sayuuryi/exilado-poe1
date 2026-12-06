@@ -24,4 +24,4 @@ export const NAV_OFF: ReadonlySet<string> = new Set(['/upgrader', '/guias', '/bu
 /** Tools tabs not offered in PoE1 yet (PoE2 craft data; anoints with PoE2 emotions). */
 export const TOOLS_OFF: ReadonlySet<string> = new Set(['craft', 'anoints']);
 /** Regex categories not offered in PoE1 yet (waystones, tablets and relics are PoE2 items). */
-export const REGEX_OFF: ReadonlySet<string> = new Set(['maps', 'tablet', 'relic']);
+export const REGEX_OFF: ReadonlySet<string> = new Set(['tablet', 'relic']);

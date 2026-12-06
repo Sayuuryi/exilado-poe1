@@ -39,11 +39,10 @@ const SUMMARY: Record<string, string> = {
   'Item Quantity': 'quantidade',
   'Item Rarity': 'raridade',
   'Monster Pack Size': 'pack size',
-  'Pack Size': 'pack size',
-  'Monster Rarity': 'monstros raros',
-  'Monster Effectiveness': 'força dos monstros',
-  'Waystone Drop Chance': 'waystones',
-  'Revives Available': 'revives',
+  'More Currency': 'mais moedas',
+  'More Scarabs': 'mais escaravelhos',
+  'More Maps': 'mais mapas',
+  'More Divination Cards': 'mais cartas',
 };
 
 /** "21% increased Pack size" → "# increased pack size" */
@@ -78,7 +77,7 @@ export function parseMap(
   hidden: (id: string) => boolean,
   label: (id: string) => string = (id) => MAP_MOD_LABELS[id] ?? id,
 ): MapInfo {
-  const tierProp = item.properties.find((p) => p.label === 'Waystone Tier');
+  const tierProp = item.properties.find((p) => p.label === 'Map Tier' || p.label === 'Waystone Tier');
   const tierMatch = /Tier (\d+)/.exec(item.base || item.name);
   const info: MapInfo = {
     name: item.name,

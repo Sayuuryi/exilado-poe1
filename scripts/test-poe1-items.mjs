@@ -132,6 +132,19 @@ test('transfigured gem searched with its discriminator', () => {
   assert.deepEqual(query.type, { option: 'Lightning Arrow', discriminator: 'alt_x' });
 });
 
+const { buildMapTokens } = await import('../renderer/src/web/map-check/map-regex.ts');
+const mapDefs = JSON.parse(fs.readFileSync(path.join(root, 'renderer/public/data/map-mods.json'), 'utf8')).mods.filter((m) => m.patterns.length && Number(m.id) < 204);
+test('map search tokens', () => {
+  const en = buildMapTokens(mapDefs, 'en');
+  const pt = buildMapTokens(mapDefs, 'pt');
+  assert.ok(en.size >= 140, `inglês: ${en.size} de ${mapDefs.length}`);
+  assert.ok(pt.size >= 90, `português: ${pt.size}`);
+  // Reflect, no regen and max res are the mods everyone excludes: they must have a token.
+  for (const id of ['001', '002', '003', '006']) assert.ok(en.get(id), `sem token ${id}`);
+  // A token never hits the lines every map shows.
+  for (const t of en.values()) for (const common of ['map tier', 'item quantity', 'item rarity', 'monster pack size']) assert.ok(!common.includes(t), `${t} pega "${common}"`);
+});
+
 if (errors) {
   console.error(`${errors} de ${checked} testes falharam.`);
   process.exit(1);
