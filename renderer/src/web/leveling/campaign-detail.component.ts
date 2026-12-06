@@ -13,6 +13,9 @@ import { GuideEngine } from './guide-engine.service';
 import { RewardsService } from './rewards.service';
 import { TimerService } from './timer.service';
 
+/** Picture formats tried in order for each act; the .svg drawing always exists. */
+const ART_EXTS = ['webp', 'jpg', 'png', 'svg'];
+
 @Component({
   selector: 'app-campaign-detail',
   host: { style: 'display: contents' },
@@ -35,9 +38,11 @@ export class CampaignDetailComponent {
 
   protected artUrl(act?: number): string | null {
     if (!act) return null;
-    // One picture per story act (art/act-<n>.svg, drawn by dataParser/make-act-art.mjs); the epilogue town has its own.
-    const file = act >= ENDGAME_ACT ? 'art/epilogue.svg' : `art/act-${act}.svg`;
-    return this.state.artMissing().has(file) ? null : file;
+    // One picture per story act: a painting dropped in art/ (act-<n>.webp, .jpg or .png; epilogue.* for the epilogue
+    // town) wins; when there is none, the drawing made by dataParser/make-act-art.mjs (.svg) is shown.
+    const name = act >= ENDGAME_ACT ? 'epilogue' : `act-${act}`;
+    const missing = this.state.artMissing();
+    return ART_EXTS.map((ext) => `art/${name}.${ext}`).find((f) => !missing.has(f)) ?? null;
   }
 
   protected artFailed(url: string): void {
