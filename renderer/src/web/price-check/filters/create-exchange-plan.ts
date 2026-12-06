@@ -1,4 +1,4 @@
-// Items sold on the exchange market (currencies, essences, uncut and lineage gems). Returns null for the others.
+// Items sold on the exchange market (currencies, fragments, divination cards, essences, fossils, scarabs...). Returns null for the others.
 import type { PricePlan } from './interfaces';
 import type { ParsedItem } from '../../../parser/item-parser';
 import type { PriceDataService } from '../trade/price-data.service';
@@ -18,7 +18,7 @@ export function createExchangePlan(item: ParsedItem, data: PriceDataService, bas
 
   // Currencies, fragments, essences...: exchange market.
   const cur = (item.name && data.currency(item.name)) || (item.base && data.currency(item.base)) || undefined;
-  const stackable = !!stack || rarity === 'Currency' || /Currency|Fragments|Omens|Essences|Runes|Soul Cores|Uncut|Idols|Abyss|Delirium|Breach|Ritual|Expedition|Verisium|Vaal/i.test(item.itemClass);
+  const stackable = !!stack || rarity === 'Currency' || /Currency|Fragments|Divination Card|Omens|Essences|Fossil|Resonator|Oil|Scarab|Tattoo|Runegraft|Incubator|Catalyst|Delirium|Breach|Ritual|Expedition|Embers?|Astrolabe|Vaal/i.test(item.itemClass);
   // Lineage gems are sold on the exchange, not in the regular search (as in Exiled Exchange 2).
   const lineage = cur?.group === 'LineageSupportGems';
   if (cur && (lineage || (stackable && rarity !== 'Gem' && !/Gems$/.test(item.itemClass)))) {

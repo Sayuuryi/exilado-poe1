@@ -7,21 +7,22 @@ import { IconsService } from '../background/icons.service';
 import { I18n } from '../i18n/i18n';
 import { SelectOption } from '../ui/select.component';
 
-/** poe.ninja categories with exchange (the same as the price check). slug = part of the site address. */
+/** PoE1 poe.ninja exchange categories (the same as the price check). slug = part of the site address. */
 export const KINDS: { id: string; label: string; slug: string; icon: string }[] = [
   { id: 'Currency', label: 'eco.kind.Currency', slug: 'currency', icon: 'coins' },
-  { id: 'Fragments', label: 'eco.kind.Fragments', slug: 'fragments', icon: 'layers' },
-  { id: 'Runes', label: 'eco.kind.Runes', slug: 'runes', icon: 'target' },
-  { id: 'SoulCores', label: 'eco.kind.SoulCores', slug: 'soul-cores', icon: 'gem' },
-  { id: 'Essences', label: 'eco.kind.Essences', slug: 'essences', icon: 'drop' },
-  { id: 'Idols', label: 'eco.kind.Idols', slug: 'idols', icon: 'hood' },
-  { id: 'UncutGems', label: 'eco.kind.UncutGems', slug: 'uncut-gems', icon: 'diamond' },
-  { id: 'LineageSupportGems', label: 'eco.kind.LineageSupportGems', slug: 'lineage-support-gems', icon: 'branch' },
-  { id: 'Abyss', label: 'eco.kind.Abyss', slug: 'abyssal-bones', icon: 'skull' },
-  { id: 'Ritual', label: 'eco.kind.Ritual', slug: 'ritual', icon: 'flame' },
-  { id: 'Expedition', label: 'eco.kind.Expedition', slug: 'expedition', icon: 'compass' },
-  { id: 'Delirium', label: 'eco.kind.Delirium', slug: 'delirium', icon: 'moon' },
-  { id: 'Breach', label: 'eco.kind.Breach', slug: 'breach', icon: 'spark' },
+  { id: 'Fragment', label: 'eco.kind.Fragment', slug: 'fragments', icon: 'layers' },
+  { id: 'DivinationCard', label: 'eco.kind.DivinationCard', slug: 'divination-cards', icon: 'branch' },
+  { id: 'Essence', label: 'eco.kind.Essence', slug: 'essences', icon: 'drop' },
+  { id: 'Fossil', label: 'eco.kind.Fossil', slug: 'fossils', icon: 'diamond' },
+  { id: 'Resonator', label: 'eco.kind.Resonator', slug: 'resonators', icon: 'target' },
+  { id: 'Oil', label: 'eco.kind.Oil', slug: 'oils', icon: 'drop' },
+  { id: 'Omen', label: 'eco.kind.Omen', slug: 'omens', icon: 'moon' },
+  { id: 'Tattoo', label: 'eco.kind.Tattoo', slug: 'tattoos', icon: 'hood' },
+  { id: 'Runegraft', label: 'eco.kind.Runegraft', slug: 'runegrafts', icon: 'spark' },
+  { id: 'AllflameEmber', label: 'eco.kind.AllflameEmber', slug: 'allflame-embers', icon: 'flame' },
+  { id: 'DeliriumOrb', label: 'eco.kind.DeliriumOrb', slug: 'delirium-orbs', icon: 'moon' },
+  { id: 'Astrolabe', label: 'eco.kind.Astrolabe', slug: 'astrolabes', icon: 'compass' },
+  { id: 'Artifact', label: 'eco.kind.Artifact', slug: 'artifacts', icon: 'skull' },
 ];
 
 export interface Row {
