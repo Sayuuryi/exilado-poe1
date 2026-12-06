@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#120f0e"/><stop offset="50%" stop-color="#3b2a20"/><stop offset="100%" stop-color="#8a5a34"/></linearGradient>
+  <radialGradient id="glow" cx="0.72" cy="0.6" r="0.45"><stop offset="0%" stop-color="#e39a55" stop-opacity="0.9"/><stop offset="35%" stop-color="#e39a55" stop-opacity="0.35"/><stop offset="100%" stop-color="#e39a55" stop-opacity="0"/></radialGradient>
+  <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(255,220,180,0.06)" stop-opacity="0"/><stop offset="100%" stop-color="rgba(255,220,180,0.06)"/></linearGradient>
+  <radialGradient id="vig" cx="0.5" cy="0.45" r="0.75"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity="0.75"/></radialGradient>
+  <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="1"/><feColorMatrix values="0 0 0 0 0.5  0 0 0 0 0.45  0 0 0 0 0.4  0 0 0 0.07 0"/></filter>
+  <filter id="soft"><feGaussianBlur stdDeviation="2.5"/></filter></defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <rect y="560" width="1600" height="340" fill="#2a2420" opacity="0.9"/><path d="M0,600 Q400,585 800,600 T1600,595" stroke="#c98b52" stroke-opacity="0.35" stroke-width="3" fill="none"/>
+  <path d="M0,900 L0,560 L93.8,472.9 L228.6,545.9 L362.5,488.8 L457.1,526.1 L591.3,487.8 L685.7,555.9 L826.3,475.5 L914.3,549.2 L1015.3,461.5 L1142.9,539.3 L1247.3,434.4 L1371.4,540.8 L1476.5,431.8 L1600,554.9 L1600,900 Z" fill="#2d2420" opacity="0.85" filter="url(#soft)"/>
+  <path d="M924,640 Q950,679 1080,681.6 Q1223,679 1249,627 L1197,616.6 L950,616.6 Z M1069.6,616.6 L1074.8,445 L1085.2,458 L1090.4,616.6 Z M1147.6,616.6 L1152.8,523 L1160.6,549 L1165.8,616.6 Z " fill="#120e0c"/>
+  <path d="M-60,900 L-60,724.7 Q-60,724.7 -30,727.4 Q0,730.1 30,725.5 Q60,720.8 90,718.9 Q120,716.9 150,713.2 Q180,709.4 210,710.2 Q240,710.9 270,706.4 Q300,701.9 330,700.6 Q360,699.2 390,703.4 Q420,707.7 450,710.7 Q480,713.8 510,716.1 Q540,718.4 570,723 Q600,727.7 630,723.2 Q660,718.6 690,717.3 Q720,715.9 750,718.6 Q780,721.4 810,716.7 Q840,712 870,709.2 Q900,706.3 930,709.9 Q960,713.5 990,710.3 Q1020,707 1050,704.9 Q1080,702.7 1110,706.4 Q1140,710.1 1170,712.6 Q1200,715.1 1230,719.5 Q1260,723.9 1290,726.2 Q1320,728.4 1350,725 Q1380,721.5 1410,721.1 Q1440,720.7 1470,721.7 Q1500,722.6 1530,723.3 Q1560,724 1590,723.2 L1660,900 Z" fill="#18130f"/>
+  <path d="M-50,900 L-50,816.3 Q-50,816.3 -25,817.2 Q0,818.1 25,817.7 Q50,817.4 75,814 Q100,810.6 125,812.6 Q150,814.5 175,811.8 Q200,809.1 225,805.6 Q250,802.1 275,803.5 Q300,805 325,804.2 Q350,803.5 375,804.1 Q400,804.7 425,803.1 Q450,801.4 475,805.1 Q500,808.8 525,806.2 Q550,803.5 575,801 Q600,798.4 625,795 Q650,791.5 675,791.7 Q700,791.8 725,790.9 Q750,790 775,790 Q800,790 825,791.7 Q850,793.5 875,793.6 Q900,793.7 925,791.8 Q950,790 975,790.3 Q1000,790.6 1025,790.3 Q1050,790 1075,790.9 Q1100,791.8 1125,790.9 Q1150,790.1 1175,790 Q1200,790 1225,790 Q1250,790 1275,791.5 Q1300,793 1325,796.6 Q1350,800.2 1375,796.6 Q1400,793.1 1425,791.5 Q1450,790 1475,790 Q1500,790 1525,792.2 Q1550,794.5 1575,793.3 Q1600,792.1 1625,791 L1650,900 Z" fill="#0b0908"/>
+  
+  <rect y="405" width="1600" height="495.00000000000006" fill="url(#fog)" opacity="0.5"/>
+  <rect width="1600" height="900" filter="url(#grain)"/>
+  <rect width="1600" height="900" fill="url(#vig)"/>
+</svg>

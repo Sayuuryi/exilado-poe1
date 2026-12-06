@@ -7,9 +7,9 @@ import { LogWatcherService } from '../background/log-watcher.service';
 import { PersistedStateService } from './persisted-state.service';
 import type { TimerRun } from '../background/models';
 
-import { CAMPAIGN_ACTS, ENDGAME_ACT } from './campaign-acts';
+import { CAMPAIGN_ACTS, ENDGAME_ACT, FIRST_AREA } from './campaign-acts';
 
-/** One time slot per story act (1 to 6). */
+/** One time slot per story act (1 to 10). */
 export const TIMER_ACTS = CAMPAIGN_ACTS;
 /** Runs saved before 03/12/2026 had 7 slots: acts 1–4 and the three interludes (removed from the game). */
 const LEGACY_SLOTS = 7;
@@ -205,9 +205,9 @@ export class TimerService {
   }
 
   private onArea(areaId: string): void {
-    if (areaId === 'g1_1') this.firstAreaAt = Date.now();
+    if (areaId === FIRST_AREA) this.firstAreaAt = Date.now();
     const t = this.cfg.config().timer;
-    if (t.enabled && t.autoStart && areaId === 'g1_1' && (!this.run() || this.run()!.finished)) {
+    if (t.enabled && t.autoStart && areaId === FIRST_AREA && (!this.run() || this.run()!.finished)) {
       this.start();
       return;
     }

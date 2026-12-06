@@ -6,10 +6,11 @@ import { MIN_TEXT_NAME, itemIconPath } from './item-icons';
 import { swapGameTerms } from './game-text';
 import type { AreaInfo, FlatStep, GuideFile, QuestVerb } from './models';
 import type { MapModDef } from '../../parser/map-parser';
+import { actFromAreaId } from '../leveling/campaign-acts';
 
 export interface CampaignBonus {
   act: number;
-  cat: 'resist' | 'spirit' | 'passive' | 'vitals' | 'choice' | 'other';
+  cat: 'resist' | 'spirit' | 'passive' | 'respec' | 'vitals' | 'choice' | 'other';
   title: string;
   where: string;
   area: string | null;
@@ -215,15 +216,13 @@ export class DataService {
   }
 
   /**
-   * Act (1..6) of an area from the log; 8 = endgame. Areas of acts not in the data yet (5 and 6) come from the id (g5_, g6_).
-   * The old interludes (p1_ to p3_) left the game and no longer count as campaign.
+   * Act (1..10) of an area from the log; 11 = epilogue (Karui Shores). Areas not in the data come from the id.
    */
   actOf(areaId: string | null | undefined): number | null {
     if (!areaId) return null;
     const a = this.area(areaId);
     if (a) return a.act;
-    const m = /^c?_?g(\d)_/.exec(areaId);
-    return m ? Number(m[1]) : null;
+    return actFromAreaId(areaId);
   }
 
   isTown(areaId: string | null | undefined): boolean {

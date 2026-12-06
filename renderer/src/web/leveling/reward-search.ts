@@ -2,11 +2,12 @@
 
 import { plainText as plain } from '../background/plain-text';
 
-export type RewardKind = 'passive' | 'spirit' | 'resist' | 'life' | 'mana' | 'choice' | 'other';
+export type RewardKind = 'passive' | 'respec' | 'spirit' | 'resist' | 'life' | 'mana' | 'choice' | 'other';
 
 /** Words that find a whole type of reward in either language, whatever the game language (never shown). */
 export const KIND_WORDS: Record<RewardKind, string> = {
   passive: 'pontos passivos passive points',
+  respec: 'pontos de respec respec points refund',
   spirit: 'espirito spirit',
   resist: 'resistencia resistance',
   life: 'vida life',
@@ -15,8 +16,8 @@ export const KIND_WORDS: Record<RewardKind, string> = {
   other: 'outros other',
 };
 
-/** "act 3", "ato 3": filters by act number, 1 to 6 (a lone digit would also match "+2", "30%"...). */
-const ACT = /\b(?:ato|act)\s*([1-6])\b/;
+/** "act 3", "ato 10": filters by act number, 1 to 10 (a lone digit would also match "+2", "30%"...). */
+const ACT = /\b(?:ato|act)\s*(10|[1-9])\b/;
 
 export function rewardMatcher(query: string): (act: number, texts: (string | undefined)[]) => boolean {
   let rest = plain(query);

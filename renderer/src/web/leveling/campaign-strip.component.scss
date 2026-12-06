@@ -14,8 +14,9 @@
 .acts {
   flex: 1;
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 14px;
+  /* PoE1 has 10 acts: one row of 10, a bit tighter than the PoE2 layout (7 slots). */
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .seg {

@@ -35,8 +35,8 @@ export class CampaignDetailComponent {
 
   protected artUrl(act?: number): string | null {
     if (!act) return null;
-    // One picture per story act (art/act-<n>.webp); the endgame town (act 8 in the data) has its own.
-    const file = act >= ENDGAME_ACT ? 'art/endgame.webp' : `art/act-${act}.webp`;
+    // One picture per story act (art/act-<n>.svg, drawn by dataParser/make-act-art.mjs); the epilogue town has its own.
+    const file = act >= ENDGAME_ACT ? 'art/epilogue.svg' : `art/act-${act}.svg`;
     return this.state.artMissing().has(file) ? null : file;
   }
 

@@ -45,6 +45,16 @@
     font-weight: 500;
     color: #ece0cf;
   }
+  .game-tag {
+    margin-left: 4px;
+    padding: 1px 6px;
+    border: 1px solid rgba(214, 160, 90, 0.55);
+    border-radius: 4px;
+    font-size: 0.55em;
+    letter-spacing: 0.08em;
+    vertical-align: middle;
+    color: #d6a05a;
+  }
   .rule {
     display: flex;
     align-items: center;

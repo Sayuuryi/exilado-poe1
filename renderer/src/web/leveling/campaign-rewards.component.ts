@@ -8,7 +8,7 @@ import { GuideEngine } from './guide-engine.service';
 import { RewardsService, type RewardStatus } from './rewards.service';
 import { KIND_WORDS, rewardMatcher, type RewardKind } from './reward-search';
 
-const KIND_ICON: Record<RewardKind, string> = { passive: 'branch', spirit: 'spark', resist: 'shield', life: 'heart', mana: 'drop', choice: 'target', other: 'gift' };
+const KIND_ICON: Record<RewardKind, string> = { passive: 'branch', respec: 'reset', spirit: 'spark', resist: 'shield', life: 'heart', mana: 'drop', choice: 'target', other: 'gift' };
 
 interface Row {
   key: number;
@@ -81,7 +81,7 @@ export class CampaignRewardsComponent {
       const value = (list: Row[]) => list.reduce((n, r) => n + (r.b.value ?? 0), 0);
       return { got: value(of.filter((r) => r.behind)), total: value(of) };
     };
-    return { got, total: rows.length, pct: rows.length ? Math.round((got / rows.length) * 100) : 0, passive: sum('passive'), spirit: sum('spirit') };
+    return { got, total: rows.length, pct: rows.length ? Math.round((got / rows.length) * 100) : 0, passive: sum('passive'), respec: sum('respec') };
   });
 
   /** Acts with at least one reward that passes the filters; the counter is always of the whole act. */
