@@ -27,7 +27,7 @@ async function shutdownPobWorker() {
 }
 
 /** Only searches of the official PoE2 trade site can be pasted. */
-const TRADE_SEARCH_URL = /^https:\/\/(www\.)?pathofexile\.com\/trade2\/search\//i;
+const TRADE_SEARCH_URL = /^https:\/\/(www\.)?pathofexile\.com\/trade\/search\//i;
 
 const asObj = (o) => (o && typeof o === 'object' ? o : {});
 

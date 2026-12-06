@@ -11,6 +11,7 @@ const { app, net } = require('electron');
 const fs = require('node:fs');
 const path = require('node:path');
 const tradeAuth = require('./trade-auth.cjs');
+const { TRADE_API, TRADE_REALM_PATH, TRADE_FETCH_REALM, NINJA_GAME } = require('../app/game.cjs');
 
 const GGG = 'https://www.pathofexile.com';
 const NINJA = 'https://poe.ninja';
@@ -36,8 +37,11 @@ const PRICE_CHECK_MS = 4 * 60 * 1000;
 const PRICE_AGE_MS = 31 * 60 * 1000;
 const PRICE_INTEREST_MS = 20 * 60 * 1000;
 const DATA_TTL_MS = 12 * 60 * 60 * 1000;
-/** poe.ninja types that have exchange prices (the trade "static" group id has the same name). */
-const NINJA_TYPES = new Set(['Currency', 'Fragments', 'Abyss', 'UncutGems', 'LineageSupportGems', 'Essences', 'SoulCores', 'Idols', 'Runes', 'Ritual', 'Expedition', 'Delirium', 'Breach']);
+/** poe.ninja types that have exchange prices. PoE1 types confirmed on /poe1/api/economy/exchange/current/overview
+ *  (2026-12); scarabs, uniques, gems and maps are not on it. */
+const NINJA_TYPES = new Set(['Currency', 'Fragment', 'Oil', 'Fossil', 'Resonator', 'Essence', 'DivinationCard', 'Artifact', 'Tattoo', 'Omen', 'Runegraft', 'AllflameEmber', 'Astrolabe', 'DeliriumOrb']);
+/** In PoE1 the trade "static" group ids differ from the poe.ninja types: the screens may ask with either name. */
+const NINJA_ALIASES = { Fragments: 'Fragment', Oils: 'Oil', Essences: 'Essence', Cards: 'DivinationCard', Runegrafts: 'Runegraft', DeliriumOrbs: 'DeliriumOrb' };
 
 const { tr } = require('../app/lang.cjs');
 
@@ -126,8 +130,8 @@ class TradeClient {
   }
 
   userAgent() {
-    const base = (app.userAgentFallback || '').replace(/\s+Electron\/\S+/i, '').replace(/\s+guia-do-exilado\/\S+/i, '');
-    return `${base} GuiaDoExilado/${app.getVersion()}`.trim();
+    const base = (app.userAgentFallback || '').replace(/\s+Electron\/\S+/i, '').replace(/\s+guia-do-exilado(-poe1)?\/\S+/i, '');
+    return `${base} GuiaDoExiladoPoE1/${app.getVersion()}`.trim();
   }
 
   /** Is there a login session with the site's cookie? Local check, no request. */
@@ -218,11 +222,13 @@ class TradeClient {
   async leagues(force = false) {
     if (this.leagueList && !force) return this.leagueList;
     // Both requests go out together (poe.ninja tells which league is current).
-    const [j, st] = await Promise.all([this.http(`${GGG}/api/trade2/data/leagues`, { fresh: force }), this.http(`${NINJA}/poe2/api/data/index-state`, { fresh: force }).catch((err) => { this.log('liga: index-state falhou, liga adivinhada', { msg: err.message }); return null; })]);
+    const [j, st] = await Promise.all([this.http(`${GGG}${TRADE_API}/data/leagues`, { fresh: force }), this.http(`${NINJA}/${NINJA_GAME}/api/data/index-state`, { fresh: force }).catch((err) => { this.log('liga: index-state falhou, liga adivinhada', { msg: err.message }); return null; })]);
     const list = (j.result || []).map((l) => ({ id: l.id, text: l.text || l.id }));
     let suggested = '';
     try {
-      const cur = (st?.economyLeagues || []).find((l) => l.indexed && !l.hardcore && l.name !== 'Standard' && list.some((x) => x.id === l.name));
+      // The PoE1 index-state has no indexed/hardcore flags: a missing flag counts as indexed, and hardcore comes from the name.
+      const hardcore = (l) => l.hardcore ?? /^(HC |Hardcore)/i.test(l.name);
+      const cur = (st?.economyLeagues || []).find((l) => l.indexed !== false && !hardcore(l) && !/ruthless|ssf/i.test(l.name) && l.name !== 'Standard' && list.some((x) => x.id === l.name));
       suggested = cur?.name || '';
     } catch {
       /* without poe.ninja, use the first item that is neither Standard nor Hardcore */
@@ -256,7 +262,7 @@ class TradeClient {
     }
     let stats, items, stat;
     try {
-      [stats, items, stat] = await Promise.all([this.http(`${GGG}/api/trade2/data/stats`), this.http(`${GGG}/api/trade2/data/items`), this.http(`${GGG}/api/trade2/data/static`)]);
+      [stats, items, stat] = await Promise.all([this.http(`${GGG}${TRADE_API}/data/stats`), this.http(`${GGG}${TRADE_API}/data/items`), this.http(`${GGG}${TRADE_API}/data/static`)]);
     } catch (err) {
       // Site down: an old copy on disk is better than nothing (it is asked again next time).
       try {
@@ -289,7 +295,7 @@ class TradeClient {
       /* no disk cache */
     }
     // Modifiers, items and currencies in Portuguese: same lists in the same order as the English site (same ids).
-    const [stats, items, stat] = await Promise.all([this.http(`${GGG_PT}/api/trade2/data/stats`), this.http(`${GGG_PT}/api/trade2/data/items`), this.http(`${GGG_PT}/api/trade2/data/static`)]);
+    const [stats, items, stat] = await Promise.all([this.http(`${GGG_PT}${TRADE_API}/data/stats`), this.http(`${GGG_PT}${TRADE_API}/data/items`), this.http(`${GGG_PT}${TRADE_API}/data/static`)]);
     const data = { stats: stats.result, items: items.result, static: stat.result };
     try {
       fs.mkdirSync(this.dataDir, { recursive: true });
@@ -308,7 +314,7 @@ class TradeClient {
     const key = 'search:' + (opts.forceAnonymous ? 'anon:' : '') + league + JSON.stringify(query);
     const hit = this.cached(key, CACHE_TTL_MS);
     if (hit) return hit;
-    const j = await this.http(`${GGG}/api/trade2/search/poe2/${encodeURIComponent(league)}`, {
+    const j = await this.http(`${GGG}${TRADE_API}/search${TRADE_REALM_PATH}/${encodeURIComponent(league)}`, {
       method: 'POST',
       body: query,
       gate: 'search',
@@ -324,7 +330,7 @@ class TradeClient {
     const key = 'fetch:' + ids.join(',');
     const hit = this.cached(key, CACHE_TTL_MS);
     if (hit) return hit;
-    const j = await this.http(`${GGG}/api/trade2/fetch/${ids.join(',')}?query=${queryId}&realm=poe2`, {
+    const j = await this.http(`${GGG}${TRADE_API}/fetch/${ids.join(',')}?query=${queryId}${TRADE_FETCH_REALM ? `&realm=${TRADE_FETCH_REALM}` : ''}`, {
       gate: 'fetch',
       maxWaitMs: opts.maxWaitMs ?? MAX_WAIT_MS,
       forceAnonymous: !!opts.forceAnonymous,
@@ -339,17 +345,18 @@ class TradeClient {
     const key = 'exchange:' + league + JSON.stringify(query);
     const hit = this.cached(key, CACHE_TTL_MS);
     if (hit) return hit;
-    const j = await this.http(`${GGG}/api/trade2/exchange/poe2/${encodeURIComponent(league)}`, { method: 'POST', body: query, gate: 'exchange' });
+    const j = await this.http(`${GGG}${TRADE_API}/exchange${TRADE_REALM_PATH}/${encodeURIComponent(league)}`, { method: 'POST', body: query, gate: 'exchange' });
     const result = Array.isArray(j.result) ? j.result : Object.values(j.result || {});
     return this.remember(key, { id: j.id, total: j.total || 0, result });
   }
 
   /**
-   * poe.ninja exchange prices by type (Currency, Fragments...), in units of the primary currency (Divine).
+   * poe.ninja exchange prices by type (Currency, Fragment...), in units of the primary currency (Divine).
    * `at` is when they were downloaded. If a new download fails, the old prices keep being used;
    * with `force` (refresh button) the failure is reported, so the player knows they were not updated.
    */
   async ninja(league, type, force = false) {
+    type = NINJA_ALIASES[type] || type;
     if (!NINJA_TYPES.has(type)) return null;
     const key = `${league}:${type}`;
     let entry = this.prices.get(key);
@@ -388,7 +395,7 @@ class TradeClient {
 
   async fetchPrices(league, type) {
     // Always revalidated with the site: our memory is the cache, so `at` is the real time of the prices.
-    const j = await this.http(`${NINJA}/poe2/api/economy/exchange/current/overview?league=${encodeURIComponent(league)}&type=${encodeURIComponent(type)}`, { fresh: true });
+    const j = await this.http(`${NINJA}/${NINJA_GAME}/api/economy/exchange/current/overview?league=${encodeURIComponent(league)}&type=${encodeURIComponent(type)}`, { fresh: true });
     const names = new Map((j.items || []).map((i) => [i.id, i]));
     const lines = {};
     for (const l of j.lines || []) {

@@ -34,7 +34,7 @@ const runesWindow = require('../windowing/runes-window.cjs');
 const anointsIpc = require('../anoints/anoints-ipc.cjs');
 
 function exportsDir() {
-  return path.join(app.getPath('documents'), 'Guia do Exilado');
+  return path.join(app.getPath('documents'), 'Guia do Exilado PoE1');
 }
 
 function registerAppIpc() {
@@ -125,8 +125,8 @@ function registerAppIpc() {
   ipcMain.handle('csv:save', (_e, { fileName, content }) => {
     const dir = exportsDir();
     fs.mkdirSync(dir, { recursive: true });
-    let safe = String(fileName || 'campanhas-poe2.csv').replace(/[\\/:*?"<>|]/g, '_').replace(/^\.+/, '');
-    if (!safe || /^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i.test(safe)) safe = 'campanhas-poe2.csv';
+    let safe = String(fileName || 'campanhas-poe1.csv').replace(/[\\/:*?"<>|]/g, '_').replace(/^\.+/, '');
+    if (!safe || /^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i.test(safe)) safe = 'campanhas-poe1.csv';
     const file = path.join(dir, safe);
     if (path.dirname(file) !== dir) throw new Error(tr('Nome de arquivo inválido', 'Invalid file name'));
     fs.writeFileSync(file, '\ufeff' + String(content ?? ''), 'utf8'); // BOM so Excel opens it as UTF-8

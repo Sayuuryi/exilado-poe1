@@ -1,6 +1,6 @@
 {
-  "name": "guia-do-exilado",
-  "version": "0.7.0",
+  "name": "guia-do-exilado-poe1",
+  "version": "0.1.0",
   "scripts": {
     "ng": "ng",
     "content": "node dataParser/build-content.mjs",
@@ -25,6 +25,7 @@
     "test:worker": "node --no-warnings scripts/test-pob-worker.mjs",
     "test:obs": "node --no-warnings scripts/test-obs-server.mjs",
     "test:runes": "node --no-warnings scripts/test-runes.mjs",
+    "test:window": "node --no-warnings scripts/test-game-window.mjs",
     "runes:data": "node dataParser/import-poe2db-runeshape.mjs",
     "regex:data": "node dataParser/import-poe2db-regex.mjs",
     "craft:data": "node dataParser/import-poe2db-craft.mjs",
@@ -77,14 +78,14 @@
     "msgpackr-extract": false,
     "@parcel/watcher": false
   },
-  "description": "Guia do Exilado — Act Tracker e Regex para Path of Exile 2 (pt-BR)",
+  "description": "Guia do Exilado PoE1 — Act Tracker e Regex para Path of Exile (pt-BR), cópia do Guia do Exilado (PoE2)",
   "license": "MIT",
   "author": "Guia do Exilado",
   "main": "main/src/main.cjs",
   "build": {
-    "appId": "br.guiadoexilado.app",
-    "productName": "Guia do Exilado",
-    "copyright": "MIT — Guia do Exilado. Exile-UI (c) 2022 Lailloken.",
+    "appId": "br.guiadoexilado.poe1",
+    "productName": "Guia do Exilado PoE1",
+    "copyright": "MIT — Guia do Exilado (zahduk). Exile-UI (c) 2022 Lailloken.",
     "directories": {
       "output": "release",
       "buildResources": "build"
@@ -127,7 +128,7 @@
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "perMachine": false,
-      "shortcutName": "Guia do Exilado",
+      "shortcutName": "Guia do Exilado PoE1",
       "artifactName": "${productName}-${version}-instalador.${ext}"
     },
     "portable": {

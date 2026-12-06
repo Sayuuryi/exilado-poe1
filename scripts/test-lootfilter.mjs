@@ -63,8 +63,8 @@ test('CRLF and mixed line endings are kept', () => {
 test('real filters on this computer are written back byte for byte (skipped when absent)', () => {
   // Reference clone: only *.filter files; the game's OnlineFilters folder: every file (they have no extension).
   const dirs = [
-    [path.resolve(root, '../_referencia/neversink-poe2'), (name) => name.endsWith('.filter')],
-    [path.join(os.homedir(), 'Documents/My Games/Path of Exile 2/OnlineFilters'), () => true],
+    [path.resolve(root, '../_referencia/neversink-poe1'), (name) => name.endsWith('.filter')],
+    [path.join(os.homedir(), 'Documents/My Games/Path of Exile/OnlineFilters'), () => true],
   ];
   for (const [dir, wanted] of dirs) {
     if (!fs.existsSync(dir)) continue;
@@ -380,16 +380,23 @@ test('online filter header', () => {
   assert.deepEqual(readHeader('Show\n\tSetFontSize 30\n'), { name: '', realm: '', version: '' });
 });
 
-test('only PoE2 online filters are listed', () => {
+test('only PoE1 online filters are listed', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gde-lootfilter-'));
   try {
     const online = path.join(dir, 'OnlineFilters');
     fs.mkdirSync(online);
-    fs.writeFileSync(path.join(online, 'abc123'), SAMPLE);
-    fs.writeFileSync(path.join(online, 'poe1file'), SAMPLE.replace('#realm:poe2', '#realm:pc').replace('Sample Filter', 'Old'));
+    fs.writeFileSync(path.join(online, 'abc123'), SAMPLE.replace('#realm:poe2', '#realm:pc'));
+    fs.writeFileSync(path.join(online, 'poe2file'), SAMPLE.replace('Sample Filter', 'Other game'));
+    fs.writeFileSync(path.join(online, 'norealm'), SAMPLE.replace('#realm:poe2\n', '').replace('Sample Filter', 'No realm'));
     fs.mkdirSync(path.join(online, 'folder'));
     const list = listOnlineFilters(dir);
-    assert.deepEqual(list.map((f) => [f.file, f.name, f.version]), [['abc123', 'Sample Filter', '0.1']]);
+    assert.deepEqual(
+      list.map((f) => [f.file, f.name, f.version]).sort(),
+      [
+        ['abc123', 'Sample Filter', '0.1'],
+        ['norealm', 'No realm', '0.1'],
+      ],
+    );
     assert.equal(typeof list[0].hash, 'string');
     assert.ok(list[0].mtimeMs > 0);
     assert.deepEqual(listOnlineFilters(path.join(dir, 'missing')), []);

@@ -14,7 +14,7 @@ export const TIMER_ACTS = CAMPAIGN_ACTS;
 /** Runs saved before 03/12/2026 had 7 slots: acts 1–4 and the three interludes (removed from the game). */
 const LEGACY_SLOTS = 7;
 const LEGACY_LAST_ACT = 4;
-const CSV_FILE = 'campanhas-poe2.csv';
+const CSV_FILE = 'campanhas-poe1.csv';
 
 /**
  * Converts a run saved with the interludes: only acts 1–4 are kept (the campaign now ends there until acts 5 and 6

@@ -9,9 +9,11 @@
  *    foreground window with OpenProcess + PROCESS_QUERY_LIMITED_INFORMATION (the Task Manager right; author's decision
  *    on 2026-11-29, like PoE Overlay). No memory reads or writes, no injection; the handle is closed right away.
  *  - Stacking order of the app's own windows (GetTopWindow/GetWindow, like a taskbar), only to draw them in OBS in order.
- *  - Keys sent (keybd_event), all from ONE player action and only with PoE2 focused: omnikey and price check
+ *  - Keys sent (keybd_event), all from ONE player action and only with PoE1 focused: omnikey and price check
  *    (Ctrl+Alt+C), chat macros/hideout (Enter, Ctrl+V, Enter), quick regex menu (Ctrl+F and Ctrl+V) and the forwarded ESC.
  */
+
+const { GAME_TITLE_RE, OTHER_GAME_RE } = require('./game.cjs');
 
 let api = null;
 
@@ -108,15 +110,14 @@ const BROWSER_TITLE = /(google chrome|microsoft.{0,2}edge|mozilla firefox|brave|
 function matchGame(className, title) {
   const t = String(title || '');
   const isPoeClass = className === 'POEWindowClass';
-  if (isPoeClass && /path of exile 2/i.test(t)) return 'classe+título';
+  if (isPoeClass && GAME_TITLE_RE.test(t.trim())) return 'classe+título';
   // Title chosen by the player (Settings): valid for any class.
   if (extraTitle && t.toLowerCase().includes(extraTitle) && !BROWSER_TITLE.test(t)) return 'título do jogador';
-  // PoE2 title on another window class (GeForce NOW, streaming, other clients).
-  // A browser/video tab with the game name in the title (e.g. "Path of Exile 2 1.0: ... - YouTube - Microsoft Edge") is NOT the game:
-  // the game title is short and has no browser brand.
-  if (/^path of exile 2\b/i.test(t.trim()) && t.length <= 60 && !BROWSER_TITLE.test(t)) return 'só título';
-  // PoE class with an unexpected title (e.g. translated or empty). PoE1 is called just "Path of Exile".
-  if (isPoeClass && !/^path of exile\s*$/i.test(t.trim())) return 'só classe';
+  // PoE1 title on another window class (GeForce NOW, streaming, other clients). The title must be exactly
+  // "Path of Exile", so a browser/video tab ("Path of Exile 3.27 ... - YouTube - Microsoft Edge") never matches.
+  if (GAME_TITLE_RE.test(t.trim()) && !BROWSER_TITLE.test(t)) return 'só título';
+  // PoE class with an unexpected title (e.g. translated or empty). "Path of Exile 2" is the other game.
+  if (isPoeClass && !OTHER_GAME_RE.test(t)) return 'só classe';
   return '';
 }
 
@@ -210,14 +211,17 @@ function gameElevatedOver(a, hwnd) {
   return out;
 }
 
-/** By executable name: PathOfExile*.exe (PoE1 is excluded by the "Path of Exile" title or by the folder). */
+/** By executable name: PathOfExile*.exe (the PoE2 client is excluded by its "Path of Exile 2" title or folder). */
 function matchByExe(a, hwnd, title) {
-  const full = exePathOf(a, hwnd);
+  return matchExePath(exePathOf(a, hwnd), title);
+}
+
+function matchExePath(full, title) {
   if (!full) return '';
   const name = full.split(/[\\/]/).pop();
   if (!POE_EXE.test(name)) return '';
-  if (/path of exile 2/i.test(full) || /path of exile 2/i.test(title)) return 'executável';
-  return /^path of exile\s*$/i.test(String(title).trim()) ? '' : 'executável';
+  // PoE1 and PoE2 share executable names: the install folder or the title tells the PoE2 client apart.
+  return OTHER_GAME_RE.test(full) || OTHER_GAME_RE.test(String(title)) ? '' : 'executável';
 }
 
 /**
@@ -280,14 +284,14 @@ function gameClientRect() {
  */
 function foregroundInfo() {
   const a = load();
-  // Fails closed: without focus detection nothing counts as the game (no keys sent, no clipboard read outside PoE2).
+  // Fails closed: without focus detection nothing counts as the game (no keys sent, no clipboard read outside PoE1).
   if (!a) return { available: false, poeFocused: false, title: '', className: '' };
   try {
     const hwnd = a.GetForegroundWindow();
     if (!hwnd) return { available: true, poeFocused: false, title: '', className: '' };
     const className = readWide(a.GetClassNameW, hwnd);
     const title = readWide(a.GetWindowTextW, hwnd);
-    // The PoE client uses the POEWindowClass class; the PoE2 title is "Path of Exile 2".
+    // The PoE client uses the POEWindowClass class; the PoE1 title is "Path of Exile".
     const via = matchGame(className, title) || matchByExe(a, hwnd, title);
     return { available: true, poeFocused: !!via, via: via || '', title, className, gameElevated: !!via && gameElevatedOver(a, hwnd) };
   } catch {
@@ -299,7 +303,7 @@ function foregroundInfo() {
  * OMNIKEY (CapsLock by default, can be turned off): sends ONE Ctrl+Alt+C to copy the item under the cursor,
  * exactly what the player would do by hand. It is a local client action (copying text), not a server
  * action, and happens once per key press — the same approach as Exile-UI and
- * Awakened PoE Trade. Only called with PoE2 in the foreground.
+ * Awakened PoE Trade. Only called with PoE1 in the foreground.
  */
 let copyBusy = false;
 function sendAdvancedCopy() {
@@ -418,7 +422,7 @@ function restoreForeground(hwnd) {
 /**
  * CHAT MACRO (only with a hotkey set by the player): Enter, Ctrl+V, Enter — opens the chat, pastes the
  * command the app put in the clipboard and sends it. One player key = one message,
- * as Exile-UI does. Only called with PoE2 in the foreground.
+ * as Exile-UI does. Only called with PoE1 in the foreground.
  */
 function sendChatPaste(heldAccelerator = '') {
   const a = load();
@@ -586,4 +590,4 @@ function windowZOrder(handles) {
   }
 }
 
-module.exports = { gameClientRect, windowZOrder, watchForeground, setExtraTitle, foregroundHandle, restoreForeground, focusGameWindow, copyItemForPrice, copyDeadline, COPY_WAIT_MS, modifiersOf, foregroundInfo, gameWindowExists, sendAdvancedCopy, clipboardSequence, sendChatPaste, isKeyDown, keyRepeatDelayMs, vkOf, sendKeyTap, sendCtrlTap };
+module.exports = { matchGame, matchExePath, gameClientRect, windowZOrder, watchForeground, setExtraTitle, foregroundHandle, restoreForeground, focusGameWindow, copyItemForPrice, copyDeadline, COPY_WAIT_MS, modifiersOf, foregroundInfo, gameWindowExists, sendAdvancedCopy, clipboardSequence, sendChatPaste, isKeyDown, keyRepeatDelayMs, vkOf, sendKeyTap, sendCtrlTap };

@@ -18,6 +18,7 @@ import { WaystoneTradeService } from '../map-check/waystone-trade.service';
 import { DEFAULT_WEIGHTS, MAX_PAGES, PobUpgradeStore } from './pob-upgrade.store';
 import { IconComponent } from '../ui/icon.component';
 import { SelectComponent, type SelectOption } from '../ui/select.component';
+import { TRADE_SEARCH_URL_RE } from '../game';
 
 /** Required and blocked mods, each (same limit as PoB2). */
 const MAX_CONSTRAINTS = 5;
@@ -582,7 +583,7 @@ export class PobUpgradeComponent implements OnInit, OnDestroy {
     const slot = this.activeSlot();
     const url = this.pasteUrl().trim();
     if (!this.pob.activeProfile()?.xmlPath || !slot || !url || this.searching()) return;
-    if (!/^https:\/\/(www\.)?pathofexile\.com\/trade2\/search\//i.test(url)) {
+    if (!TRADE_SEARCH_URL_RE.test(url)) {
       this.error.set(this.i18n.t('pob.up.url.invalid'));
       return;
     }

@@ -4,6 +4,7 @@ import { bridge } from '../background/bridge';
 import { I18n, TPipe } from '../i18n/i18n';
 import { IconComponent } from '../ui/icon.component';
 import { EconomyState, KINDS, Row } from './economy.state';
+import { NINJA_ECONOMY_BASE } from '../game';
 
 @Component({
   selector: 'app-economy-detail',
@@ -56,6 +57,6 @@ export class EconomyDetailComponent {
     let lg = this.state.league().toLowerCase();
     const hc = lg.startsWith('hc ');
     lg = lg.replace(/^hc /, '').replace(/[^a-z0-9]/g, '') + (hc ? 'hc' : '');
-    void bridge.files.openExternal(`https://poe.ninja/poe2/economy/${lg}/${slug}/${r.detailsId}`);
+    void bridge.files.openExternal(`${NINJA_ECONOMY_BASE}/${lg}/${slug}/${r.detailsId}`);
   }
 }

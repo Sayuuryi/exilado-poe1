@@ -1,6 +1,6 @@
 'use strict';
 /**
- * Where the game keeps its filters: `Documents\My Games\Path of Exile 2` (also under OneDrive). Followed online filters
+ * Where the game keeps its filters: `Documents\My Games\Path of Exile` (also under OneDrive). Followed online filters
  * (NeverSink, FilterBlade) are downloaded by the game into its `OnlineFilters` folder, as files without extension that
  * start with a `#name:` / `#realm:` header. Only reads files; nothing here writes.
  *
@@ -9,10 +9,11 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const { GAME_NAME, FILTER_OTHER_REALM } = require('../app/game.cjs');
 
 /** Name of the filter the app writes (file `GuiaDoExilado.filter`, `/itemfilter GuiaDoExilado`). No spaces on purpose. */
 const LOCAL_NAME = 'GuiaDoExilado';
-const GAME_FOLDER = path.join('My Games', 'Path of Exile 2');
+const GAME_FOLDER = path.join('My Games', GAME_NAME);
 const HEADER_LINES = 20;
 const MAX_FILTER_BYTES = 5 * 1024 * 1024;
 
@@ -66,7 +67,7 @@ function findGameDir(candidates) {
 }
 
 /**
- * Followed PoE2 filters in `OnlineFilters` (other games' filters are skipped).
+ * Followed PoE1 filters in `OnlineFilters` (other games' filters are skipped).
  * @returns {{ file: string, path: string, name: string, version: string, hash: string, mtimeMs: number }[]}
  */
 /** Already read online filters by path: read and hashed again only when their date or size change. */
@@ -78,7 +79,7 @@ function describeFilter(file, full, stat) {
   const text = fs.readFileSync(full, 'utf8');
   const header = readHeader(text);
   const entry =
-    header.realm && header.realm !== 'poe2'
+    header.realm === FILTER_OTHER_REALM
       ? null
       : {
           file,

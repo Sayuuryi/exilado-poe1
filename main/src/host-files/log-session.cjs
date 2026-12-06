@@ -73,7 +73,7 @@ function registerLogIpc() {
   ipcMain.handle('log:candidates', () => findClientLogs());
   ipcMain.handle('log:pick', async () => {
     const res = await dialog.showOpenDialog(shared.mainWin, {
-      title: tr('Selecione o Client.txt do Path of Exile 2', 'Select the Path of Exile 2 Client.txt'),
+      title: tr('Selecione o Client.txt do Path of Exile', 'Select the Path of Exile Client.txt'),
       filters: [{ name: tr('Log do PoE', 'PoE log'), extensions: ['txt'] }],
       properties: ['openFile'],
     });

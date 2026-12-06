@@ -38,14 +38,14 @@ function createItemWindow() {
   shared.itemWin.on('closed', () => (shared.itemWin = null));
 }
 
-/** Opens Craft of Exile (PoE2) with the item imported. Long URLs go through a local redirect page. */
+/** Opens Craft of Exile (PoE1) with the item imported. Long URLs go through a local redirect page. */
 function openCraftOfExile(text) {
   const clean = text
     .replace(/\r\n/g, '\n')
     // Items the character cannot use carry this warning, which breaks the import (same as Exile-UI).
     .replace(/-{8}\nYou cannot use this item[^\n]*\n?/g, '')
     .trim();
-  const base = 'https://www.craftofexile.com/?game=poe2';
+  const base = 'https://www.craftofexile.com/?game=poe1';
   if (!looksLikeItem(clean) || clean.length > 20000) {
     shell.openExternal(base);
     return;

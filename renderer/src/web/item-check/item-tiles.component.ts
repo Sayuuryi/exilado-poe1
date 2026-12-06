@@ -7,6 +7,7 @@ import { I18n } from '../i18n/i18n';
 import { IconComponent } from '../ui/icon.component';
 import { ItemInfoState } from './item-info.state';
 import { ItemLangService } from './item-lang.service';
+import { POEDB_BASE, WIKI_SEARCH } from '../game';
 
 @Component({
   selector: 'app-item-tiles',
@@ -42,8 +43,8 @@ export class ItemTilesComponent {
   protected openTile(id: string): void {
     const it = this.state.item();
     if (!it) return;
-    const wiki = (page: string) => 'https://www.poe2wiki.net/index.php?search=' + encodeURIComponent(page);
-    const db = (page: string) => 'https://poe2db.tw/us/' + encodeURIComponent(page.replace(/ /g, '_'));
+    const wiki = (page: string) => WIKI_SEARCH + encodeURIComponent(page);
+    const db = (page: string) => POEDB_BASE + encodeURIComponent(page.replace(/ /g, '_'));
     const main = it.rarity === 'Unique' || !it.base ? it.name : it.base;
     if (id === 'wiki' && main) void bridge.files.openExternal(wiki(main));
     else if (id === 'db' && main) void bridge.files.openExternal(db(main));

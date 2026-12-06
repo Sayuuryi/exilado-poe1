@@ -1,6 +1,6 @@
 'use strict';
 /**
- * Updater: checks the latest GitHub Release (zahduk/guia-do-exilado),
+ * Updater: checks the latest GitHub Release of this copy's repository (UPDATE_REPO in game.cjs),
  * downloads the right EXE (installer or portable) and runs it.
  *
  * - Installed version (NSIS): downloads the installer, runs it silently (/S) and reopens the app.
@@ -16,12 +16,12 @@ const { spawn } = require('node:child_process');
 const { Readable, Transform } = require('node:stream');
 const { pipeline } = require('node:stream/promises');
 const { tr } = require('./lang.cjs');
+const { UPDATE_REPO: REPO } = require('./game.cjs');
 
-const REPO = 'zahduk/guia-do-exilado';
 /** Longest wait for the release check, and longest time the installer download may go without receiving any data. */
 const CHECK_TIMEOUT_MS = 15000;
 const DOWNLOAD_STALL_MS = 60 * 1000;
-const HEADERS = { 'User-Agent': 'guia-do-exilado-updater', Accept: 'application/vnd.github+json' };
+const HEADERS = { 'User-Agent': 'guia-do-exilado-poe1-updater', Accept: 'application/vnd.github+json' };
 
 function parseVersion(v) {
   return String(v || '')
@@ -59,6 +59,11 @@ class Updater {
 
   async check() {
     if (this.busy) return this.status;
+    // No repository of its own yet: nothing to check (never the PoE2 app's releases).
+    if (!REPO) {
+      this.set({ state: 'none', checkedAt: Date.now() });
+      return this.status;
+    }
     this.set({ state: 'checking', error: undefined });
     try {
       const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: HEADERS, signal: AbortSignal.timeout(CHECK_TIMEOUT_MS) });
@@ -94,7 +99,7 @@ class Updater {
 
   async download(asset, dest) {
     const url = new URL(asset.browser_download_url);
-    if (url.hostname !== 'github.com') throw new Error(tr('Endereço de download inesperado', 'Unexpected download address'));
+    if (url.hostname !== 'github.com' || !REPO || !url.pathname.toLowerCase().startsWith(`/${REPO.toLowerCase()}/releases/`)) throw new Error(tr('Endereço de download inesperado', 'Unexpected download address'));
     // Aborts only a stalled download (no data for a while): a slow connection that keeps progressing is not cut.
     const ctl = new AbortController();
     let stall = setTimeout(() => ctl.abort(), DOWNLOAD_STALL_MS);

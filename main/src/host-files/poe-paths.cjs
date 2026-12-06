@@ -1,10 +1,11 @@
 'use strict';
 /**
- * Finds the Path of Exile 2 Client.txt by looking at the disk only
+ * Finds the Path of Exile (PoE1) Client.txt by looking at the disk only
  * (default GGG, Steam and Epic folders). Does not query the game process.
  */
 const fs = require('node:fs');
 const path = require('node:path');
+const { STEAM_FOLDER, GGG_FOLDER, EPIC_FOLDER } = require('../app/game.cjs');
 
 const LOG_NAMES = ['LatestClient.txt', 'Client.txt', 'KakaoClient.txt'];
 
@@ -53,14 +54,14 @@ let foldersCache = { at: 0, list: [] };
 function gameFolders() {
   if (foldersCache.list.length && Date.now() - foldersCache.at < 10 * 60 * 1000) return foldersCache.list;
   const folders = [];
-  for (const lib of steamLibraries()) folders.push(path.join(lib, 'steamapps', 'common', 'Path of Exile 2'));
+  for (const lib of steamLibraries()) folders.push(path.join(lib, 'steamapps', 'common', STEAM_FOLDER));
   for (const d of drives()) {
-    folders.push(path.join(d, 'Program Files (x86)', 'Grinding Gear Games', 'Path of Exile 2'));
-    folders.push(path.join(d, 'Program Files', 'Grinding Gear Games', 'Path of Exile 2'));
-    folders.push(path.join(d, 'Grinding Gear Games', 'Path of Exile 2'));
-    folders.push(path.join(d, 'Games', 'Path of Exile 2'));
-    folders.push(path.join(d, 'Program Files', 'Epic Games', 'PathOfExile2'));
-    folders.push(path.join(d, 'Epic Games', 'PathOfExile2'));
+    folders.push(path.join(d, 'Program Files (x86)', 'Grinding Gear Games', GGG_FOLDER));
+    folders.push(path.join(d, 'Program Files', 'Grinding Gear Games', GGG_FOLDER));
+    folders.push(path.join(d, 'Grinding Gear Games', GGG_FOLDER));
+    folders.push(path.join(d, 'Games', GGG_FOLDER));
+    folders.push(path.join(d, 'Program Files', 'Epic Games', EPIC_FOLDER));
+    folders.push(path.join(d, 'Epic Games', EPIC_FOLDER));
   }
   foldersCache = { at: Date.now(), list: [...new Set(folders)] };
   return foldersCache.list;

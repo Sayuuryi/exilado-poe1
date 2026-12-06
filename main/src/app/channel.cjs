@@ -47,7 +47,7 @@ class ChannelWatcher {
   start() {
     // Visual tests only: GDE_FAKE_LIVE=1 simulates a live stream.
     if (process.env.GDE_FAKE_LIVE) {
-      setTimeout(() => this.set({ live: true, title: 'Campanha do zero', game: 'Path of Exile 2', viewers: 128 }), 1500);
+      setTimeout(() => this.set({ live: true, title: 'Campanha do zero', game: 'Path of Exile', viewers: 128 }), 1500);
       return;
     }
     void this.check();

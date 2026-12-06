@@ -8,10 +8,10 @@ import { buildSearchQuery, statIds } from './pathofexile-trade';
 import { type Listing, type PricePlan } from '../filters/interfaces';
 import type { BulkRow, ExchangeResult, FetchedItem, ListingRow, NinjaRef } from './price.models';
 import { groupListings, sellerStatus, timeAgo, toListingRows } from './listing-rows';
+import { NINJA_ECONOMY_BASE, TRADE_SEARCH_BASE } from '../../game';
 
 export type { BulkRow, ListingRow, NinjaRef } from './price.models';
 
-const NINJA_BASE = 'https://poe.ninja/poe2/economy';
 
 /** Runs the check: search/listings on the trade site and poe.ninja reference. One query per player action. */
 @Injectable({ providedIn: 'root' })
@@ -247,7 +247,7 @@ export class PriceService {
   /** Link to open the same search on the trade site. */
   tradeUrl(): string {
     const id = this.queryId();
-    return id ? `https://www.pathofexile.com/trade2/search/poe2/${encodeURIComponent(this.league())}/${id}` : '';
+    return id ? `${TRADE_SEARCH_BASE}${encodeURIComponent(this.league())}/${id}` : '';
   }
 
   /** Runs the plan query (item search or exchange). */
@@ -362,7 +362,7 @@ export class PriceService {
     const line = r.data.lines[item.id];
     if (!line) return;
     // Only the Currency page has a known address; for the other types the button has no link.
-    const url = item.group === 'Currency' ? `${NINJA_BASE}/${this.league().toLowerCase().replace(/\s+/g, '')}/currency/${line.detailsId}` : '';
+    const url = item.group === 'Currency' ? `${NINJA_ECONOMY_BASE}/${this.league().toLowerCase().replace(/\s+/g, '')}/currency/${line.detailsId}` : '';
     const sorted = Object.entries(r.data.lines)
       .filter(([, l]) => l.value > 0)
       .sort((a, b) => a[1].value - b[1].value);

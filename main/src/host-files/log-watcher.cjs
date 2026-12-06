@@ -1,6 +1,6 @@
 'use strict';
 /**
- * LogWatcher — "tail" of the Path of Exile 2 Client.txt.
+ * LogWatcher — "tail" of the Path of Exile (PoE1) Client.txt.
  *
  * Only reads the log file the game itself writes to disk (a practice
  * accepted by GGG). No interaction with the game process.

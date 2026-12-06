@@ -1,8 +1,9 @@
 // "Search on Trade" for waystones: builds the query of GGG's trade site and the URL that opens the ready search in the
-// browser (https://www.pathofexile.com/trade2/search/poe2/{league}?q={json}). No request is made here: the site reads the
+// browser (https://www.pathofexile.com/trade/search/{league}?q={json}). No request is made here: the site reads the
 // query from the URL. Pure module (no Angular), written from scratch for Guia do Exilado. Tests: npm run test:trade.
 
-export const TRADE_SEARCH_BASE = 'https://www.pathofexile.com/trade2/search/poe2/';
+// Same value as TRADE_SEARCH_BASE in web/game.ts (this file is loaded by Node tests and imports nothing).
+export const TRADE_SEARCH_BASE = 'https://www.pathofexile.com/trade/search/';
 /** "Players in area are #% delirious" filter (waystone enchantment). */
 export const DELIRIOUS_STAT = 'enchant.stat_1715784068';
 export const TIER_MIN = 1;
