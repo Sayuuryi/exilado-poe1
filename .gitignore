@@ -63,3 +63,4 @@ docs/*
 !docs/PRIVACIDADE.md
 claude.md
 cloudflare/twitch-status/README.md
+release-poe1/
