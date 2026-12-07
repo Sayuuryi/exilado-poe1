@@ -75,7 +75,7 @@ await test('features off: same list in the main process and the interface, force
   for (const k of FEATURES_OFF) assert.equal(cfg[k].enabled, false, k);
   assert.deepEqual(cfg.runes.pos, { x: 1 });
   assert.equal(cfg.price.enabled, true);
-  assert.equal(applyFeaturesOff(null).stash.enabled, false);
+  assert.equal(applyFeaturesOff(null).runes.enabled, false);
 });
 
 if (errors) {

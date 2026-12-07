@@ -16,12 +16,12 @@ export const POEDB_BASE = 'https://poedb.tw/us/';
 
 /**
  * Features of the PoE2 app that do not work in PoE1 yet: hidden here and always off in the main process
- * (FEATURES_OFF in main/src/app/game.cjs). Config sections: stash, runes.
+ * (FEATURES_OFF in main/src/app/game.cjs). Config sections: runes (PoE2 only).
  */
-export const FEATURES_OFF: ReadonlySet<string> = new Set(['stash', 'runes']);
+export const FEATURES_OFF: ReadonlySet<string> = new Set(['runes']);
 /** Top tabs not offered in PoE1 yet (PoB2 upgrader; guides and builds written for PoE2). */
 export const NAV_OFF: ReadonlySet<string> = new Set(['/guias', '/builds']);
-/** Tools tabs not offered in PoE1 yet (PoE2 craft data; anoints with PoE2 emotions). */
-export const TOOLS_OFF: ReadonlySet<string> = new Set(['craft', 'anoints']);
+/** Tools tabs not offered in PoE1 yet (PoE2 craft data). */
+export const TOOLS_OFF: ReadonlySet<string> = new Set(['craft']);
 /** Regex categories not offered in PoE1 yet (waystones, tablets and relics are PoE2 items). */
 export const REGEX_OFF: ReadonlySet<string> = new Set(['tablet', 'relic']);

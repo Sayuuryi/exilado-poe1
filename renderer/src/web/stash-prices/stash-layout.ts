@@ -15,19 +15,25 @@ export interface StashSlotDef {
   name: string;
   /** poe.ninja exchange id. */
   ninjaId: string;
+  /** Row step in reference pixels when this slot continues the row (PoE1 "prime" resonators: 120); default one box. */
+  step?: number;
 }
 
-/** The game's own sub-tab button (rune tab: runes1, runes2, soulcores, idols). */
+/** The game's own sub-tab button (PoE1: currency1-3, fragments/threads). */
 export interface StashButtonDef {
   x: number | null;
   y: number | null;
   tab: string;
+  /** Height = round(client height * size[0] / size[1]); default h/20. */
+  size?: [number, number];
+  /** Width = height times this; default square. */
+  wide?: number;
 }
 
 export interface StashTabDef {
   /** Box size = floor(client height / box). */
   box: number;
-  /** Gap between boxes = round(client height * gap[0] / gap[1]). */
+  /** Gap between boxes = round(client height * gap[0] / gap[1]); [n, 0] = n pixels at any height. */
   gap: [number, number];
   /** poe.ninja types the tab's items are priced from. */
   types: string[];
@@ -38,8 +44,6 @@ export interface StashTabDef {
 export interface StashTabsData {
   ref: number;
   folder: number;
-  /** Sub-tab button size = round(client height / buttonBox). */
-  buttonBox: number;
   tabs: Record<string, StashTabDef>;
 }
 
@@ -49,14 +53,19 @@ export interface PlacedSlot {
   ninjaId: string;
   x: number;
   y: number;
+  /** The game box (one stash cell). */
   size: number;
+  /** Width and height of the price tag area: the box, or larger for PoE1 resonators. */
+  w: number;
+  h: number;
 }
 
 export interface PlacedButton {
   tab: string;
   x: number;
   y: number;
-  size: number;
+  w: number;
+  h: number;
 }
 
 export interface LayoutOptions {
@@ -78,7 +87,7 @@ export function boxSize(clientH: number, tab: Pick<StashTabDef, 'box'>): number 
 /** Gap between boxes in physical pixels (AHK `Round(h * a / b)`). */
 export function gapSize(clientH: number, tab: Pick<StashTabDef, 'gap'>): number {
   const [a, b] = tab.gap;
-  return Math.round((clientH * a) / b);
+  return b ? Math.round((clientH * a) / b) : a;
 }
 
 /** x of a reference coordinate: Exile-UI formats the ratio to 10 decimals before multiplying. */
@@ -98,6 +107,7 @@ interface Cursor {
 
 /** One step of Exile-UI's row walk: absolute coordinate when given, otherwise continue from the previous one. */
 function step(def: { x: number | null; y: number | null }, prev: Cursor, clientH: number, advance: number, folder: number): Cursor {
+  // Exile-UI keeps the unrounded cursor (h/12 steps); the screen position is rounded down when placed.
   const x = def.x ? scaleX(def.x, clientH) : prev.x + advance;
   const y = def.y ? scaleY(def.y + folder, clientH) : prev.y;
   return { x, y };
@@ -114,19 +124,21 @@ export function layoutTab(tab: StashTabDef, clientH: number, opts: LayoutOptions
   const folder = opts.inFolder ? FOLDER : 0;
   const ox = Math.round(opts.offsetX ?? 0);
   const oy = Math.round(opts.offsetY ?? 0);
-  const buttonSize = Math.round(h / 20);
   // Exile-UI walks the buttons and the items in one list: the cursor is shared.
   let cur: Cursor = { x: 0, y: 0 };
   const buttons: PlacedButton[] = [];
   for (const b of tab.buttons ?? []) {
     cur = step(b, cur, h, box + gap, folder);
-    buttons.push({ tab: b.tab, x: cur.x + ox, y: cur.y + oy, size: buttonSize });
+    const [n, d] = b.size ?? [1, 20];
+    const bh = Math.round((h * n) / d);
+    buttons.push({ tab: b.tab, x: Math.floor(cur.x) + ox, y: cur.y + oy, w: Math.round(bh * (b.wide ?? 1)), h: bh });
   }
+  const big = (ref: number) => (ref > REF / tab.box + 1 ? (h * ref) / REF : box);
   const byName = new Map<string, PlacedSlot>();
   for (const s of tab.slots ?? []) {
-    cur = step(s, cur, h, box + gap, folder);
+    cur = step(s, cur, h, (s.step ? (h * s.step) / REF : box) + gap, folder);
     byName.delete(s.name);
-    byName.set(s.name, { name: s.name, ninjaId: s.ninjaId, x: cur.x + ox, y: cur.y + oy, size: box });
+    byName.set(s.name, { name: s.name, ninjaId: s.ninjaId, x: Math.floor(cur.x) + ox, y: cur.y + oy, size: box, w: Math.round(big(s.w)), h: Math.round(big(s.h)) });
   }
   return { slots: [...byName.values()], buttons };
 }

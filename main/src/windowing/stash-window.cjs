@@ -6,7 +6,7 @@
  * never pinned: the tags belong over the game's slots (only the fine offset in Settings nudges them).
  * Nothing is read from the screen: the slot positions are a fixed table (renderer/public/data/stash-tabs.json) scaled to
  * the game window's size. No key is sent to the game. The only mouse handling is the small tab strip at the top of the
- * page (the mouse is released only over it, like the HUD buttons) and following a click on the game's own rune sub-tabs
+ * page (the mouse is released only over it, like the HUD buttons) and following a click on the game's own sub-tabs (currency 1-3, fragments/threads)
  * (the click still goes to the game; the overlay only switches to the same tab).
  */
 const { BrowserWindow, screen, ipcMain } = require('electron');
@@ -21,7 +21,7 @@ const overlayExclusive = require('./overlay-exclusive.cjs');
 
 /** held: the key is down (a slow first load must not show the window after it was let go). */
 const stashState = { held: false, visible: false, booting: false, strip: [], follow: [], hit: false, mouseDown: false, timer: null };
-/** Mouse check while the overlay is up: only then, and only for the strip and the rune sub-tab buttons. */
+/** Mouse check while the overlay is up: only then, and only for the strip and the game's sub-tab buttons. */
 const HIT_MS = 15;
 /** The mouse is released a bit before reaching the strip, so the first click is not lost (same as the HUD). */
 const HIT_MARGIN = 8;
@@ -115,7 +115,7 @@ function isStashOpen() {
   return stashState.visible;
 }
 
-/** Chosen tab (strip or the game's rune sub-tabs): saved like any setting and sent to every window. */
+/** Chosen tab (strip or the game's sub-tabs): saved like any setting and sent to every window. */
 function setStashTab(tab) {
   const id = String(tab || '');
   if (!TAB_RE.test(id) || shared.config?.stash?.tab === id) return;
@@ -150,7 +150,7 @@ function hitTick() {
   const down = isKeyDown(0x01);
   const pressed = down && !stashState.mouseDown;
   stashState.mouseDown = down;
-  // The game's own rune sub-tab under a new click: the game switches its tab, the overlay follows.
+  // The game's own sub-tab under a new click: the game switches its tab, the overlay follows.
   if (pressed && !stashState.hit) {
     const btn = insideAny(stashState.follow, p, b, z, 0);
     if (btn) setStashTab(btn.tab);
@@ -171,7 +171,7 @@ const cleanRects = (list, withTab) =>
     .filter((r) => r.w > 0 && r.h > 0 && (!withTab || TAB_RE.test(r.tab)));
 
 function registerStashIpc() {
-  // strip: the tab buttons drawn by the page (mouse released over them); follow: the game's rune sub-tab buttons.
+  // strip: the tab buttons drawn by the page (mouse released over them); follow: the game's sub-tab buttons.
   ipcMain.on('stash:rects', (_e, rects) => {
     stashState.strip = cleanRects(rects?.strip, false);
     stashState.follow = cleanRects(rects?.follow, true);

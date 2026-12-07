@@ -1,20 +1,19 @@
 import type { AnointData } from './anoint-logic';
 
 /**
- * A few real recipes (PoB2 tree 0.5) so the tab can be looked at in the test browser (`ng serve`), where the player's
- * PoB2 cannot be read. The app always uses the recipes of the player's own PoB2 install.
+ * A few real recipes (PoB1 tree 3_30, PoE1 oils) so the tab can be looked at in the test browser (`ng serve`),
+ * where the player's PoB cannot be read. The app always uses the recipes of the player's own Path of Building install.
  */
 export const ANOINT_SAMPLES: readonly AnointData[] = [
-  { id: 55, name: 'Fast Acting Toxins', stats: ['Damaging Ailments deal damage 12% faster'], recipe: ['Paranoia', 'Greed', 'Isolation'] },
-  { id: 94, name: 'Efficient Killing', stats: ['15% increased Mana Regeneration Rate', 'Recover 2% of maximum Mana on Kill'], recipe: ['Envy', 'Guilt', 'Paranoia'] },
-  { id: 116, name: 'Insightfulness', stats: ['18% increased maximum Energy Shield', '12% increased Mana Regeneration Rate', '6% increased Intelligence'], recipe: ['Guilt', 'Disgust', 'Fear'] },
-  { id: 261, name: 'Toxic Sludge', stats: ['40% increased Duration of Poisons you inflict against Slowed Enemies'], recipe: ['Suffering', 'Guilt', 'Disgust'] },
-  { id: 336, name: 'Storm Swell', stats: ['Damage Penetrates 15% Cold Resistance', 'Damage Penetrates 8% Lightning Resistance'], recipe: ['Envy', 'Suffering', 'Suffering'] },
-  { id: 338, name: 'Invocated Limit', stats: ['Invocated skills have 30% increased Maximum Energy'], recipe: ['Isolation', 'Ire', 'Greed'] },
-  { id: 9736, name: 'Insulated Treads', stats: ['25% increased Armour and Evasion Rating', 'Gain Ailment Threshold equal to the lowest of Evasion and Armour on your Boots'], recipe: ['Ire', 'Ire', 'Ire'] },
-  { id: 11826, name: 'Heavy Ammunition', stats: ['5% reduced Attack Speed', '40% increased Projectile Damage', '40% increased Projectile Stun Buildup'], recipe: ['Guilt', 'Greed', 'Greed'] },
-  { id: 13693, name: 'Rhythm of Ice', stats: ['20% increased Cold Damage', '6% increased Cast Speed per Spell Echoed Recently, up to 30%'], recipe: ['Guilt', 'Ire', 'Guilt'] },
-  { id: 14265, name: 'Pyromancer', stats: ['20% increased Fire Damage', '10% increased Cast Speed while Ignited', '5% reduced Movement Speed Penalty from using Fire Skills while moving'], recipe: ['Guilt', 'Guilt', 'Guilt'] },
-  { id: 3663, name: "Kaom's Blessing", stats: ['The next Fire Spell you cast yourself after using a Warcry is Ancestrally Boosted'], recipe: ['Ferocity', 'Fear', 'Isolation'] },
-  { id: 10169, name: 'Unfettered', stats: ['50% increased Armour while Bleeding', '10% increased Movement Speed while Sprinting'], recipe: ['Contempt', 'Envy', 'Despair'] },
+  { id: 22535, name: 'Whispers of Doom', stats: ['You can apply an additional Curse'], recipe: ['Golden', 'Golden', 'Golden'] },
+  { id: 55485, name: 'Constitution', stats: ['+20 to maximum Life', '10% increased maximum Life'], recipe: ['Teal', 'Violet', 'Golden'] },
+  { id: 6799, name: 'Charisma', stats: ['16% increased Mana Reservation Efficiency of Skills', '6% increased effect of Non-Curse Auras from your Skills'], recipe: ['Opalescent', 'Golden', 'Golden'] },
+  { id: 58218, name: 'Purity of Flesh', stats: ['8% increased maximum Energy Shield', '10% increased maximum Life', '+8% to Chaos Resistance'], recipe: ['Clear', 'Black', 'Silver'] },
+  { id: 63921, name: 'Utmost Swiftness', stats: ['+40 to Dexterity', '8% increased Dexterity'], recipe: ['Sepia', 'Teal', 'Crimson'] },
+  { id: 56716, name: 'Heart of Thunder', stats: ['30% increased Lightning Damage', 'Damage Penetrates 6% Lightning Resistance'], recipe: ['Sepia', 'Azure', 'Golden'] },
+  { id: 29381, name: 'Ravenous Horde', stats: ['Minions have 30% increased Movement Speed', 'Minions have 30% chance to gain Onslaught for 4 seconds on Kill'], recipe: ['Verdant', 'Silver', 'Golden'] },
+  { id: 26620, name: 'Corruption', stats: ['20% increased Effect of Withered'], recipe: ['Crimson', 'Black', 'Black'] },
+  { id: 25970, name: 'Acrimony', stats: ['+15% to Damage over Time Multiplier'], recipe: ['Clear', 'Black', 'Black'] },
+  { id: 34506, name: 'Golem Commander', stats: ['40% increased Effect of Buffs granted by your Golems', '+1 to maximum number of Summoned Golems'], recipe: ['Azure', 'Silver', 'Golden'] },
+  { id: 19858, name: 'Herbalism', stats: ['10% increased maximum Life', '30% increased Flask Recovery rate'], recipe: ['Teal', 'Opalescent', 'Silver'] },
 ];
