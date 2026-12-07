@@ -388,7 +388,8 @@ export class MapInfoService {
  * Modifier ids: renderer/public/data/map-mods.json.
  */
 export const FARM_PRESETS: { id: string; interest: Record<string, number>; mins: Record<string, number> }[] = [
-  { id: 'currency', interest: { 'p-quantity': 3, 'p-currency': 3, 'p-rarity': 2, 'p-pack': 2 }, mins: {} },
+  // 3.30: Item Rarity weighs more on drops and map modifiers give Atlas Drops (maps and threads) instead of quantity.
+  { id: 'currency', interest: { 'p-currency': 3, 'p-rarity': 3, 'p-pack': 2, 'p-atlas': 1 }, mins: {} },
   { id: 'sustain', interest: { 'p-maps': 3, 'p-atlas': 3, 'p-pack': 2 }, mins: {} },
   { id: 'rares', interest: { 'p-pack': 3, '081': 3, '079': 2, 'p-threads': 2 }, mins: {} },
   { id: 'custom', interest: {}, mins: {} },

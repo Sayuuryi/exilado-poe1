@@ -24,14 +24,16 @@
     @if (selected(); as m) {
       <header>
         <span class="eyebrow">{{ 'atlas.map' | t }}@if (m.tier) { · {{ 'atlas.tier' | t: { n: m.tier } }}}</span>
-        <h2>{{ m.name }}</h2>
+        <h2>
+          @if (mapIcon(m); as img) {
+            <img class="map-ico" [src]="img" alt="" (error)="imgFailed(img)" />
+          }
+          {{ m.name }}
+        </h2>
         <div class="boss"><app-icon name="skull" [size]="18" /> <b>{{ m.boss ? bossLabel(m.boss) : ('atlas.noBoss' | t) }}</b></div>
       </header>
 
       <div class="pics">
-        @if (mapImg(m); as img) {
-          <figure><img [src]="img" alt="" (error)="imgFailed(img)" /><figcaption>{{ 'atlas.layout' | t }}</figcaption></figure>
-        }
         @if (bossImg(m); as img) {
           <figure><img [src]="img" alt="" (error)="imgFailed(img)" /><figcaption>{{ 'atlas.bossPic' | t }}</figcaption></figure>
         }

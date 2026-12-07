@@ -11,7 +11,7 @@ const SEED_STRINGS: SavedString[] = [
 ];
 
 /** Config format version; goes up when a default changes and needs migration. */
-const CONFIG_VERSION = 14;
+const CONFIG_VERSION = 15;
 
 /** Default "App text size" (Settings › Appearance). */
 export const APP_SCALE_DEFAULT = 1;
@@ -56,9 +56,9 @@ const DEFAULT_CONFIG: AppConfig = {
   itemInfo: { enabled: true, omnikey: true },
   updates: { autoCheck: true },
   ui: { lang: 'pt-BR', gameNames: 'en', appScale: APP_SCALE_DEFAULT },
-  window: { escMenu: true, startMinimized: false, disableGpu: false },
+  window: { escMenu: true, startMinimized: true, disableGpu: false },
   obs: { enabled: false, port: 47631, key: '' },
-  mapInfo: { enabled: true, ranks: {}, hidden: {}, profile: 'Padrão', profiles: {}, interest: { 'p-quantity': 3, 'p-currency': 3, 'p-rarity': 2, 'p-pack': 2 }, mins: {}, farmProfile: 'Currency', farmProfiles: {} },
+  mapInfo: { enabled: true, ranks: {}, hidden: {}, profile: 'Padrão', profiles: {}, interest: { 'p-currency': 3, 'p-rarity': 3, 'p-pack': 2, 'p-atlas': 1 }, mins: {}, farmProfile: 'Currency', farmProfiles: {} },
   regex: { saved: [], seeded: false, quick: { onlyFavorites: true, closeAfter: true, remember: true } },
 };
 
@@ -209,6 +209,19 @@ export class ConfigService {
       const stash: Record<string, unknown> = { ...cfg.stash, offsetX: 0, offsetY: 0 };
       delete stash['pinned'];
       cfg = { ...cfg, version: 14, stash: stash as AppConfig['stash'] };
+      await bridge.config.set(cfg);
+    }
+    if ((cfg.version ?? 1) < 15) {
+      // v15 (PoE1): the app lives in the tray and opens over the game (ESC held / Shift+Space), so it starts hidden.
+      // Patch 3.30: map modifiers give Atlas Drops instead of Item Quantity, so a star on quantity moves to Atlas Drops.
+      const toAtlas = (i: Record<string, number> = {}) => {
+        if (!('p-quantity' in i) || 'p-atlas' in i) return i;
+        const { ['p-quantity']: q, ...rest } = i;
+        return { ...rest, 'p-atlas': q };
+      };
+      const mi = cfg.mapInfo;
+      const farmProfiles = Object.fromEntries(Object.entries(mi.farmProfiles ?? {}).map(([n, p]) => [n, { ...p, interest: toAtlas(p.interest) }]));
+      cfg = { ...cfg, version: 15, window: { ...cfg.window, startMinimized: true }, mapInfo: { ...mi, interest: toAtlas(mi.interest), farmProfiles } };
       await bridge.config.set(cfg);
     }
     if (!cfg.regex.seeded) {

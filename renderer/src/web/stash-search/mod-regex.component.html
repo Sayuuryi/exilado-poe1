@@ -29,7 +29,12 @@
           <div class="eq-grid">
             @for (b of baseList(); track b.en) {
               <button class="eq" [class.on]="sel().bases.includes(b.en)" (click)="toggle('bases', b.en)">
-                <app-icon [name]="baseIcon()" [size]="16" [stroke]="1.6" /><span>{{ name(b) }}</span>
+                @if (pics.get(b.en); as pic) {
+                  <img class="base-pic" [src]="pic" alt="" />
+                } @else {
+                  <app-icon [name]="baseIcon()" [size]="16" [stroke]="1.6" />
+                }
+                <span>{{ name(b) }}</span>
               </button>
             } @empty {
               <p class="muted">{{ 'map.noMatch' | t }}</p>

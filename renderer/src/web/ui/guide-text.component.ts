@@ -28,7 +28,7 @@ interface TextPart {
   imports: [GameIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `@for (p of parts(); track $index) {@if (p.icon) {<app-game-icon [name]="p.icon" [size]="iconSize()" class="gi" />}@if (p.img) {<img class="qi" [src]="p.img" alt="" [style.height.px]="iconSize() * itemScale" />}<span>{{ p.text }}</span>}`,
-  styles: ':host{display:inline} .gi{margin:0 3px 0 1px} .qi{width:auto;vertical-align:middle;margin:-0.3em 3px -0.2em 1px;filter:drop-shadow(0 1px 2px #000)}',
+  styles: ':host{display:inline} .gi{margin:0 6px 0 3px;vertical-align:-0.25em} .qi{width:auto;vertical-align:middle;margin:-0.3em 3px -0.2em 1px;filter:drop-shadow(0 1px 2px #000)}',
 })
 export class GuideTextComponent {
   readonly text = input('');

@@ -1,6 +1,8 @@
 'use strict';
 /**
- * Tray icon (next to the clock) and interface language of the main process.
+ * Tray icon (next to the clock, "Show hidden icons") and interface language of the main process. The app lives here:
+ * a click or double click opens the window, the menu opens the Settings (like Awakened PoE Trade); in game the window
+ * opens over PoE by holding ESC or with Shift+Space.
  */
 const { app, Menu, nativeImage, Tray } = require('electron');
 const { setLang, tr } = require('../app/lang.cjs');
@@ -19,6 +21,7 @@ function applyLang() {
   tray.setContextMenu(
     Menu.buildFromTemplate([
       { label: tr('Abrir o Guia', 'Open the Guide'), click: () => mainWindow.showMain() },
+      { label: tr('Configurações', 'Settings'), click: () => openRoute('configuracoes') },
       { type: 'separator' },
       {
         label: tr('Sair', 'Quit'),
@@ -38,10 +41,28 @@ function createTray() {
   tray = new Tray(img);
   tray.setToolTip('Guia do Exilado PoE1');
   applyLang();
-  tray.on('click', () => {
-    if (shared.mainWin?.isVisible() && !shared.mainWin.isMinimized()) mainWindow.hideMain();
-    else mainWindow.showMain();
+  // Click or double click: the window comes to the front (a toggle would close it again on the second click).
+  tray.on('click', () => mainWindow.showMain());
+  tray.on('double-click', () => mainWindow.showMain());
+}
+
+/** Opens the window on one screen of the app (hash route, e.g. "configuracoes"). */
+function openRoute(route) {
+  mainWindow.showMain();
+  shared.mainWin?.webContents.executeJavaScript(`location.hash = '#/${route}'`).catch(() => {});
+}
+
+/** Windows notice when the app starts hidden in the tray: where it is and how to open it in game. */
+function startedHiddenNotice() {
+  if (!tray || process.platform !== 'win32') return;
+  tray.displayBalloon({
+    iconType: 'info',
+    title: 'Guia do Exilado PoE1',
+    content: tr(
+      'Rodando na bandeja (ícones ocultos). No jogo, segure ESC ou aperte Shift+Espaço para abrir.',
+      'Running in the tray (hidden icons). In game, hold ESC or press Shift+Space to open it.',
+    ),
   });
 }
 
-Object.assign(exports, { applyLang, createTray });
+Object.assign(exports, { applyLang, createTray, openRoute, startedHiddenNotice });

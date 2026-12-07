@@ -73,8 +73,10 @@
   color: var(--muted);
 }
 
+/* The currency name ("Chaos Orb", "Divine Orb") fits without being cut; the min/max fields give way. */
 .t-row .cur {
-  flex: 1.4 1 0;
+  flex: 0 0 auto;
+  min-width: 170px;
 }
 
 /* Rarity: each option in its rarity color */

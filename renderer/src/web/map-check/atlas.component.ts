@@ -3,6 +3,7 @@ import { I18n, TPipe } from '../i18n/i18n';
 import { SelectComponent, SelectOption } from '../ui/select.component';
 import { AtlasMap, MapTrackerService, bossLabel } from './map-tracker.service';
 import { IconComponent } from '../ui/icon.component';
+import { IconsService } from '../background/icons.service';
 
 function fmt(secs: number): string {
   const m = Math.floor(secs / 60);
@@ -24,6 +25,11 @@ function fmt(secs: number): string {
 })
 export class AtlasComponent {
   protected tracker = inject(MapTrackerService);
+  private icons = inject(IconsService);
+
+  constructor() {
+    void this.icons.load();
+  }
 
   protected readonly filter = signal('');
   protected readonly picked = signal<string | null>(null);
@@ -70,6 +76,12 @@ export class AtlasComponent {
   protected pick(id: string): void {
     this.picked.set(id);
     this.follow.set(false);
+  }
+
+  /** Full map item picture of the tier (poe.ninja, stored in the app); the poedb map symbol when the tier has none. */
+  protected mapIcon(m: AtlasMap): string | null {
+    const local = m.tier ? this.icons.get(`map (tier ${m.tier})`) : '';
+    return local && !this.missing().has(local) ? local : this.mapImg(m);
   }
 
   protected mapImg(m: AtlasMap): string | null {

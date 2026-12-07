@@ -222,3 +222,16 @@
     text-decoration: underline;
   }
 }
+
+/* Official map icon next to the name (same height as the title, centred on it). */
+.detail h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.map-ico {
+  height: 1.15em;
+  width: auto;
+  filter: drop-shadow(0 1px 3px #000);
+}

@@ -439,6 +439,14 @@
   color: #c9a06a;
 }
 
+/* Item base picture: same 24 px box for every base, so the names start in one column. */
+.eq-grid .eq .base-pic {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
 .seg.pill {
   border: none;
   border-radius: 999px;

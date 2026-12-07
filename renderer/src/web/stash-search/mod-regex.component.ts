@@ -4,6 +4,7 @@ import { ConfigService } from '../background/config.service';
 import { I18n, TPipe } from '../i18n/i18n';
 import type { SavedString } from '../background/models';
 import { IconComponent } from '../ui/icon.component';
+import { LootfilterIconsService } from '../lootfilter/lootfilter-icons.service';
 import { PageHeadComponent, PageHeadTab } from '../ui/page-head.component';
 import { SelectComponent, SelectOption } from '../ui/select.component';
 import { CLASS_ICON, SEARCH_LIMIT } from './regex';
@@ -39,6 +40,8 @@ export class ModRegexComponent implements OnInit {
   private cfg = inject(ConfigService);
   private i18n = inject(I18n);
   private state = inject(ModRegexStore);
+  /** Official picture of each item base (stored in the app, data/base-icons.json). */
+  protected pics = inject(LootfilterIconsService);
 
   protected readonly limit = SEARCH_LIMIT;
   protected readonly attrs = ATTRS;
@@ -50,6 +53,7 @@ export class ModRegexComponent implements OnInit {
 
   /** Opens on Saved when this category already has searches. */
   ngOnInit(): void {
+    void this.pics.load();
     if (this.state.openCreate() !== this.kind() && this.cfg.config().regex.saved.some((s) => s.kind === this.kind())) this.tab.set('saved');
   }
 

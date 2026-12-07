@@ -70,7 +70,7 @@ export const GAME_TERMS: Record<string, GameTerm> = {
   'kind.AllflameEmber': { en: 'Allflame Embers', pt: 'Brasas da Chama Eterna', g: 'f' },
   'kind.DeliriumOrb': { en: 'Delirium Orbs', pt: 'Orbes de Delírio' },
   'kind.Astrolabe': { en: 'Astrolabes', pt: 'Astrolábios' },
-  'kind.Artifact': { en: 'Expedition Artifacts', pt: 'Artefatos de Expedição' },
+  'kind.Artifact': { en: 'Artifacts', pt: 'Artefatos' },
   // Game words used inside interface sentences and labels.
   // PoE1: the map item (the PoE2 app called it Waystone; the key stays so the interface texts need no change).
   waystone: { en: 'Map', pt: 'Mapa', enPl: 'Maps', ptPl: 'Mapas' },
