@@ -6,7 +6,7 @@ import type { HudSnapshot } from '../background/models';
 import { HudBonusComponent } from './hud-bonus.component';
 import { hudKindIcon, hudTitleParts } from './hud-text';
 
-export type HudCommand = 'prev' | 'next' | 'openRoute' | 'close';
+export type HudCommand = 'prev' | 'next' | 'openRoute' | 'openSettings' | 'close';
 
 /**
  * Act tracker as a wide, short bar (Settings › Overlays › HUD › Layout): act and area on the left, the objective

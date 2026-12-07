@@ -448,6 +448,7 @@ export const PT_BR: Record<string, string> = {
   'timer.history': 'Runs anteriores',
 
   'hud.viewRoute': 'Ver layout',
+  'hud.settings': 'Configurações (abre por cima do jogo)',
   'hud.destination': 'Destino',
   'hud.vendorTip': '{n} buscas favoritas disponíveis',
   'hud.optional': 'opcional',

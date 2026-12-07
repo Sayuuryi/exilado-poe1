@@ -151,6 +151,12 @@ function registerHudIpc() {
     dlog('hud-clique', { tipo: String(cmd?.type || '') });
     // "View route": the current area's layouts over the game (same overlay as Alt+L); the Guide's route page only when
     // the layouts are turned off in Settings.
+    // Gear: the Guide over the game, on Settings (the in-game settings menu).
+    if (cmd?.type === 'openSettings') {
+      require('../shortcuts/escape-key.cjs').openGuideOverGame('hud');
+      shared.mainWin?.webContents.executeJavaScript(`location.hash = '#/configuracoes'`).catch(() => {});
+      return;
+    }
     if (cmd?.type === 'openRoute') {
       if (shared.config?.layouts?.enabled !== false) return void require('./layout-window.cjs').toggleLayouts(true);
       if (shared.mainWin) mainWindow.showMainOverGame();

@@ -94,5 +94,8 @@
       <app-icon name="map" [size]="17" [stroke]="2" />
       <span>{{ 'hud.viewRoute' | t }}</span>
     </button>
+    <button class="route gear" [title]="'hud.settings' | t" [attr.aria-label]="'hud.settings' | t" (click)="cmd.emit('openSettings')">
+      <app-icon name="gear" [size]="17" [stroke]="1.8" />
+    </button>
   </div>
 </div>

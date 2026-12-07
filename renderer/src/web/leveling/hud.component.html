@@ -123,6 +123,9 @@
         <app-icon name="map" [size]="19" [stroke]="2" />
         <span>{{ 'hud.viewRoute' | t }}</span>
       </button>
+      <button class="f-item route gear" [title]="'hud.settings' | t" [attr.aria-label]="'hud.settings' | t" (click)="cmd('openSettings')">
+        <app-icon name="gear" [size]="19" [stroke]="1.8" />
+      </button>
     </div>
   } @else {
     <div class="waiting">{{ 'hud.waiting' | t }}</div>
