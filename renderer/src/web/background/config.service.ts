@@ -11,7 +11,7 @@ const SEED_STRINGS: SavedString[] = [
 ];
 
 /** Config format version; goes up when a default changes and needs migration. */
-const CONFIG_VERSION = 16;
+const CONFIG_VERSION = 17;
 
 /** Default "App text size" (Settings › Appearance). */
 export const APP_SCALE_DEFAULT = 1;
@@ -227,6 +227,13 @@ export class ConfigService {
     if ((cfg.version ?? 1) < 16) {
       // v16: the price check starts broad (-10% on each roll), the Awakened PoE Trade default; "Exact" is still one click away.
       cfg = { ...cfg, version: 16, price: { ...cfg.price, exact: false } };
+      await bridge.config.set(cfg);
+    }
+    if ((cfg.version ?? 1) < 17) {
+      // v17: early PoE1 builds forced zone layouts, gems, passive tree and stash prices off, and that "off" stayed saved
+      // after the features were ported (Alt+L, Alt+T and F7 did nothing). They come back on once; runes stay off (PoE2 only).
+      const on = <K extends 'layouts' | 'gems' | 'tree' | 'stash'>(k: K) => ({ ...cfg[k], enabled: true });
+      cfg = { ...cfg, version: 17, layouts: on('layouts'), gems: on('gems'), tree: on('tree'), stash: on('stash') };
       await bridge.config.set(cfg);
     }
     if (!cfg.regex.seeded) {

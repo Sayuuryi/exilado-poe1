@@ -447,7 +447,7 @@ export const EN: Record<string, string> = {
   'timer.csvError': 'The CSV could not be saved. If it is open (in Excel, for example), close it and export again.',
   'timer.history': 'Previous runs',
 
-  'hud.viewRoute': 'View route',
+  'hud.viewRoute': 'View layout',
   'hud.destination': 'Destination',
   'hud.vendorTip': '{n} favorite searches available',
   'hud.optional': 'optional',

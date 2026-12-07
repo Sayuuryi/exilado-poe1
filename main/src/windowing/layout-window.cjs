@@ -66,9 +66,11 @@ function currentArea() {
   return a ? { areaId: a.areaId, seed: a.seed || '' } : null;
 }
 
-async function openLayouts() {
+/** `fromHud`: opened by the campaign HUD's "View route" button (a click on our overlay, so the game may not have focus). */
+async function openLayouts(fromHud = false) {
+  const inGame = () => fromHud || foregroundInfo().poeFocused;
   if (layoutState.booting) return dlog('layouts: tecla ignorada', { motivo: 'abrindo' });
-  if (!foregroundInfo().poeFocused) return dlog('layouts: tecla ignorada', { motivo: 'jogo sem foco' });
+  if (!inGame()) return dlog('layouts: tecla ignorada', { motivo: 'jogo sem foco' });
   if (!shared.layoutWin || !shared.layoutWin.__ready) {
     layoutState.booting = true;
     let ok = false;
@@ -78,7 +80,7 @@ async function openLayouts() {
     } finally {
       layoutState.booting = false;
     }
-    if (!ok || !shared.layoutWin || !foregroundInfo().poeFocused) return dlog('layouts: janela não abriu', { pronto: ok });
+    if (!ok || !shared.layoutWin || !inGame()) return dlog('layouts: janela não abriu', { pronto: ok });
     // Turned off in Settings while the window was loading: it stays closed.
     if (shared.config?.layouts?.enabled === false) return dlog('layouts: janela não abriu', { motivo: 'desligado' });
   }
@@ -97,10 +99,10 @@ function closeLayouts() {
   shared.layoutWin?.hide();
 }
 
-/** Same key opens and closes. */
-function toggleLayouts() {
+/** Same key (or the HUD's "View route" button) opens and closes. */
+function toggleLayouts(fromHud = false) {
   if (layoutState.visible) return closeLayouts();
-  openLayouts().catch((err) => dlog('layouts: erro', { msg: err.message }));
+  openLayouts(fromHud).catch((err) => dlog('layouts: erro', { msg: err.message }));
 }
 
 /** New area in the log: an open overlay changes to it right away. */
