@@ -31,9 +31,9 @@ const FILTER_OTHER_REALM = 'poe2';
 
 /**
  * GitHub repository ("owner/name") whose Releases the updater checks. Empty = no update checks: this copy must never
- * offer the PoE2 app's releases. Fill in once the PoE1 copy has its own repository.
+ * offer the PoE2 app's releases. The PoE1 copy publishes its own (portable and installer EXE).
  */
-const UPDATE_REPO = '';
+const UPDATE_REPO = 'Sayuuryi/exilado-poe1';
 
 /**
  * Features of the PoE2 app that do not exist in PoE1: always off, whatever the saved config says. Same list as
