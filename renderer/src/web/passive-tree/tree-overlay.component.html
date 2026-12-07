@@ -1,6 +1,23 @@
 <div class="tree-root">
   <canvas #cv class="tree-canvas" [style.opacity]="opacity()" aria-hidden="true"></canvas>
 
+  @if (calib(); as c) {
+    <!-- Calibration: takes every click until it ends; right click cancels. -->
+    <div class="calib" (click)="calibClick($event)" (contextmenu)="cancelCalib($event)">
+      @if (calibRing(); as r) {
+        <span class="ring" [style.left.px]="r.x" [style.top.px]="r.y" aria-hidden="true"></span>
+      }
+      <div class="calib-box" (click)="$event.stopPropagation()">
+        <span class="calib-step">{{ 'treeov.calib.step' | t: { n: c.step } }}</span>
+        <p>{{ (c.step === 1 ? 'treeov.calib.one' : 'treeov.calib.two') | t: { name: calibName() } }}</p>
+        @if (c.error) {
+          <p class="calib-err">{{ c.error | t: { name: calibName() } }}</p>
+        }
+        <button class="calib-cancel" (click)="cancelCalib()">{{ 'treeov.calib.cancel' | t }}</button>
+      </div>
+    </div>
+  }
+
   <div #tb class="tb card" [class.dragging]="dragging()">
     <div class="head">
       <button
@@ -33,6 +50,9 @@
         </button>
       }
       <span class="sep" aria-hidden="true"></span>
+      <button class="close calib-btn" [class.on]="!!calib()" [disabled]="!calibTargetNode()" [title]="'treeov.calib.btn' | t" [attr.aria-label]="'treeov.calib.btn' | t" (click)="calib() ? cancelCalib() : startCalib()">
+        <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" /><circle cx="7" cy="7" r="1.6" /><path d="M7 0v3M7 11v3M0 7h3M11 7h3" /></svg>
+      </button>
       <button class="close" [title]="'treeov.zoomOut' | t" [attr.aria-label]="'treeov.zoomOut' | t" (click)="zoom(-1)">−</button>
       <span class="val">{{ scalePct() }}%</span>
       <button class="close" [title]="'treeov.zoomIn' | t" [attr.aria-label]="'treeov.zoomIn' | t" (click)="zoom(1)">+</button>
@@ -75,7 +95,7 @@
       <span class="key added">{{ 'treeov.new' | t }}</span>
       <span class="key kept">{{ 'treeov.kept' | t }}</span>
       <span class="key removed">{{ 'treeov.removed' | t }}</span>
-      @if (help()) {
+      @if (help() && !calib()) {
         <span class="hint">{{ 'treeov.hint' | t }}</span>
       }
     </div>

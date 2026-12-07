@@ -9,6 +9,7 @@ import { ascendancyInNodes, ascendancyStartOf, buildScene, type Scene } from './
 import { paintScene, type Viewport } from './tree-paint';
 import { TREE_OPACITY_DEFAULT, TREE_OPACITY_MIN } from './tree-settings';
 import { demoSpecs, demoTree, fetchDemoTree } from './tree-demo';
+import { calibTarget, calibrate, type CalibTarget } from './tree-calibrate';
 
 type Point = { x: number; y: number };
 
@@ -91,6 +92,8 @@ export class TreeOverlayComponent implements AfterViewInit, OnDestroy {
   protected readonly pinned = signal(false);
   /** "How to use" paragraph under the legend: open while the tree was never lined up, then only by the ? button. */
   protected readonly help = signal(true);
+  /** Two-click calibration: step 1 = class start, step 2 = the keystone; error = why the last try was refused. */
+  protected readonly calib = signal<{ step: 1 | 2; target: CalibTarget; c1?: Point; error?: string } | null>(null);
 
   protected readonly opacityMin = TREE_OPACITY_MIN;
   private readonly trees = new Map<string, Pob2Tree>();
@@ -150,6 +153,29 @@ export class TreeOverlayComponent implements AfterViewInit, OnDestroy {
   });
 
   protected readonly scalePct = computed(() => Math.round(this.scale() * 100));
+
+  /** Class start of the shown build (main tree) and the keystone the calibration asks for. */
+  private readonly startId = computed(() => {
+    const t = this.tree();
+    const s = this.spec();
+    return t && s ? (classOf(t.classes, s.classId)?.startNode ?? null) : null;
+  });
+  protected readonly calibTargetNode = computed(() => {
+    const t = this.tree();
+    return t ? calibTarget(t, this.startId()) : null;
+  });
+  protected readonly calibName = computed(() => {
+    const n = this.calib()?.target.name ?? '';
+    return n && this.data.loaded() ? this.data.gameName(n) : n;
+  });
+  /** Step 2: ring where the keystone is with the place and size of now (helps to find it; the click is what counts). */
+  protected readonly calibRing = computed(() => {
+    const c = this.calib();
+    const sc = this.scene();
+    if (!c || c.step !== 2 || !sc) return null;
+    const vp = this.viewport();
+    return { x: vp.x + (c.target.pos.x - sc.origin.x) * vp.unit, y: vp.y + (c.target.pos.y - sc.origin.y) * vp.unit };
+  });
 
   constructor() {
     document.body.classList.add('hud-mode');
@@ -313,6 +339,50 @@ export class TreeOverlayComponent implements AfterViewInit, OnDestroy {
     this.ascView.update((v) => !v);
   }
 
+  /* Calibration: the whole window takes the mouse until it ends (the game gets no click meanwhile). */
+  protected startCalib(): void {
+    const target = this.calibTargetNode();
+    if (!target) return;
+    this.ascView.set(false);
+    this.calib.set({ step: 1, target });
+    this.sendRects();
+  }
+
+  protected cancelCalib(ev?: Event): void {
+    ev?.preventDefault();
+    this.calib.set(null);
+    this.sendRects();
+  }
+
+  protected calibClick(ev: MouseEvent): void {
+    const c = this.calib();
+    if (!c || ev.button !== 0) return;
+    const p = { x: ev.clientX, y: ev.clientY };
+    const show = this.show();
+    const view = { w: this.size().w, h: this.size().h, zoom: show.zoom, gameHeight: show.gameHeight };
+    if (c.step === 1) {
+      // The class start goes under the click right away, so the ring of step 2 is already close to the keystone.
+      this.setOffset({ x: (p.x - view.w / 2) * view.zoom, y: (p.y - view.h / 2) * view.zoom }, false);
+      this.calib.set({ step: 2, target: c.target, c1: p });
+      return;
+    }
+    const t = this.tree();
+    const start = t ? this.scene()?.origin : null;
+    if (!start || !c.c1) return this.cancelCalib();
+    const r = calibrate(start, c.target.pos, c.c1, p, view, SCALE_MIN, SCALE_MAX);
+    if (!r.ok) {
+      this.calib.set({ step: 1, target: c.target, error: 'treeov.calib.err.' + r.reason });
+      return;
+    }
+    this.pos.set(r.pos);
+    this.scale.set(r.scale);
+    this.localViewAt = Date.now();
+    bridge.tree.saveView({ pos: r.pos, scale: r.scale });
+    this.help.set(false);
+    this.calib.set(null);
+    this.sendRects();
+  }
+
   protected setOpacity(v: string, save: boolean): void {
     this.opacity.set(Math.max(TREE_OPACITY_MIN, Math.min(1, Number(v) || TREE_OPACITY_DEFAULT)));
     if (save) bridge.tree.saveView({ opacity: this.opacity() });
@@ -399,6 +469,7 @@ export class TreeOverlayComponent implements AfterViewInit, OnDestroy {
   private sendRects(): void {
     cancelAnimationFrame(this.rectsRaf);
     this.rectsRaf = requestAnimationFrame(() => {
+      if (this.calib()) return bridge.tree.setRects([{ x: 0, y: 0, w: window.innerWidth, h: window.innerHeight }]);
       const r = this.toolbar().nativeElement.getBoundingClientRect();
       bridge.tree.setRects([{ x: r.left, y: r.top, w: r.width, h: r.height }]);
     });

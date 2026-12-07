@@ -13,6 +13,7 @@ registerHooks({
 const geo = await import('../renderer/src/web/passive-tree/tree-geometry.ts');
 const diffMod = await import('../renderer/src/web/passive-tree/tree-diff.ts');
 const sceneMod = await import('../renderer/src/web/passive-tree/tree-scene.ts');
+const cal = await import('../renderer/src/web/passive-tree/tree-calibrate.ts');
 
 const root = path.resolve(import.meta.dirname, '..');
 const require = createRequire(import.meta.url);
@@ -119,6 +120,27 @@ const asc = sceneMod.buildScene(toy, diffMod.diffSpecs([2, 6], [2]), 'Pathfinder
 same(asc.nodes.map((n) => `${n.id}:${n.state}`), ['6:added'], 'vista da ascensão só com a ascensão');
 same(sceneMod.buildScene(toy, diffMod.diffSpecs([2, 6], []), null, null).nodes.map((n) => n.id), [2], 'ascensão fora da árvore principal');
 
+/* Two-click calibration: a made-up game place and zoom is found back from where the two nodes appear on screen. */
+{
+  const view = { w: 1600, h: 900, zoom: 1.2, gameHeight: 1440 };
+  const start = { x: -1000, y: 500 };
+  const key = { x: 1200, y: -800 };
+  const truth = { pos: { x: 240, y: -120 }, scale: 1.7 };
+  const unit = ((view.gameHeight / 10000) * truth.scale) / view.zoom;
+  const at = (p) => ({ x: view.w / 2 + truth.pos.x / view.zoom + (p.x - start.x) * unit, y: view.h / 2 + truth.pos.y / view.zoom + (p.y - start.y) * unit });
+  const r = cal.calibrate(start, key, at(start), at(key), view, 0.3, 4);
+  ok(r.ok && Math.abs(r.scale - truth.scale) < 0.002 && Math.abs(r.pos.x - truth.pos.x) <= 1 && Math.abs(r.pos.y - truth.pos.y) <= 1, 'calibração acha o lugar e o zoom: ' + JSON.stringify(r));
+  const c2 = at(key);
+  const off = { x: c2.x + 6, y: c2.y - 5 };
+  const r2 = cal.calibrate(start, key, at(start), off, view, 0.3, 4);
+  ok(r2.ok && Math.abs(r2.scale - truth.scale) / truth.scale < 0.02, 'clique 6 px fora: erro de zoom abaixo de 2%');
+  const wrong = at({ x: start.x - 1500, y: start.y + 900 });
+  same(cal.calibrate(start, key, at(start), wrong, view, 0.3, 4), { ok: false, reason: 'angle' }, 'keystone errado é recusado');
+  same(cal.calibrate(start, key, at(start), { x: at(start).x + 5, y: at(start).y }, view, 0.3, 4), { ok: false, reason: 'close' }, 'cliques colados são recusados');
+  const tiny = { x: at(start).x + 30 * Math.cos(Math.atan2(key.y - start.y, key.x - start.x)), y: at(start).y + 30 * Math.sin(Math.atan2(key.y - start.y, key.x - start.x)) };
+  same(cal.calibrate(start, key, at(start), tiny, view, 0.3, 4), { ok: false, reason: 'scale' }, 'zoom impossível é recusado');
+}
+
 /* Real tree of the PoB1 installed here (skipped without it): TreeData/<newest>/tree.lua */
 const real = pob2.treeJson('');
 if (!real.ok) {
@@ -145,6 +167,16 @@ if (!real.ok) {
       return { x: g.x + Math.sin(a) * r, y: g.y - Math.cos(a) * r };
     };
     raw.nodes = Object.fromEntries(Object.entries(raw.nodes).filter(([id]) => id !== 'root').map(([id, n]) => [id, { ...n, skill: n.skill ?? Number(id) }]));
+    // Every class start has a keystone to calibrate with, far enough and on the main tree.
+    for (const c of t.classes) {
+      const target = cal.calibTarget(t, c.startNode);
+      ok(!!target && target.name && !t.nodes[target.id].ascendancy, `classe ${c.name}: keystone para calibrar`);
+      if (target) {
+        const sp = geo.nodePosition(t, t.nodes[c.startNode]);
+        ok(Math.hypot(target.pos.x - sp.x, target.pos.y - sp.y) >= cal.CALIB_MIN_DISTANCE, `classe ${c.name}: keystone longe o bastante`);
+        console.log(`  calibrar ${c.name}: ${target.name} (${Math.round(Math.hypot(target.pos.x - sp.x, target.pos.y - sp.y))} unidades)`);
+      }
+    }
     let worst = 0;
     let count = 0;
     for (const n of Object.values(raw.nodes)) {
