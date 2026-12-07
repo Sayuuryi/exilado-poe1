@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 410" width="900" height="410" font-family="Segoe UI,Arial,sans-serif">
+<rect width="900" height="410" rx="16" fill="#110d0a" stroke="#3a2d20"/>
+<text x="30" y="36" font-size="15" fill="#c9a27a" letter-spacing="2">BOWS: ESTIMATED PHYSICAL DAMAGE PER SECOND BY LEVEL</text>
+<line x1="50" y1="300" x2="870" y2="300" stroke="#3a2d20"/>
+<rect x="60" y="266.3" width="60" height="33.7" rx="6" fill="#e39a5b"/>
+<text x="90.0" y="258.3" font-size="15" font-weight="700" fill="#f4ebde" text-anchor="middle">16</text>
+<text x="90.0" y="322" font-size="12" fill="#f4ebde" text-anchor="middle">Short</text>
+<text x="90.0" y="340" font-size="11" fill="#7d6f5e" text-anchor="middle">level 5</text>
+<rect x="136" y="245.5" width="60" height="54.5" rx="6" fill="#e39a5b"/>
+<text x="166.0" y="237.5" font-size="15" font-weight="700" fill="#f4ebde" text-anchor="middle">27</text>
+<text x="166.0" y="322" font-size="12" fill="#f4ebde" text-anchor="middle">Long</text>
+<text x="166.0" y="340" font-size="11" fill="#7d6f5e" text-anchor="middle">level 9</text>
+<rect x="212" y="233.6" width="60" height="66.4" rx="6" fill="#4a3d2f"/>
+<text x="242.0" y="225.6" font-size="15" font-weight="700" fill="#a99b87" text-anchor="middle">32</text>
+<text x="242.0" y="322" font-size="12" fill="#a99b87" text-anchor="middle">Composite</text>
+<text x="242.0" y="340" font-size="11" fill="#7d6f5e" text-anchor="middle">level 14</text>
+<rect x="288" y="223.3" width="60" height="76.7" rx="6" fill="#4a3d2f"/>
+<text x="318.0" y="215.3" font-size="15" font-weight="700" fill="#a99b87" text-anchor="middle">38</text>
+<text x="318.0" y="322" font-size="12" fill="#a99b87" text-anchor="middle">Recurve</text>
+<text x="318.0" y="340" font-size="11" fill="#7d6f5e" text-anchor="middle">level 18</text>
+<rect x="364" y="214.1" width="60" height="85.9" rx="6" fill="#4a3d2f"/>
+<text x="394.0" y="206.1" font-size="15" font-weight="700" fill="#a99b87" text-anchor="middle">42</text>
+<text x="394.0" y="322" font-size="12" fill="#a99b87" text-anchor="middle">Bone</text>
+<text x="394.0" y="340" font-size="11" fill="#7d6f5e" text-anchor="middle">level 23</text>
+<rect x="440" y="196.2" width="60" height="103.8" rx="6" fill="#e39a5b"/>
+<text x="470.0" y="188.2" font-size="15" font-weight="700" fill="#f4ebde" text-anchor="middle">51</text>
+<text x="470.0" y="322" font-size="12" fill="#f4ebde" text-anchor="middle">Royal</text>
+<text x="470.0" y="340" font-size="11" fill="#7d6f5e" text-anchor="middle">level 28</text>
+<rect x="516" y="176.1" width="60" height="123.9" rx="6" fill="#4a3d2f"/>
+<text x="546.0" y="168.1" font-size="15" font-weight="700" fill="#a99b87" text-anchor="middle">61</text>
+<text x="546.0" y="322" font-size="12" fill="#a99b87" text-anchor="middle">Death</text>
+<text x="546.0" y="340" font-size="11" fill="#7d6f5e" text-anchor="middle">level 32</text>
+<rect x="592" y="146.7" width="60" height="153.3" rx="6" fill="#e39a5b"/>
+<text x="622.0" y="138.7" font-size="15" font-weight="700" fill="#f4ebde" text-anchor="middle">75</text>
+<text x="622.0" y="322" font-size="12" fill="#f4ebde" text-anchor="middle">Decurve</text>
+<text x="622.0" y="340" font-size="11" fill="#7d6f5e" text-anchor="middle">level 38</text>
+<rect x="668" y="136.4" width="60" height="163.6" rx="6" fill="#4a3d2f"/>
+<text x="698.0" y="128.4" font-size="15" font-weight="700" fill="#a99b87" text-anchor="middle">80</text>
+<text x="698.0" y="322" font-size="12" fill="#a99b87" text-anchor="middle">Sniper</text>
+<text x="698.0" y="340" font-size="11" fill="#7d6f5e" text-anchor="middle">level 44</text>
+<rect x="744" y="103.7" width="60" height="196.3" rx="6" fill="#4a3d2f"/>
+<text x="774.0" y="95.7" font-size="15" font-weight="700" fill="#a99b87" text-anchor="middle">96</text>
+<text x="774.0" y="322" font-size="12" fill="#a99b87" text-anchor="middle">Thicket</text>
+<text x="774.0" y="340" font-size="11" fill="#7d6f5e" text-anchor="middle">level 56</text>
+<rect x="820" y="70.0" width="60" height="230.0" rx="6" fill="#e39a5b"/>
+<text x="850.0" y="62.0" font-size="15" font-weight="700" fill="#f4ebde" text-anchor="middle">112</text>
+<text x="850.0" y="322" font-size="12" fill="#f4ebde" text-anchor="middle">Citadel</text>
+<text x="850.0" y="340" font-size="11" fill="#7d6f5e" text-anchor="middle">level 58</text>
+<rect x="30" y="368" width="14" height="14" rx="3" fill="#e39a5b"/><text x="52" y="380" font-size="13" fill="#d6c8b2">Worth the swap</text>
+<rect x="180" y="368" width="14" height="14" rx="3" fill="#4a3d2f"/><text x="202" y="380" font-size="13" fill="#a99b87">Can skip</text>
+<text x="870" y="380" font-size="12" fill="#7d6f5e" text-anchor="end">Average damage × attack speed, base only. Numbers from poedb.tw.</text>
+</svg>

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TPipe } from '../i18n/i18n';
 
-/** Decision tree of basic crafting: from the normal item to the rare one, and what to do if the modifiers are useful or not. */
+/** Decision tree of basic PoE1 crafting: from the normal item to the rare one; bad magic modifiers are rerolled with Alteration. */
 @Component({
   selector: 'app-decision-tree',
   imports: [TPipe],
@@ -25,9 +25,9 @@ import { TPipe } from '../i18n/i18n';
         </div>
         <div class="col no">
           <em>{{ 'dt.no' | t }}</em>
-          <div class="node bad"><b>Orb of Alchemy</b><span>{{ 'dt.alchemy' | t }}</span></div>
+          <div class="node bad"><b>Orb of Alteration</b><span>{{ 'dt.alter' | t }}</span></div>
           <div class="edge short"></div>
-          <div class="node r"><b>{{ 'dt.rare' | t }}</b><span>{{ 'dt.mods4' | t }}</span></div>
+          <div class="node m"><b>{{ 'dt.magic' | t }}</b><span>{{ 'dt.again' | t }}</span></div>
         </div>
       </div>
       <div class="foot">{{ 'dt.foot' | t }}</div>

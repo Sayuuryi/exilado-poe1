@@ -1,0 +1,199 @@
+{
+  "format": 1,
+  "order": 30,
+  "notes": "\"Regex\" guide for PoE1. The search box takes up to 250 characters (the app limit, the same as poe.re). Examples are the app snippets (vendor-regex.ts) and the map mod texts of map-mods.json. Review on every patch.",
+  "id": "regex-no-poe1",
+  "title": "Regex: o que é e como usar",
+  "category": "campanha",
+  "level": "iniciante",
+  "readMin": 3,
+  "cover": "cover.webp",
+  "desc": "Não olhe item por item, deixe a busca do jogo fazer isso por você.",
+  "about": [
+    {
+      "t": "p",
+      "text": "Descubra o que é um Regex e onde ele te economiza tempo no PoE1. Copie alguns exemplos prontos ou monte os seus com o Guia do Exilado."
+    }
+  ],
+  "chapters": [
+    {
+      "id": "o-que-e",
+      "title": "O que é um Regex?",
+      "intro": "Já perdeu tempo procurando uma arma melhor, botas com velocidade de movimento ou peças com resistência no vendedor? É para isso que serve um Regex.",
+      "blocks": [
+        {
+          "t": "p",
+          "text": "Um **Regex** é um jeito de pedir várias coisas de uma vez na busca do jogo. Você acha o que precisa muito mais rápido, na campanha e nos mapas."
+        },
+        {
+          "t": "p",
+          "text": "É só abrir a **barra de pesquisa** (Ctrl+F) no vendedor ou no stash e colar. O que você procura fica **aceso** e o resto fica **apagado**."
+        },
+        {
+          "t": "p",
+          "text": "Dá para combinar pedidos, procurar soquetes ligados e até **esconder** o que você não quer, como mapas com modificadores perigosos."
+        },
+        {
+          "t": "callout",
+          "kind": "good",
+          "text": "**Fique tranquilo:** você não precisa saber programar nem decorar nada. A ideia aqui é copiar, colar e aproveitar."
+        }
+      ]
+    },
+    {
+      "id": "por-que",
+      "title": "Por que vale a pena?",
+      "intro": "Procurar item no olho cansa e a gente sempre deixa alguma coisa passar. O Regex faz esse trabalho chato por você.",
+      "blocks": [
+        {
+          "t": "image",
+          "src": "stash.svg",
+          "alt": "Stash antes e depois de uma busca por resistências",
+          "caption": "Ilustração: a mesma tela, com e sem a busca."
+        },
+        {
+          "t": "table",
+          "head": [
+            "Na hora de…",
+            "Com Regex você…"
+          ],
+          "rows": [
+            [
+              "Se equipar no vendedor da campanha",
+              "Vê só as peças com vida, resistências, velocidade de movimento ou links"
+            ],
+            [
+              "Arrumar o stash",
+              "Destaca o que serve para a sua build e deixa o resto apagado"
+            ],
+            [
+              "Rolar mapas",
+              "Mostra os bons e esconde os que têm modificadores perigosos para a sua build"
+            ],
+            [
+              "Procurar gemas",
+              "Lista só as gemas que você quer, em buscas de até 250 caracteres"
+            ]
+          ]
+        },
+        {
+          "t": "callout",
+          "kind": "good",
+          "text": "**Na prática:** um vendedor com 40 itens vira meia dúzia de candidatos. Nos mapas, a mesma ideia separa os bons dos perigosos."
+        }
+      ]
+    },
+    {
+      "id": "exemplos",
+      "title": "Exemplos prontos",
+      "intro": "Dá para copiar e colar direto no jogo (Ctrl+F, depois Ctrl+V). Quando existe, a versão em português é usada com o jogo em português.",
+      "blocks": [
+        {
+          "t": "code",
+          "label": "Resistências elementais",
+          "pattern": "\"re res|ld res|ng res\"",
+          "patternPt": "\"ia a fogo|ia a gelo|ia a raio\"",
+          "note": "Destaca peças com resistência a fogo, gelo ou raio."
+        },
+        {
+          "t": "code",
+          "label": "Vida e velocidade de movimento",
+          "pattern": "\"m life\" \"ent sp\"",
+          "patternPt": "\"vida m.xima\" \"velocidade de mov\"",
+          "note": "Destaca só as peças que têm as duas coisas ao mesmo tempo."
+        },
+        {
+          "t": "code",
+          "label": "Tudo para sobreviver na campanha",
+          "pattern": "\"m life|re res|ld res|ng res|ent sp\"",
+          "patternPt": "\"vida m.xima|ia a fogo|ia a gelo|ia a raio|velocidade de mov\"",
+          "note": "Boa para o vendedor: vida, resistências e velocidade de movimento."
+        },
+        {
+          "t": "code",
+          "label": "Quatro soquetes ligados",
+          "pattern": "\"\\w-\\w-\\w-\\w\"",
+          "patternPt": "",
+          "note": "Destaca itens com 4 soquetes ligados, de qualquer cor."
+        },
+        {
+          "t": "code",
+          "label": "Mapas sem reflexão elemental nem \"sem regeneração\"",
+          "pattern": "\"!flecting ele|cannot reg\"",
+          "patternPt": "",
+          "note": "Esconde mapas com monstros raros que refletem dano elemental ou com jogadores sem regeneração."
+        },
+        {
+          "t": "callout",
+          "kind": "info",
+          "text": "O jogo muda o texto dos itens de vez em quando. Se uma busca parar de funcionar depois de um patch, monte de novo pelo Guia do Exilado (próximo capítulo)."
+        }
+      ]
+    },
+    {
+      "id": "no-guia",
+      "title": "Deixe o Guia fazer por você",
+      "intro": "Você nem precisa decorar nada: o Guia do Exilado monta as buscas.",
+      "blocks": [
+        {
+          "t": "p",
+          "text": "Na aba **Regex**, o **Criar** monta a busca enquanto você clica nos equipamentos e modificadores e tem o botão **Copiar Regex**. A **Biblioteca** traz buscas prontas para a campanha e **Salvos** guarda as suas."
+        },
+        {
+          "t": "p",
+          "text": "Marque a **estrela** de uma busca e ela aparece no **menu rápido (F6)** dentro do jogo. Em **Regex → Mapas**, o Guia monta a busca dos mapas com os modificadores que você escolher."
+        },
+        {
+          "t": "callout",
+          "kind": "good",
+          "text": "Com o F6 é só escolher a busca: o Guia abre a barra de pesquisa e cola por você. Sem o F6, o Guia copia o Regex e você cola com Ctrl+V."
+        }
+      ]
+    },
+    {
+      "id": "dicas",
+      "title": "Se algo der errado",
+      "intro": "Quase sempre é um destes casos.",
+      "blocks": [
+        {
+          "t": "table",
+          "head": [
+            "Problema",
+            "O que fazer"
+          ],
+          "rows": [
+            [
+              "Nada fica destacado",
+              "Confira se a busca foi colada inteira e se ela é a do idioma do seu jogo. As de soquetes e de mapas são só para o jogo em inglês"
+            ],
+            [
+              "Destaca coisa demais",
+              "Use uma busca mais específica da Biblioteca ou do Criar"
+            ],
+            [
+              "A busca é cortada",
+              "Passou de 250 caracteres: o Guia divide em partes e você usa uma de cada vez"
+            ],
+            [
+              "Funcionava e parou",
+              "Um patch mudou o texto: gere a busca de novo pelo Guia"
+            ]
+          ]
+        },
+        {
+          "t": "links",
+          "items": [
+            {
+              "label": "poe.re (gerador de regex do PoE1)",
+              "url": "https://poe.re/"
+            },
+            {
+              "label": "Maxroll: abas do stash",
+              "url": "https://maxroll.gg/poe/getting-started/stash-tabs-explained"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

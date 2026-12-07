@@ -1,46 +1,46 @@
 {
   "id": "equipamentos-campanha",
-  "title": "Equipment in the campaign: when to swap weapons",
+  "title": "Campaign gear: when to swap weapons",
   "category": "campanha",
   "level": "iniciante",
-  "readMin": 5,
+  "readMin": 6,
   "cover": "cover.webp",
-  "desc": "No need to swap weapons all the time. See which swaps really make a difference.",
+  "desc": "You do not need to swap weapons all the time. See which swaps actually make a difference.",
   "about": [
     {
       "t": "p",
-      "text": "Using the bow as an example, you will see which weapons are worth the swap, when to spend your currency, how to find them at the vendor and how to make them stand out when they drop."
+      "text": "Using the bow as an example, you will see which bases are worth the swap, where to spend your currency (vendor recipe, bench and links), how to find these weapons at the vendor and how to make them stand out on the ground."
     }
   ],
   "chapters": [
     {
       "id": "por-que",
       "title": "Why not swap all the time?",
-      "intro": "You find a new weapon every few levels. But swapping always costs time and currency, and many swaps barely change your damage.",
+      "intro": "You find a new weapon every few levels. But swapping all the time costs time and currency, and many swaps barely change your damage.",
       "blocks": [
         {
           "t": "p",
-          "text": "Each weapon comes in several versions, which the game calls **bases**. Each one needs a level and has its own damage. Some are a huge jump, others barely change anything."
+          "text": "Each weapon has several versions, which the game calls **bases**. Each needs a level and has its own damage. Some are a huge jump, others barely change anything."
         },
         {
           "t": "p",
-          "text": "The big jumps are the ones worth swapping for. You can skip the small ones without worry and save your currency."
+          "text": "PoE1 has one more detail: your gems sit **in the weapon sockets**. A new weapon without the right links can make you weaker, even with more base damage."
         },
         {
           "t": "callout",
           "kind": "good",
-          "text": "**The idea is simple:** swap weapons only at the steps that are worth it, invest little in stopgap weapons and spend your currency on the weapon that will stay with you for a long time."
+          "text": "**The idea is simple:** swap only at the steps that are worth it, spend little on the stopgap weapons and spend your currency on the weapon that will stay with you the longest."
         }
       ]
     },
     {
       "id": "degraus",
       "title": "The bow steps",
-      "intro": "The bow is a good example: it has bases at almost every level, and only a few are worth the swap.",
+      "intro": "The bow is a good example: it has bases at almost every level, and only some are worth the swap.",
       "blocks": [
         {
           "t": "image",
-          "src": "bows-chart.svg",
+          "src": "bows-chart-en.svg",
           "alt": "Chart of the estimated damage per second of each bow base",
           "caption": "Roughly how hard each bow hits, from the base alone."
         },
@@ -50,247 +50,228 @@
             "Level",
             "Base",
             "Estimated damage",
-            "Worth swapping?"
+            "Worth it?"
           ],
           "rows": [
             [
               "5",
-              "Shortbow",
-              "13",
+              "Short Bow",
+              "16",
               "Yes: first step"
             ],
             [
-              "11",
-              "Warden Bow",
-              "18",
-              "You can skip it"
+              "9",
+              "Long Bow",
+              "27",
+              "Yes: almost twice the Short Bow"
             ],
             [
-              "16",
-              "Recurve Bow",
-              "25",
-              "Yes: almost double the Shortbow"
-            ],
-            [
-              "22",
-              "Composite Bow",
-              "30",
-              "You can skip it"
+              "14 to 23",
+              "Composite, Recurve, Bone",
+              "32 to 42",
+              "Can skip: the next step is much better"
             ],
             [
               "28",
-              "Dualstring Bow",
-              "31",
-              "Optional: gives a chance for an extra arrow"
-            ],
-            [
-              "33",
-              "Cultist Bow",
-              "35 (+ chaos damage)",
+              "Royal Bow",
+              "51",
               "Yes: a good place for the first investment"
             ],
             [
-              "39",
-              "Zealot Bow",
-              "47",
-              "You can skip it: the next one is much better"
+              "32",
+              "Death Bow",
+              "61",
+              "Optional: good for critical strike builds"
             ],
             [
-              "45",
-              "Artillery Bow",
-              "61",
-              "Yes: the big step"
+              "38",
+              "Decurve Bow",
+              "75",
+              "Yes: the big step of the mid campaign"
+            ],
+            [
+              "44",
+              "Sniper Bow",
+              "80",
+              "Can skip"
+            ],
+            [
+              "56 and 58",
+              "Thicket, Citadel",
+              "96 and 112",
+              "Yes: the Citadel Bow finishes the campaign"
             ]
           ]
         },
         {
           "t": "p",
-          "text": "Look at **level 11**: the Warden Bow is a bit better (12–20 damage against 7–14 on the Shortbow), but the Recurve Bow, at level 16, already reaches 15–31. It is worth the wait."
-        },
-        {
-          "t": "p",
-          "text": "At **level 45** comes the big jump: the Artillery Bow, with 39–72 damage. Its projectiles do not travel as far, but the damage more than makes up for it. After that the upgrades are small (the Heavy Bow, at level 65, is only about 18% better), so you can finish the campaign with it."
+          "text": "The fixed bonuses (implicits) count too: the **Royal Bow** gives elemental damage with attacks, the **Death Bow** critical strike chance and the **Recurve Bow** critical strike multiplier. If your build uses them, the swap can be worth it even with less damage."
         },
         {
           "t": "callout",
           "kind": "info",
-          "text": "The damage column is our own math, just to compare the bases, without counting anything written on the item. The numbers come from PoE2DB and may change with patches."
+          "text": "The damage column is our own math (average damage × attacks per second), just to compare bases. The numbers are from poedb.tw and can change with patches."
         }
       ]
     },
     {
       "id": "investir",
       "title": "Where to spend your currency",
-      "intro": "Not every weapon deserves your currency. Think of it this way: if it will be gone soon, spend little.",
+      "intro": "Not every weapon deserves your currency. If it is leaving soon, spend little.",
       "blocks": [
         {
           "t": "table",
           "head": [
-            "Stage",
-            "What to do"
+            "Resource",
+            "What it does"
           ],
           "rows": [
             [
-              "Levels 5 and 16 (Shortbow, Recurve)",
-              "It is just a bridge: one Orb of Transmutation and one Orb of Augmentation are enough"
+              "Vendor recipe",
+              "Sell the weapon together with a magic or rare **Rustic Sash** and a **Blacksmith's Whetstone**: the weapon comes back with 40–49% (magic sash) or 50–64% (rare sash) increased physical damage"
             ],
             [
-              "Levels 28 to 33 (Dualstring, Cultist)",
-              "Here it is worth starting to really invest, because it lasts a good while"
+              "Hideout bench",
+              "Adds a modifier you choose (resistance, attribute, damage) to an item with room. Works even on a normal item"
             ],
             [
-              "Level 45 (Artillery)",
-              "The campaign \"final\" weapon: the best place for your best currency"
+              "Orb of Fusing",
+              "Rerolls the socket links. Use it on the weapon that is staying, to link your main gems"
             ],
             [
-              "After 45",
-              "Only swap if something very good drops. No need to keep searching"
+              "Chromatic Orb",
+              "Rerolls the socket colours to match your gems"
             ]
           ]
         },
         {
           "t": "p",
-          "text": "The most valuable modifiers on a bow are damage and attack speed. To understand how each currency works, see the **Basic crafting** guide."
+          "text": "The vendor recipe multiplies the **base** physical damage, so it pays off more on a good base. Keep a rare Rustic Sash for each step (low essences turn a normal sash into a rare one)."
         },
         {
           "t": "callout",
           "kind": "good",
-          "text": "**In short:** the level 5 and 16 bows are just a bridge. The first serious investment is at level 28–33, and the definitive campaign bow is the level 45 one."
+          "text": "**In short:** Short Bow and Long Bow are a bridge, the first serious investment is the Royal Bow (28), the Decurve Bow (38) takes you to the end of Act 7 or further, and the Citadel Bow (58) finishes the campaign."
         }
       ]
     },
     {
       "id": "vendedor",
       "title": "Finding the right base at the vendor",
-      "intro": "Instead of looking at the whole list, search only for the bases worth the swap. Click Copy and paste in game (Ctrl+F, then Ctrl+V).",
+      "intro": "Instead of going through the whole list, look only for the bases and links worth the swap. Click Copy and paste it in game (Ctrl+F, then Ctrl+V).",
       "blocks": [
         {
           "t": "code",
-          "label": "Level 5: Shortbow",
-          "pattern": "\"shortbow\"",
+          "label": "The bow steps",
+          "pattern": "\"short bow|long bow|royal bow|decurve|citadel\"",
           "patternPt": "",
-          "note": "Highlights only the vendor Shortbows."
+          "note": "Highlights Short, Long, Royal, Decurve and Citadel Bow."
         },
         {
           "t": "code",
-          "label": "Level 16: Recurve Bow",
-          "pattern": "\"recurve\"",
+          "label": "Three linked sockets",
+          "pattern": "\"\\w-\\w-\\w\"",
           "patternPt": "",
-          "note": "Highlights only the Recurve Bows."
+          "note": "Highlights items with at least 3 linked sockets, any colour."
         },
         {
           "t": "code",
-          "label": "Levels 28 and 33: Dualstring or Cultist",
-          "pattern": "\"dualstring|cultist\"",
+          "label": "Four linked sockets",
+          "pattern": "\"\\w-\\w-\\w-\\w\"",
           "patternPt": "",
-          "note": "Highlights the two good bases of this range."
+          "note": "A 4-link is the campaign goal for your main skill."
         },
         {
           "t": "code",
-          "label": "Level 45: Artillery Bow",
-          "pattern": "\"artillery\"",
+          "label": "Red, green and blue linked",
+          "pattern": "\"(r-g-b|r-b-g|g-r-b|g-b-r|b-r-g|b-g-r)\"",
           "patternPt": "",
-          "note": "Highlights the big step of the campaign."
-        },
-        {
-          "t": "code",
-          "label": "All the steps at once",
-          "pattern": "\"shortbow|recurve|dualstring|cultist|artillery\"",
-          "patternPt": "",
-          "note": "Good to save and use at any vendor."
+          "note": "Sell an item like this and the vendor gives a Chromatic Orb."
         },
         {
           "t": "callout",
           "kind": "info",
-          "text": "These searches use the English base name, so they only work with the game in English."
-        },
-        {
-          "t": "p",
-          "text": "Using another weapon? The idea is the same: look at its bases on PoE2DB, see where the damage jumps and save a search with those names."
+          "text": "These searches use the English item text (base name and sockets), so they work with the game in English."
         }
       ]
     },
     {
       "id": "filtro",
       "title": "Highlighting on the ground with a filter",
-      "intro": "The vendor is only one part. With a good filter, the ground gets cleaner and what matters catches your eye.",
+      "intro": "The vendor is only part of it. With a good filter, the ground gets cleaner and what matters catches your eye.",
       "blocks": [
         {
           "t": "p",
-          "text": "A **loot filter** changes how items look on the ground. And you do not need to create anything: the **NeverSink** filter comes ready, and you get it on the **FilterBlade** site."
+          "text": "A **loot filter** changes how items show up on the ground. You do not need to make one: **NeverSink's** filter comes ready, and you can tweak it on the **FilterBlade** site or in the Guide's **Filter** tab."
         },
         {
           "t": "table",
           "head": [
             "Step",
-            "How to do it"
+            "How"
           ],
           "rows": [
             [
               "1. Open FilterBlade",
-              "Go to filterblade.xyz and choose Path of Exile 2"
+              "Go to filterblade.xyz and pick Path of Exile (the first one)"
             ],
             [
               "2. Pick the strictness",
-              "Go with Semi-Strict, the one suggested for beginners. The stricter it is, the less shows up. Very Strict and above only when you are well geared"
+              "Start with Semi-Strict. The stricter, the less shows up"
             ],
             [
               "3. Download",
-              "Download the filter and put the file in Documents > My Games > Path of Exile 2 OR use online sync and FilterBlade itself imports the filter into the game for you"
+              "Download the filter and put the file in Documents > My Games > Path of Exile, or sync it with your account"
             ],
             [
               "4. Turn it on in game",
-              "Press Esc, go to Options > Game > Filters and pick yours from the list"
+              "Press Esc, go to Options > Game and pick the filter under Item Filter"
             ]
           ]
         },
         {
           "t": "callout",
           "kind": "good",
-          "text": "**Want bows to stand out more?** On FilterBlade, search for \"bow\", open **Campaign Magic & Normal, Bows** and click **Edit visuals and sounds**. Change it however you like and download the filter again. This applies to all normal and magic bows in the campaign."
+          "text": "**Want bows to stand out more?** On FilterBlade, search for \"bow\" and change the colour and sound of the campaign bow rules. Then download the filter again."
         },
         {
           "t": "callout",
           "kind": "info",
-          "text": "**Tip:** new patch or new league? Download the filter again to keep it up to date."
+          "text": "**Tip:** new patch or league? Download the filter again to keep it up to date."
         }
       ]
     },
     {
       "id": "no-guia",
       "title": "Let the Guide do it for you",
-      "intro": "You can save these searches and use them at the vendor without typing anything.",
+      "intro": "You can save these searches and use them at the vendor without typing.",
       "blocks": [
         {
           "t": "p",
-          "text": "In the **Regex** tab, open **Saved** and click **New string**. Give it a name (for example, \"Campaign bows\") and write each search above on one line of the **Variants**. Then **mark the star**: the search starts showing up in the **quick menu (F6)** inside the game."
+          "text": "In the **Regex** tab, open **Saved** and click **New string**. Give it a name (for example, \"Campaign bows\") and write each search above on a line of **Variations**. Then **star it**: the search shows up in the **quick menu (F6)** in game."
         },
         {
           "t": "p",
-          "text": "With several variants, F6 shows a list for you to choose from. Just press F6 near the vendor and pick the step of your weapon: the Guide opens the search bar and pastes for you, and the vendor filters right away."
-        },
-        {
-          "t": "p",
-          "text": "The Guide's **Library** also already has a ready-made search for bows (and for other weapons), in case you want to filter by modifiers instead of by base."
+          "text": "The Regex tab's **Create** also builds searches for links, sockets and modifiers for any weapon, and the **Craft Simulator** (Tools) shows what each base can roll."
         },
         {
           "t": "links",
           "items": [
             {
-              "label": "PoE2DB: Bows",
-              "url": "https://poe2db.tw/us/Bows"
+              "label": "poedb: Bows",
+              "url": "https://poedb.tw/us/Bows"
             },
             {
-              "label": "PoE2DB: Crafting",
-              "url": "https://poe2db.tw/us/Crafting"
+              "label": "Maxroll: recipes and bench for beginners",
+              "url": "https://maxroll.gg/poe/getting-started/powering-up"
             },
             {
               "label": "FilterBlade",
-              "url": "https://filterblade.xyz/"
+              "url": "https://www.filterblade.xyz/"
             },
             {
               "label": "NeverSink filter (GitHub)",
-              "url": "https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2"
+              "url": "https://github.com/NeverSinkDev/NeverSink-Filter"
             }
           ]
         }

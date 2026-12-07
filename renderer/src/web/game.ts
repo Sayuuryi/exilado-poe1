@@ -19,8 +19,8 @@ export const POEDB_BASE = 'https://poedb.tw/us/';
  * (FEATURES_OFF in main/src/app/game.cjs). Config sections: runes (PoE2 only).
  */
 export const FEATURES_OFF: ReadonlySet<string> = new Set(['runes']);
-/** Top tabs not offered in PoE1 yet (PoB2 upgrader; guides and builds written for PoE2). */
-export const NAV_OFF: ReadonlySet<string> = new Set(['/guias']);
+/** Top tabs not offered in PoE1 (none: guides and builds were rewritten for PoE1). */
+export const NAV_OFF: ReadonlySet<string> = new Set([]);
 /** Tools tabs not offered in PoE1 (none: the craft simulator follows the PoE1 rules and poedb data). */
 export const TOOLS_OFF: ReadonlySet<string> = new Set([]);
 /** Regex categories not offered in PoE1 yet (waystones, tablets and relics are PoE2 items). */

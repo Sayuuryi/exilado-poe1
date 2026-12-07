@@ -1,18 +1,18 @@
 {
   "format": 1,
   "order": 20,
-  "notes": "\"Equipment in the campaign: when to swap weapons\" guide. Original text; bow base numbers checked on PoE2DB (poe2db.tw/us/Bows) on 11/30/2026. The guide's \"damage per second\" is an estimate made here (average physical damage × attacks per second, base only). The steps were pointed out by the author and match these numbers. The filter chapter (12/02/2026) uses the NeverSink filter through FilterBlade: strictness advice, folder and in-game menu from the NeverSink GitHub README; FilterBlade button names checked on the site. Review on every patch. The base name searches and the filter steps still need testing in game (English client).",
+  "notes": "\"Campaign gear\" guide for PoE1 (3.30). Bow bases and their damage from renderer/public/data/craft/Bows.json (poedb, imported on 2026-12-07); the chart is generated from them. Weapon vendor recipe (Rustic Sash + Blacksmith's Whetstone: magic 40-49%, rare 50-64% increased physical damage) and the bench details from Maxroll \"Power Up Guide for Beginners\". Link searches are the app snippets (vendor-regex.ts). Review on every patch.",
   "id": "equipamentos-campanha",
   "title": "Equipamentos na campanha: quando trocar de arma",
   "category": "campanha",
   "level": "iniciante",
-  "readMin": 5,
+  "readMin": 6,
   "cover": "cover.webp",
   "desc": "Não precisa trocar de arma toda hora. Veja quais trocas realmente fazem diferença.",
   "about": [
     {
       "t": "p",
-      "text": "Usando o arco como exemplo, você vai ver quais armas valem a troca, quando gastar suas currencies, como achar essas armas no vendedor e como fazer elas chamarem atenção quando caírem no chão."
+      "text": "Usando o arco como exemplo, você vai ver quais bases valem a troca, onde gastar suas currencies (receita do vendedor, bancada e links), como achar essas armas no vendedor e como fazer elas chamarem atenção no chão."
     }
   ],
   "chapters": [
@@ -27,12 +27,12 @@
         },
         {
           "t": "p",
-          "text": "Os saltos grandes são os que valem a troca. Os pequenos você pode pular sem medo e guardar suas currencies."
+          "text": "No PoE1 tem mais um detalhe: as suas gemas ficam **nos soquetes da arma**. Uma arma nova sem os links certos pode deixar você mais fraco, mesmo com mais dano na base."
         },
         {
           "t": "callout",
           "kind": "good",
-          "text": "**A ideia é simples:** troque de arma só nos degraus que valem a pena, invista pouco nas armas de passagem e gaste suas currencies na arma que vai ficar com você por bastante tempo."
+          "text": "**A ideia é simples:** troque só nos degraus que valem a pena, invista pouco nas armas de passagem e gaste suas currencies na arma que vai ficar com você por mais tempo."
         }
       ]
     },
@@ -58,158 +58,143 @@
           "rows": [
             [
               "5",
-              "Shortbow",
-              "13",
+              "Short Bow",
+              "16",
               "Sim: primeiro degrau"
             ],
             [
-              "11",
-              "Warden Bow",
-              "18",
-              "Pode pular"
+              "9",
+              "Long Bow",
+              "27",
+              "Sim: quase o dobro do Short Bow"
             ],
             [
-              "16",
-              "Recurve Bow",
-              "25",
-              "Sim: quase o dobro do Shortbow"
-            ],
-            [
-              "22",
-              "Composite Bow",
-              "30",
-              "Pode pular"
+              "14 a 23",
+              "Composite, Recurve, Bone",
+              "32 a 42",
+              "Pode pular: o próximo degrau é bem melhor"
             ],
             [
               "28",
-              "Dualstring Bow",
-              "31",
-              "Opcional: dá chance de flecha extra"
-            ],
-            [
-              "33",
-              "Cultist Bow",
-              "35 (+ dano de caos)",
+              "Royal Bow",
+              "51",
               "Sim: bom lugar para o primeiro investimento"
             ],
             [
-              "39",
-              "Zealot Bow",
-              "47",
-              "Pode pular: o próximo é bem melhor"
+              "32",
+              "Death Bow",
+              "61",
+              "Opcional: bom para builds de crítico"
             ],
             [
-              "45",
-              "Artillery Bow",
-              "61",
-              "Sim: o grande degrau"
+              "38",
+              "Decurve Bow",
+              "75",
+              "Sim: o grande degrau do meio da campanha"
+            ],
+            [
+              "44",
+              "Sniper Bow",
+              "80",
+              "Pode pular"
+            ],
+            [
+              "56 e 58",
+              "Thicket, Citadel",
+              "96 e 112",
+              "Sim: o Citadel Bow fecha a campanha"
             ]
           ]
         },
         {
           "t": "p",
-          "text": "Olha o **nível 11**: o Warden Bow melhora um pouco (12–20 de dano contra 7–14 do Shortbow), mas o Recurve Bow, no nível 16, já chega a 15–31. Vale a pena esperar."
-        },
-        {
-          "t": "p",
-          "text": "No **nível 45** vem o grande salto: o Artillery Bow, com 39–72 de dano. Os projéteis dele vão menos longe, mas o dano compensa muito. Depois disso as melhoras são pequenas (o Heavy Bow, no nível 65, é só uns 18% melhor), então dá para terminar a campanha com ele."
+          "text": "Os bônus fixos (implícitos) também contam: o **Royal Bow** dá dano elemental com ataques, o **Death Bow** chance de crítico e o **Recurve Bow** multiplicador de crítico. Se a sua build usa isso, a troca pode valer mesmo com menos dano."
         },
         {
           "t": "callout",
           "kind": "info",
-          "text": "A coluna de dano é uma conta nossa, só para comparar as bases, sem contar o que vem escrito no item. Os números são do PoE2DB e podem mudar com os patches."
+          "text": "A coluna de dano é uma conta nossa (média do dano × ataques por segundo), só para comparar as bases. Os números são do poedb.tw e podem mudar com os patches."
         }
       ]
     },
     {
       "id": "investir",
       "title": "Onde gastar suas currencies",
-      "intro": "Nem toda arma merece suas currencies. Pense assim: se ela vai embora logo, gaste pouco.",
+      "intro": "Nem toda arma merece suas currencies. Se ela vai embora logo, gaste pouco.",
       "blocks": [
         {
           "t": "table",
           "head": [
-            "Etapa",
-            "O que fazer"
+            "Recurso",
+            "O que faz"
           ],
           "rows": [
             [
-              "Níveis 5 e 16 (Shortbow, Recurve)",
-              "É só uma ponte: um Orb of Transmutation e um Orb of Augmentation já bastam"
+              "Receita do vendedor",
+              "Venda juntos a arma, um **Rustic Sash** mágico ou raro e um **Blacksmith's Whetstone**: a arma volta com 40–49% (sash mágico) ou 50–64% (sash raro) de dano físico aumentado"
             ],
             [
-              "Níveis 28 a 33 (Dualstring, Cultist)",
-              "Aqui vale começar a investir de verdade, porque ela dura bastante"
+              "Bancada do hideout",
+              "Coloca um modificador escolhido (resistência, atributo, dano) num item com espaço. Funciona até em item normal"
             ],
             [
-              "Nível 45 (Artillery)",
-              "A arma \"final\" da campanha: o melhor lugar para as suas melhores currencies"
+              "Orb of Fusing",
+              "Rerrola os links dos soquetes. Use na arma que vai ficar, para ligar as suas gemas principais"
             ],
             [
-              "Depois do 45",
-              "Só troque se cair algo muito bom. Não precisa ficar procurando"
+              "Chromatic Orb",
+              "Rerrola as cores dos soquetes para bater com as suas gemas"
             ]
           ]
         },
         {
           "t": "p",
-          "text": "Os modificadores que mais valem em um arco são os de dano e de velocidade de ataque. Para entender como cada currency funciona, veja o guia **Craft básico**."
+          "text": "A receita do vendedor multiplica o dano físico da **base**, por isso ela rende mais numa base boa. Guarde um Rustic Sash raro para cada degrau (essências baixas transformam um sash normal em raro)."
         },
         {
           "t": "callout",
           "kind": "good",
-          "text": "**Resumindo:** os arcos de nível 5 e 16 são só uma ponte. O primeiro investimento sério é no nível 28–33, e o arco definitivo da campanha é o do nível 45."
+          "text": "**Resumindo:** Short Bow e Long Bow são ponte, o primeiro investimento sério é no Royal Bow (28), o Decurve Bow (38) leva você até o fim do Ato 7 ou mais, e o Citadel Bow (58) fecha a campanha."
         }
       ]
     },
     {
       "id": "vendedor",
       "title": "Achando a base certa no vendedor",
-      "intro": "Em vez de olhar a lista inteira, procure só pelas bases que valem a troca. Clique em Copiar e cole no jogo (Ctrl+F, depois Ctrl+V).",
+      "intro": "Em vez de olhar a lista inteira, procure só as bases e os links que valem a troca. Clique em Copiar e cole no jogo (Ctrl+F, depois Ctrl+V).",
       "blocks": [
         {
           "t": "code",
-          "label": "Nível 5: Shortbow",
-          "pattern": "\"shortbow\"",
+          "label": "Os degraus do arco",
+          "pattern": "\"short bow|long bow|royal bow|decurve|citadel\"",
           "patternPt": "",
-          "note": "Destaca só os Shortbows do vendedor."
+          "note": "Destaca Short, Long, Royal, Decurve e Citadel Bow."
         },
         {
           "t": "code",
-          "label": "Nível 16: Recurve Bow",
-          "pattern": "\"recurve\"",
+          "label": "Três soquetes ligados",
+          "pattern": "\"\\w-\\w-\\w\"",
           "patternPt": "",
-          "note": "Destaca só os Recurve Bows."
+          "note": "Destaca itens com pelo menos 3 soquetes ligados, de qualquer cor."
         },
         {
           "t": "code",
-          "label": "Níveis 28 e 33: Dualstring ou Cultist",
-          "pattern": "\"dualstring|cultist\"",
+          "label": "Quatro soquetes ligados",
+          "pattern": "\"\\w-\\w-\\w-\\w\"",
           "patternPt": "",
-          "note": "Destaca as duas bases boas dessa faixa."
+          "note": "O 4-link é a meta da campanha para a habilidade principal."
         },
         {
           "t": "code",
-          "label": "Nível 45: Artillery Bow",
-          "pattern": "\"artillery\"",
+          "label": "Vermelho, verde e azul ligados",
+          "pattern": "\"(r-g-b|r-b-g|g-r-b|g-b-r|b-r-g|b-g-r)\"",
           "patternPt": "",
-          "note": "Destaca o grande degrau da campanha."
-        },
-        {
-          "t": "code",
-          "label": "Todos os degraus de uma vez",
-          "pattern": "\"shortbow|recurve|dualstring|cultist|artillery\"",
-          "patternPt": "",
-          "note": "Boa para deixar salva e usar em qualquer vendedor."
+          "note": "Venda um item assim e o vendedor dá uma Chromatic Orb."
         },
         {
           "t": "callout",
           "kind": "info",
-          "text": "Essas buscas usam o nome da base em inglês, então só funcionam com o jogo em inglês."
-        },
-        {
-          "t": "p",
-          "text": "Usa outra arma? A ideia é a mesma: olhe as bases dela no PoE2DB, veja onde o dano dá um pulo e salve uma busca com esses nomes."
+          "text": "Essas buscas usam o texto em inglês do item (o nome da base e os soquetes), então funcionam com o jogo em inglês."
         }
       ]
     },
@@ -220,7 +205,7 @@
       "blocks": [
         {
           "t": "p",
-          "text": "Um **filtro de loot** muda o jeito que os itens aparecem no chão. E você não precisa criar nada: o filtro do **NeverSink** já vem pronto, e você pega ele no site **FilterBlade**."
+          "text": "Um **filtro de loot** muda o jeito que os itens aparecem no chão. Você não precisa criar nada: o filtro do **NeverSink** já vem pronto, e dá para ajustá-lo no site **FilterBlade** ou na aba **Filtro** do Guia."
         },
         {
           "t": "table",
@@ -231,26 +216,26 @@
           "rows": [
             [
               "1. Abrir o FilterBlade",
-              "Entre em filterblade.xyz e escolha o Path of Exile 2"
+              "Entre em filterblade.xyz e escolha Path of Exile (o 1)"
             ],
             [
               "2. Escolher o rigor",
-              "Vá de Semi-Strict, o indicado para quem está começando. Quanto mais rigoroso, menos coisa aparece. Do Very Strict para cima, só quando estiver bem equipado"
+              "Vá de Semi-Strict para começar. Quanto mais rigoroso, menos coisa aparece"
             ],
             [
               "3. Baixar",
-              "Baixe o filtro e coloque o arquivo em Documentos > My Games > Path of Exile 2 OU faça a sincronização online e o próprio filterblade vai importar o filtro no jogo pra você"
+              "Baixe o filtro e coloque o arquivo em Documentos > My Games > Path of Exile, ou sincronize com a sua conta"
             ],
             [
               "4. Ligar no jogo",
-              "Aperte Esc, vá em Opções > Jogo > Filtros e escolha o seu na lista"
+              "Aperte Esc, vá em Options > Game e escolha o filtro em Item Filter"
             ]
           ]
         },
         {
           "t": "callout",
           "kind": "good",
-          "text": "**Quer que os arcos chamem mais atenção?** No FilterBlade, pesquise por \"bow\", abra **Campaign Magic & Normal, Bows** e clique em **Edit visuals and sounds**. Mude do jeito que quiser e baixe o filtro de novo. Isso vale para todos os arcos normais e mágicos da campanha."
+          "text": "**Quer que os arcos chamem mais atenção?** No FilterBlade, pesquise por \"bow\" e mude a cor e o som das regras de arcos da campanha. Depois baixe o filtro de novo."
         },
         {
           "t": "callout",
@@ -266,34 +251,30 @@
       "blocks": [
         {
           "t": "p",
-          "text": "Na aba **Regex**, abra **Salvos** e clique em **Nova string**. Dê um nome (por exemplo, \"Arcos da campanha\") e escreva cada busca acima em uma linha das **Variações**. Depois, **marque a estrela**: a busca passa a aparecer no **menu rápido (F6)** dentro do jogo."
+          "text": "Na aba **Regex**, abra **Salvos** e clique em **Nova string**. Dê um nome (por exemplo, \"Arcos da campanha\") e escreva cada busca acima em uma linha das **Variações**. Depois, **marque a estrela**: a busca aparece no **menu rápido (F6)** dentro do jogo."
         },
         {
           "t": "p",
-          "text": "Com várias variações, o F6 mostra uma lista para você escolher. É só apertar o F6 perto do vendedor e escolher o degrau da sua arma: o Guia abre a barra de pesquisa e cola por você, e o vendedor já filtra na hora."
-        },
-        {
-          "t": "p",
-          "text": "A **Biblioteca** do Guia também já tem uma busca pronta para arcos (e para outras armas), caso você queira filtrar por modificadores em vez de pela base."
+          "text": "O **Criar** da aba Regex também monta buscas de links, soquetes e modificadores para qualquer arma, e o **Simulador de Craft** (Ferramentas) mostra o que cada base pode rolar."
         },
         {
           "t": "links",
           "items": [
             {
-              "label": "PoE2DB: Bows",
-              "url": "https://poe2db.tw/us/Bows"
+              "label": "poedb: Bows",
+              "url": "https://poedb.tw/us/Bows"
             },
             {
-              "label": "PoE2DB: Crafting",
-              "url": "https://poe2db.tw/us/Crafting"
+              "label": "Maxroll: receitas e bancada para iniciantes",
+              "url": "https://maxroll.gg/poe/getting-started/powering-up"
             },
             {
               "label": "FilterBlade",
-              "url": "https://filterblade.xyz/"
+              "url": "https://www.filterblade.xyz/"
             },
             {
               "label": "Filtro do NeverSink (GitHub)",
-              "url": "https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2"
+              "url": "https://github.com/NeverSinkDev/NeverSink-Filter"
             }
           ]
         }

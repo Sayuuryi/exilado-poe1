@@ -1,0 +1,196 @@
+{
+  "id": "regex-no-poe1",
+  "title": "Regex: what it is and how to use it",
+  "category": "campanha",
+  "level": "iniciante",
+  "readMin": 3,
+  "cover": "cover.webp",
+  "desc": "Do not check item by item, let the game search do it for you.",
+  "about": [
+    {
+      "t": "p",
+      "text": "Find out what a Regex is and where it saves you time in PoE1. Copy some ready-made examples or build your own with the Exile's Guide."
+    }
+  ],
+  "chapters": [
+    {
+      "id": "o-que-e",
+      "title": "What is a Regex?",
+      "intro": "Ever wasted time looking for a better weapon, boots with movement speed or pieces with resistance at the vendor? That is what a Regex is for.",
+      "blocks": [
+        {
+          "t": "p",
+          "text": "A **Regex** is a way to ask for several things at once in the game search. You find what you need much faster, in the campaign and in maps."
+        },
+        {
+          "t": "p",
+          "text": "Just open the **search bar** (Ctrl+F) at the vendor or in the stash and paste. What you are looking for **lights up** and the rest **dims**."
+        },
+        {
+          "t": "p",
+          "text": "You can combine requests, look for linked sockets and even **hide** what you do not want, like maps with dangerous modifiers."
+        },
+        {
+          "t": "callout",
+          "kind": "good",
+          "text": "**Relax:** you do not need to know programming or memorize anything. The idea is to copy, paste and enjoy."
+        }
+      ]
+    },
+    {
+      "id": "por-que",
+      "title": "Why is it worth it?",
+      "intro": "Looking for items by eye is tiring and you always miss something. The Regex does that boring job for you.",
+      "blocks": [
+        {
+          "t": "image",
+          "src": "stash.svg",
+          "alt": "Stash before and after a resistance search",
+          "caption": "Illustration: the same screen, with and without the search."
+        },
+        {
+          "t": "table",
+          "head": [
+            "When you…",
+            "With Regex you…"
+          ],
+          "rows": [
+            [
+              "Gear up at the campaign vendor",
+              "See only pieces with life, resistances, movement speed or links"
+            ],
+            [
+              "Sort your stash",
+              "Highlight what fits your build and dim the rest"
+            ],
+            [
+              "Roll maps",
+              "Show the good ones and hide those with modifiers dangerous for your build"
+            ],
+            [
+              "Look for gems",
+              "List only the gems you want, in searches of up to 250 characters"
+            ]
+          ]
+        },
+        {
+          "t": "callout",
+          "kind": "good",
+          "text": "**In practice:** a vendor with 40 items becomes half a dozen candidates. In maps, the same idea separates the good ones from the dangerous ones."
+        }
+      ]
+    },
+    {
+      "id": "exemplos",
+      "title": "Ready-made examples",
+      "intro": "You can copy and paste them straight into the game (Ctrl+F, then Ctrl+V). When there is one, the Portuguese version is used with the game in Portuguese.",
+      "blocks": [
+        {
+          "t": "code",
+          "label": "Elemental resistances",
+          "pattern": "\"re res|ld res|ng res\"",
+          "patternPt": "\"ia a fogo|ia a gelo|ia a raio\"",
+          "note": "Highlights pieces with fire, cold or lightning resistance."
+        },
+        {
+          "t": "code",
+          "label": "Life and movement speed",
+          "pattern": "\"m life\" \"ent sp\"",
+          "patternPt": "\"vida m.xima\" \"velocidade de mov\"",
+          "note": "Highlights only pieces that have both at the same time."
+        },
+        {
+          "t": "code",
+          "label": "Everything to survive the campaign",
+          "pattern": "\"m life|re res|ld res|ng res|ent sp\"",
+          "patternPt": "\"vida m.xima|ia a fogo|ia a gelo|ia a raio|velocidade de mov\"",
+          "note": "Good for the vendor: life, resistances and movement speed."
+        },
+        {
+          "t": "code",
+          "label": "Four linked sockets",
+          "pattern": "\"\\w-\\w-\\w-\\w\"",
+          "patternPt": "",
+          "note": "Highlights items with 4 linked sockets, any colour."
+        },
+        {
+          "t": "code",
+          "label": "Maps without elemental reflect or \"no regeneration\"",
+          "pattern": "\"!flecting ele|cannot reg\"",
+          "patternPt": "",
+          "note": "Hides maps with rare monsters that reflect elemental damage or where players cannot regenerate."
+        },
+        {
+          "t": "callout",
+          "kind": "info",
+          "text": "The game changes item text from time to time. If a search stops working after a patch, build it again with the Exile's Guide (next chapter)."
+        }
+      ]
+    },
+    {
+      "id": "no-guia",
+      "title": "Let the Guide do it for you",
+      "intro": "You do not need to memorize anything: the Exile's Guide builds the searches.",
+      "blocks": [
+        {
+          "t": "p",
+          "text": "In the **Regex** tab, **Create** builds the search as you click gear and modifiers and has a **Copy Regex** button. The **Library** has ready-made campaign searches and **Saved** keeps yours."
+        },
+        {
+          "t": "p",
+          "text": "Star a search and it shows up in the **quick menu (F6)** in game. In **Regex → Maps**, the Guide builds the map search from the modifiers you pick."
+        },
+        {
+          "t": "callout",
+          "kind": "good",
+          "text": "With F6 you just pick the search: the Guide opens the search bar and pastes it for you. Without F6, the Guide copies the Regex and you paste it with Ctrl+V."
+        }
+      ]
+    },
+    {
+      "id": "dicas",
+      "title": "If something goes wrong",
+      "intro": "It is almost always one of these.",
+      "blocks": [
+        {
+          "t": "table",
+          "head": [
+            "Problem",
+            "What to do"
+          ],
+          "rows": [
+            [
+              "Nothing lights up",
+              "Check that the whole search was pasted and that it is the one for your game language. The socket and map ones are for the game in English only"
+            ],
+            [
+              "Too much lights up",
+              "Use a more specific search from the Library or Create"
+            ],
+            [
+              "The search gets cut",
+              "It went over 250 characters: the Guide splits it into parts and you use one at a time"
+            ],
+            [
+              "It worked and stopped",
+              "A patch changed the text: build the search again with the Guide"
+            ]
+          ]
+        },
+        {
+          "t": "links",
+          "items": [
+            {
+              "label": "poe.re (PoE1 regex generator)",
+              "url": "https://poe.re/"
+            },
+            {
+              "label": "Maxroll: stash tabs explained",
+              "url": "https://maxroll.gg/poe/getting-started/stash-tabs-explained"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

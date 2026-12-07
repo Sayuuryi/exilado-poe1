@@ -5,114 +5,118 @@
   "level": "iniciante",
   "readMin": 5,
   "cover": "cover.webp",
-  "desc": "Dying way too much? Let's find out what is wrong with your character's defenses.",
+  "desc": "Dying too much? Let's find out what is wrong with your character's defenses.",
   "about": [
     {
       "t": "p",
-      "text": "Here you will see why your character dies, how much resistance is worth having at each stage and what each kind of defense does for you. At the end there are also ready-made searches to find all of it at the vendor."
+      "text": "Here you will learn why your character dies, how much resistance to have at each stage of the PoE1 campaign (and what happens after each Kitava) and what each kind of defense does for you. At the end there are ready-made searches to find all of it at the vendor."
     }
   ],
   "chapters": [
     {
       "id": "por-que-morre",
       "title": "Why do I die so much?",
-      "intro": "It is almost always one of these: not enough resistance, not enough life, or no protection against whatever is hitting you.",
+      "intro": "It is almost always one of these: low resistances, low life or no protection against what is hitting you.",
       "blocks": [
         {
           "t": "image",
           "src": "layers.svg",
-          "alt": "The three survival layers: resistances, life and shield, armour/evasion/block"
+          "alt": "The three layers of survival: resistances, life and energy shield, armour/evasion/block"
         },
         {
           "t": "p",
-          "text": "Think of **three layers**. **Resistances** reduce fire, cold, lightning and chaos damage. **Life** (or energy shield) is the size of your bar. And **armour, evasion and block** make you take less damage, or dodge attacks completely."
+          "text": "Think of **three layers**. **Resistances** lower fire, cold, lightning and chaos damage. **Life** (or energy shield) is the size of your bar. And **armour, evasion and block** make you take less damage, or avoid the whole hit."
         },
         {
           "t": "callout",
           "kind": "good",
-          "text": "**Start with resistances.** If you are struggling to stay alive, they are the first thing to look at."
+          "text": "**Start with resistances.** Enemy damage in PoE1 is balanced around having them capped."
         }
       ]
     },
     {
       "id": "resistencias",
       "title": "Resistances: what they are and how much to have",
-      "intro": "Each damage type has its own resistance. The higher it is, the less damage of that type you take.",
+      "intro": "Each damage type has its own resistance. The higher it is, the less damage you take from that type.",
       "blocks": [
         {
           "t": "table",
           "head": [
             "Resistance",
             "Protects against",
-            "Effect it helps avoid"
+            "Detail"
           ],
           "rows": [
             [
               "Fire",
               "Fire damage",
-              "Burning (Ignite)"
+              "Also lowers burning (Ignite) damage"
             ],
             [
               "Cold",
               "Cold damage",
-              "Freezing and slowing"
+              "Lowers cold damage; freeze and chill depend on the hit"
             ],
             [
               "Lightning",
               "Lightning damage",
-              "Getting shocked (Shock)"
+              "Lowers lightning damage; Shock makes you take more damage"
             ],
             [
               "Chaos",
-              "Chaos damage",
-              "It is the least common; it takes double from energy shield"
+              "Chaos damage and poison",
+              "Energy shield does not protect against chaos: it hits life directly"
             ]
           ]
         },
         {
           "t": "p",
-          "text": "Resistance normally stops at **75%** (some special items and passives take it up to 90%). Having a bit extra is not a waste: it has your back when an enemy lowers your resistances."
+          "text": "The normal cap is **75%** (some items and passives raise it up to 90%). Having some over the cap is not wasted: it holds up when an enemy or a map lowers your resistances."
         },
         {
           "t": "p",
-          "text": "And here is the campaign's catch: **your elemental resistances drop as you progress**. What was more than enough in Act 1 may fall short soon after, so check your character's stats now and then (PRESS C)."
+          "text": "The catch of the PoE1 campaign is **Kitava**: defeating him at the end of **Act 5** costs you **30% of all resistances** (elemental and chaos), and again at the end of **Act 10**. That is **−60%** in total. Press **C** now and then to check your values."
         },
         {
           "t": "table",
           "head": [
             "Stage",
-            "What to look for"
+            "What to do"
           ],
           "rows": [
             [
-              "Act 1",
-              "Buy rings with resistance from the vendor. It is worth more than a little extra damage"
+              "Acts 1 to 4",
+              "Get resistance on rings, belts and at the bench. It is worth more than a bit of extra damage"
             ],
             [
-              "Acts 2 and 3",
-              "Take care of fire and lightning first, and keep cold above zero"
+              "Before Kitava in Act 5",
+              "Go over the cap: aim for about 105% fire, cold and lightning, to land on 75% afterwards"
             ],
             [
-              "During the campaign",
-              "Try to stay above 30% in elemental resistances. Reaching the cap is not mandatory in the campaign"
+              "Acts 6 to 9",
+              "Keep all three capped when you swap gear and start looking at chaos"
             ],
             [
-              "Before waystones",
-              "Cap all three elemental resistances"
+              "Before Kitava in Act 10",
+              "About 105% again: after him you need 135% in total to stay at 75%"
+            ],
+            [
+              "Maps",
+              "Fire, cold and lightning capped (75%) and chaos preferably positive"
             ]
           ]
         },
         {
           "t": "callout",
           "kind": "info",
-          "text": "Some quests give **permanent resistances**. You can see where to get each one in **Campaign > Rewards**, here in Guia do Exilado. Do not leave any behind."
+          "text": "In **Campaign > Rewards**, the Guide marks where both Kitava penalties happen, next to the passive points and the Books of Skill."
         }
       ]
     },
     {
       "id": "vida-defesas",
-      "title": "Life, shield, armour and evasion",
-      "intro": "Besides resistances, each defense does a different thing. You do not need all of them.",
+      "title": "Life, energy shield, armour and evasion",
+      "intro": "Besides resistances, each defense does something different. You do not need all of them.",
       "blocks": [
         {
           "t": "table",
@@ -124,113 +128,118 @@
           "rows": [
             [
               "Life",
-              "Any equipment",
-              "Your life bar. It is the basis of everything"
+              "Any gear",
+              "Your life bar. It is the base of everything"
             ],
             [
               "Armour",
               "Strength",
-              "Lowers the damage of physical hits. Handles weak hits well, but struggles more with very strong ones"
+              "Lowers physical hit damage. Holds up well against small hits, struggles against big ones"
             ],
             [
               "Evasion",
               "Dexterity",
-              "Gives you a chance to dodge and take no damage"
+              "Chance to avoid attacks. Does nothing against spells"
             ],
             [
               "Energy shield",
               "Intelligence",
-              "Extra life that comes back on its own. Chaos damage takes double from it, and bleeding and poison go straight to your life, ignoring this layer"
+              "An extra bar that comes back on its own if you go a while without taking damage. Does not protect against chaos"
             ],
             [
               "Block",
-              "Shields, bucklers and some items",
-              "Blocks the whole hit. Some boss attacks cannot be blocked"
+              "Shields and some weapons",
+              "Blocks the whole hit and the ailments it would apply"
+            ],
+            [
+              "Spell suppression",
+              "Dexterity (gear and passives)",
+              "When it happens, it halves the damage of spells"
             ]
           ]
         },
         {
           "t": "p",
-          "text": "When choosing gear, follow **your build's attribute**: Strength pieces usually bring armour, Dexterity pieces bring evasion and Intelligence pieces bring energy shield. If your build uses two attributes, there are pieces that mix both protections."
+          "text": "When choosing gear, follow your **build's attribute**: Strength pieces bring armour, Dexterity ones bring evasion and Intelligence ones bring energy shield. Some pieces mix two attributes."
         },
         {
           "t": "callout",
           "kind": "warn",
-          "text": "**A very common mistake:** thinking armour protects against everything. It only helps against **physical** damage. Against fire, cold, lightning and chaos, resistance is what saves you."
+          "text": "**A very common mistake:** thinking armour protects against everything. It only helps against **physical** damage. Against fire, cold, lightning and chaos, resistances are what save you."
         }
       ]
     },
     {
       "id": "vendedor",
       "title": "Finding it at the vendor",
-      "intro": "Instead of looking piece by piece, let the game show you what is useful. Just copy and paste into the vendor search (Ctrl+F, then Ctrl+V).",
+      "intro": "Instead of checking piece by piece, let the game show what fits. Just copy and paste into the vendor search (Ctrl+F, then Ctrl+V).",
       "blocks": [
         {
           "t": "code",
           "label": "Elemental resistances",
           "pattern": "\"re res|ld res|ng res\"",
-          "patternPt": "",
+          "patternPt": "\"ia a fogo|ia a gelo|ia a raio\"",
           "note": "Highlights pieces with fire, cold or lightning resistance."
         },
         {
           "t": "code",
           "label": "Life and resistances",
           "pattern": "\"m life|re res|ld res|ng res\"",
-          "patternPt": "",
-          "note": "Good for the daily campaign: maximum life or any elemental resistance."
+          "patternPt": "\"vida m.xima|ia a fogo|ia a gelo|ia a raio\"",
+          "note": "Good for everyday campaign use: maximum life or any elemental resistance."
         },
         {
           "t": "code",
-          "label": "Rings and amulets with resistance",
-          "pattern": "\"s: ri|s: am\" \"re res|ld res|ng res|os res|l ele\"",
-          "patternPt": "",
-          "note": "Only rings and amulets, and only those with some resistance (including chaos and \"all elemental\")."
+          "label": "All elemental resistances",
+          "pattern": "\"l ele\"",
+          "patternPt": "\"todas resist.ncias elementais\"",
+          "note": "Rings and amulets with \"+% to all Elemental Resistances\" count three times."
         },
         {
           "t": "code",
           "label": "Chaos resistance",
           "pattern": "\"os res\"",
-          "patternPt": "",
-          "note": "For when chaos starts to hurt, in the later acts."
+          "patternPt": "\"ia a caos\"",
+          "note": "For after Act 5, when chaos starts to matter."
         },
         {
           "t": "callout",
           "kind": "info",
-          "text": "These searches only work with the game in English. If too much shows up, use the ready-made searches in the Regex tab (next chapter)."
+          "text": "Each search has a version for the game in English and in Portuguese: the copy button uses the one for your game language."
         }
       ]
     },
     {
       "id": "no-guia",
       "title": "Let the Guide do it for you",
-      "intro": "Guia do Exilado already brings all of this ready.",
+      "intro": "The Exile's Guide already has all of this ready.",
       "blocks": [
         {
           "t": "p",
-          "text": "In the **Regex** tab, the **Library** already has ready searches for **Elemental resistances**, **Chaos resistance**, **Maximum life** and **Boots with movement speed**. Click one and copy it. If you want to change something, use **Customize**."
+          "text": "In the **Regex** tab, the **Library** already has ready-made searches for **Elemental resistances**, **Chaos resistance**, **Maximum life** and **Boots with movement speed**. Click one and copy. To change something, use **Customize**."
         },
         {
           "t": "p",
-          "text": "Mark the **star** on the ones you use most: they show up in the **quick menu (F6)** inside the game. Just press F6 near the vendor and choose: the Guide opens the search bar and pastes for you, and the vendor filters right away."
+          "text": "Star the ones you use the most: they show up in the **quick menu (F6)** in game. Press F6 next to the vendor and pick one: the Guide opens the search bar and pastes it for you."
         },
         {
           "t": "p",
-          "text": "So you do not forget: **check your resistances every act**, use F6 at the vendor to replace what is missing and grab the resistances the quests give you."
+          "text": "To remember: **check your resistances every act**, go over the cap before each Kitava and use your hideout bench to fill resistance gaps."
         },
         {
           "t": "links",
           "items": [
             {
-              "label": "Maxroll: defense guide",
-              "url": "https://maxroll.gg/poe2/getting-started/defence-guide"
+              "label": "Maxroll: defenses for beginners",
+              "url": "https://maxroll.gg/poe/getting-started/defenses-for-beginners"
             },
             {
-              "label": "PoE2DB: Resistances",
-              "url": "https://poe2db.tw/us/Resistances"
+              "label": "poedb: Energy Shield",
+              "url": "https://poedb.tw/us/Energy_Shield"
             },
             {
-              "label": "PoE2DB: Energy Shield",
-              "url": "https://poe2db.tw/us/Energy_Shield"
+              "label": "Maxroll: campaign guide",
+              "url": "https://maxroll.gg/poe/getting-started/campaign-guide"
             }
           ]
         }
