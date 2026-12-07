@@ -74,7 +74,6 @@ function createMainWindow() {
     // Starts hidden, tray icon only (Settings → Behavior, on by default); shows up when holding ESC in game. The first
     // launch (no saved config yet) shows the window so the player sees the app once.
     if (shared.config?.window?.startMinimized === true && !process.env.GDE_SNAPSHOT_DIR) {
-      require('./tray.cjs').startedHiddenNotice();
       return;
     }
     shared.mainWin.show();

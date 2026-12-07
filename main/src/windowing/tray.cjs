@@ -52,16 +52,26 @@ function openRoute(route) {
   shared.mainWin?.webContents.executeJavaScript(`location.hash = '#/${route}'`).catch(() => {});
 }
 
-/** Windows notice when the app starts hidden in the tray: where it is and how to open it in game. */
-function startedHiddenNotice() {
+/**
+ * Windows notice on every start (like Awakened PoE Trade): the app is running, where it is and the player's own keys
+ * (read from the saved config, so it never names a key that is not set).
+ */
+function startedNotice() {
   if (!tray || process.platform !== 'win32') return;
+  const hk = shared.config?.hotkeys || {};
+  const keys = [
+    hk.priceCheck && `${hk.priceCheck} ${tr('preço', 'price')}`,
+    hk.stashPrices && shared.config?.stash?.enabled !== false && `${hk.stashPrices} ${tr('baú', 'stash')}`,
+    hk.zoneLayouts && shared.config?.layouts?.enabled !== false && `${hk.zoneLayouts} ${tr('layouts', 'layouts')}`,
+    hk.passiveTree && shared.config?.tree?.enabled !== false && `${hk.passiveTree} ${tr('árvore', 'tree')}`,
+  ].filter(Boolean);
   tray.displayBalloon({
     iconType: 'info',
-    title: 'Guia do Exilado PoE1',
-    content: tr(
-      'Rodando na bandeja (ícones ocultos). No jogo, segure ESC ou aperte Shift+Espaço para abrir.',
-      'Running in the tray (hidden icons). In game, hold ESC or press Shift+Space to open it.',
-    ),
+    title: tr('Guia do Exilado PoE1 está rodando', 'Guia do Exilado PoE1 is running'),
+    content:
+      tr('Fica na bandeja. No jogo, segure ESC ou aperte Shift+Espaço para abrir.', 'It stays in the tray. In game, hold ESC or press Shift+Space to open it.') +
+      (keys.length ? `
+${keys.join(' · ')}` : ''),
   });
 }
 
@@ -78,4 +88,4 @@ function nativeFailedNotice() {
   });
 }
 
-Object.assign(exports, { applyLang, createTray, openRoute, startedHiddenNotice, nativeFailedNotice });
+Object.assign(exports, { applyLang, createTray, openRoute, startedNotice, nativeFailedNotice });
