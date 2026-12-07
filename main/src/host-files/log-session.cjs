@@ -15,8 +15,13 @@ let watcher;
 let autoDetectTimer = null;
 
 /** Campaign areas (Acts 1–6). Atlas, hideout and endgame towns are left out. */
+/**
+ * PoE1 campaign area ids (Client.txt "Generating level N area ..."): acts 1-5 are "1_<act>_...", acts 6-10 and the
+ * epilogue are "2_<6..11>_..." (e.g. "1_1_1" The Twilight Strand, "2_10_town" Oriath Docks). Hideouts and maps
+ * ("MapWorlds...") are not campaign.
+ */
 function isCampaignArea(id) {
-  return /^g[1-6]_/.test(id || '');
+  return /^(1_[1-5]|2_(?:[6-9]|1[01]))_/.test(id || '');
 }
 
 function resolveLogFile() {
@@ -81,4 +86,4 @@ function registerLogIpc() {
   });
 }
 
-Object.assign(exports, { createWatcher, stopWatcher, startWatcher, registerLogIpc });
+Object.assign(exports, { createWatcher, stopWatcher, startWatcher, registerLogIpc, isCampaignArea });

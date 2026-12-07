@@ -1,6 +1,7 @@
 // PoE1 campaign data: every step and bonus points to a real area of its act, the English matches the Portuguese,
 // the permanent bonus totals match the game (poedb.tw) and the act of an area id is read right.
 // Run: npm run test:campaign
+import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -104,6 +105,19 @@ test('each bonus: area of its act shown by a step, English in the same order', (
     const shown = actSteps.some((s) => s.area === b.area || s.target === b.area || s.optionals?.some((o) => o.area === b.area));
     assert.ok(shown, `bônus ${i} (${b.title}, ato ${b.act}): nenhum passo mostra ${b.area}`);
   });
+});
+
+test('the HUD treats every step area as campaign, and maps/hideouts as not (main/src/host-files/log-session.cjs)', () => {
+  const Module = createRequire(import.meta.url)('node:module');
+  const load = Module._load;
+  Module._load = function (req, ...rest) {
+    if (req === 'electron') return { ipcMain: { handle() {}, on() {} }, dialog: {}, app: { getPath: () => '.' } };
+    return load.call(this, req, ...rest);
+  };
+  const { isCampaignArea } = createRequire(import.meta.url)('../main/src/host-files/log-session.cjs');
+  Module._load = load;
+  for (const s of steps) if (s.area) assert.ok(isCampaignArea(s.area), `passo fora da campanha para o HUD: ${s.area}`);
+  for (const id of ['MapWorldsAcademy', 'MapAtlasAlleyways', 'HideoutCoral', '1_SideArea5_6', 'Labyrinth_Airlock']) assert.ok(!isCampaignArea(id), id);
 });
 
 if (errors) {

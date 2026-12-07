@@ -169,6 +169,8 @@ function safeTick(name, fn) {
 // Last net for errors outside any try: logged (Electron would otherwise show an error dialog over the game).
 process.on('uncaughtException', (err) => dlog('erro não tratado', { msg: String(err?.message || err), at: String(err?.stack || '').split(/\r?\n/)[1]?.trim() || '' }));
 process.on('unhandledRejection', (err) => dlog('promessa rejeitada sem tratamento', { msg: String(err?.message || err) }));
+// GPU or utility process that died: a GPU crash also takes overlay pages with it (seen as "crashed" on the price window).
+app.on('child-process-gone', (_e, d) => dlog('processo auxiliar caiu', { tipo: d.type, motivo: d.reason, codigo: d.exitCode }));
 
 app.whenReady().then(() => {
   splashWindow.showSplash();

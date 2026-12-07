@@ -43,7 +43,7 @@ function createPriceWindow() {
   shared.priceWin.on('closed', () => (shared.priceWin = null));
   // A crashed page leaves an invisible (transparent) window that never shows a price: drop it so the next check builds a new one.
   shared.priceWin.webContents.on('render-process-gone', (_e, details) => {
-    dlog('preço: janela travou, será recriada', { motivo: String(details?.reason || '') });
+    dlog('preço: janela travou, será recriada', { motivo: String(details?.reason || ''), codigo: details?.exitCode ?? null, gpu: !require('electron').app.isHardwareAccelerationEnabled?.() ? 'desligada' : 'ligada' });
     priceState.visible = false;
     stopPriceWatch();
     if (shared.priceWin && !shared.priceWin.isDestroyed()) shared.priceWin.destroy();

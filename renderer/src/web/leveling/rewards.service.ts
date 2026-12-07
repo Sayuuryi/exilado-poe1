@@ -31,7 +31,8 @@ const IMPORTANT = new Set(['gem-skill', 'gem-support', 'book', 'passive', 'potio
 const COVERED: Partial<Record<CampaignBonus['cat'], RegExp>> = {
   resist: /Resistance/i,
   vitals: /Maximum (Life|Mana)/i,
-  passive: /Passive|Book of Skill|Book of Speciali[sz]ation/i,
+  // Book of Skill stays on screen with its icon (the player wants to see the item), even with the +1 passive bonus.
+  passive: /Passive|Book of Speciali[sz]ation/i,
   choice: /Venom Draught/i,
 };
 
