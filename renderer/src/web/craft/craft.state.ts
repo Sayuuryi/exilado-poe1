@@ -3,10 +3,10 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { DataService } from '../background/data.service';
 import { I18n } from '../i18n/i18n';
 import { CraftDataService } from './craft-data.service';
-import { CURRENCIES, FLUXES, alloyMaterials, boneMaterials, defaultSockets, essenceMaterials, essenceType, modText, sideMax, socketMaterials, tierMap, tierOf, whyNot } from './craft-engine';
+import { CURRENCIES, FLUXES, alloyMaterials, benchMaterials, boneMaterials, defaultSockets, essenceMaterials, essenceType, modText, sideMax, socketMaterials, tierMap, tierOf, whyNot } from './craft-engine';
 import type { CraftClassData, CraftItem, CraftMod, CraftRow, Material, Omen } from './craft-types';
 
-export type OriginTab = 'base' | 'desecrated' | 'essence' | 'alloy' | 'other';
+export type OriginTab = 'base' | 'desecrated' | 'essence' | 'bench' | 'alloy' | 'other';
 
 export type Side = 'all' | 1 | 2;
 
@@ -30,11 +30,11 @@ export interface ModView {
   fractured: boolean;
   unrevealed: boolean;
   /** Modifier origin: base, essence or desecration (with the lord). */
-  origin: 'explicit' | 'essence' | 'desecrated';
+  origin: 'explicit' | 'essence' | 'desecrated' | 'crafted';
   lord: string;
 }
 
-export const DEFAULT_SLUG = 'Bows';
+export const DEFAULT_SLUG = 'Rings';
 
 export const MAX_HISTORY = 200;
 
@@ -140,9 +140,13 @@ export class CraftState {
   readonly alloyMats = computed(() => (this.data() ? alloyMaterials(this.data()!) : []));
   readonly bones = computed(() => (this.data() ? boneMaterials(this.data()!) : []));
   readonly socketMats = computed(() => (this.data() ? socketMaterials(this.data()!) : []));
+  readonly benchMats = computed(() => (this.data() ? benchMaterials(this.data()!) : []));
+
+  /** Crafting bench picture: the in-game hideout icon (the bench stands in the hideout; poe.ninja has no bench image). */
+  readonly benchIcon = 'icons/game/hideout.png';
 
   /** All the materials of the class (to dim what cannot be used and for the spending). */
-  readonly allMats = computed(() => [...CURRENCIES, ...this.essenceMats(), ...this.alloyMats(), ...this.bones(), ...FLUXES, ...this.socketMats()]);
+  readonly allMats = computed(() => [...CURRENCIES, ...this.essenceMats(), ...this.benchMats(), ...this.alloyMats(), ...this.bones(), ...FLUXES, ...this.socketMats()]);
 
   /** What each material cannot do right now (to dim the icon). */
   readonly blocked = computed(() => {
@@ -257,6 +261,7 @@ export class CraftState {
 
   tierLabel(m: Material): string {
     if (m.action === 'desecrate') return this.shown(m.name).split(' ')[0];
+    if (m.action === 'essence' && m.rank) return this.i18n.t('craft.essTier.' + m.rank);
     return this.i18n.t('craft.tierName.' + m.tier);
   }
 

@@ -185,6 +185,11 @@
   color: #b4dcff;
 }
 
+/* Bench (crafted) line, in the game's crafted colour. */
+.mod.crafted .txt {
+  color: #b4b4ff;
+}
+
 .mod.unrev {
   cursor: pointer;
   border: 1px dashed #5a3a73;

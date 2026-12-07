@@ -2,18 +2,26 @@
   <h3>{{ 'craft.pool' | t }}</h3>
   <div class="origin">
     <button [class.on]="state.origin() === 'base'" (click)="state.origin.set('base')">{{ 'craft.origin.base' | t }}</button>
-    <button [class.on]="state.origin() === 'desecrated'" (click)="state.origin.set('desecrated')">
-      @if (state.icon(state.bones()[1]?.name ?? '')) {
-        <img [src]="state.icon(state.bones()[1]?.name ?? '')" alt="" />
-      }
-      {{ state.gt('craft.desecratedPl') }}
-    </button>
+    @if (desecratedList().length) {
+      <button [class.on]="state.origin() === 'desecrated'" (click)="state.origin.set('desecrated')">
+        @if (state.icon(state.bones()[1]?.name ?? '')) {
+          <img [src]="state.icon(state.bones()[1]?.name ?? '')" alt="" />
+        }
+        {{ state.gt('craft.desecratedPl') }}
+      </button>
+    }
     <button [class.on]="state.origin() === 'essence'" (click)="state.origin.set('essence')">
       @if (state.iconAny(essenceList()[0]?.icons ?? [])) {
         <img [src]="state.iconAny(essenceList()[0]?.icons ?? [])" alt="" />
       }
       {{ state.gt('craft.essences') }}
     </button>
+    @if (state.data()?.bench?.length) {
+      <button [class.on]="state.origin() === 'bench'" (click)="state.origin.set('bench')">
+        <img [src]="state.benchIcon" alt="" />
+        {{ 'craft.bench' | t }}
+      </button>
+    }
     @if (alloyList().length) {
       <button [class.on]="state.origin() === 'alloy'" (click)="state.origin.set('alloy')">
         @if (state.iconAny(alloyList()[0].icons)) {
@@ -70,6 +78,22 @@
             </span>
             @for (r of g.rows; track r.id) {
               <span class="er"><em class="org e">{{ r.label }}</em> {{ r.row.gen === 1 ? ('craft.prefixes' | t) : ('craft.suffixes' | t) }}: {{ state.rowText(r.row) }}</span>
+            }
+          </div>
+        }
+      </div>
+    }
+    @case ('bench') {
+      <p class="d sm oh">{{ 'craft.origin.benchHint' | t }}</p>
+      <div class="plist">
+        @for (g of benchList(); track g.key; let i = $index) {
+          @if (state.side() === 'all' && (i === 0 || benchList()[i - 1].gen !== g.gen)) {
+            <div class="gh">{{ g.gen === 1 ? ('craft.prefixes' | t) : ('craft.suffixes' | t) }}</div>
+          }
+          <div class="orow col">
+            <span class="gt"><img class="oi" [src]="state.benchIcon" alt="" /><b>{{ g.text }}</b></span>
+            @for (r of g.rows; track r.id) {
+              <span class="er">{{ state.rowText(r) }}</span>
             }
           </div>
         }

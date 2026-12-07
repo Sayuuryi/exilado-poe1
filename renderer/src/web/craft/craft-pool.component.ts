@@ -24,13 +24,17 @@ export class CraftPoolComponent {
     if (!it || !d) return { groups: [], totalWeight: 0 };
     const m = this.state.sel();
     const os = this.state.omens();
-    const adds = !m || ['transmute', 'augment', 'regal', 'alchemy', 'chaos', 'exalt'].includes(m.action);
+    const adds = !m || ['transmute', 'augment', 'alter', 'regal', 'alchemy', 'chaos', 'exalt', 'essence'].includes(m.action);
     let rarity: Rarity = it.rarity;
-    if (rarity === 'normal') rarity = m?.action === 'alchemy' ? 'rare' : 'magic';
+    if (rarity === 'normal') rarity = m?.action === 'alchemy' || m?.action === 'essence' ? 'rare' : 'magic';
     else if (rarity === 'magic' && m?.action === 'regal') rarity = 'rare';
     const side = adds && m && os.length && os.every((o) => o.actions.includes(m.action)) ? sideOf(os) : undefined;
-    // Chaos: the omen picks the side that loses a modifier; the new one can land on either side.
-    if (m?.action === 'chaos') return poolGroups(chaosPoolItem(it, side), d, { minLvl: m.minLvl ?? 0, rarity });
+    // Chaos, Alteration and essences reroll the whole item: the chances are those of a fresh item (only the fractured
+    // modifier stays). Whispering to Wailing essences also cap the level of the other modifiers.
+    if (m && ['chaos', 'alter', 'essence'].includes(m.action)) {
+      const fresh = { ...chaosPoolItem(it, side), rarity: m.action === 'alter' ? ('magic' as const) : ('rare' as const) };
+      return poolGroups(fresh, d, { minLvl: m.minLvl ?? 0, maxLvl: m.capLvl, rarity: fresh.rarity });
+    }
     return poolGroups(it, d, { minLvl: adds ? (m?.minLvl ?? 0) : 0, side, rarity });
   });
 
@@ -69,6 +73,23 @@ export class CraftPoolComponent {
   }
 
   protected readonly essenceList = computed(() => this.originOf(this.state.essenceMats()));
+
+  /** "Crafting Bench" tab: the bench modifiers of this class, one line per family with its tiers. */
+  protected readonly benchList = computed(() => {
+    const d = this.state.data();
+    if (!d) return [];
+    const q = this.state.query().trim().toLowerCase();
+    const m = new Map<string, { key: string; gen: number; text: string; rows: CraftMod['row'][] }>();
+    for (const r of d.bench ?? []) {
+      const k = r.fam + '|' + r.gen;
+      const g = m.get(k) ?? { key: k, gen: r.gen, text: genericText(r, this.state.lang()), rows: [] };
+      g.rows.push(r);
+      m.set(k, g);
+    }
+    return [...m.values()]
+      .filter((g) => (this.state.side() === 'all' || g.gen === this.state.side()) && (!q || g.text.toLowerCase().includes(q)))
+      .sort((a, b) => a.gen - b.gen || a.text.localeCompare(b.text));
+  });
   protected readonly alloyList = computed(() => this.originOf(this.state.alloyMats()));
 
   /** "Other" tab: league influences, Genesis Tree, Otherworldly, Vaal and Sacrifice implicits. */

@@ -102,6 +102,7 @@ export const GAME_TERMS: Record<string, GameTerm> = {
   // Craft: tabs and badges.
   'craft.currencies': { en: 'Currencies', pt: 'Moedas' },
   'craft.essences': { en: 'Essences', pt: 'Essências' },
+  'craft.bench': { en: 'Crafting Bench', pt: 'Bancada de Criação' },
   'craft.desecrate': { en: 'Desecrate', pt: 'Profanar' },
   'craft.alloys': { en: 'Alloys', pt: 'Alloys' },
   'craft.fluxes': { en: 'Fluxes', pt: 'Fluxes' },

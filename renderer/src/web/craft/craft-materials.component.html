@@ -6,7 +6,9 @@
     <div class="sec">
       <div class="sech" role="button" tabindex="0" [attr.aria-expanded]="!isCollapsed(sec.id)" (click)="toggleSection(sec.id)" (keydown.enter)="toggleSection(sec.id)">
         <svg class="car" [class.shut]="isCollapsed(sec.id)" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-        @if (state.iconAny(sec.icon)) {
+        @if (sec.id === 'bench') {
+          <img [src]="state.benchIcon" alt="" draggable="false" />
+        } @else if (state.iconAny(sec.icon)) {
           <img [src]="state.iconAny(sec.icon)" alt="" draggable="false" />
         }
         <span>{{ state.gt(sec.label) }}</span>
@@ -18,7 +20,17 @@
           <label class="keep" (click)="$event.stopPropagation()"><input type="checkbox" [checked]="state.keepOmens()" (change)="state.keepOmens.set($any($event.target).checked)" /> {{ 'craft.omenKeep' | t }}</label>
         }
       </div>
-      @if (!isCollapsed(sec.id)) {
+      @if (!isCollapsed(sec.id) && sec.id === 'bench') {
+        <div class="bench">
+          @for (g of sec.groups; track g.key) {
+            @let m = g.list[0];
+            <button class="brow" [class.on]="state.sel()?.id === m.id" [class.dim]="state.blocked().has(m.id)" [class.off]="m.action === 'unbench'" (click)="choose(m, $event)" (mouseenter)="state.hover.set(m)" (mouseleave)="state.hover.set(null)">
+              <img [src]="state.benchIcon" alt="" draggable="false" />
+              <span>{{ benchText(m) }}</span>
+            </button>
+          }
+        </div>
+      } @else if (!isCollapsed(sec.id)) {
       <div class="grid">
         @if (sec.id === 'omens') {
           @for (o of sec.omens; track o.id) {

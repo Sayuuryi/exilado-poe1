@@ -92,9 +92,12 @@ export class CraftComponent implements OnInit {
     const lang = this.state.lang();
     switch (m.action) {
       case 'essence': {
-        const key = m.tier === 'alloy' ? 'craft.desc.alloy' : m.tier === 'perfect' || m.tier === 'corrupted' ? 'craft.desc.essencePerfect' : 'craft.desc.essence';
-        return this.i18n.t(key) + (m.row ? ' ' + this.state.rowText(m.row) : '');
+        // Whispering to Wailing: only on normal items, and the other modifiers are limited to a level.
+        const text = m.capLvl ? this.i18n.t('craft.desc.essenceLow', { n: m.capLvl }) : this.i18n.t('craft.desc.essence');
+        return text + (m.row ? ' ' + this.state.rowText(m.row) : '');
       }
+      case 'bench':
+        return this.i18n.t('craft.desc.bench') + (m.row ? ' ' + this.state.rowText(m.row) : '');
       case 'desecrate':
         return this.i18n.t(m.altered ? 'craft.desc.altered' : 'craft.desc.desecrate') + (m.maxIlvl ? ' ' + this.i18n.t('craft.maxIlvl', { n: m.maxIlvl }) : '');
       case 'flux':
@@ -114,7 +117,7 @@ export class CraftComponent implements OnInit {
 
   protected priceOf(name: string): string {
     const ex = this.cd.info1(name)?.ex;
-    return ex == null ? this.i18n.t('craft.noPrice') : this.state.fmt(ex) + ' ex';
+    return ex == null ? this.i18n.t('craft.noPrice') : this.state.fmt(ex) + ' c';
   }
 
   protected firstUnrevealedUi(): boolean {

@@ -1,13 +1,13 @@
-// Materials column: sections of currencies, essences, bones, runes and omens.
+// Materials column: sections of currencies, essences and the crafting bench (PoE1); the PoE2 ones stay empty.
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { TPipe } from '../i18n/i18n';
+import { I18n, TPipe } from '../i18n/i18n';
 import { IconComponent } from '../ui/icon.component';
 import { CraftDataService } from './craft-data.service';
-import { CURRENCIES, FLUXES, OMENS, essenceType, maxSockets } from './craft-engine';
+import { CURRENCIES, FLUXES, OMENS, essenceType, genericText, maxSockets } from './craft-engine';
 import type { Material, Omen } from './craft-types';
 import { CraftState, Group } from './craft.state';
 
-type MatTab = 'currencies' | 'essences' | 'desecrate' | 'alloys' | 'fluxes' | 'sockets' | 'omens';
+type MatTab = 'currencies' | 'essences' | 'bench' | 'desecrate' | 'alloys' | 'fluxes' | 'sockets' | 'omens';
 
 @Component({
   selector: 'app-craft-materials',
@@ -20,6 +20,7 @@ type MatTab = 'currencies' | 'essences' | 'desecrate' | 'alloys' | 'fluxes' | 's
 export class CraftMaterialsComponent {
   protected readonly cd = inject(CraftDataService);
   protected readonly state = inject(CraftState);
+  private readonly i18n = inject(I18n);
 
   /** Collapses or expands a section. With an active search, everything stays open to show the results. */
   protected toggleSection(id: string): void {
@@ -46,6 +47,8 @@ export class CraftMaterialsComponent {
         return CraftState.group(CURRENCIES, (m) => m.action);
       case 'essences':
         return CraftState.group(this.state.essenceMats(), (m) => essenceType(m.name));
+      case 'bench':
+        return this.state.benchMats().map((m) => ({ key: m.id, list: [m] }));
       case 'desecrate':
         return this.state.bones().length ? [{ key: 'bones', list: this.state.bones() }] : [];
       case 'alloys':
@@ -64,7 +67,8 @@ export class CraftMaterialsComponent {
     const d = this.state.data();
     const t: { id: MatTab; label: string; icon: string[] }[] = [{ id: 'currencies', label: 'craft.currencies', icon: ['Chaos Orb'] }];
     const first = (names: (string | undefined)[]) => names.filter(Boolean) as string[];
-    t.push({ id: 'essences', label: 'craft.essences', icon: first([...this.state.essenceMats().map((m) => m.name), 'Essence of Abrasion']) });
+    t.push({ id: 'essences', label: 'craft.essences', icon: first([...this.state.essenceMats().map((m) => m.name), 'Deafening Essence of Greed']) });
+    if (this.state.benchMats().length) t.push({ id: 'bench', label: 'craft.bench', icon: [] });
     t.push({ id: 'desecrate', label: 'craft.desecrate', icon: first([this.state.bones()[1]?.name, 'Preserved Rib']) });
     if (this.state.alloyMats().length) t.push({ id: 'alloys', label: 'craft.alloys', icon: first([this.state.alloyMats()[0].name]) });
     t.push({ id: 'fluxes', label: 'craft.fluxes', icon: ['Blazing Flux'] });
@@ -84,7 +88,7 @@ export class CraftMaterialsComponent {
         if (omens.length) out.push({ ...t, groups: [], omens });
         continue;
       }
-      const groups = this.groupsOf(t.id).filter((g) => g.list.some((m) => hit(m.name)));
+      const groups = this.groupsOf(t.id).filter((g) => g.list.some((m) => hit(t.id === 'bench' ? this.benchText(m) : m.name)));
       if (groups.length) out.push({ ...t, groups, omens: [] });
     }
     return out;
@@ -133,7 +137,20 @@ export class CraftMaterialsComponent {
   }
 
   protected tierShort(m: Material): string {
+    // Essences: tier number (1 Whispering ... 7 Deafening), the first letters repeat (Weeping/Wailing, Screaming/Shrieking).
+    if (m.action === 'essence' && m.rank && m.rank <= 7) return String(m.rank);
     return this.state.tierLabel(m).charAt(0).toUpperCase();
+  }
+
+  /** Bench line: side and modifier with its range ("Prefixo · +(15–25) de vida máxima"); the first line takes the craft off. */
+  protected benchText(m: Material): string {
+    if (m.action === 'unbench') return this.i18n.t('craft.unbench');
+    const side = m.row!.gen === 1 ? 'craft.prefix1' : 'craft.suffix1';
+    return this.i18n.t(side) + ' · ' + this.state.rowText(m.row!);
+  }
+
+  protected benchGeneric(m: Material): string {
+    return m.row ? genericText(m.row, this.state.lang()) : '';
   }
 
   protected groupSelected(g: Group): boolean {

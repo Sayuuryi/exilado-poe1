@@ -1,4 +1,4 @@
-/** Craft simulator types. The data (renderer/public/data/craft/*.json) comes from PoE2DB (dataParser/import-poe2db-craft.mjs). */
+/** Craft simulator types. The data (renderer/public/data/craft/*.json) comes from poedb.tw (dataParser/import-poedb-craft-poe1.mjs). */
 
 export interface CraftBase {
   name: string;
@@ -30,6 +30,8 @@ export interface CraftRow {
   lord?: string;
   /** Essences: the essence that gives this modifier. */
   essence?: { en: string; pt: string };
+  /** Essences: tier, Whispering = 1 ... Deafening = 7, special essences (Horror, Hysteria...) = 8. */
+  rank?: number;
   perfect?: boolean;
   alloy?: boolean;
   removes?: boolean;
@@ -47,6 +49,8 @@ export interface CraftClassData {
   bases: CraftBase[];
   mods: CraftRow[];
   essences: CraftRow[];
+  /** Crafting bench (master) modifiers. */
+  bench?: CraftRow[];
   desecrated: CraftRow[];
   /** Alloys (Temple): store the guaranteed modifier per class. */
   alloys: CraftRow[];
@@ -82,7 +86,7 @@ export interface CraftMod {
   row: CraftRow;
   /** Rolled values, in the order of the "(a—b)" ranges of the text. */
   vals: number[];
-  src: 'explicit' | 'essence' | 'desecrated';
+  src: 'explicit' | 'essence' | 'desecrated' | 'crafted';
   fractured: boolean;
   /** Desecrated not yet revealed (takes the slot; `row.gen` tells the side). */
   unrevealed?: boolean;
@@ -107,7 +111,7 @@ export interface CraftItem {
 }
 
 /** Material actions. */
-export type Action = 'transmute' | 'augment' | 'regal' | 'alchemy' | 'chaos' | 'exalt' | 'annul' | 'divine' | 'fracture' | 'essence' | 'desecrate' | 'flux' | 'socket';
+export type Action = 'transmute' | 'augment' | 'alter' | 'regal' | 'alchemy' | 'chaos' | 'exalt' | 'annul' | 'divine' | 'scour' | 'fracture' | 'essence' | 'bench' | 'unbench' | 'desecrate' | 'flux' | 'socket';
 
 export interface Material {
   /** Stable identifier (e.g. 'exalt:greater', 'essence:Lesser Essence of Abrasion'). */
@@ -118,8 +122,12 @@ export interface Material {
   /** Greater/Perfect: only rolls modifiers from this level up. */
   minLvl: number;
   tier: 'lesser' | 'normal' | 'greater' | 'perfect' | 'corrupted' | 'alloy';
-  /** Essences: the guaranteed modifier row. */
+  /** Essences: the guaranteed modifier row; bench: the crafted modifier. */
   row?: CraftRow;
+  /** Essences: tier (1 Whispering ... 7 Deafening, 8 special). */
+  rank?: number;
+  /** Whispering to Wailing essences: the other modifiers only roll up to this level. */
+  capLvl?: number;
   /** Bones: maximum item level (Gnawed). */
   maxIlvl?: number;
   /** Altered Collarbone: the reveal also offers Otherworldly modifiers. */

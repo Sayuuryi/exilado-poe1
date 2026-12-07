@@ -4,7 +4,7 @@
   </button>
   @if (usedCount()) {
     <span class="cost">
-      {{ 'craft.cost' | t }}: <b>{{ state.fmt(totalEx()) }} ex</b>
+      {{ 'craft.cost' | t }}: <b>{{ state.fmt(totalEx()) }} c</b>
       @if (totalDiv() >= 0.01) {
         · <b>{{ state.fmt(totalDiv()) }} div</b>
       }
@@ -23,7 +23,7 @@
           }
           <span class="un">{{ u.shown }}</span>
           <span class="uc">×{{ u.n }}</span>
-          <span class="up">{{ u.total === null ? ('craft.noPrice' | t) : state.fmt(u.total) + ' ex' }}</span>
+          <span class="up">{{ u.total === null ? ('craft.noPrice' | t) : state.fmt(u.total) + ' c' }}</span>
         </div>
       } @empty {
         <p class="muted">{{ 'craft.noUsed' | t }}</p>

@@ -59,16 +59,18 @@
       </span>
     </div>
     @for (m of v.pre; track m.uid) {
-      <div class="mod" [class.flash]="state.flash().has(m.uid)" [class.frac]="m.fractured" [class.unrev]="m.unrevealed" [class.des]="m.origin === 'desecrated' && !m.unrevealed" [class.ess]="m.origin === 'essence'" (click)="m.unrevealed ? openReveal() : null; m.unrevealed ? $event.stopPropagation() : null">
+      <div class="mod" [class.flash]="state.flash().has(m.uid)" [class.frac]="m.fractured" [class.unrev]="m.unrevealed" [class.des]="m.origin === 'desecrated' && !m.unrevealed" [class.ess]="m.origin === 'essence'" [class.crafted]="m.origin === 'crafted'" (click)="m.unrevealed ? openReveal() : null; m.unrevealed ? $event.stopPropagation() : null">
         <span class="txt">{{ m.unrevealed ? ('craft.unrevealed' | t) : m.text }}</span>
         <span class="tr">
           @if (m.origin === 'essence') {
-            <em class="org e">{{ 'craft.craftTag' | t }}</em>
+            <em class="org e">{{ 'craft.essTag' | t }}</em>
+          } @else if (m.origin === 'crafted') {
+            <em class="org c">{{ 'craft.craftTag' | t }}</em>
           } @else if (m.origin === 'desecrated' && !m.unrevealed) {
             <em class="org d">{{ state.lordName(m.lord) || state.gt('craft.desecrated') }}</em>
           }
           @if (!m.unrevealed) {
-            @if (m.fractured) {<em class="org f">{{ 'craft.fracturedTag' | t }}</em>}T{{ m.tier }}
+            @if (m.fractured) {<em class="org f">{{ 'craft.fracturedTag' | t }}</em>}@if (m.origin !== 'crafted') {T{{ m.tier }}}
           }
         </span>
       </div>
@@ -86,16 +88,18 @@
       </span>
     </div>
     @for (m of v.suf; track m.uid) {
-      <div class="mod" [class.flash]="state.flash().has(m.uid)" [class.frac]="m.fractured" [class.unrev]="m.unrevealed" [class.des]="m.origin === 'desecrated' && !m.unrevealed" [class.ess]="m.origin === 'essence'" (click)="m.unrevealed ? openReveal() : null; m.unrevealed ? $event.stopPropagation() : null">
+      <div class="mod" [class.flash]="state.flash().has(m.uid)" [class.frac]="m.fractured" [class.unrev]="m.unrevealed" [class.des]="m.origin === 'desecrated' && !m.unrevealed" [class.ess]="m.origin === 'essence'" [class.crafted]="m.origin === 'crafted'" (click)="m.unrevealed ? openReveal() : null; m.unrevealed ? $event.stopPropagation() : null">
         <span class="txt">{{ m.unrevealed ? ('craft.unrevealed' | t) : m.text }}</span>
         <span class="tr">
           @if (m.origin === 'essence') {
-            <em class="org e">{{ 'craft.craftTag' | t }}</em>
+            <em class="org e">{{ 'craft.essTag' | t }}</em>
+          } @else if (m.origin === 'crafted') {
+            <em class="org c">{{ 'craft.craftTag' | t }}</em>
           } @else if (m.origin === 'desecrated' && !m.unrevealed) {
             <em class="org d">{{ state.lordName(m.lord) || state.gt('craft.desecrated') }}</em>
           }
           @if (!m.unrevealed) {
-            @if (m.fractured) {<em class="org f">{{ 'craft.fracturedTag' | t }}</em>}T{{ m.tier }}
+            @if (m.fractured) {<em class="org f">{{ 'craft.fracturedTag' | t }}</em>}@if (m.origin !== 'crafted') {T{{ m.tier }}}
           }
         </span>
       </div>

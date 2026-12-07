@@ -1,140 +1,107 @@
 import type { Action, ApplyResult, CraftClassData, CraftItem, CraftMod, CraftRow, Material, Omen, Rarity } from './craft-types';
 
-/** PoE2 craft rules (patch 0.5.x). Pure functions: nothing here touches the screen. Weights and levels come from PoE2DB data. */
+/**
+ * Path of Exile 1 craft rules (patch 3.30). Pure functions: nothing here touches the screen. Weights, levels, essences
+ * and bench modifiers come from poedb.tw (dataParser/import-poedb-craft-poe1.mjs).
+ *
+ * Currency effects (poedb item texts): Transmutation normal → magic; Augmentation adds a modifier to a magic item;
+ * Alteration rerolls a magic item; Regal magic → rare plus one modifier; Alchemy normal → rare; Chaos rerolls a rare;
+ * Exalted adds a modifier to a rare; Annulment removes a random modifier; Divine rerolls the values of the random
+ * modifiers; Scouring removes all modifiers; Fracturing locks one modifier of a rare with at least 4.
+ * Essences: Whispering to Wailing only on normal items, and the other modifiers are limited to level 35/45/60/75;
+ * Screaming and above (and the special ones) also reforge a rare item, always with the essence modifier.
+ */
 
-/** Limit of explicit modifiers per side (prefix or suffix). */
+/** Limit of explicit modifiers per side (prefix or suffix). Jewels take 2 per side on rares. */
 const MAX_PER_SIDE: Record<Rarity, number> = { normal: 0, magic: 1, rare: 3 };
+const isJewel = (item: CraftItem): boolean => /^Jewels/.test(item.slug);
 
-/** Rune that allows +1 suffix (PoE2DB: "All Equipment: +1 Suffix Modifier allowed", Limited to 1, cannot leave the socket). */
-export const SERLE_FAM = 'SerlesTriumph';
-/** Rune that allows +1 crafted modifier (essence) beyond the base 1 (PoE2DB: "Can have 1 additional Crafted Modifiers", Limited to 1, socket-bound). */
-export const ASTRID_FAM = 'AstridsCreativity';
-/** Socket-bound runes: limited to 1 of each and cannot be removed once placed. */
-export const isBound = (s: { fam: string }): boolean => s.fam === SERLE_FAM || s.fam === ASTRID_FAM;
+/** Not used in PoE1 (PoE2 runes); kept so the shared screens compile. */
+export const SERLE_FAM = '';
+export const ASTRID_FAM = '';
+export const isBound = (_s: { fam: string }): boolean => false;
 
-/** How many essence (crafted) modifiers the item accepts: 1, plus 1 with Astrid's Creativity. */
-export const essenceMax = (item: CraftItem): number => 1 + ((item.socketed ?? []).some((s) => s.fam === ASTRID_FAM) ? 1 : 0);
+/** Crafted (bench) modifiers the item accepts: 1. */
+export const essenceMax = (_item: CraftItem): number => 1;
 
-/** Side limit (1 = prefix, 2 = suffix). A socketed Serle's Triumph adds +1 suffix (rarity not confirmed: only applied on rare). */
-export const sideMax = (item: CraftItem, gen: 1 | 2, rarity: Rarity = item.rarity): number =>
-  MAX_PER_SIDE[rarity] + (rarity === 'rare' && gen === 2 && (item.socketed ?? []).some((s) => s.fam === SERLE_FAM) ? 1 : 0);
+/** Side limit (1 = prefix, 2 = suffix). */
+export const sideMax = (item: CraftItem, _gen: 1 | 2, rarity: Rarity = item.rarity): number => (rarity === 'rare' && isJewel(item) ? 2 : MAX_PER_SIDE[rarity]);
 
 /** Total number of modifiers the rare item accepts. */
 export const totalMax = (item: CraftItem): number => sideMax(item, 1, 'rare') + sideMax(item, 2, 'rare');
 
-/* ------------------------------------------------------------------ materials */
-
-const orb = (id: string, action: Action, name: string, g = 0, p = 0): Material[] => {
-  const list: Material[] = [{ id, action, name, minLvl: 0, tier: 'normal' }];
-  if (g || p) {
-    list.push({ id: id + ':greater', action, name: 'Greater ' + name.replace(/^Orb of /, 'Orb of '), minLvl: g, tier: 'greater' });
-    list.push({ id: id + ':perfect', action, name: 'Perfect ' + name, minLvl: p, tier: 'perfect' });
-  }
-  return list;
-};
-
-/** Currencies (with the Greater and Perfect versions). The minimum levels are PoE2DB's. */
-export const CURRENCIES: Material[] = [
-  ...orb('transmute', 'transmute', 'Orb of Transmutation', 44, 70),
-  ...orb('augment', 'augment', 'Orb of Augmentation', 44, 70),
-  ...orb('regal', 'regal', 'Regal Orb', 35, 50),
-  ...orb('alchemy', 'alchemy', 'Orb of Alchemy'),
-  ...orb('chaos', 'chaos', 'Chaos Orb', 35, 50),
-  ...orb('exalt', 'exalt', 'Exalted Orb', 35, 50),
-  ...orb('annul', 'annul', 'Orb of Annulment'),
-  ...orb('divine', 'divine', 'Divine Orb'),
-  ...orb('fracture', 'fracture', 'Fracturing Orb'),
-];
+/* ------------------------------------------------------------------ how many modifiers */
 
 /**
- * Implemented omens (the other effects do not exist in the simulator yet). Sinistral/Dextral Alchemy, Homogenising Exaltation and
- * Greater Annulment were removed from the game (PoE2DB still lists them, but the current league's poe.ninja does not; confirmed by the author).
+ * Number of modifiers rolled. The game does not publish these odds; these are the values the crafting community
+ * measured (and Craft of Exile uses): magic 1 or 2 about half and half; rare 4/5/6 in 8/3/1 out of 12; rare jewels 3 or 4.
  */
-export const OMENS: Omen[] = [
-  { id: 'om-sin-eras', name: 'Omen of Sinistral Erasure', effect: 'sinistral', actions: ['chaos'] },
-  { id: 'om-dex-eras', name: 'Omen of Dextral Erasure', effect: 'dextral', actions: ['chaos'] },
-  { id: 'om-whit', name: 'Omen of Whittling', effect: 'whittling', actions: ['chaos'] },
-  { id: 'om-sin-exal', name: 'Omen of Sinistral Exaltation', effect: 'sinistral', actions: ['exalt'] },
-  { id: 'om-dex-exal', name: 'Omen of Dextral Exaltation', effect: 'dextral', actions: ['exalt'] },
-  { id: 'om-gr-exal', name: 'Omen of Greater Exaltation', effect: 'greater', actions: ['exalt'] },
-  { id: 'om-sin-ann', name: 'Omen of Sinistral Annulment', effect: 'sinistral', actions: ['annul'] },
-  { id: 'om-dex-ann', name: 'Omen of Dextral Annulment', effect: 'dextral', actions: ['annul'] },
-  { id: 'om-light', name: 'Omen of Light', effect: 'light', actions: ['annul'] },
-  { id: 'om-sin-necro', name: 'Omen of Sinistral Necromancy', effect: 'sinistral', actions: ['desecrate'] },
-  { id: 'om-dex-necro', name: 'Omen of Dextral Necromancy', effect: 'dextral', actions: ['desecrate'] },
-  { id: 'om-putre', name: 'Omen of Putrefaction', effect: 'putrefaction', actions: ['desecrate'] },
-  { id: 'om-black', name: 'Omen of the Blackblooded', effect: 'kurgal', actions: ['desecrate'] },
-  { id: 'om-liege', name: 'Omen of the Liege', effect: 'amanamu', actions: ['desecrate'] },
-  { id: 'om-sover', name: 'Omen of the Sovereign', effect: 'ulaman', actions: ['desecrate'] },
-  { id: 'om-echoes', name: 'Omen of Abyssal Echoes', effect: 'echoes', actions: ['reveal'] },
-];
-
-/** Desecration bones: the type depends on the class (armour = Rib, weapon = Jawbone, jewellery = Collarbone). */
-export function boneMaterials(data: CraftClassData): Material[] {
-  const part = data.group === 'jewellery' ? 'Collarbone' : data.group === 'weapon' ? 'Jawbone' : 'Rib';
-  const altered: Material[] = data.group === 'jewellery' && (data.sources ?? []).some((s) => s.id === 'otherworldly') ? [{ id: 'desecrate:Altered Collarbone', action: 'desecrate', name: 'Altered Collarbone', minLvl: 0, tier: 'corrupted', altered: true }] : [];
-  return [
-    { id: 'desecrate:Gnawed ' + part, action: 'desecrate', name: 'Gnawed ' + part, minLvl: 0, tier: 'lesser', maxIlvl: 64 },
-    { id: 'desecrate:Preserved ' + part, action: 'desecrate', name: 'Preserved ' + part, minLvl: 0, tier: 'normal' },
-    { id: 'desecrate:Ancient ' + part, action: 'desecrate', name: 'Ancient ' + part, minLvl: 40, tier: 'greater' },
-    ...altered,
-  ];
+function magicCount(rnd: () => number): number {
+  return rnd() < 0.5 ? 1 : 2;
+}
+function rareCount(item: CraftItem, rnd: () => number): number {
+  if (isJewel(item)) return rnd() < 0.5 ? 3 : 4;
+  const x = rnd() * 12;
+  return x < 8 ? 4 : x < 11 ? 5 : 6;
 }
 
-/** Essences available for the class: each line's essence (Lesser/Normal/Greater/Perfect). Alloys and corrupted ones are left out. */
+/* ------------------------------------------------------------------ materials */
+
+const orb = (id: Action, name: string): Material => ({ id, action: id, name, minLvl: 0, tier: 'normal' });
+
+/** PoE1 currencies, in the order of the stash tab. */
+export const CURRENCIES: Material[] = [
+  orb('transmute', 'Orb of Transmutation'),
+  orb('augment', 'Orb of Augmentation'),
+  orb('alter', 'Orb of Alteration'),
+  orb('regal', 'Regal Orb'),
+  orb('alchemy', 'Orb of Alchemy'),
+  orb('chaos', 'Chaos Orb'),
+  orb('exalt', 'Exalted Orb'),
+  orb('annul', 'Orb of Annulment'),
+  orb('divine', 'Divine Orb'),
+  orb('scour', 'Orb of Scouring'),
+  orb('fracture', 'Fracturing Orb'),
+];
+
+/** PoE1 has no craft omens (the PoE2 omens do not exist here). */
+export const OMENS: Omen[] = [];
+
+/** PoE2 only (desecration, alloys, fluxes, runes): empty in PoE1. */
+export const boneMaterials = (_data: CraftClassData): Material[] => [];
+export const alloyMaterials = (_data: CraftClassData): Material[] => [];
+export const FLUXES: Material[] = [];
+export const maxSockets = (_data: CraftClassData): number => 0;
+export const defaultSockets = (_data: CraftClassData): number => 0;
+export const socketMaterials = (_data: CraftClassData): Material[] => [];
+
+/** Essence tier names, Whispering (1) to Deafening (7); the special essences (Horror, Hysteria...) are 8. */
+export const ESSENCE_TIERS = ['Whispering', 'Muttering', 'Weeping', 'Wailing', 'Screaming', 'Shrieking', 'Deafening'];
+/** Whispering to Wailing: highest level of the other modifiers they roll (poedb: "Properties restricted to level N and below"). */
+const ESSENCE_CAP: Record<number, number> = { 1: 35, 2: 45, 3: 60, 4: 75 };
+
+/** Essences of the class, one material per essence (the tiers of the same type go together in one group on screen). */
 export function essenceMaterials(data: CraftClassData): Material[] {
   const out: Material[] = [];
   const seen = new Set<string>();
   for (const r of data.essences) {
     const name = r.essence?.en ?? '';
-    if (!name || r.alloy || seen.has(name + '|' + r.gen)) continue;
-    seen.add(name + '|' + r.gen);
-    // Corrupted essences (Hysteria, Delirium, Abyss...) act like Perfect ones: they remove a modifier and guarantee the new one.
-    const tier = /^Lesser /.test(name) ? 'lesser' : /^Greater /.test(name) ? 'greater' : /^Perfect /.test(name) || r.perfect ? 'perfect' : r.removes ? 'corrupted' : 'normal';
-    out.push({ id: 'essence:' + name + (r.gen === 2 ? ':s' : ''), action: 'essence', name, minLvl: 0, tier, row: r });
+    if (!name || seen.has(name)) continue;
+    seen.add(name);
+    const rank = r.rank ?? 8;
+    out.push({ id: 'essence:' + name, action: 'essence', name, minLvl: 0, tier: rank <= 4 ? 'lesser' : rank <= 7 ? 'normal' : 'corrupted', rank, capLvl: ESSENCE_CAP[rank], row: r });
   }
-  return out;
+  return out.sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0));
 }
 
-/** Alloys (Temple): remove a modifier and guarantee the class one. */
-export function alloyMaterials(data: CraftClassData): Material[] {
-  const seen = new Set<string>();
-  const out: Material[] = [];
-  for (const r of data.alloys ?? []) {
-    const name = r.essence?.en ?? '';
-    const id = 'alloy:' + name + ':' + r.gen;
-    if (!name || seen.has(id)) continue;
-    seen.add(id);
-    out.push({ id, action: 'essence', name, minLvl: 0, tier: 'alloy', row: r });
-  }
-  return out;
+/** Crafting bench: one material per bench modifier (all tiers), plus taking the crafted modifier off. */
+export function benchMaterials(data: CraftClassData): Material[] {
+  const list: Material[] = (data.bench ?? []).map((r) => ({ id: 'bench:' + r.id, action: 'bench' as const, name: 'Crafting Bench', minLvl: 0, tier: 'normal' as const, row: r }));
+  return list.length ? [{ id: 'unbench', action: 'unbench', name: 'Crafting Bench', minLvl: 0, tier: 'normal' }, ...list] : [];
 }
 
-/** Fluxes: swap the type of elemental resistances. */
-export const FLUXES: Material[] = [
-  { id: 'flux:fire', action: 'flux', name: 'Blazing Flux', minLvl: 0, tier: 'normal', flux: { from: ['ColdResistance', 'LightningResistance'], to: 'FireResistance' } },
-  { id: 'flux:cold', action: 'flux', name: 'Chilling Flux', minLvl: 0, tier: 'normal', flux: { from: ['FireResistance', 'LightningResistance'], to: 'ColdResistance' } },
-  { id: 'flux:lightning', action: 'flux', name: 'Crackling Flux', minLvl: 0, tier: 'normal', flux: { from: ['FireResistance', 'ColdResistance'], to: 'LightningResistance' } },
-  { id: 'flux:chaos', action: 'flux', name: 'Void Flux', minLvl: 0, tier: 'normal', flux: { from: ['FireResistance', 'ColdResistance', 'LightningResistance'], to: 'ChaosResistance' } },
-];
-
-/** Sockets per class (the game has few: body armour 2, shield 1, bow 2). */
-export const maxSockets = (data: CraftClassData): number => (data.kind === 'body' || data.kind === 'bow' ? 3 : data.kind === 'shield' ? 2 : /staff|mace|spear|crossbow|sword|axe/.test(data.kind) ? 3 : 0);
-
-/** Starting sockets of the item (the game gives 2 to body armour and bow, 1 to shield). */
-export const defaultSockets = (data: CraftClassData): number => (data.kind === 'body' || data.kind === 'bow' ? 2 : data.kind === 'shield' ? 1 : 0);
-
-/** Runes, soul cores and idols of the class, one material per effect (Lesser/Normal/Greater/Perfect...). */
-export function socketMaterials(data: CraftClassData): Material[] {
-  return (data.sockets ?? []).map((s, i) => {
-    const n = s.name.en;
-    const tier = /^Lesser /.test(n) ? 'lesser' : /^Greater /.test(n) ? 'greater' : /^Perfect /.test(n) ? 'perfect' : 'normal';
-    return { id: 'socket:' + i, action: 'socket' as const, name: n, minLvl: 0, tier, socket: s };
-  });
-}
-
-/** Essence type name without the tier ("Greater Essence of Abrasion" → "Essence of Abrasion"). */
-export const essenceType = (name: string): string => name.replace(/^(Lesser|Greater|Perfect) /, '');
+/** Essence type without the tier ("Deafening Essence of Greed" → "Essence of Greed"). */
+export const essenceType = (name: string): string => name.replace(new RegExp(`^(${ESSENCE_TIERS.join('|')}) `), '');
 
 /* ------------------------------------------------------------------ values and texts */
 
@@ -170,7 +137,7 @@ export type TierMap = Map<string, number>;
 /** T1 = the highest level of the family (as in game). Key: family + side. */
 export function tierMap(data: CraftClassData): TierMap {
   const byFam = new Map<string, Set<number>>();
-  for (const r of [...data.mods, ...data.essences, ...data.desecrated]) {
+  for (const r of [...data.mods, ...data.essences]) {
     const k = r.fam + '|' + r.gen;
     (byFam.get(k) ?? byFam.set(k, new Set()).get(k)!).add(r.lvl);
   }
@@ -192,14 +159,21 @@ const count = (item: CraftItem, gen: 1 | 2): number => item.mods.filter((m) => m
 const slotOpen = (item: CraftItem, gen: 1 | 2, rarity: Rarity = item.rarity): boolean => count(item, gen) < sideMax(item, gen, rarity);
 
 /**
- * Rows that can be rolled right now: item level, currency minimum level, family not yet on the item,
- * side with a free slot. `side` restricts to prefix (1) or suffix (2).
+ * Rows that can be rolled right now: item level, family not yet on the item, side with a free slot, and the essence
+ * cap (`maxLvl`). `side` restricts to prefix (1) or suffix (2).
  */
-function eligibleRows(item: CraftItem, data: CraftClassData, opts: { minLvl?: number; side?: 1 | 2; rarity?: Rarity } = {}): CraftRow[] {
+function eligibleRows(item: CraftItem, data: CraftClassData, opts: { minLvl?: number; maxLvl?: number; side?: 1 | 2; rarity?: Rarity } = {}): CraftRow[] {
   const fams = new Set(item.mods.map((m) => m.row.fam));
   const rarity = opts.rarity ?? item.rarity;
   return data.mods.filter(
-    (r) => r.w > 0 && r.lvl <= item.ilvl && r.lvl >= (opts.minLvl ?? 0) && !fams.has(r.fam) && (!opts.side || r.gen === opts.side) && slotOpen(item, r.gen, rarity),
+    (r) =>
+      r.w > 0 &&
+      r.lvl <= item.ilvl &&
+      r.lvl >= (opts.minLvl ?? 0) &&
+      r.lvl <= (opts.maxLvl ?? 999) &&
+      !fams.has(r.fam) &&
+      (!opts.side || r.gen === opts.side) &&
+      slotOpen(item, r.gen, rarity),
   );
 }
 
@@ -222,42 +196,44 @@ const fail = (key: string, params?: Record<string, string | number>): ApplyResul
 const makeMod = (row: CraftRow, rnd: () => number, src: CraftMod['src'] = 'explicit'): CraftMod => ({ uid: newUid(), row, vals: rollValues(row, rnd), src, fractured: false });
 
 /** Rolls and puts a modifier on the item (returns null if the pool is empty). */
-function addRandom(item: CraftItem, data: CraftClassData, rnd: () => number, minLvl: number, side?: 1 | 2, sameTag = false): CraftMod | null {
-  let rows = eligibleRows(item, data, { minLvl, side });
-  if (sameTag) {
-    // Homogenising: only modifiers that share some tag with the ones the item already has.
-    const tags = new Set(item.mods.flatMap((m) => m.row.tags));
-    rows = rows.filter((r) => r.tags.some((t) => tags.has(t)));
-  }
-  const row = pickWeighted(rows, rnd);
+function addRandom(item: CraftItem, data: CraftClassData, rnd: () => number, maxLvl?: number): CraftMod | null {
+  const row = pickWeighted(eligibleRows(item, data, { maxLvl }), rnd);
   if (!row) return null;
   const m = makeMod(row, rnd);
   item.mods.push(m);
   return m;
 }
 
-/** Removes a removable (not fractured) modifier. Returns the removed one or null. */
-function removeOne(item: CraftItem, rnd: () => number, side?: 1 | 2, lowest = false, onlyDesecrated = false): CraftMod | null {
-  const cand = item.mods.filter((m) => !m.fractured && (!side || m.row.gen === side) && (!onlyDesecrated || m.src === 'desecrated'));
+/** Adds random modifiers until the item has `total` (or nothing else fits). */
+function fillTo(item: CraftItem, data: CraftClassData, rnd: () => number, total: number, added: CraftMod[], maxLvl?: number): void {
+  while (item.mods.length < total) {
+    const m = addRandom(item, data, rnd, maxLvl);
+    if (!m) break;
+    added.push(m);
+  }
+}
+
+/** Takes every modifier off except the fractured one (reroll and Scouring). */
+function clearMods(item: CraftItem, removed: CraftMod[]): void {
+  removed.push(...item.mods.filter((m) => !m.fractured));
+  item.mods = item.mods.filter((m) => m.fractured);
+}
+
+/** Removes one random modifier that is not fractured. Returns it, or null. */
+function removeOne(item: CraftItem, rnd: () => number): CraftMod | null {
+  const cand = item.mods.filter((m) => !m.fractured);
   if (!cand.length) return null;
-  const m = lowest ? cand.reduce((a, b) => (b.row.lvl < a.row.lvl ? b : a)) : cand[Math.floor(rnd() * cand.length)];
+  const m = cand[Math.floor(rnd() * cand.length)];
   item.mods.splice(item.mods.indexOf(m), 1);
   return m;
 }
 
-/**
- * Item the Chaos Orb rolls on: one removable modifier (of the omen's side, when there is one) already taken out.
- * Which one is random in the game; the pool uses the lowest-level one as a stand-in, so a full item still shows chances.
- */
-export function chaosPoolItem(item: CraftItem, side?: 1 | 2): CraftItem {
-  const copy: CraftItem = { ...item, mods: [...item.mods] };
-  removeOne(copy, () => 0, side, true);
-  return copy;
+/** Item the Chaos Orb rolls on: in PoE1 it rerolls everything, so only the fractured modifier stays (pool panel). */
+export function chaosPoolItem(item: CraftItem, _side?: 1 | 2): CraftItem {
+  return { ...item, rarity: 'rare', mods: item.mods.filter((m) => m.fractured) };
 }
 
-export const sideOf = (omens: Omen[]): 1 | 2 | undefined => (omens.some((o) => o.effect === 'sinistral') ? 1 : omens.some((o) => o.effect === 'dextral') ? 2 : undefined);
-
-const LORDS: string[] = ['kurgal', 'amanamu', 'ulaman'];
+export const sideOf = (_omens: Omen[]): 1 | 2 | undefined => undefined;
 
 /** Why a material cannot be used now (null = it can). Does not change the item. */
 export function whyNot(item: CraftItem, data: CraftClassData, mat: Material, omen: Omen[]): { key: string; params?: Record<string, string | number> } | null {
@@ -266,37 +242,38 @@ export function whyNot(item: CraftItem, data: CraftClassData, mat: Material, ome
 }
 
 /** Applies the material to the item (new copy; the original does not change). */
-export function apply(src: CraftItem, data: CraftClassData, mat: Material, omens: Omen[], rnd: () => number = Math.random): ApplyResult {
-  if (omens.some((o) => !o.actions.includes(mat.action))) return fail('craft.err.omen');
-  const has = (e: Omen['effect']): boolean => omens.some((o) => o.effect === e);
-  const lordOmen = omens.find((o) => LORDS.includes(o.effect));
+export function apply(src: CraftItem, data: CraftClassData, mat: Material, _omens: Omen[], rnd: () => number = Math.random): ApplyResult {
   if (src.corrupted) return fail('craft.err.corrupted');
   const item = clone(src);
   const added: CraftMod[] = [];
   const removed: CraftMod[] = [];
-  const min = mat.minLvl;
-  const side = sideOf(omens);
   switch (mat.action) {
     case 'transmute': {
       if (src.rarity !== 'normal') return fail('craft.err.needNormal');
       item.rarity = 'magic';
-      const m = addRandom(item, data, rnd, min);
-      if (!m) return fail('craft.err.noPool');
-      added.push(m);
+      fillTo(item, data, rnd, magicCount(rnd), added);
+      if (!added.length) return fail('craft.err.noPool');
       break;
     }
     case 'augment': {
       if (src.rarity !== 'magic') return fail('craft.err.needMagic');
       if (item.mods.length >= 2) return fail('craft.err.full');
-      const m = addRandom(item, data, rnd, min);
+      const m = addRandom(item, data, rnd);
       if (!m) return fail('craft.err.noPool');
       added.push(m);
+      break;
+    }
+    case 'alter': {
+      if (src.rarity !== 'magic') return fail('craft.err.needMagic');
+      clearMods(item, removed);
+      fillTo(item, data, rnd, Math.max(item.mods.length, magicCount(rnd)), added);
+      if (!item.mods.length) return fail('craft.err.noPool');
       break;
     }
     case 'regal': {
       if (src.rarity !== 'magic') return fail('craft.err.needMagic');
       item.rarity = 'rare';
-      const m = addRandom(item, data, rnd, min);
+      const m = addRandom(item, data, rnd);
       if (!m) return fail('craft.err.noPool');
       added.push(m);
       break;
@@ -304,190 +281,100 @@ export function apply(src: CraftItem, data: CraftClassData, mat: Material, omens
     case 'alchemy': {
       if (src.rarity !== 'normal') return fail('craft.err.needNormal');
       item.rarity = 'rare';
-      // With a Sinistral/Dextral omen: 3 modifiers of the chosen side and 1 of the other (a rare accepts at most 3 per side).
-      for (let i = 0; i < 4; i++) {
-        const only = side ? (i < 3 ? side : ((side === 1 ? 2 : 1) as 1 | 2)) : undefined;
-        const m = addRandom(item, data, rnd, min, only);
-        if (!m) return fail('craft.err.noPool');
-        added.push(m);
-      }
-      break;
-    }
-    case 'exalt': {
-      if (src.rarity !== 'rare') return fail('craft.err.needRare');
-      const n = has('greater') ? 2 : 1;
-      if (item.mods.length + n > totalMax(item)) return fail('craft.err.full');
-      for (let i = 0; i < n; i++) {
-        if (side && !slotOpen(item, side)) return fail(side === 1 ? 'craft.err.noPrefix' : 'craft.err.noSuffix');
-        const m = addRandom(item, data, rnd, min, side, has('homogenising'));
-        if (!m) return fail('craft.err.noPool');
-        added.push(m);
-      }
+      fillTo(item, data, rnd, rareCount(item, rnd), added);
+      if (!added.length) return fail('craft.err.noPool');
       break;
     }
     case 'chaos': {
       if (src.rarity !== 'rare') return fail('craft.err.needRare');
-      const out = removeOne(item, rnd, side, has('whittling'));
-      if (!out) return fail(side ? 'craft.err.noSideMods' : 'craft.err.noRemovable');
-      removed.push(out);
-      const m = addRandom(item, data, rnd, min);
+      clearMods(item, removed);
+      fillTo(item, data, rnd, rareCount(item, rnd), added);
+      if (!added.length) return fail('craft.err.noPool');
+      break;
+    }
+    case 'exalt': {
+      if (src.rarity !== 'rare') return fail('craft.err.needRare');
+      if (item.mods.length >= totalMax(item)) return fail('craft.err.full');
+      const m = addRandom(item, data, rnd);
       if (!m) return fail('craft.err.noPool');
       added.push(m);
       break;
     }
     case 'annul': {
       if (src.rarity === 'normal') return fail('craft.err.needMagicOrRare');
-      const n = has('greater') ? 2 : 1;
-      for (let i = 0; i < n; i++) {
-        const out = removeOne(item, rnd, side, false, has('light'));
-        if (!out) return fail(has('light') ? 'craft.err.noDesecrated' : side ? 'craft.err.noSideMods' : 'craft.err.noRemovable');
-        removed.push(out);
-      }
-      if (item.rarity === 'magic' && !item.mods.length) item.rarity = 'normal';
+      const out = removeOne(item, rnd);
+      if (!out) return fail('craft.err.noRemovable');
+      removed.push(out);
       break;
     }
     case 'divine': {
-      if (!item.mods.length) return fail('craft.err.noMods');
-      for (const m of item.mods) m.vals = rollValues(m.row, rnd);
+      // Only the random modifiers: crafted (bench) and fractured ones keep their values.
+      const random = item.mods.filter((m) => m.src !== 'crafted' && !m.fractured);
+      if (!random.length) return fail('craft.err.noMods');
+      for (const m of random) m.vals = rollValues(m.row, rnd);
       return { ok: true, item, added, removed, rerolled: true };
+    }
+    case 'scour': {
+      if (src.rarity === 'normal') return fail('craft.err.needMagicOrRare');
+      if (!item.mods.some((m) => !m.fractured)) return fail('craft.err.noRemovable');
+      clearMods(item, removed);
+      if (!item.mods.length) item.rarity = 'normal';
+      break;
     }
     case 'fracture': {
       if (src.rarity !== 'rare' || src.mods.length < 4) return fail('craft.err.fractureNeed4');
       if (src.mods.some((m) => m.fractured)) return fail('craft.err.alreadyFractured');
-      // An unrevealed desecrated modifier is never fractured (that is what allows the fracture tech with 3 lines).
-      const cand = item.mods.filter((x) => !x.unrevealed && !x.fractured);
+      const cand = item.mods.filter((x) => x.src !== 'crafted');
       if (!cand.length) return fail('craft.err.noRemovable');
-      const m = cand[Math.floor(rnd() * cand.length)];
-      m.fractured = true;
-      return { ok: true, item, added, removed, rerolled: false };
-    }
-    case 'desecrate': {
-      if (src.rarity !== 'rare') return fail('craft.err.needRare');
-      if (mat.maxIlvl && src.ilvl > mat.maxIlvl) return fail('craft.err.maxIlvl', { n: mat.maxIlvl });
-      if (lordOmen && !['weapon', 'jewellery'].includes(data.group)) return fail('craft.err.omenLord');
-      if (has('putrefaction')) {
-        // Replaces all modifiers with up to 6 unrevealed ones and corrupts the item.
-        item.mods = [];
-        for (const gen of [1, 2, 1, 2, 1, 2] as const) if (slotOpen(item, gen)) added.push(unrevealed(item, gen));
-        item.corrupted = true;
-        break;
-      }
-      if (src.mods.some((m) => m.src === 'desecrated')) return fail('craft.err.hasDesecrated');
-      const open = ([1, 2] as const).filter((g) => slotOpen(item, g) && (!side || g === side));
-      if (!open.length) return fail(side ? (side === 1 ? 'craft.err.noPrefix' : 'craft.err.noSuffix') : 'craft.err.full');
-      const gen = open[Math.floor(rnd() * open.length)];
-      const u = unrevealed(item, gen);
-      if (lordOmen) u.lord = lordOmen.effect;
-      if (mat.altered) u.altered = true;
-      if (mat.minLvl) u.minLvl = mat.minLvl;
-      added.push(u);
-      break;
-    }
-    case 'flux': {
-      if (src.rarity === 'normal') return fail('craft.err.needMagicOrRare');
-      const f = mat.flux;
-      if (!f) return fail('craft.err.noPool');
-      const targets = data.mods.filter((r) => r.fam === f.to && r.gen === 2).sort((a, b) => b.lvl - a.lvl);
-      const todo = item.mods.filter((m) => f.from.includes(m.row.fam) && !m.fractured);
-      if (!todo.length || !targets.length) return fail('craft.err.noResist');
-      if (item.mods.some((m) => m.row.fam === f.to)) return fail('craft.err.sameFamily');
-      for (const m of todo) {
-        if (item.mods.some((x) => x.row.fam === f.to)) break; // the item can only have one resistance of this type
-        // Same tier as the source family; the value keeps its position within the range.
-        const from = data.mods.filter((r) => r.fam === m.row.fam && r.gen === 2).sort((a, b) => b.lvl - a.lvl);
-        const idx = Math.max(0, from.findIndex((r) => r.id === m.row.id));
-        const to = targets[Math.min(idx, targets.length - 1)];
-        const old = rangesOf(m.row.en)[0];
-        const frac = old && old[1] > old[0] ? ((m.vals[0] ?? old[0]) - old[0]) / (old[1] - old[0]) : 0.5;
-        const nr = rangesOf(to.en)[0];
-        const nm: CraftMod = { uid: newUid(), row: to, vals: nr ? [Math.round(nr[0] + frac * (nr[1] - nr[0]))] : [], src: m.src, fractured: false };
-        item.mods.splice(item.mods.indexOf(m), 1, nm);
-        removed.push(m);
-        added.push(nm);
-      }
-      break;
-    }
-    case 'socket': {
-      if (src.sockets <= 0) return fail('craft.err.noSockets');
-      if (src.socketed.length >= src.sockets) return fail('craft.err.socketsFull');
-      if (!mat.socket) return fail('craft.err.noPool');
-      if (isBound(mat.socket) && src.socketed.some((s) => s.fam === mat.socket!.fam)) return fail('craft.err.limited');
-      item.socketed = [...item.socketed, mat.socket];
+      cand[Math.floor(rnd() * cand.length)].fractured = true;
       return { ok: true, item, added, removed, rerolled: false };
     }
     case 'essence': {
       const row = mat.row;
       if (!row) return fail('craft.err.noPool');
-      const perfect = mat.tier === 'perfect' || mat.tier === 'corrupted' || mat.tier === 'alloy' || !!row.removes;
-      if (perfect ? src.rarity !== 'rare' : src.rarity !== 'magic') return fail(perfect ? 'craft.err.needRare' : 'craft.err.needMagic');
-      if (item.mods.some((m) => m.row.fam === row.fam)) return fail('craft.err.sameFamily');
+      const low = (mat.rank ?? 8) <= 4;
+      if (low ? src.rarity !== 'normal' : src.rarity === 'magic') return fail(low ? 'craft.err.needNormal' : 'craft.err.needNormalOrRare');
       if (row.lvl > item.ilvl) return fail('craft.err.ilvlLow', { n: row.lvl });
-      if (perfect) {
-        // If the side of the guaranteed modifier is full, the removal comes from that side (otherwise it would not fit).
-        const out = removeOne(item, rnd, slotOpen(item, row.gen) ? undefined : row.gen);
-        if (!out) return fail('craft.err.noRemovable');
-        removed.push(out);
-      } else item.rarity = 'rare';
+      // On a rare: rerolls it like a Chaos Orb, always with the essence modifier.
+      clearMods(item, removed);
+      item.rarity = 'rare';
+      if (item.mods.some((m) => m.row.fam === row.fam)) return fail('craft.err.sameFamily');
       if (!slotOpen(item, row.gen)) return fail(row.gen === 1 ? 'craft.err.noPrefix' : 'craft.err.noSuffix');
-      if (item.mods.filter((m) => m.src === 'essence').length >= essenceMax(item)) return fail(essenceMax(item) > 1 ? 'craft.err.essenceLimitMax' : 'craft.err.essenceLimit');
       const m = makeMod(row, rnd, 'essence');
+      item.mods.push(m);
+      added.push(m);
+      fillTo(item, data, rnd, rareCount(item, rnd), added, mat.capLvl);
+      break;
+    }
+    case 'bench': {
+      const row = mat.row;
+      if (!row) return fail('craft.err.noPool');
+      if (src.rarity === 'normal') return fail('craft.err.needMagicOrRare');
+      if (src.mods.some((m) => m.src === 'crafted')) return fail('craft.err.benchHas');
+      if (item.mods.some((m) => m.row.fam === row.fam)) return fail('craft.err.sameFamily');
+      if (!slotOpen(item, row.gen)) return fail(row.gen === 1 ? 'craft.err.noPrefix' : 'craft.err.noSuffix');
+      const m = makeMod(row, rnd, 'crafted');
       item.mods.push(m);
       added.push(m);
       break;
     }
+    case 'unbench': {
+      const crafted = item.mods.filter((m) => m.src === 'crafted');
+      if (!crafted.length) return fail('craft.err.noCrafted');
+      removed.push(...crafted);
+      item.mods = item.mods.filter((m) => m.src !== 'crafted');
+      break;
+    }
+    default:
+      return fail('craft.err.noPool');
   }
   return { ok: true, item, added, removed, rerolled: false };
 }
 
-/** Desecrated modifier not yet revealed (only takes the slot of side "gen"). */
-function unrevealed(item: CraftItem, gen: 1 | 2): CraftMod {
-  const uid = newUid();
-  const row: CraftRow = { id: 'unrevealed-' + uid, fam: '__unrevealed_' + uid, gen, lvl: 0, w: 0, tags: [], en: '', pt: '' };
-  const m: CraftMod = { uid, row, vals: [], src: 'desecrated', fractured: false, unrevealed: true };
-  item.mods.push(m);
-  return m;
-}
-
-/** Is there a desecrated modifier to reveal? */
+/** PoE2 desecration reveal: never happens in PoE1. */
 export const firstUnrevealed = (item: CraftItem): CraftMod | undefined => item.mods.find((m) => m.unrevealed);
-
-/**
- * The 3 reveal options: rolled by weight among the item's normal modifiers (PoE2DB: "Reveal desecrated modifiers
- * may include base modifiers") and the Abyss ones, on the unrevealed side, item level, families the item does not have yet and
- * minimum level of the bone (Ancient). Abyss ones weigh little (PoE2DB weight), so without an omen almost only normal ones appear.
- * With a lord omen (Blackblooded/Liege/Sovereign), one of the options is from that lord (PoE2DB says "guarantee a random modifier").
- */
-export function revealOptions(item: CraftItem, data: CraftClassData, rnd: () => number = Math.random): CraftRow[] {
-  const u = firstUnrevealed(item);
-  if (!u) return [];
-  const fams = new Set(item.mods.map((m) => m.row.fam));
-  const other = u.altered ? (data.sources ?? []).filter((s) => s.id === 'otherworldly').flatMap((s) => s.rows) : [];
-  const min = u.minLvl ?? 0;
-  const ok = (r: CraftRow): boolean => r.w > 0 && r.gen === u.row.gen && r.lvl <= item.ilvl && r.lvl >= min && !fams.has(r.fam);
-  const pool = [...data.mods.filter(ok), ...[...data.desecrated, ...other].filter(ok)];
-  const out: CraftRow[] = [];
-  const take = (from: CraftRow[]) => {
-    const row = pickWeighted(
-      from.filter((r) => !out.some((o) => o.fam === r.fam)),
-      rnd,
-    );
-    if (row) out.push(row);
-  };
-  if (u.lord) take(pool.filter((r) => r.lord === u.lord));
-  const max = new Set(pool.map((r) => r.fam)).size;
-  while (out.length < 3 && out.length < max) take(pool);
-  return out;
-}
-
-/** Reveals: swaps the unrevealed one for the chosen option (values rolled on the spot). */
-export function reveal(src: CraftItem, row: CraftRow, rnd: () => number = Math.random): { item: CraftItem; added: CraftMod } | null {
-  const item = clone(src);
-  const u = firstUnrevealed(item);
-  if (!u || u.row.gen !== row.gen) return null;
-  const m: CraftMod = { uid: newUid(), row, vals: rollValues(row, rnd), src: 'desecrated', fractured: false };
-  item.mods.splice(item.mods.indexOf(u), 1, m);
-  return { item, added: m };
-}
+export const revealOptions = (_item: CraftItem, _data: CraftClassData, _rnd: () => number = Math.random): CraftRow[] => [];
+export const reveal = (_src: CraftItem, _row: CraftRow, _rnd: () => number = Math.random): { item: CraftItem; added: CraftMod } | null => null;
 
 /* ------------------------------------------------------------------ chances (pool panel) */
 
@@ -504,10 +391,10 @@ export interface PoolGroup {
 }
 
 /**
- * Family chances for the next modifier addition. `opts` reflects the chosen material/omen
- * (minimum level, prefix only or suffix only). With no free slot, the chance is 0 and the list shows what exists in the pool.
+ * Family chances for the next modifier addition. `opts` reflects the chosen material (minimum level, side, essence
+ * cap). With no free slot, the chance is 0 and the list shows what exists in the pool.
  */
-export function poolGroups(item: CraftItem, data: CraftClassData, opts: { minLvl?: number; side?: 1 | 2; rarity?: Rarity } = {}): { groups: PoolGroup[]; totalWeight: number } {
+export function poolGroups(item: CraftItem, data: CraftClassData, opts: { minLvl?: number; maxLvl?: number; side?: 1 | 2; rarity?: Rarity } = {}): { groups: PoolGroup[]; totalWeight: number } {
   const elig = eligibleRows(item, data, opts);
   const total = elig.reduce((s, r) => s + r.w, 0);
   const eligSet = new Set(elig);

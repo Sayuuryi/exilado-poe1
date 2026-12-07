@@ -32,7 +32,7 @@ export class CraftSpendingComponent {
       .map(([id, n]) => {
         const name = mats.get(id) ?? id;
         const ex = this.cd.info1(name)?.ex ?? null;
-        return { id, n, name, shown: this.game.gameName(name, 'items'), icon: this.cd.iconAny([name, essenceType(name)]), ex, total: ex === null ? null : ex * n };
+        return { id, n, name, shown: this.game.gameName(name, 'items'), icon: name === 'Crafting Bench' ? this.state.benchIcon : this.cd.iconAny([name, essenceType(name)]), ex, total: ex === null ? null : ex * n };
       })
       .sort((a, b) => b.n - a.n);
   });

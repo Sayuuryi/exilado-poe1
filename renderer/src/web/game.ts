@@ -21,7 +21,7 @@ export const POEDB_BASE = 'https://poedb.tw/us/';
 export const FEATURES_OFF: ReadonlySet<string> = new Set(['runes']);
 /** Top tabs not offered in PoE1 yet (PoB2 upgrader; guides and builds written for PoE2). */
 export const NAV_OFF: ReadonlySet<string> = new Set(['/guias', '/builds']);
-/** Tools tabs not offered in PoE1 yet (PoE2 craft data). */
-export const TOOLS_OFF: ReadonlySet<string> = new Set(['craft']);
+/** Tools tabs not offered in PoE1 (none: the craft simulator follows the PoE1 rules and poedb data). */
+export const TOOLS_OFF: ReadonlySet<string> = new Set([]);
 /** Regex categories not offered in PoE1 yet (waystones, tablets and relics are PoE2 items). */
 export const REGEX_OFF: ReadonlySet<string> = new Set(['tablet', 'relic']);
