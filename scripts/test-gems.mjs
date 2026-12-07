@@ -1,6 +1,6 @@
 // Checks the pure logic of the gems overlay (gem setup and gemcutting): the copied gem found in the build, the uncut gem
 // type filter and the in-game search with the 250-character limit. Uses the real texts copied from the game
-// (scripts/fixtures/itens-gemas-emocoes-reliquias.txt), the synthetic PoB2 build and the official Portuguese gem names.
+// (scripts/fixtures/itens-gemas-oleos-poe1.txt), the synthetic PoB2 build and the official Portuguese gem names.
 // Usage: npm run test:gems
 import fs from 'node:fs';
 import path from 'node:path';
@@ -64,8 +64,8 @@ same(gl.matchRank('Herald', 'Herald of Ice'), 1, 'X of Y só pelo começo');
 same(gl.matchRank('Ice Shot', 'Ice Strike'), 0, 'outra gema');
 same(gl.matchRank('', 'Ice Shot'), 0, 'nome vazio');
 
-// The copied gems of the fixture (English client) and the Portuguese client (official names).
-const fixture = fs.readFileSync(path.join(root, 'scripts/fixtures/itens-gemas-emocoes-reliquias.txt'), 'utf8');
+// The copied PoE1 gems of the fixture (English and Portuguese clients, official names).
+const fixture = fs.readFileSync(path.join(root, 'scripts/fixtures/itens-gemas-oleos-poe1.txt'), 'utf8');
 const items = fixture
   .split(/^=====\s*$/m)
   .map((b) => b.trim())
@@ -76,23 +76,14 @@ const uncut = items.filter((i) => i.kind === 'uncutGem');
 same(
   gems.map((g) => [g.name, g.support]),
   [
-    ['Ball Lightning', false],
-    ['Shock Conduction', true],
+    ['Lightning Arrow of Electrocution', false],
+    ['Added Fire Damage Support', true],
+    ['Suporte: Dano Adicional de Fogo', true],
   ],
   'gemas copiadas do jogo',
 );
-same(
-  uncut.map((u) => [u.lang, u.type, u.level]),
-  [
-    ['en', 'spirit', 18],
-    ['en', 'skill', 17],
-    ['en', 'support', 5],
-    ['pt', 'support', 5],
-    ['pt', 'skill', 1],
-    ['pt', 'spirit', 12],
-  ],
-  'gemas brutas copiadas do jogo (inglês e português)',
-);
+same(uncut.length, 0, 'PoE1 não tem gemas brutas');
+same(gl.copiedToEnglish('Suporte: Dano Adicional de Fogo', 'pt', gl.reverseNames(realPt)), ['Added Fire Damage Support'], 'suporte copiado em português');
 same(gl.copiedToEnglish('Ball Lightning', 'en', reverse), ['Ball Lightning'], 'cliente em inglês');
 same(gl.copiedToEnglish(ptByEn['Ball Lightning'], 'pt', reverse), ['Ball Lightning'], 'cliente em português: nome oficial');
 same(gl.copiedToEnglish('disparo de gelo', 'pt', reverse), ['Ice Shot'], 'cliente em português: sem diferenciar maiúsculas');

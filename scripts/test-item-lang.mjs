@@ -1,4 +1,5 @@
-// Checks the Portuguese item reading both ways against items copied in the game (scripts/fixtures/itens-pt.txt):
+// Checks the Portuguese item reading both ways against PoE1 items in Portuguese (scripts/fixtures/itens-pt.txt, lines taken
+// from the official br.pathofexile.com trade lists):
 // each modifier is read in English and, shown back in Portuguese (game language), comes out as the game wrote it.
 // Uses the trade lists the app saved on this computer (price-data in the app folder): open a Portuguese price check
 // once in the app before running. Usage: npm run test:lang
@@ -14,7 +15,7 @@ const game = await import('../renderer/src/parser/item-lang-game.ts');
 const { parseItem } = await import('../renderer/src/parser/item-parser.ts');
 
 const root = path.resolve(import.meta.dirname, '..');
-const dataDir = path.join(process.env.APPDATA ?? '', 'guia-do-exilado', 'price-data');
+const dataDir = path.join(process.env.APPDATA ?? '', 'guia-do-exilado-poe1', 'price-data');
 const read = (f) => JSON.parse(fs.readFileSync(path.join(dataDir, f), 'utf8'));
 let en;
 let pt;
@@ -84,7 +85,8 @@ const cases = [
   ['+55 total maximum Life', 'pseudo.pseudo_total_life', '+55 total de Vida máxima'],
   ['35% increased Movement Speed', 'pseudo.pseudo_increased_movement_speed', '35% de aumento da Velocidade de Movimento'],
   ['2 Empty Suffix Modifiers', 'pseudo.pseudo_number_of_empty_suffix_mods', '2 Modificadores de Sufixo Vazios'],
-  ['8 uses remaining (Tablets)', 'pseudo.pseudo_number_of_uses_remaining', '8 usos restantes (tábuas)'],
+  ['+21% total to Chaos Resistance', 'pseudo.pseudo_total_chaos_resistance', '+21% total de Resistencia de Caos'],
+  ['+40 total to Strength', 'pseudo.pseudo_total_strength', '+40 para a Força total'],
 ];
 for (const [text, id, want] of cases) {
   checked++;
