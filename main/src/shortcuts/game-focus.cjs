@@ -71,6 +71,8 @@ function syncHotkeys(fg = stableForeground()) {
     if (fg.via && fg.via !== 'classe+título') dlog('jogo reconhecido por estratégia alternativa', { via: fg.via, classe: fg.className });
     shared.hotkeysActive = want;
     hotkeys.registerHotkeys();
+    // First time the game is in front with the keys on: the small "ready" strip on top of the game.
+    if (want && fg.poeFocused) require('../windowing/ready-toast.cjs').maybeShowReadyToast();
   }
   overlayLifecycle.trackGameForOverlays(fg.available && fg.poeFocused);
 }

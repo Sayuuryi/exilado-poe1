@@ -192,9 +192,8 @@ app.whenReady().then(() => {
   mainWindow.createMainWindow();
   trayMenu.createTray();
   // Without the native part the app never sees the game: no hotkey works. Tells the player instead of failing silently.
-  // Hotkeys loaded: the usual "running" notice; otherwise the warning to reopen.
+  // Hotkeys did not load: Windows notice asking to reopen (the "ready" notice shows inside the game, ready-toast.cjs).
   if (nativeError) trayMenu.nativeFailedNotice();
-  else if (!process.env.GDE_SNAPSHOT_DIR) trayMenu.startedNotice();
   hudWindow.createHudWindow();
   // Only creates the manager: the PoB2 engine process starts on the first comparison.
   pobIpc.initPobWorker();
