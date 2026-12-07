@@ -29,7 +29,6 @@ export interface WaystoneTradeFilters {
   rarity: WaystoneRarity;
   corrupted: CorruptedState;
   delirious: FlagState;
-  sanctified: FlagState;
   priceCurrency: PriceCurrency;
   priceMin: number;
   priceMax: number;
@@ -37,11 +36,10 @@ export interface WaystoneTradeFilters {
 
 const DEFAULT_TRADE_FILTERS: WaystoneTradeFilters = {
   tierMin: 1,
-  tierMax: 16,
+  tierMax: 17,
   rarity: 'any',
   corrupted: 'any',
   delirious: 'any',
-  sanctified: 'any',
   priceCurrency: DEFAULT_PRICE_CURRENCY,
   priceMin: 0,
   priceMax: 0,
@@ -64,13 +62,12 @@ const FALLBACK_CURRENCIES: TradeCurrency[] = [
 
 const FILTERS_KEY = 'gde.waystonetrade.v2';
 
-/** Starred waystone property → trade minimum filter. Item Quantity has no filter on the site. */
-const PROP_FILTER: Record<string, 'itemRarity' | 'packSize' | 'dropChance' | 'monsterRarity' | 'effectiveness'> = {
+/** Starred map property → trade minimum filter (PoE1 map_filters). More Currency/Maps/Threads/Cards have none. */
+const PROP_FILTER: Record<string, 'itemRarity' | 'packSize' | 'dropChance' | 'quantity'> = {
   'p-rarity': 'itemRarity',
   'p-pack': 'packSize',
-  'p-waystones': 'dropChance',
-  'p-monsterRarity': 'monsterRarity',
-  'p-effectiveness': 'effectiveness',
+  'p-atlas': 'dropChance',
+  'p-quantity': 'quantity',
 };
 
 export interface WaystoneTradeResult {
@@ -180,7 +177,6 @@ export class WaystoneTradeService {
       rarity: f.rarity,
       corrupted: f.corrupted,
       delirious: f.delirious,
-      sanctified: f.sanctified,
       price: { currency: f.priceCurrency, min: f.priceMin, max: f.priceMax },
       wantMode: o.all ? 'all' : 'any',
       status: this.cfg.config().price.listing,
@@ -247,7 +243,6 @@ export class WaystoneTradeService {
       rarity: (['any', 'normal', 'magic', 'rare'] as const).find((r) => r === raw['rarity']) ?? d.rarity,
       corrupted: flag(raw['corrupted']),
       delirious: flag(raw['delirious']),
-      sanctified: flag(raw['sanctified']),
       priceCurrency: typeof raw['priceCurrency'] === 'string' && raw['priceCurrency'] ? raw['priceCurrency'] : d.priceCurrency,
       priceMin: num(raw['priceMin'], 0, 0, Number.MAX_SAFE_INTEGER),
       priceMax: num(raw['priceMax'], 0, 0, Number.MAX_SAFE_INTEGER),

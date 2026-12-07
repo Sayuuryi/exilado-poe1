@@ -10,13 +10,12 @@ import { MapsState } from './maps.state';
 import { FlagState, TIER_MAX, TIER_MIN, WaystoneRarity } from './waystone-trade';
 import { WaystoneTradeFilters, WaystoneTradeService } from './waystone-trade.service';
 
-type FlagKey = 'corrupted' | 'delirious' | 'sanctified';
+type FlagKey = 'corrupted' | 'delirious';
 
 /** Item state cards, with the game image of each one (same look as the price check). */
 const FLAGS: { key: FlagKey; icon: string }[] = [
   { key: 'corrupted', icon: 'Vaal Orb' },
   { key: 'delirious', icon: 'Simulacrum Splinter' },
-  { key: 'sanctified', icon: 'Omen of Sanctification' },
 ];
 
 const FLAG_ORDER: FlagState[] = ['any', 'yes', 'no'];

@@ -3,7 +3,7 @@
 // Usage: npm run test:trade
 import assert from 'node:assert/strict';
 
-const { DELIRIOUS_STAT, TRADE_SEARCH_BASE, buildWaystoneTradeQuery, buildWaystoneTradeUrl, matchWaystoneStats, statKey, tradeIdsFor } =
+const { DELIRIOUS_STAT, DELIRIOUS_LEGACY, TRADE_SEARCH_BASE, buildWaystoneTradeQuery, buildWaystoneTradeUrl, matchWaystoneStats, statKey, tradeIdsFor } =
   await import('../renderer/src/web/map-check/waystone-trade.ts');
 
 let errors = 0;
@@ -30,7 +30,7 @@ test('sem filtros: só status, categoria e ordenação', () => {
   const { league, q } = decode(buildWaystoneTradeUrl('Standard'));
   assert.equal(league, 'Standard');
   assert.deepEqual(q, {
-    query: { status: { option: 'securable' }, filters: { type_filters: { disabled: false, filters: { category: { option: 'map.waystone' } } } } },
+    query: { status: { option: 'securable' }, filters: { type_filters: { disabled: false, filters: { category: { option: 'map' } } } } },
     sort: { price: 'asc' },
   });
 });
@@ -41,18 +41,19 @@ test('JSON compacto e com URL-encode', () => {
   assert.ok(!decodeURIComponent(url.split('?q=')[1]).includes(' '));
 });
 
-test('só tier: min > 1 e max < 16', () => {
-  assert.deepEqual(filtersOf({ tierMin: 15, tierMax: 16 }).map_filters, { disabled: false, filters: { map_tier: { min: 15 } } });
+test('só tier: min > 1 e max < 17 (PoE1 tem tier 17)', () => {
+  assert.deepEqual(filtersOf({ tierMin: 15, tierMax: 17 }).map_filters, { disabled: false, filters: { map_tier: { min: 15 } } });
+  assert.deepEqual(filtersOf({ tierMin: 16, tierMax: 16 }).map_filters.filters, { map_tier: { min: 16, max: 16 } });
   assert.deepEqual(filtersOf({ tierMin: 1, tierMax: 10 }).map_filters.filters, { map_tier: { max: 10 } });
-  assert.equal(filtersOf({ tierMin: 1, tierMax: 16 }).map_filters, undefined);
+  assert.equal(filtersOf({ tierMin: 1, tierMax: 17 }).map_filters, undefined);
 });
 
 test('propriedades só com valor > 0', () => {
   assert.deepEqual(filtersOf({ itemRarity: 30, packSize: 0, dropChance: 200 }).map_filters.filters, { map_iir: { min: 30 }, map_bonus: { min: 200 } });
 });
 
-test('monster rarity e effectiveness viram filtros do site', () => {
-  assert.deepEqual(filtersOf({ monsterRarity: 45, effectiveness: 65 }).map_filters.filters, { map_rare_monsters: { min: 45 }, map_magic_monsters: { min: 65 } });
+test('quantidade de itens vira map_iiq (PoE1)', () => {
+  assert.deepEqual(filtersOf({ quantity: 45 }).map_filters.filters, { map_iiq: { min: 45 } });
 });
 
 test('desejados: "todos" vira grupo and', () => {
@@ -73,9 +74,9 @@ test('indesejados viram grupo not (sem repetidos)', () => {
   ]);
 });
 
-test('delírio: sim vira grupo and, não vai para o grupo not, qualquer não filtra', () => {
-  assert.deepEqual(statsOf({ delirious: 'yes' }), [{ type: 'and', filters: [{ id: DELIRIOUS_STAT }] }]);
-  assert.deepEqual(statsOf({ delirious: 'no', avoid: ['explicit.stat_Y'] }), [{ type: 'not', filters: [{ id: 'explicit.stat_Y' }, { id: DELIRIOUS_STAT }] }]);
+test('delírio: sim aceita o modificador do 3.30 ou o encantamento antigo, não exclui os dois', () => {
+  assert.deepEqual(statsOf({ delirious: 'yes' }), [{ type: 'count', value: { min: 1 }, filters: [{ id: DELIRIOUS_STAT }, { id: DELIRIOUS_LEGACY }] }]);
+  assert.deepEqual(statsOf({ delirious: 'no', avoid: ['explicit.stat_Y'] }), [{ type: 'not', filters: [{ id: 'explicit.stat_Y' }, { id: DELIRIOUS_STAT }, { id: DELIRIOUS_LEGACY }] }]);
   assert.equal(statsOf({ delirious: 'any' }), undefined);
 });
 
@@ -85,19 +86,12 @@ test('corrompido, não corrompido e ambos', () => {
   assert.equal(filtersOf({ corrupted: 'any' }).misc_filters, undefined);
 });
 
-test('sanctified entra nos misc_filters junto com corrompido', () => {
-  assert.deepEqual(filtersOf({ corrupted: 'no', sanctified: 'yes' }).misc_filters.filters, {
-    corrupted: { option: 'false' },
-    sanctified: { option: 'true' },
-  });
-});
-
 test('qualquer moeda do site no preço', () => {
   assert.deepEqual(filtersOf({ price: { currency: 'chaos', max: 30 } }).trade_filters.filters.price, { option: 'chaos', max: 30 });
 });
 
 test('raridade entra no type_filters', () => {
-  assert.deepEqual(filtersOf({ rarity: 'rare' }).type_filters.filters, { category: { option: 'map.waystone' }, rarity: { option: 'rare' } });
+  assert.deepEqual(filtersOf({ rarity: 'rare' }).type_filters.filters, { category: { option: 'map' }, rarity: { option: 'rare' } });
   assert.equal(filtersOf({ rarity: 'any' }).type_filters.filters.rarity, undefined);
 });
 
@@ -136,8 +130,8 @@ test('exemplo completo da especificação', () => {
     query: {
       status: { option: 'securable' },
       filters: {
-        type_filters: { disabled: false, filters: { category: { option: 'map.waystone' }, rarity: { option: 'rare' } } },
-        map_filters: { disabled: false, filters: { map_tier: { min: 15 }, map_iir: { min: 30 }, map_packsize: { min: 20 }, map_bonus: { min: 200 } } },
+        type_filters: { disabled: false, filters: { category: { option: 'map' }, rarity: { option: 'rare' } } },
+        map_filters: { disabled: false, filters: { map_tier: { min: 15, max: 16 }, map_iir: { min: 30 }, map_packsize: { min: 20 }, map_bonus: { min: 200 } } },
         misc_filters: { disabled: false, filters: { corrupted: { option: 'false' } } },
         trade_filters: { filters: { price: { option: 'divine', min: 1, max: 5 } } },
       },
@@ -164,7 +158,7 @@ const groups = [
       { id: 'explicit.stat_cdr', text: 'Players have #% more Cooldown Recovery Rate' },
     ],
   },
-  { id: 'enchant', entries: [{ id: DELIRIOUS_STAT, text: 'Players in Area are #% Delirious' }] },
+  { id: 'enchant', entries: [{ id: DELIRIOUS_LEGACY, text: 'Players in Area are #% Delirious' }] },
 ];
 
 test('normaliza números, "+" e "%" como o site', () => {

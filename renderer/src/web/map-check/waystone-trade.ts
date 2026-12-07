@@ -4,10 +4,13 @@
 
 // Same value as TRADE_SEARCH_BASE in web/game.ts (this file is loaded by Node tests and imports nothing).
 export const TRADE_SEARCH_BASE = 'https://www.pathofexile.com/trade/search/';
-/** "Players in area are #% delirious" filter (waystone enchantment). */
-export const DELIRIOUS_STAT = 'enchant.stat_1715784068';
+/** "Players in Area are #% Delirious": 3.30 Delirium Orbs add it as an explicit modifier (DELIRIOUS_STAT); maps orbed
+ * before 3.30 still carry the old enchantment (DELIRIOUS_LEGACY). Either one counts. */
+export const DELIRIOUS_STAT = 'explicit.stat_1715784068';
+export const DELIRIOUS_LEGACY = 'enchant.stat_1715784068';
 export const TIER_MIN = 1;
-export const TIER_MAX = 16;
+/** PoE1 has Tier 17 maps (Valdo's and the Tier 17 Atlas maps). */
+export const TIER_MAX = 17;
 
 export type WaystoneRarity = 'any' | 'normal' | 'magic' | 'rare';
 /** Item state filter: any, only with it, only without it. */
@@ -25,16 +28,14 @@ export interface WaystoneTradeOptions {
   corrupted?: CorruptedState;
   /** "Players in area are #% delirious": yes = must have it, no = must not have it. */
   delirious?: FlagState;
-  sanctified?: FlagState;
   /**
-   * Waystone properties, minimums in %: item rarity (map_iir), pack size (map_packsize), waystone drop chance (map_bonus),
-   * monster rarity (map_rare_monsters) and monster effectiveness (map_magic_monsters: the site shows it as "Monster Effectiveness").
+   * PoE1 map properties, minimums in %: item rarity (map_iir), pack size (map_packsize), Atlas Drops (map_bonus, 3.30:
+   * what map modifiers give instead of item quantity) and item quantity (map_iiq, older maps and implicits).
    */
   itemRarity?: number;
   packSize?: number;
   dropChance?: number;
-  monsterRarity?: number;
-  effectiveness?: number;
+  quantity?: number;
   /** Trade ids (e.g. "explicit.stat_123") of the wanted modifiers. */
   want?: string[];
   /** "all" = every wanted modifier; "any" = at least one. */
@@ -56,7 +57,7 @@ const unique = (ids: string[] | undefined) => [...new Set((ids ?? []).filter(Boo
 export function buildWaystoneTradeQuery(o: WaystoneTradeOptions = {}): Record<string, unknown> {
   const filters: Record<string, unknown> = {};
 
-  const typeFilters: Record<string, unknown> = { category: { option: 'map.waystone' } };
+  const typeFilters: Record<string, unknown> = { category: { option: 'map' } };
   if (o.rarity && o.rarity !== 'any') typeFilters['rarity'] = { option: o.rarity };
   filters['type_filters'] = { disabled: false, filters: typeFilters };
 
@@ -68,12 +69,11 @@ export function buildWaystoneTradeQuery(o: WaystoneTradeOptions = {}): Record<st
   if (positive(o.itemRarity)) mapFilters['map_iir'] = { min: o.itemRarity };
   if (positive(o.packSize)) mapFilters['map_packsize'] = { min: o.packSize };
   if (positive(o.dropChance)) mapFilters['map_bonus'] = { min: o.dropChance };
-  if (positive(o.monsterRarity)) mapFilters['map_rare_monsters'] = { min: o.monsterRarity };
-  if (positive(o.effectiveness)) mapFilters['map_magic_monsters'] = { min: o.effectiveness };
+  if (positive(o.quantity)) mapFilters['map_iiq'] = { min: o.quantity };
   if (Object.keys(mapFilters).length) filters['map_filters'] = { disabled: false, filters: mapFilters };
 
   const misc: Record<string, unknown> = {};
-  for (const key of ['corrupted', 'sanctified'] as const) {
+  for (const key of ['corrupted'] as const) {
     const v = o[key];
     if (v === 'yes' || v === 'no') misc[key] = { option: v === 'yes' ? 'true' : 'false' };
   }
@@ -92,9 +92,9 @@ export function buildWaystoneTradeQuery(o: WaystoneTradeOptions = {}): Record<st
     const f = want.map((id) => ({ id }));
     stats.push(o.wantMode === 'all' ? { type: 'and', filters: f } : { type: 'count', value: { min: 1 }, filters: f });
   }
-  const avoid = unique([...(o.avoid ?? []), ...(o.delirious === 'no' ? [DELIRIOUS_STAT] : [])]);
+  const avoid = unique([...(o.avoid ?? []), ...(o.delirious === 'no' ? [DELIRIOUS_STAT, DELIRIOUS_LEGACY] : [])]);
   if (avoid.length) stats.push({ type: 'not', filters: avoid.map((id) => ({ id })) });
-  if (o.delirious === 'yes') stats.push({ type: 'and', filters: [{ id: DELIRIOUS_STAT }] });
+  if (o.delirious === 'yes') stats.push({ type: 'count', value: { min: 1 }, filters: [{ id: DELIRIOUS_STAT }, { id: DELIRIOUS_LEGACY }] });
 
   const query: Record<string, unknown> = { status: { option: o.status ?? 'securable' }, filters };
   if (stats.length) query['stats'] = stats;

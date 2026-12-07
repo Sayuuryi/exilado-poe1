@@ -5,6 +5,8 @@ export interface AtlasMap {
   id: string;
   name: string;
   boss: string | null;
+  /** Atlas tier (PoE1, current patch). */
+  tier?: number;
 }
 
 export interface MapRun {
@@ -85,11 +87,11 @@ export class MapTrackerService {
     }
   }
 
-  /** "mapaugury" → "augury"; the boss-only variant ("_noboss") counts as the same map. */
+  /** PoE1 area id of a map → key of atlas-maps.json: "MapWorldsUndergroundRiver" / "MapAtlasUndergroundRiver" →
+   * "undergroundriver" (letters only, like the import script). Other areas (towns, hideouts, campaign) → null. */
   private mapKey(areaId: string): string | null {
-    const id = areaId.toLowerCase();
-    if (!id.startsWith('map') || id.startsWith('maphideout')) return null;
-    return id.slice(3).replace(/_noboss$/, '');
+    const m = /^map(?:worlds|atlas)(.+)$/i.exec(areaId);
+    return m ? m[1].toLowerCase().replace(/[^a-z]/g, '') : null;
   }
 
   private onArea(areaId: string, level: number, seed: string | null): void {

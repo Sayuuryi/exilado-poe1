@@ -25,6 +25,7 @@ export const EN: Record<string, string> = {
   'atlas.here': 'You are here',
   'atlas.none': 'No maps found.',
   'atlas.map': 'Map',
+  'atlas.tier': 'Tier {n}',
   'atlas.noBoss': 'No fixed boss',
   'atlas.layout': 'Layout',
   'atlas.bossPic': 'Boss',

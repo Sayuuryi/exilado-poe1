@@ -1,490 +1,665 @@
 {
- "_source": "Derivado do Exile-UI (MIT, (c) 2022 Lailloken): lista de mapas e chefes. Sem imagens do jogo.",
+ "_source": "Atlas do PoE1 (poedb.tw/us/Atlas_of_Worlds, 2026-12-07): mapas, tier e chefes. Gerado por dataParser/import-poedb-atlas-poe1.mjs.",
  "maps": [
   {
-   "id": "abyss",
-   "name": "Abyss",
-   "boss": "tor gul"
+   "id": "abomination",
+   "name": "Abomination",
+   "tier": 16,
+   "boss": "nightmare of maligaro + nightmare of shavronne + nightmare of doedre + nightmare of the depraved trinity"
   },
   {
-   "id": "alpineridge",
-   "name": "Alpine Ridge",
-   "boss": "beira + ignagduk"
+   "id": "academy",
+   "name": "Academy",
+   "tier": 5,
+   "boss": "the arbiter of knowledge"
   },
   {
-   "id": "aridplains",
-   "name": "Arid Plains",
-   "boss": "anundr + akthi"
+   "id": "ancientcity",
+   "name": "Ancient City",
+   "tier": 9,
+   "boss": "legius garhall"
   },
   {
-   "id": "augury",
-   "name": "Augury",
-   "boss": "uxmal"
+   "id": "arachnidnest",
+   "name": "Arachnid Nest",
+   "tier": 12,
+   "boss": "spinner of false hope"
   },
   {
-   "id": "azmerianranges",
-   "name": "Azmerian Ranges",
-   "boss": "lythara"
+   "id": "arcade",
+   "name": "Arcade",
+   "tier": 4,
+   "boss": "herald of ashes + herald of thunder"
   },
   {
-   "id": "backwash",
-   "name": "Backwash",
-   "boss": "queen of filth"
+   "id": "aridlake",
+   "name": "Arid Lake",
+   "tier": 15,
+   "boss": "drought-maddened rhoa"
   },
   {
-   "id": "bastille",
-   "name": "Bastille",
-   "boss": "oswin"
+   "id": "armoury",
+   "name": "Armoury",
+   "tier": 11,
+   "boss": "warmonger"
   },
   {
-   "id": "bazaar",
-   "name": "Bazaar",
-   "boss": "viper"
+   "id": "barrows",
+   "name": "Barrows",
+   "tier": 5,
+   "boss": "beast of the pits"
   },
   {
-   "id": "bloodwood",
-   "name": "Bloodwood",
-   "boss": "devourer"
+   "id": "basilica",
+   "name": "Basilica",
+   "tier": 7,
+   "boss": "konley, the unrepentant"
   },
   {
-   "id": "bloomingfield",
-   "name": "Blooming Field",
-   "boss": "crowbell"
+   "id": "belfry",
+   "name": "Belfry",
+   "tier": 6,
+   "boss": "lord of the grey"
   },
   {
-   "id": "bluff",
-   "name": "Bluff",
-   "boss": "uxmal"
+   "id": "bonecrypt",
+   "name": "Bone Crypt",
+   "tier": 9,
+   "boss": "xixic, high necromancer"
   },
   {
-   "id": "burialbog",
-   "name": "Burial Bog",
-   "boss": "rootdredge"
+   "id": "burialchambers",
+   "name": "Burial Chambers",
+   "tier": 6,
+   "boss": "witch of the cauldron"
+  },
+  {
+   "id": "cage",
+   "name": "Cage",
+   "tier": 5,
+   "boss": "executioner bloodwing"
   },
   {
    "id": "caldera",
    "name": "Caldera",
-   "boss": "blind beast"
+   "tier": 9,
+   "boss": "the infernal king"
   },
   {
-   "id": "canyon",
-   "name": "Canyon",
-   "boss": "vornas"
+   "id": "carcass",
+   "name": "Carcass",
+   "tier": 10,
+   "boss": "amalgam of nightmares"
   },
   {
-   "id": "cenotes",
-   "name": "Cenotes",
-   "boss": null
+   "id": "castleruins",
+   "name": "Castle Ruins",
+   "tier": 14,
+   "boss": "leif, the swift-handed"
+  },
+  {
+   "id": "cemetery",
+   "name": "Cemetery",
+   "tier": 8,
+   "boss": "erebix, light's bane"
   },
   {
    "id": "channel",
    "name": "Channel",
-   "boss": "hask"
+   "tier": 9,
+   "boss": "the winged death"
   },
   {
-   "id": "chasm",
-   "name": "Chasm",
-   "boss": "diamora"
+   "id": "citadel",
+   "name": "Citadel",
+   "tier": 16,
+   "boss": "nightmare of uhtred"
   },
   {
-   "id": "cliffside",
-   "name": "Cliffside",
-   "boss": "torvian"
+   "id": "citysquare",
+   "name": "City Square",
+   "tier": 7,
+   "boss": "carius, the unnatural + pileah, corpse burner + pileah, burning corpse"
   },
   {
-   "id": "sevenwaters",
-   "name": "Confluence",
-   "boss": "kabala"
+   "id": "coldriver",
+   "name": "Cold River",
+   "tier": 11,
+   "boss": "ara, sister of light + khor, sister of shadows"
   },
   {
-   "id": "creek",
-   "name": "Creek",
-   "boss": "bloated miller"
+   "id": "colonnade",
+   "name": "Colonnade",
+   "tier": 11,
+   "boss": "tyrant"
   },
   {
-   "id": "crimsonshores",
-   "name": "Crimson Shores",
-   "boss": "rattlecage"
+   "id": "colosseum",
+   "name": "Colosseum",
+   "tier": 2,
+   "boss": "ambrius, legion slayer"
   },
   {
-   "id": "ritualleagueboss",
-   "name": "Crux of Nothingness",
-   "boss": "the king in the mists"
+   "id": "conservatory",
+   "name": "Conservatory",
+   "tier": 13,
+   "boss": "the forgotten soldier"
   },
   {
-   "id": "crypt",
-   "name": "Crypt",
-   "boss": "candlemass"
+   "id": "coralruins",
+   "name": "Coral Ruins",
+   "tier": 15,
+   "boss": "captain tanner lightfoot"
   },
   {
-   "id": "decay",
-   "name": "Decay",
-   "boss": "rotten druid"
+   "id": "core",
+   "name": "Core",
+   "tier": 6,
+   "boss": "eater of souls + eater of souls"
   },
   {
-   "id": "deforestation",
-   "name": "Deforestation",
-   "boss": "lythara"
+   "id": "coves",
+   "name": "Coves",
+   "tier": 8,
+   "boss": "telvar, the inebriated + pirate treasure"
   },
   {
-   "id": "derelictmansion",
-   "name": "Derelict Mansion",
-   "boss": "elswyth + wulfric"
+   "id": "crater",
+   "name": "Crater",
+   "tier": 2,
+   "boss": "megaera"
   },
   {
-   "id": "deserted",
-   "name": "Deserted",
-   "boss": "lord of the pit"
+   "id": "crimsontemple",
+   "name": "Crimson Temple",
+   "tier": 3,
+   "boss": "the sanguine siren"
+  },
+  {
+   "id": "crystalore",
+   "name": "Crystal Ore",
+   "tier": 6,
+   "boss": "lord of the hollows + messenger of the hollows + champion of the hollows"
+  },
+  {
+   "id": "cursedcrypt",
+   "name": "Cursed Crypt",
+   "tier": 14,
+   "boss": "pagan bishop of agony"
+  },
+  {
+   "id": "defiledcathedral",
+   "name": "Defiled Cathedral",
+   "tier": 3,
+   "boss": "woad, mockery of man"
+  },
+  {
+   "id": "desert",
+   "name": "Desert",
+   "tier": 14,
+   "boss": "preethi, eye-pecker"
+  },
+  {
+   "id": "desertspring",
+   "name": "Desert Spring",
+   "tier": 11,
+   "boss": "terror of the infinite drifts + terror of the infinite drifts"
+  },
+  {
+   "id": "dig",
+   "name": "Dig",
+   "tier": 4,
+   "boss": "stalker of the endless dunes"
+  },
+  {
+   "id": "dunes",
+   "name": "Dunes",
+   "tier": 10,
+   "boss": "the blacksmith"
+  },
+  {
+   "id": "dungeon",
+   "name": "Dungeon",
+   "tier": 15,
+   "boss": "penitentiary incarcerator"
   },
   {
    "id": "excavation",
-   "name": "Digsite",
-   "boss": "benedictus"
+   "name": "Excavation",
+   "tier": 12,
+   "boss": "shrieker eihal + breaker toruul"
   },
   {
-   "id": "epitaph",
-   "name": "Epitaph",
-   "boss": "asinia"
+   "id": "factory",
+   "name": "Factory",
+   "tier": 12,
+   "boss": "pesquin, the mad baron"
   },
   {
-   "id": "flotsam",
-   "name": "Flotsam",
-   "boss": "hartlin"
+   "id": "fields",
+   "name": "Fields",
+   "tier": 5,
+   "boss": "drek, apex hunter"
   },
   {
-   "id": "forge",
-   "name": "Forge",
-   "boss": "zalmarath"
+   "id": "forgeofthephoenix",
+   "name": "Forge of the Phoenix",
+   "tier": 16,
+   "boss": "guardian of the phoenix"
   },
   {
    "id": "fortress",
    "name": "Fortress",
-   "boss": "balbala"
+   "tier": 16,
+   "boss": "nightmare of the unbreakable"
   },
   {
-   "id": "frozenfalls",
-   "name": "Frozen Falls",
-   "boss": "rakkar"
+   "id": "fungalhollow",
+   "name": "Fungal Hollow",
+   "tier": 8,
+   "boss": "aulen greychain"
   },
   {
-   "id": "greenhouse",
-   "name": "Greenhouse",
-   "boss": "brambleghast"
+   "id": "geode",
+   "name": "Geode",
+   "tier": 2,
+   "boss": "avatar of undoing"
   },
   {
-   "id": "grimhaven",
-   "name": "Grimhaven",
-   "boss": "asinia"
+   "id": "gravetrough",
+   "name": "Grave Trough",
+   "tier": 15,
+   "boss": "the restless shade"
   },
   {
-   "id": "headland",
-   "name": "Headland",
-   "boss": "hask"
+   "id": "graveyard",
+   "name": "Graveyard",
+   "tier": 8,
+   "boss": "thunderskull + steelpoint the avenger + champion of frost"
   },
   {
-   "id": "hiddengrotto",
-   "name": "Hidden Grotto",
-   "boss": "tor gul"
+   "id": "grotto",
+   "name": "Grotto",
+   "tier": 6,
+   "boss": "void anomaly"
   },
   {
-   "id": "hive",
-   "name": "Hive",
-   "boss": "rotten druid"
+   "id": "hauntedmansion",
+   "name": "Haunted Mansion",
+   "tier": 16,
+   "boss": "barthol, the pure + barthol, the corruptor"
   },
   {
-   "id": "icecave",
-   "name": "Ice Cave",
-   "boss": "yeti"
+   "id": "iceberg",
+   "name": "Iceberg",
+   "tier": 3,
+   "boss": "yorishi, aurora-sage + jeinei yuushu + otesha, the giantslayer"
   },
   {
-   "id": "inferno",
-   "name": "Inferno",
-   "boss": null
+   "id": "infestedvalley",
+   "name": "Infested Valley",
+   "tier": 5,
+   "boss": "gorulis, will-thief"
   },
   {
-   "id": "loftysummit",
-   "name": "Lofty Summit",
-   "boss": "blackjaw"
+   "id": "junglevalley",
+   "name": "Jungle Valley",
+   "tier": 2,
+   "boss": "queen of the great tangle"
   },
   {
-   "id": "losttowers",
-   "name": "Lost Towers",
-   "boss": "chetza"
+   "id": "lairofthehydra",
+   "name": "Lair of the Hydra",
+   "tier": 16,
+   "boss": "guardian of the hydra"
   },
   {
-   "id": "marrow",
-   "name": "Marrow",
-   "boss": "tor gul"
+   "id": "lavalake",
+   "name": "Lava Lake",
+   "tier": 2,
+   "boss": "kitava, the destroyer"
+  },
+  {
+   "id": "lookout",
+   "name": "Lookout",
+   "tier": 5,
+   "boss": "the grey plague"
+  },
+  {
+   "id": "malformation",
+   "name": "Malformation",
+   "tier": 1,
+   "boss": "nightmare manifest"
+  },
+  {
+   "id": "marshes",
+   "name": "Marshes",
+   "tier": 1,
+   "boss": "tore, towering ancient"
+  },
+  {
+   "id": "mausoleum",
+   "name": "Mausoleum",
+   "tier": 3,
+   "boss": "tolman, the exhumer"
+  },
+  {
+   "id": "maze",
+   "name": "Maze",
+   "tier": 11,
+   "boss": "shadow of the vaal"
+  },
+  {
+   "id": "mazeoftheminotaur",
+   "name": "Maze of the Minotaur",
+   "tier": 16,
+   "boss": "guardian of the minotaur"
   },
   {
    "id": "mesa",
    "name": "Mesa",
-   "boss": "karash"
+   "tier": 4,
+   "boss": "oak the mighty"
   },
   {
-   "id": "mineshaft",
-   "name": "Mineshaft",
-   "boss": "rudja"
+   "id": "mineralpools",
+   "name": "Mineral Pools",
+   "tier": 9,
+   "boss": "shock and horror"
   },
   {
-   "id": "mire",
-   "name": "Mire",
-   "boss": "beira"
+   "id": "moontemple",
+   "name": "Moon Temple",
+   "tier": 13,
+   "boss": "sebbert, crescent's point"
   },
   {
-   "id": "vaalfoundry",
-   "name": "Molten Vault",
-   "boss": "mektul"
+   "id": "mudgeyser",
+   "name": "Mud Geyser",
+   "tier": 2,
+   "boss": "tunneltrap"
   },
   {
-   "id": "mortuary",
-   "name": "Mortuary",
-   "boss": null
+   "id": "museum",
+   "name": "Museum",
+   "tier": 14,
+   "boss": "he of many pieces"
   },
   {
    "id": "necropolis",
    "name": "Necropolis",
-   "boss": "draven"
+   "tier": 13,
+   "boss": "burtok, conjurer of bones"
   },
   {
-   "id": "oasis",
-   "name": "Oasis",
-   "boss": "jamanra"
+   "id": "overgrownruin",
+   "name": "Overgrown Ruin",
+   "tier": 2,
+   "boss": "visceris"
   },
   {
-   "id": "orbalascrossing",
-   "name": "Orbala's Crossing",
-   "boss": "elzarah"
+   "id": "overgrownshrine",
+   "name": "Overgrown Shrine",
+   "tier": 5,
+   "boss": "maligaro the mutilator"
   },
   {
-   "id": "ornatechambers",
-   "name": "Ornate Chambers",
-   "boss": "elzarah"
+   "id": "palace",
+   "name": "Palace",
+   "tier": 7,
+   "boss": "god's chosen + the hallowed husk"
   },
   {
-   "id": "outlands",
-   "name": "Outlands",
-   "boss": null
+   "id": "park",
+   "name": "Park",
+   "tier": 13,
+   "boss": "suncaller asha"
   },
   {
-   "id": "overgrown",
-   "name": "Overgrown",
-   "boss": "zicoatl"
+   "id": "pen",
+   "name": "Pen",
+   "tier": 11,
+   "boss": "arwyn, the houndmaster + arwyn, the houndmaster + arwyn, the houndmaster"
   },
   {
-   "id": "penitentiary",
-   "name": "Penitentiary",
-   "boss": "executioner"
+   "id": "peninsula",
+   "name": "Peninsula",
+   "tier": 3,
+   "boss": "titan of the grove"
+  },
+  {
+   "id": "phantasmagoria",
+   "name": "Phantasmagoria",
+   "tier": 16,
+   "boss": "erythrophagia"
   },
   {
    "id": "pit",
    "name": "Pit",
-   "boss": "torvian"
+   "tier": 1,
+   "boss": "olof, son of the headsman"
   },
   {
-   "id": "plantation",
-   "name": "Plantation",
-   "boss": "wulfric"
+   "id": "pitofthechimera",
+   "name": "Pit of the Chimera",
+   "tier": 16,
+   "boss": "guardian of the chimera"
+  },
+  {
+   "id": "plateau",
+   "name": "Plateau",
+   "tier": 13,
+   "boss": "puruna, the challenger + poporo, the highest spire"
   },
   {
    "id": "port",
    "name": "Port",
-   "boss": "hartlin"
+   "tier": 16,
+   "boss": "unravelling horror + unravelling horror + unravelling horror + unravelling horror + unravelling horror"
   },
   {
-   "id": "precipice",
-   "name": "Precipice",
-   "boss": "vornas"
+   "id": "primordialpool",
+   "name": "Primordial Pool",
+   "tier": 14,
+   "boss": "nightmare's omen"
   },
   {
-   "id": "ravine",
-   "name": "Ravine",
-   "boss": "zicoatl"
+   "id": "promenade",
+   "name": "Promenade",
+   "tier": 10,
+   "boss": "blackguard avenger + blackguard tempest"
   },
   {
-   "id": "razedfields",
-   "name": "Razed Fields",
-   "boss": "beira + ignagduk"
+   "id": "racecourse",
+   "name": "Racecourse",
+   "tier": 10,
+   "boss": "shredder of gladiators + crusher of gladiators + bringer of blood"
   },
   {
-   "id": "reservoir",
-   "name": "Reservoir",
-   "boss": "rootdredge"
+   "id": "ramparts",
+   "name": "Ramparts",
+   "tier": 7,
+   "boss": "the reaver"
   },
   {
-   "id": "riverhold",
-   "name": "Riverhold",
-   "boss": "siora"
+   "id": "reef",
+   "name": "Reef",
+   "tier": 14,
+   "boss": "nassar, lion of the seas"
   },
   {
-   "id": "riverside",
-   "name": "Riverside",
-   "boss": "silverfist"
+   "id": "relicchambers",
+   "name": "Relic Chambers",
+   "tier": 7,
+   "boss": "litanius, the black prayer"
   },
   {
-   "id": "rockpools",
-   "name": "Rockpools",
-   "boss": "krutog"
-  },
-  {
-   "id": "rugosa",
-   "name": "Rugosa",
-   "boss": "diamora"
-  },
-  {
-   "id": "rupture",
-   "name": "Rupture",
-   "boss": "silverfist"
-  },
-  {
-   "id": "rustbowl",
-   "name": "Rustbowl",
-   "boss": "rust king"
-  },
-  {
-   "id": "caverncity",
-   "name": "Sacred Reservoir",
-   "boss": "azmadi"
+   "id": "residence",
+   "name": "Residence",
+   "tier": 4,
+   "boss": "excellis aurafix"
   },
   {
    "id": "sanctuary",
    "name": "Sanctuary",
-   "boss": "balbala"
+   "tier": 16,
+   "boss": "nightmare of lycia"
   },
   {
-   "id": "sandspit",
-   "name": "Sandspit",
-   "boss": "great white one"
+   "id": "scriptorium",
+   "name": "Scriptorium",
+   "tier": 10,
+   "boss": "gisale, thought thief"
   },
   {
-   "id": "savanna",
-   "name": "Savannah",
-   "boss": "hyena"
+   "id": "sepulchre",
+   "name": "Sepulchre",
+   "tier": 12,
+   "boss": "doedre the defiler + doedre the defiler"
   },
   {
-   "id": "vaalvault",
-   "name": "Sealed Vault",
-   "boss": "zelina + zolin"
+   "id": "shore",
+   "name": "Shore",
+   "tier": 6,
+   "boss": "belcer, the pirate lord"
   },
   {
-   "id": "seepage",
-   "name": "Seepage",
-   "boss": "rotten druid"
+   "id": "shrine",
+   "name": "Shrine",
+   "tier": 2,
+   "boss": "piety the empyrean + piety the empyrean"
   },
   {
-   "id": "sinkhole",
-   "name": "Sinkhole",
-   "boss": "yama"
+   "id": "siege",
+   "name": "Siege",
+   "tier": 10,
+   "boss": "tahsin, warmaker"
   },
   {
-   "id": "swamptower",
-   "name": "Sinking Spire",
-   "boss": "blackjaw2"
+   "id": "silo",
+   "name": "Silo",
+   "tier": 1,
+   "boss": "renkarr, the kiln keeper"
   },
   {
-   "id": "sinterrift",
-   "name": "Sinter Rift",
-   "boss": "krutog"
+   "id": "spiderforest",
+   "name": "Spider Forest",
+   "tier": 10,
+   "boss": "enticer of rot"
   },
   {
-   "id": "slash",
-   "name": "Slash",
-   "boss": "crowbell"
+   "id": "spiderlair",
+   "name": "Spider Lair",
+   "tier": 4,
+   "boss": "thraxia"
   },
   {
-   "id": "slick",
-   "name": "Slick",
-   "boss": "rudja"
+   "id": "strand",
+   "name": "Strand",
+   "tier": 3,
+   "boss": "master of the blade + massier"
   },
   {
-   "id": "snowfall",
-   "name": "Snowfall",
-   "boss": "siora"
+   "id": "sulphurvents",
+   "name": "Sulphur Vents",
+   "tier": 14,
+   "boss": "the gorgon"
   },
   {
-   "id": "spiderwoods",
-   "name": "Spider Woods",
-   "boss": "brambleghast"
+   "id": "summit",
+   "name": "Summit",
+   "tier": 13,
+   "boss": "mephod, the earth scorcher + mephod, the earth scorcher"
   },
   {
-   "id": "steamingsprings",
-   "name": "Steaming Springs",
-   "boss": "kabala"
+   "id": "sunkencity",
+   "name": "Sunken City",
+   "tier": 14,
+   "boss": "armala, the widow"
   },
   {
-   "id": "steppe",
-   "name": "Steppe",
-   "boss": "rust king"
+   "id": "temple",
+   "name": "Temple",
+   "tier": 12,
+   "boss": "jorus, sky's edge"
   },
   {
-   "id": "stronghold",
-   "name": "Stronghold",
-   "boss": "the prisoner"
+   "id": "terrace",
+   "name": "Terrace",
+   "tier": 8,
+   "boss": "varhesh, shimmering aberration"
   },
   {
-   "id": "sulphuriccaverns",
-   "name": "Sulphuric Caverns",
-   "boss": "lord of the pit + bone colossus"
+   "id": "thicket",
+   "name": "Thicket",
+   "tier": 16,
+   "boss": "the primal one"
   },
   {
-   "id": "sump",
-   "name": "Sump",
-   "boss": "ignagduk"
+   "id": "tower",
+   "name": "Tower",
+   "tier": 7,
+   "boss": "liantra + bazur"
   },
   {
-   "id": "suntemple",
-   "name": "Sun Temple",
-   "boss": "ketzuli"
+   "id": "tropicalisland",
+   "name": "Tropical Island",
+   "tier": 12,
+   "boss": "blood progenitor"
   },
   {
-   "id": "swarm",
-   "name": "Swarm",
-   "boss": "rattlecage"
+   "id": "undergroundriver",
+   "name": "Underground River",
+   "tier": 10,
+   "boss": "it that fell"
   },
   {
-   "id": "vaalfactory",
-   "name": "the Assembly",
-   "boss": "zicoatl"
+   "id": "undergroundsea",
+   "name": "Underground Sea",
+   "tier": 4,
+   "boss": "merveil, the reflection + merveil, the returned"
   },
   {
-   "id": "monument",
-   "name": "the Monument",
-   "boss": null
+   "id": "vaalpyramid",
+   "name": "Vaal Pyramid",
+   "tier": 15,
+   "boss": "the broken prince + the fallen queen + the hollow lady"
   },
   {
-   "id": "trenches",
-   "name": "Trenches",
-   "boss": "devourer"
+   "id": "vaaltemple",
+   "name": "Vaal Temple",
+   "tier": 16,
+   "boss": "k'aj q'ura + k'aj y'ara'az + k'aj a'alai"
   },
   {
-   "id": "vaalcity",
-   "name": "Vaal City",
-   "boss": "viper"
+   "id": "villa",
+   "name": "Villa",
+   "tier": 9,
+   "boss": "the high templar"
   },
   {
-   "id": "vaalvillage",
-   "name": "Vaal Village",
-   "boss": null
+   "id": "volcano",
+   "name": "Volcano",
+   "tier": 5,
+   "boss": "forest of flames"
   },
   {
-   "id": "waywardisle",
-   "name": "Wayward Isle",
-   "boss": "lord of the pit"
+   "id": "wastepool",
+   "name": "Waste Pool",
+   "tier": 8,
+   "boss": "portentia, the foul"
   },
   {
-   "id": "wetlands",
-   "name": "Wetlands",
-   "boss": "hyena"
+   "id": "wasteland",
+   "name": "Wasteland",
+   "tier": 15,
+   "boss": "the brittle emperor"
   },
   {
-   "id": "willow",
-   "name": "Willow",
-   "boss": "lachlann"
-  },
-  {
-   "id": "woodland",
-   "name": "Woodland",
-   "boss": "bloated miller"
+   "id": "ziggurat",
+   "name": "Ziggurat",
+   "tier": 16,
+   "boss": "nightmare of catarina"
   }
  ]
 }

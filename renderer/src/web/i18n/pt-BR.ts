@@ -25,6 +25,7 @@ export const PT_BR: Record<string, string> = {
   'atlas.here': 'Você está aqui',
   'atlas.none': 'Nenhum mapa encontrado.',
   'atlas.map': 'Mapa',
+  'atlas.tier': 'Tier {n}',
   'atlas.noBoss': 'Sem chefe fixo',
   'atlas.layout': 'Layout',
   'atlas.bossPic': 'Chefe',

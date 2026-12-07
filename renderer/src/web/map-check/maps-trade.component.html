@@ -12,9 +12,9 @@
     <div class="t-field">
       <span class="lbl">{{ 'mp.t.tier' | t }}</span>
       <div class="t-row">
-        <input type="number" min="1" max="16" [value]="f.tierMin" (change)="num('tierMin', $event, 1)" [attr.aria-label]="('mp.t.tier' | t) + ' min'" />
+        <input type="number" min="1" max="17" [value]="f.tierMin" (change)="num('tierMin', $event, 1)" [attr.aria-label]="('mp.t.tier' | t) + ' min'" />
         <span class="dash">–</span>
-        <input type="number" min="1" max="16" [value]="f.tierMax" (change)="num('tierMax', $event, 16)" [attr.aria-label]="('mp.t.tier' | t) + ' max'" />
+        <input type="number" min="1" max="17" [value]="f.tierMax" (change)="num('tierMax', $event, 17)" [attr.aria-label]="('mp.t.tier' | t) + ' max'" />
       </div>
     </div>
 

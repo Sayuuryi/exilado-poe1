@@ -28,7 +28,8 @@ export class MapsComponent {
   protected readonly views: readonly (PageHeadTab & { id: View })[] = [
     { id: 'criteria', label: 'mp.tab.criteria' },
     { id: 'search', label: 'mp.tab.search' },
-    // PoE1: the waystone trade and the PoE2 atlas tabs stay off until they have PoE1 data.
+    { id: 'trade', label: 'mp.tab.trade' },
+    { id: 'atlas', label: 'mp.tab.atlas' },
   ];
 
   /** Clicking outside the "Add" list (or losing focus) closes the selector. */
