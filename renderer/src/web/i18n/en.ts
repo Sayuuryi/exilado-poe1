@@ -1168,7 +1168,7 @@ export const EN: Record<string, string> = {
   'craft.loadError': 'Couldn\'t load the craft data.',
   'craft.desc.alter': 'Rerolls a {g:rarity.magic:l} item with new modifiers (1 or 2).',
   'craft.desc.scour': 'Removes every modifier from the item (the {g:fractured:l} one stays) and makes it normal again.',
-  'craft.desc.bench': 'Bench: adds this crafted modifier to a {g:rarity.magic:l} or {g:rarity.rare:l} item with a free slot (1 per item):',
+  'craft.desc.bench': 'Bench: adds this crafted modifier to an item with a free slot (1 per item; a {g:rarity.normal:l} item becomes {g:rarity.magic:l}):',
   'craft.desc.unbench': 'Bench: removes the crafted modifier from the item.',
   'craft.desc.essenceLow': 'Upgrades a normal item to {g:rarity.rare:l} with this modifier; the others only up to level {n}:',
   'craft.bench': 'Crafting Bench',

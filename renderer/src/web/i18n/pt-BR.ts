@@ -1167,7 +1167,7 @@ export const PT_BR: Record<string, string> = {
   'craft.loadError': 'Não foi possível carregar os dados do craft.',
   'craft.desc.alter': 'Refaz um item {g:rarity.magic:l} com novos modificadores (1 ou 2).',
   'craft.desc.scour': 'Remove todos os modificadores do item (o {g:fractured:l} fica) e ele volta a ser normal.',
-  'craft.desc.bench': 'Bancada: adiciona este modificador criado num item {g:rarity.magic:l} ou {g:rarity.rare:l} com espaço livre (1 por item):',
+  'craft.desc.bench': 'Bancada: adiciona este modificador criado num item com espaço livre (1 por item; um item {g:rarity.normal:l} vira {g:rarity.magic:l}):',
   'craft.desc.unbench': 'Bancada: remove o modificador criado do item.',
   'craft.desc.essenceLow': 'Transforma um item normal em {g:rarity.rare:l} com este modificador; os outros só até o nível {n}:',
   'craft.bench': 'Bancada',

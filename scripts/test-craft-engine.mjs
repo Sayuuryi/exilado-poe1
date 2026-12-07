@@ -133,7 +133,8 @@ ok(dvc.item.mods.find((m) => m.uid === crafted.uid).vals.join() === crafted.vals
 const ub = E.apply(bc.item, rings, bench[0], [], rnd);
 ok(ub.ok && !ub.item.mods.some((m) => m.src === 'crafted'), 'remove da bancada');
 ok(E.apply(four, rings, bench[0], [], rnd).key === 'craft.err.noCrafted', 'nada para remover');
-ok(E.apply(fresh(), rings, benchRow, [], rnd).key === 'craft.err.needMagicOrRare', 'bancada não vai em normal');
+const bn = E.apply(fresh(), rings, benchRow, [], rnd);
+ok(bn.ok && bn.item.rarity === 'magic' && bn.item.mods.length === 1 && bn.item.mods[0].src === 'crafted', 'bancada em normal vira mágico');
 
 // Item level: a low item never rolls high-level modifiers.
 for (let i = 0; i < 100; i++) legal(E.apply(fresh(20), rings, cur('alchemy'), [], rnd).item);

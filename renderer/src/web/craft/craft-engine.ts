@@ -349,8 +349,9 @@ export function apply(src: CraftItem, data: CraftClassData, mat: Material, _omen
     case 'bench': {
       const row = mat.row;
       if (!row) return fail('craft.err.noPool');
-      if (src.rarity === 'normal') return fail('craft.err.needMagicOrRare');
       if (src.mods.some((m) => m.src === 'crafted')) return fail('craft.err.benchHas');
+      // On a normal item the bench craft makes it magic (a cheap way to add resistances while levelling).
+      if (src.rarity === 'normal') item.rarity = 'magic';
       if (item.mods.some((m) => m.row.fam === row.fam)) return fail('craft.err.sameFamily');
       if (!slotOpen(item, row.gen)) return fail(row.gen === 1 ? 'craft.err.noPrefix' : 'craft.err.noSuffix');
       const m = makeMod(row, rnd, 'crafted');
