@@ -196,7 +196,17 @@ async function localImage(url) {
  * picked: "Two-Stone Ring (+(12—16)% to Fire and Cold Resistances)" becomes "Two-Stone Ring (Fire/Cold)".
  */
 const PT_ELEMENT = { Fire: 'Fogo', Cold: 'Gelo', Lightning: 'Raio', Chaos: 'Caos' };
-function uniqueNames(list) {
+function uniqueNames(all) {
+  // Same name and the same implicit (numbers aside): poedb also lists an old/low-level variant (Diamond Ring lvl 2,
+  // a second Crude Bow). Keep the highest level one.
+  const shape = (b) => b.name + '|' + (b.implicit[0] ?? '').replace(/[\d.()—+-]+/g, '#');
+  const best = new Map();
+  for (const b of all) {
+    const k = shape(b);
+    const cur = best.get(k);
+    if (!cur || b.lvl > cur.lvl) best.set(k, b);
+  }
+  const list = all.filter((b) => best.get(shape(b)) === b);
   const count = new Map();
   for (const b of list) count.set(b.name, (count.get(b.name) ?? 0) + 1);
   const short = (imp) =>
@@ -205,7 +215,12 @@ function uniqueNames(list) {
       .replace(/ Resistances?$/, '')
       .replace(/ and /g, '/')
       .slice(0, 30);
-  return list.map((b) => (count.get(b.name) > 1 ? { ...b, name: `${b.name} (${short(b.implicit[0])})`, pt: `${b.pt} (${short(b.implicit[0]).replace(/Fire|Cold|Lightning|Chaos/g, (w) => PT_ELEMENT[w])})` } : b));
+  // Talismans that only differ at the end of the implicit ("... taken as Cold Damage"): show the element pair.
+  const label = (imp) => {
+    const m = /(Fire|Cold|Lightning|Physical|Chaos) Damage from Hits taken as (Fire|Cold|Lightning|Physical|Chaos) Damage/.exec(imp ?? '');
+    return m ? `${m[1]}→${m[2]}` : short(imp);
+  };
+  return list.map((b) => (count.get(b.name) > 1 ? { ...b, name: `${b.name} (${label(b.implicit[0])})`, pt: `${b.pt} (${label(b.implicit[0]).replace(/Fire|Cold|Lightning|Chaos|Physical/g, (w) => PT_ELEMENT[w] ?? w)})` } : b));
 }
 
 async function build(cls) {
