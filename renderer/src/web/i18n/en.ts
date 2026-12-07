@@ -277,6 +277,7 @@ export const EN: Record<string, string> = {
   'builds.t.maxroll': 'Maxroll',
   'builds.t.video': 'Video',
   'builds.t.pob': 'Path of Building',
+  'builds.t.ninja': 'Players on poe.ninja',
   'builds.forVersion': 'Guide for version {v}',
   'builds.by': 'Build created by',
   'builds.s.current': 'Updated for the current league',

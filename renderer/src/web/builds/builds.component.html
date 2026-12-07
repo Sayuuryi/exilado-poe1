@@ -18,9 +18,11 @@
           @for (p of purposes; track p) {
             <button class="chip small" [class.on]="purpose() === p" (click)="purpose.set(purpose() === p ? '' : p)">{{ 'builds.p.' + p | t }}</button>
           }
-          <span class="sep" aria-hidden="true"></span>
-          @for (l of langs; track l) {
-            <button class="chip small" [class.on]="lang() === l" (click)="lang.set(lang() === l ? '' : l)"><app-icon name="globe" [size]="14" /> {{ 'builds.l.' + l | t }}</button>
+          @if (langs().length > 1) {
+            <span class="sep" aria-hidden="true"></span>
+            @for (l of langs(); track l) {
+              <button class="chip small" [class.on]="lang() === l" (click)="lang.set(lang() === l ? '' : l)"><app-icon name="globe" [size]="14" /> {{ 'builds.l.' + l | t }}</button>
+            }
           }
           @if (hasFilter()) {
             <button class="chip small clear" (click)="clear()">{{ 'builds.clear' | t }}</button>
@@ -144,6 +146,9 @@
               }
               @case ('pob') {
                 <app-icon name="branch" [size]="16" />
+              }
+              @case ('ninja') {
+                <app-icon name="trendUp" [size]="16" />
               }
               @default {
                 <app-icon name="route" [size]="16" />

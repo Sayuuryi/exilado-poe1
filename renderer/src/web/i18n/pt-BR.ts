@@ -277,6 +277,7 @@ export const PT_BR: Record<string, string> = {
   'builds.t.maxroll': 'Maxroll',
   'builds.t.video': 'Vídeo',
   'builds.t.pob': 'Path of Building',
+  'builds.t.ninja': 'Jogadores no poe.ninja',
   'builds.forVersion': 'Guia para a versão {v}',
   'builds.by': 'Build criada por',
   'builds.s.current': 'Atualizada para a liga atual',

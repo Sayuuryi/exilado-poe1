@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "order": 10,
+  "id": "cyclone-elementalist",
+  "name": "Cyclone Elementalist",
+  "class": "Witch",
+  "ascendancy": "Elementalist",
+  "skill": "Cyclone",
+  "summary": "Giro corpo a corpo com explosões e frio invertido: limpa mapa muito rápido. Fica um pouco frágil e não é o melhor contra chefes.",
+  "summaryEn": "Melee spin with explosions and reverse chill: very fast map clear. A bit squishy and not the best against bosses.",
+  "purposes": [
+    "league-start",
+    "endgame"
+  ],
+  "languages": [
+    "en"
+  ],
+  "creator": "maxroll",
+  "image": "builds/poe1-elementalist.webp",
+  "league": "Covens 3.30",
+  "playstyle": "Fast mapper",
+  "links": [
+    {
+      "type": "maxroll",
+      "label": "Guia de aoinomiku",
+      "labelEn": "Guide by aoinomiku",
+      "url": "https://maxroll.gg/poe/build-guides/cyclone-elementalist-league-starter"
+    },
+    {
+      "type": "ninja",
+      "label": "",
+      "url": "https://poe.ninja/poe1/builds/covens?class=Elementalist&skills=Cyclone"
+    }
+  ],
+  "status": "current"
+}

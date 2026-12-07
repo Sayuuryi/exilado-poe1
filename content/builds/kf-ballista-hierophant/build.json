@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "order": 110,
+  "id": "kf-ballista-hierophant",
+  "name": "Kinetic Fusillade Ballista Hierophant",
+  "class": "Templar",
+  "ascendancy": "Hierophant",
+  "skill": "Kinetic Fusillade",
+  "summary": "Balistas de Kinetic Fusillade: equipamento fácil e chefes tranquilos por ser à distância. Não é muito resistente.",
+  "summaryEn": "Kinetic Fusillade ballistas: easy to gear and easy bosses because it is ranged. Not that tanky.",
+  "purposes": [
+    "league-start"
+  ],
+  "languages": [
+    "en"
+  ],
+  "creator": "maxroll",
+  "image": "builds/poe1-hierophant.webp",
+  "league": "Covens 3.30",
+  "playstyle": "Totems",
+  "links": [
+    {
+      "type": "maxroll",
+      "label": "Guia de Palsteron",
+      "labelEn": "Guide by Palsteron",
+      "url": "https://maxroll.gg/poe/build-guides/kinetic-fusillade-ballista-hierophant-league-starter"
+    },
+    {
+      "type": "ninja",
+      "label": "",
+      "url": "https://poe.ninja/poe1/builds/covens?class=Hierophant&skills=Kinetic+Fusillade"
+    }
+  ],
+  "status": "current"
+}

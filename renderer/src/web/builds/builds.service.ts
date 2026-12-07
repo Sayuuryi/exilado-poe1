@@ -14,7 +14,8 @@ export interface BuildCreator {
   maxroll: string;
 }
 
-export type BuildLinkType = 'mobalytics' | 'maxroll' | 'video' | 'pob';
+/** ninja: the players of the league that use the build, on the poe.ninja ladder. */
+export type BuildLinkType = 'mobalytics' | 'maxroll' | 'video' | 'pob' | 'ninja';
 
 /** A creator guide/link for the build (e.g. "Leveling guide" on Mobalytics). */
 export interface BuildLink {
@@ -81,7 +82,7 @@ function parse(raw: unknown): Catalog {
           const type = x['type'];
           return { type: type as BuildLinkType, label: str(x['label'], 60), labelEn: str(x['labelEn'], 60) || undefined, url: url(x['url']) };
         })
-        .filter((l) => ['mobalytics', 'maxroll', 'video', 'pob'].includes(l.type) && l.url)
+        .filter((l) => ['mobalytics', 'maxroll', 'video', 'pob', 'ninja'].includes(l.type) && l.url)
         .slice(0, 8);
       const status = o['status'];
       const image = str(o['image'], 120);

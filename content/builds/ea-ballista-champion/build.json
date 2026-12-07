@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "order": 90,
+  "id": "ea-ballista-champion",
+  "name": "Explosive Arrow Ballista Champion",
+  "class": "Duelist",
+  "ascendancy": "Champion",
+  "skill": "Explosive Arrow",
+  "summary": "Balistas que disparam Explosive Arrow por você, com a defesa do Champion. Guia completo de campanha e progressão de equipamento.",
+  "summaryEn": "Ballistas fire Explosive Arrow for you, with the Champion's defense. Full guide for the campaign and gear progression.",
+  "purposes": [
+    "league-start"
+  ],
+  "languages": [
+    "en"
+  ],
+  "creator": "maxroll",
+  "image": "builds/poe1-champion.webp",
+  "league": "Covens 3.30",
+  "playstyle": "Totems",
+  "links": [
+    {
+      "type": "maxroll",
+      "label": "Guia de zizaran",
+      "labelEn": "Guide by zizaran",
+      "url": "https://maxroll.gg/poe/build-guides/explosive-arrow-ballista-champion-league-starter"
+    },
+    {
+      "type": "ninja",
+      "label": "",
+      "url": "https://poe.ninja/poe1/builds/covens?class=Champion&skills=Explosive+Arrow"
+    }
+  ],
+  "status": "current"
+}

@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "order": 30,
+  "id": "carrion-golems-necromancer",
+  "name": "Carrion Golems & Zombies",
+  "class": "Witch",
+  "ascendancy": "Necromancer",
+  "skill": "Summon Carrion Golem",
+  "summary": "Golems e zumbis que fazem tudo por você: resistente, poucos botões, tela limpa e faz de tudo, inclusive chefes Uber.",
+  "summaryEn": "Golems and zombies do the work: tanky, few buttons, clean screen and good at everything, Uber bosses included.",
+  "purposes": [
+    "league-start",
+    "endgame"
+  ],
+  "languages": [
+    "en"
+  ],
+  "creator": "maxroll",
+  "image": "builds/poe1-necromancer.webp",
+  "league": "Covens 3.30",
+  "playstyle": "Minions",
+  "links": [
+    {
+      "type": "maxroll",
+      "label": "Guia de helmbreaker",
+      "labelEn": "Guide by helmbreaker",
+      "url": "https://maxroll.gg/poe/build-guides/carrion-golems-zombies-necromancer-league-starter"
+    },
+    {
+      "type": "ninja",
+      "label": "",
+      "url": "https://poe.ninja/poe1/builds/covens?class=Necromancer&skills=Summon+Carrion+Golem"
+    }
+  ],
+  "status": "current"
+}

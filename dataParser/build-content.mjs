@@ -72,7 +72,7 @@ export function buildContent({ write = true } = {}) {
     if (b.status && !['current', 'waiting', 'old'].includes(b.status)) fail(where, `status desconhecido "${b.status}"`);
     if (b.difficulty && !b.difficultyEn) fail(where, 'falta "difficultyEn"');
     for (const l of b.links ?? []) {
-      if (!['mobalytics', 'maxroll', 'video', 'pob'].includes(l.type)) fail(where, `tipo de link desconhecido "${l.type}"`);
+      if (!['mobalytics', 'maxroll', 'video', 'pob', 'ninja'].includes(l.type)) fail(where, `tipo de link desconhecido "${l.type}"`);
       if (!/^https:\/\/\S+$/.test(l.url ?? '')) fail(where, 'todo link precisa começar com https://');
       if (l.label && !l.labelEn) fail(where, `link "${l.label}" sem "labelEn"`);
     }

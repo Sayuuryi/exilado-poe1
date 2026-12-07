@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "order": 120,
+  "id": "facebreaker-luminary",
+  "name": "Facebreaker Luminary",
+  "class": "Scion",
+  "ascendancy": "Luminary",
+  "skill": "Earthshatter",
+  "summary": "Slam com as luvas Facebreaker na nova ascensão do Scion: muito resistente, ignora quase todos os modificadores de mapa e tem dano alto e constante.",
+  "summaryEn": "Slams with Facebreaker gloves on the Scion's new ascendancy: very tanky, ignores most map modifiers, high and steady damage.",
+  "purposes": [
+    "league-start",
+    "endgame"
+  ],
+  "languages": [
+    "en"
+  ],
+  "creator": "maxroll",
+  "image": "builds/poe1-luminary.webp",
+  "league": "Covens 3.30",
+  "playstyle": "Melee",
+  "links": [
+    {
+      "type": "maxroll",
+      "label": "Guia de shayd",
+      "labelEn": "Guide by shayd",
+      "url": "https://maxroll.gg/poe/build-guides/facebreaker-luminary-league-starter"
+    },
+    {
+      "type": "ninja",
+      "label": "",
+      "url": "https://poe.ninja/poe1/builds/covens?class=Luminary&skills=Earthshatter"
+    }
+  ],
+  "status": "current"
+}

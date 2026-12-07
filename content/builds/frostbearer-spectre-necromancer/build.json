@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "order": 20,
+  "id": "frostbearer-spectre-necromancer",
+  "name": "Forged Frostbearer Spectre",
+  "class": "Witch",
+  "ascendancy": "Necromancer",
+  "skill": "Raise Spectre",
+  "summary": "Spectres de Forged Frostbearer: muito resistente, poucos botões e dá para fazer os chefes Uber. Bom para farmar Legion.",
+  "summaryEn": "Forged Frostbearer spectres: very tanky, few buttons and Uber boss viable. Good for Legion farming.",
+  "purposes": [
+    "league-start",
+    "endgame"
+  ],
+  "languages": [
+    "en"
+  ],
+  "creator": "maxroll",
+  "image": "builds/poe1-necromancer.webp",
+  "league": "Covens 3.30",
+  "playstyle": "Minions",
+  "links": [
+    {
+      "type": "maxroll",
+      "label": "Guia de helmbreaker",
+      "labelEn": "Guide by helmbreaker",
+      "url": "https://maxroll.gg/poe/build-guides/forged-frostbearer-spectre-necromancer-league-starter"
+    },
+    {
+      "type": "ninja",
+      "label": "",
+      "url": "https://poe.ninja/poe1/builds/covens?class=Necromancer&skills=Raise+Spectre"
+    }
+  ],
+  "status": "current"
+}

@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "order": 50,
+  "id": "flicker-strike-berserker",
+  "name": "Flicker Strike Berserker",
+  "class": "Marauder",
+  "ascendancy": "Berserker",
+  "skill": "Flicker Strike",
+  "summary": "Teleporta de inimigo em inimigo. Endgame barato e equipamento simples, do zero ao topo. Morre fácil antes de pegar a Ghostwrithe.",
+  "summaryEn": "Teleports from enemy to enemy. Cheap endgame and simple gear, zero to hero. Dies easily before switching to Ghostwrithe.",
+  "purposes": [
+    "league-start",
+    "endgame"
+  ],
+  "languages": [
+    "en"
+  ],
+  "creator": "maxroll",
+  "image": "builds/poe1-berserker.webp",
+  "league": "Covens 3.30",
+  "playstyle": "Melee",
+  "links": [
+    {
+      "type": "maxroll",
+      "label": "Guia de cptngarbage",
+      "labelEn": "Guide by cptngarbage",
+      "url": "https://maxroll.gg/poe/build-guides/flicker-strike-berserker-league-starter"
+    },
+    {
+      "type": "ninja",
+      "label": "",
+      "url": "https://poe.ninja/poe1/builds/covens?class=Berserker&skills=Flicker+Strike"
+    }
+  ],
+  "status": "current"
+}

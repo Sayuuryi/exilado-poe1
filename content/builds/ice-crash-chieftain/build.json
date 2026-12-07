@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "order": 70,
+  "id": "ice-crash-chieftain",
+  "name": "Ice Crash Ignite Chieftain",
+  "class": "Marauder",
+  "ascendancy": "Chieftain",
+  "skill": "Ice Crash",
+  "summary": "Ice Crash com ignite que se espalha: ótima limpeza de mapa, escala bem, equipamento fácil e personagem resistente.",
+  "summaryEn": "Ice Crash with spreading ignite: great map clear, scales well, easy gear and a tanky character.",
+  "purposes": [
+    "league-start",
+    "endgame"
+  ],
+  "languages": [
+    "en"
+  ],
+  "creator": "maxroll",
+  "image": "builds/poe1-chieftain.webp",
+  "league": "Covens 3.30",
+  "playstyle": "Melee",
+  "links": [
+    {
+      "type": "maxroll",
+      "label": "Guia de Crouching_Tuna",
+      "labelEn": "Guide by Crouching_Tuna",
+      "url": "https://maxroll.gg/poe/build-guides/ice-crash-ignite-chieftain-league-starter"
+    },
+    {
+      "type": "ninja",
+      "label": "",
+      "url": "https://poe.ninja/poe1/builds/covens?class=Chieftain&skills=Ice+Crash"
+    }
+  ],
+  "status": "current"
+}

@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "order": 40,
+  "id": "poison-animate-weapons-necromancer",
+  "name": "Poison Ranged Animate Weapons",
+  "class": "Witch",
+  "ascendancy": "Necromancer",
+  "skill": "Animate Weapon of Ranged Arms",
+  "summary": "Armas animadas à distância que aplicam veneno: uma das skills mais jogadas da liga, com o personagem longe da briga.",
+  "summaryEn": "Ranged animated weapons that poison: one of the most played skills of the league, with you far from the fight.",
+  "purposes": [
+    "league-start",
+    "endgame"
+  ],
+  "languages": [
+    "en"
+  ],
+  "creator": "maxroll",
+  "image": "builds/poe1-necromancer.webp",
+  "league": "Covens 3.30",
+  "playstyle": "Minions",
+  "links": [
+    {
+      "type": "maxroll",
+      "label": "Guia de helmbreaker",
+      "labelEn": "Guide by helmbreaker",
+      "url": "https://maxroll.gg/poe/build-guides/poison-ranged-animate-weapons-league-starter"
+    },
+    {
+      "type": "ninja",
+      "label": "",
+      "url": "https://poe.ninja/poe1/builds/covens?class=Necromancer&skills=Animate+Weapon+of+Ranged+Arms"
+    }
+  ],
+  "status": "current"
+}

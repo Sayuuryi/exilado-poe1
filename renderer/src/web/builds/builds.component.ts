@@ -59,7 +59,8 @@ export class BuildsComponent {
   protected readonly openId = signal<string | null>(null);
 
   protected readonly purposes: BuildPurpose[] = ['league-start', 'endgame'];
-  protected readonly langs: ContentLang[] = ['pt-BR', 'en'];
+  /** Only the languages some build has (no filter that always comes back empty). */
+  protected readonly langs = computed<ContentLang[]>(() => (['pt-BR', 'en'] as ContentLang[]).filter((l) => this.svc.builds().some((b) => b.languages.includes(l))));
 
   /** Classes that exist in the catalog (no empty chips). */
   protected readonly classes = computed(() => [...new Set(this.svc.builds().map((b) => b.class))].sort());

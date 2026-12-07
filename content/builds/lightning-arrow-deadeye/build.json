@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "order": 80,
+  "id": "lightning-arrow-deadeye",
+  "name": "Lightning Arrow Deadeye",
+  "class": "Ranger",
+  "ascendancy": "Deadeye",
+  "skill": "Lightning Arrow",
+  "summary": "Arco à distância que limpa mapa muito rápido. Fácil de subir de nível e de equipar, e funciona no SSF.",
+  "summaryEn": "Ranged bow build with very fast map clear. Easy to level and to gear, and it works in SSF.",
+  "purposes": [
+    "league-start",
+    "endgame"
+  ],
+  "languages": [
+    "en"
+  ],
+  "creator": "maxroll",
+  "image": "builds/poe1-deadeye.webp",
+  "league": "Covens 3.30",
+  "playstyle": "Ranged",
+  "links": [
+    {
+      "type": "maxroll",
+      "label": "Guia de Crouching_Tuna",
+      "labelEn": "Guide by Crouching_Tuna",
+      "url": "https://maxroll.gg/poe/build-guides/lightning-arrow-deadeye-league-starter"
+    },
+    {
+      "type": "ninja",
+      "label": "",
+      "url": "https://poe.ninja/poe1/builds/covens?class=Deadeye&skills=Lightning+Arrow"
+    }
+  ],
+  "status": "current"
+}

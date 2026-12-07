@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "order": 100,
+  "id": "holy-flame-totem-hierophant",
+  "name": "Holy Flame Totem Hierophant",
+  "class": "Templar",
+  "ascendancy": "Hierophant",
+  "skill": "Holy Flame Totem",
+  "summary": "Totens de fogo: jogo seguro, boa mitigação e esquiva, limpa bem e bate forte em chefe. Estilo de totem não agrada a todos.",
+  "summaryEn": "Fire totems: safe playstyle, strong mitigation and avoidance, great clear and boss damage. Totems are not for everyone.",
+  "purposes": [
+    "league-start",
+    "endgame"
+  ],
+  "languages": [
+    "en"
+  ],
+  "creator": "maxroll",
+  "image": "builds/poe1-hierophant.webp",
+  "league": "Covens 3.30",
+  "playstyle": "Totems",
+  "links": [
+    {
+      "type": "maxroll",
+      "label": "Guia de aer0",
+      "labelEn": "Guide by aer0",
+      "url": "https://maxroll.gg/poe/build-guides/holy-flame-totem-hierophant-league-starter"
+    },
+    {
+      "type": "ninja",
+      "label": "",
+      "url": "https://poe.ninja/poe1/builds/covens?class=Hierophant&skills=Holy+Flame+Totem"
+    }
+  ],
+  "status": "current"
+}

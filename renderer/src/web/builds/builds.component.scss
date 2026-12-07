@@ -105,10 +105,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 42%;
-      /* the official art is a circle: a bit of zoom removes the dark tips of the corners */
-      transform: scale(1.2);
-      transform-origin: center 42%;
+      /* PoE1 art (renderer/public/builds/poe1-*.webp): the ascendancy portrait in a ring, centred, no zoom */
+      object-position: center;
     }
   }
   .info {
@@ -306,7 +304,7 @@
   place-items: center;
   position: relative;
   overflow: hidden;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 1 / 1;
   border: 1px solid var(--line);
   border-radius: 18px;
   color: #8a6a46;
@@ -319,9 +317,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 42%;
-    transform: scale(1.25);
-    transform-origin: center 42%;
+    object-position: center;
   }
 }
 .dinfo {

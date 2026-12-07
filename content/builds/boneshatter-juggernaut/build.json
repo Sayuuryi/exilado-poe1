@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "order": 60,
+  "id": "boneshatter-juggernaut",
+  "name": "Boneshatter Juggernaut",
+  "class": "Marauder",
+  "ascendancy": "Juggernaut",
+  "skill": "Boneshatter",
+  "summary": "Golpe corpo a corpo muito resistente e barato, que chega rápido às 4 Watchstones e faz chefes Uber. Limpa mapa em velocidade média.",
+  "summaryEn": "Very tanky and cheap melee hit that reaches 4 Watchstones fast and does Uber bosses. Average clear speed.",
+  "purposes": [
+    "league-start"
+  ],
+  "languages": [
+    "en"
+  ],
+  "creator": "maxroll",
+  "image": "builds/poe1-juggernaut.webp",
+  "league": "Covens 3.30",
+  "playstyle": "Melee",
+  "links": [
+    {
+      "type": "maxroll",
+      "label": "Guia de zizaran",
+      "labelEn": "Guide by zizaran",
+      "url": "https://maxroll.gg/poe/build-guides/boneshatter-juggernaut-league-starter"
+    },
+    {
+      "type": "ninja",
+      "label": "",
+      "url": "https://poe.ninja/poe1/builds/covens?class=Juggernaut&skills=Boneshatter"
+    }
+  ],
+  "status": "current"
+}
