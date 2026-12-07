@@ -77,6 +77,8 @@ export interface ParsedItem {
   mirrored: boolean;
   /** "Foil Unique": unique with alternate art (its own price). */
   foil: boolean;
+  /** "Foulborn <name>": unique with mutated modifiers (the name is kept without the prefix). */
+  foulborn: boolean;
   advanced: boolean;
   prefixes: number;
   suffixes: number;
@@ -208,6 +210,7 @@ export function parseItem(raw: string): ParsedItem | null {
     unidentified: false,
     mirrored: false,
     foil: false,
+    foulborn: false,
     advanced: false,
     prefixes: 0,
     suffixes: 0,
@@ -339,6 +342,11 @@ export function parseItem(raw: string): ParsedItem | null {
   item.maxAffixes = item.rarity === 'Rare' ? 3 : item.rarity === 'Magic' ? 1 : 0;
   if (!item.base && (item.rarity === 'Normal' || item.unidentified)) item.base = singleLineBase(item.name);
   else if (item.rarity === 'Magic' && !item.base) item.base = magicBase(item);
+  const foul = /^Foulborn (.+)$/.exec(item.name);
+  if (item.rarity === 'Unique' && !item.unidentified && foul) {
+    item.name = foul[1];
+    item.foulborn = true;
+  }
   return item;
 }
 

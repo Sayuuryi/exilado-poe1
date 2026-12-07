@@ -8,6 +8,7 @@ export function createGemPlan(item: ParsedItem, base: PricePlan, gemType?: Price
   const prop = (label: string) => item.properties.find((p) => p.label === label)?.value;
   const cls = item.itemClass.replace(/s$/, '');
   const lvl = Number(/^(\d+)/.exec(prop('Level') ?? '')?.[1]) || null;
+  const maxLevel = SPECIAL_SUPPORT.has(item.name) ? 3 : /^Awakened /.test(item.name) ? 5 : 20;
   return {
     ...base,
     gem: item.name,
@@ -16,8 +17,21 @@ export function createGemPlan(item: ParsedItem, base: PricePlan, gemType?: Price
     baseType: null,
     subtitle: '',
     subtitleLevel: lvl ?? undefined,
-    // PoE1: the level only counts from 19 up (2 on Empower/Enlighten/Enhance) and the quality from 16; a corrupted gem
-    // (21/23 or 20/23) is priced among corrupted ones.
-    filters: { ...base.filters, sockets: nf(null), links: nf(null), gemLevel: nf(lvl, !!lvl && lvl >= (SPECIAL_SUPPORT.has(item.name) ? 2 : 19)), quality: nf(item.quality, !!item.quality && item.quality >= 16), corrupted: item.corrupted && ((lvl ?? 0) > 20 || (item.quality ?? 0) > 20) ? 'yes' : 'any', mirrored: 'any', sanctified: 'any' },
+    // Like Awakened PoE Trade: the level counts only at the gem's max level (20; 5 on Awakened, 3 on Empower/Enlighten/Enhance),
+    // the quality from 16 (20 on transfigured, Awakened and the special supports); a clean gem is compared with clean ones,
+    // a corrupted one with any but the twice corrupted. Gems sell in bulk: price in chaos or divine only.
+    filters: {
+      ...base.filters,
+      sockets: nf(null),
+      links: nf(null),
+      gemLevel: nf(lvl, !!lvl && lvl >= maxLevel),
+      quality: nf(item.quality, !!item.quality && item.quality >= (maxLevel === 20 && !gemType ? 16 : 20)),
+      corrupted: item.corrupted ? 'any' : 'no',
+      twiceCorrupted: item.corrupted && !item.twiceCorrupted ? 'no' : 'any',
+      mirrored: 'any',
+      sanctified: 'any',
+      rarity: { ...base.filters.rarity, enabled: false },
+      currency: 'chaos_divine',
+    },
   };
 }

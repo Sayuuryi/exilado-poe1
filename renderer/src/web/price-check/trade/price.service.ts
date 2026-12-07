@@ -4,10 +4,10 @@ import { ConfigService } from '../../background/config.service';
 import { I18n } from '../../i18n/i18n';
 import { PriceDataService } from './price-data.service';
 import { buildExchangeQuery } from './pathofexile-bulk';
-import { buildSearchQuery, statIds } from './pathofexile-trade';
+import { buildSearchQuery, isCraftable, statIds } from './pathofexile-trade';
 import { type Listing, type PricePlan } from '../filters/interfaces';
 import type { BulkRow, ExchangeResult, FetchedItem, ListingRow, NinjaRef } from './price.models';
-import { groupListings, sellerStatus, timeAgo, toListingRows } from './listing-rows';
+import { groupListings, needsMore, sellerStatus, timeAgo, toListingRows } from './listing-rows';
 import { NINJA_ECONOMY_BASE, TRADE_SEARCH_BASE } from '../../game';
 
 export type { BulkRow, ListingRow, NinjaRef } from './price.models';
@@ -286,30 +286,46 @@ export class PriceService {
     if (!s.ok) return this.fail(s.error, s.retry);
     this.total.set(s.data.total);
     this.queryId.set(s.data.id);
-    // Like Exiled Exchange 2: the first two pages (10 + 10 listings) go together; the list shows as soon as the first arrives.
-    const pages = [s.data.result.slice(0, 10), s.data.result.slice(10, 20)].filter((p) => p.length);
+    // Like Awakened PoE Trade: the first two pages (10 + 10 listings) go together; the list shows as soon as the first arrives.
+    const ids = s.data.result;
+    const mergeInstant = !isCraftable(plan);
+    const toRows = (data: unknown) =>
+      toListingRows(data as FetchedItem[], {
+        accountName: this.cfg.config().price.accountName,
+        league: this.league(),
+        lang: this.i18n.lang(),
+        currency: (id) => this.data.currency(id),
+        toDiv: (id, amount) => this.toDiv(id, amount),
+      });
+    const pages = [ids.slice(0, 10), ids.slice(10, 20)].filter((p) => p.length);
     const done: ListingRow[][] = [];
+    let ok = true;
     await Promise.all(
-      pages.map(async (ids, i) => {
-        const f = await bridge.price.fetch(ids, s.data.id);
+      pages.map(async (page, i) => {
+        const f = await bridge.price.fetch(page, s.data.id);
         if (my !== this.token) return;
         if (!f.ok) {
+          ok = false;
           if (i === 0) this.fail(f.error, f.retry);
           return;
         }
-        done[i] = toListingRows(f.data as FetchedItem[], {
-          accountName: this.cfg.config().price.accountName,
-          league: this.league(),
-          lang: this.i18n.lang(),
-          currency: (id) => this.data.currency(id),
-          toDiv: (id, amount) => this.toDiv(id, amount),
-        });
+        done[i] = toRows(f.data);
         // Only the pages that arrived in order from the first one: page 2 alone would pass for the cheapest listings.
         const ready: ListingRow[] = [];
         for (let k = 0; k < pages.length && done[k]; k++) ready.push(...done[k]);
-        if (ready.length) this.listings.set(groupListings(ready));
+        if (ready.length) this.listings.set(groupListings(ready, mergeInstant));
       }),
     );
+    // Then one page at a time while the grouped list is short (many listings of the same sellers), up to 100 listings.
+    const all = done.flat();
+    let fetched = 20;
+    while (ok && my === this.token && needsMore(groupListings(all, mergeInstant), fetched, ids.length)) {
+      const f = await bridge.price.fetch(ids.slice(fetched, fetched + 10), s.data.id);
+      if (my !== this.token || !f.ok) return;
+      all.push(...toRows(f.data));
+      fetched += 10;
+      this.listings.set(groupListings(all, mergeInstant));
+    }
   }
 
   /**

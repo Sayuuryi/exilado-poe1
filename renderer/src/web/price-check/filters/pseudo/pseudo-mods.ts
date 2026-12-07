@@ -43,16 +43,16 @@ const ATTR: Record<string, { str: number; dex: number; int: number }> = {
 };
 
 /**
- * Pseudo mods as in Exiled Exchange 2: sum resistances, life, mana and attributes into a single filter.
- * Checked by default: total elemental resistance, chaos resistance, total life and movement speed
- * (this one only when it does not come just from the base implicit). Mana, energy and attributes stay unchecked.
- * Each strength adds 2 life and each intelligence 2 mana (PoE 2 rule, same as EE2 and the site).
+ * Pseudo mods as in Awakened PoE Trade: sum resistances, life, mana and attributes into a single filter.
+ * Checked by default: total elemental resistance, chaos resistance (unless it comes only from the bench) and total life.
+ * Mana, energy, movement speed and attributes stay unchecked.
+ * Every 2 strength add 1 life and every 2 intelligence 1 mana (PoE1 rule, same as Awakened PoE Trade).
  * Summed mods leave the list (they stay under "Hidden").
  */
 export function pseudoFilters(stats: StatFilter[], range: number): StatFilter[] {
   const sum = { ele: 0, chaos: 0, life: 0, mana: 0, es: 0, esInc: 0, str: 0, dex: 0, int: 0, move: 0 };
   const src: Record<keyof typeof sum, StatFilter[]> = { ele: [], chaos: [], life: [], mana: [], es: [], esInc: [], str: [], dex: [], int: [], move: [] };
-  let moveOnlyImplicit = true;
+  let chaosOnlyCrafted = true;
   const add = (k: keyof typeof sum, n: number, s: StatFilter) => {
     sum[k] += n;
     if (!src[k].includes(s)) src[k].push(s);
@@ -63,7 +63,10 @@ export function pseudoFilters(stats: StatFilter[], range: number): StatFilter[] 
     const a = ATTR[s.key];
     if (r) {
       if (r.ele) add('ele', s.value * r.ele, s);
-      if (r.chaos) add('chaos', s.value * r.chaos, s);
+      if (r.chaos) {
+        add('chaos', s.value * r.chaos, s);
+        if (s.origin !== 'crafted') chaosOnlyCrafted = false;
+      }
     } else if (a) {
       if (a.str) add('str', s.value, s);
       if (a.dex) add('dex', s.value, s);
@@ -72,14 +75,11 @@ export function pseudoFilters(stats: StatFilter[], range: number): StatFilter[] 
     else if (s.key === '# to maximum mana') add('mana', s.value, s);
     else if (s.key === '# to maximum energy shield') add('es', s.value, s);
     else if (s.key === '#% increased maximum energy shield') add('esInc', s.value, s);
-    else if (s.key === '#% increased movement speed') {
-      add('move', s.value, s);
-      if (s.tag !== 'implicit') moveOnlyImplicit = false;
-    }
+    else if (s.key === '#% increased movement speed') add('move', s.value, s);
   }
-  // Strength becomes life and intelligence becomes mana, but only if the item has the life/mana mod (like EE2: "required").
-  const lifeTotal = sum.life > 0 ? sum.life + sum.str * 2 : 0;
-  const manaTotal = sum.mana > 0 ? sum.mana + sum.int * 2 : 0;
+  // Strength becomes life and intelligence becomes mana, but only if the item has the life/mana mod ("required").
+  const lifeTotal = sum.life > 0 ? Math.floor(sum.life + sum.str / 2) : 0;
+  const manaTotal = sum.mana > 0 ? Math.floor(sum.mana + sum.int / 2) : 0;
   const out: StatFilter[] = [];
   const push = (id: string, text: string, v: number, enabled: boolean, from: StatFilter[]) => {
     const r = withRange(v, range);
@@ -87,12 +87,15 @@ export function pseudoFilters(stats: StatFilter[], range: number): StatFilter[] 
     if (enabled) for (const x of from) x.hidden = true; // an unchecked pseudo does not hide the original mods
   };
   if (sum.ele > 0) push(PSEUDO.ele, `+${sum.ele}% total Elemental Resistance`, sum.ele, true, src.ele);
-  if (sum.chaos > 0) push(PSEUDO.chaos, `+${sum.chaos}% total to Chaos Resistance`, sum.chaos, true, src.chaos);
+  if (sum.chaos > 0) push(PSEUDO.chaos, `+${sum.chaos}% total to Chaos Resistance`, sum.chaos, !chaosOnlyCrafted, src.chaos);
   if (lifeTotal > 0) push(PSEUDO.life, `+${lifeTotal} total maximum Life`, lifeTotal, true, [...src.life, ...src.str]);
   if (manaTotal > 0) push(PSEUDO.mana, `+${manaTotal} total maximum Mana`, manaTotal, false, [...src.mana, ...src.int]);
   if (sum.es > 0) push(PSEUDO.es, `+${sum.es} total maximum Energy Shield`, sum.es, false, src.es);
   if (sum.esInc > 0) push(PSEUDO.esInc, `${sum.esInc}% total increased maximum Energy Shield`, sum.esInc, false, src.esInc);
-  if (sum.move > 0 && !moveOnlyImplicit) push(PSEUDO.move, `${sum.move}% increased Movement Speed`, sum.move, true, src.move);
+  if (sum.move > 0) {
+    push(PSEUDO.move, `${sum.move}% increased Movement Speed`, sum.move, false, src.move);
+    for (const x of src.move) x.hidden = true; // the pseudo replaces the line (no repeat), checked or not
+  }
   // Total resistance per element (EE2): only the strongest element, if unique; hidden and unchecked.
   const el = { fire: 0, cold: 0, lightning: 0 };
   for (const s of stats) {

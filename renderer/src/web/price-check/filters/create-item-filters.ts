@@ -31,8 +31,8 @@ export function createBasePlan(item: ParsedItem): PricePlan {
       quality: nf(item.quality),
       gemLevel: nf(null),
       tier: nf(null),
-      // PoE1: six sockets and five or six links are what change the price of a piece of equipment.
-      sockets: nf(socketCount || null, socketCount >= 6),
+      // PoE1: five or six links change the price; the socket count stays off (like Awakened PoE Trade).
+      sockets: nf(socketCount || null),
       links: nf(item.links >= 5 ? item.links : null, item.links >= 5),
       gemSockets: nf(null),
       reqLevel: { enabled: false, min: null, max: item.levelReq ?? null },
@@ -42,6 +42,8 @@ export function createBasePlan(item: ParsedItem): PricePlan {
       sanctified: 'any',
       foil: 'any',
       noFractured: false,
+      notCatalysed: false,
+      foulborn: 'any',
       listed: '',
       currency: '',
     },
@@ -98,17 +100,25 @@ export function createItemPlan(item: ParsedItem, data: PriceDataService, base: P
     plan.filters.mirrored = 'any';
     plan.filters.sanctified = 'any';
   }
-  // Magic jewel (to adorn): only magic ones enter the comparison (EE2).
+  // Rarity like Awakened PoE Trade: equipment searches "any non-unique" (keeps uniques of the same base out);
+  // a magic jewel (to adorn) compares only with magic ones.
+  const craftable = !!plan.category && !isUnique && !isWaystone;
+  if (craftable) plan.filters.rarity = { enabled: true, value: 'nonunique' };
   if (item.itemClass === 'Jewels' && rarity === 'Magic') plan.filters.rarity = { enabled: true, value: 'magic' };
-  // Normal: the exact rarity comes already on (only it accepts a Chance Orb, as in Exiled Exchange 2).
-  if (rarity === 'Normal' && !isWaystone) plan.filters.rarity.enabled = true;
   plan.canToggleBase = !!plan.baseType && !!plan.category && !isUnique && !isWaystone && !item.unidentified;
   if (isUnique) plan.fixedLabel = plan.baseType ?? '';
   if (!plan.canToggleBase && !plan.fixedLabel) plan.fixedLabel = plan.baseType ?? plan.categoryLabel;
-  // Corrupted, mirrored and sanctified start off (any); the player turns on whichever chip they want.
-  // "Corrupted" already includes the twice corrupted ones: there is no separate filter for them.
-  plan.filters.corrupted = 'any';
-  plan.filters.twiceCorrupted = 'any';
+  // Item states like Awakened PoE Trade: a clean item is compared only with clean ones (a corrupted one can
+  // be any); corrupted once leaves the twice corrupted out; not mirrored and not fractured leave those out.
+  const modifiable = craftable || isUnique;
+  plan.filters.corrupted = modifiable && !item.corrupted ? 'no' : 'any';
+  plan.filters.twiceCorrupted = modifiable && item.corrupted && !item.twiceCorrupted ? 'no' : 'any';
+  if (item.mirrored) plan.filters.mirrored = 'yes';
+  else if (craftable && !item.corrupted) plan.filters.mirrored = 'no';
+  if (craftable && !item.corrupted && !item.mirrored && !item.mods.some((m) => m.origin === 'fractured')) plan.filters.noFractured = true;
+  // Ring, amulet or belt without quality: catalysed ones are left out (Awakened PoE Trade).
+  if (/^(Rings|Amulets|Belts)$/.test(item.itemClass) && !isUnique && !(item.quality ?? 0)) plan.filters.notCatalysed = true;
+  if (isUnique) plan.filters.foulborn = item.foulborn ? 'yes' : 'no';
 
   // No category of its own in the app, but the site sells this base: searches by type (covers any item in the game).
   const typeName = item.base || item.name;
@@ -116,6 +126,8 @@ export function createItemPlan(item: ParsedItem, data: PriceDataService, base: P
     plan.filters.byBase = true;
     plan.baseType = typeName;
     plan.fixedLabel = typeName;
+    // Sold in bulk (Awakened PoE Trade): only listings priced in chaos or divine.
+    plan.filters.currency = 'chaos_divine';
   }
   if (!plan.category && !plan.unique && !plan.filters.byBase && !plan.gem) {
     return { ...plan, mode: 'unsupported', reason: 'price.r.unsupported', reasonArg: item.itemClass || '?' };

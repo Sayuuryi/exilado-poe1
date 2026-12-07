@@ -37,22 +37,28 @@ export function bounds(parts: ModPart[]): { lo: number; hi: number } | null {
 const MAX_DECIMALS = 2;
 
 /**
- * Search minimum value: lowers the requested percentage ("Broad (-10%)") from the value the game shows, rounding down
- * to the same precision as that value (1.5 → 1.3 with 10%; exact search keeps 1.5 instead of turning it into 1).
- * Also applies to mods with a tier range and to the ones quality increased (62 → 55; 38 → 34): the range is not considered,
- * otherwise the broad search barely changed the minimum (62 → 61).
+ * Search minimum value, like Awakened PoE Trade: lowers the requested percentage ("Broad (-10%)") from the value the game
+ * shows, rounding down to the same precision as that value (1.5 → 1.3 with 10%; exact search keeps 1.5).
+ * With the modifier's roll range: never below the lowest roll; on a unique the margin is a share of the range
+ * (Belly 120 of 100-140, 10% → 116) and a perfect roll searches the exact value.
  */
 export function withRange(
   v: number,
   percent: number,
-  _b?: { lo: number; hi: number } | null,
+  b?: { lo: number; hi: number } | null,
+  unique = false,
 ): { min: number; max: number | null } {
   const f = percent / 100;
   const decimals = Number.isInteger(v) ? 0 : Math.min(MAX_DECIMALS, String(v).split('.')[1]?.length ?? 0);
   const scale = 10 ** decimals;
-  const reduced = v >= 0 ? v * (1 - f) : v * (1 + f);
   // The tiny epsilon keeps float noise (0.15 × 3 = 0.44999…) from rounding a step down.
-  return { min: Math.floor(reduced * scale + 1e-9) / scale, max: null };
+  const down = (x: number) => Math.floor(x * scale + 1e-9) / scale;
+  const ranged = !!b && b.hi > b.lo;
+  if (unique && ranged && v >= b!.hi) return { min: v, max: null };
+  const reduced = unique && ranged ? v - (b!.hi - b!.lo) * f : v >= 0 ? v * (1 - f) : v * (1 + f);
+  let min = down(reduced);
+  if (ranged && v >= 0) min = Math.max(min, down(b!.lo));
+  return { min: Math.min(min, v), max: null };
 }
 
 export const num = (v: string | undefined): number | null => {

@@ -105,13 +105,17 @@ export interface ItemFilterState {
   /** Required level (only the maximum counts). */
   reqLevel: NumFilter;
   corrupted: 'any' | 'yes' | 'no';
-  twiceCorrupted: 'any' | 'yes';
+  twiceCorrupted: 'any' | 'yes' | 'no';
   mirrored: 'any' | 'yes' | 'no';
   sanctified: 'any' | 'yes' | 'no';
   /** Foil (unique with alternate art): any or foil only. */
   foil: 'any' | 'yes';
   /** Hides fractured items ("Item base" preset, like Exiled Exchange 2). */
   noFractured: boolean;
+  /** Ring, amulet or belt with no quality: leaves the catalysed ones out (quality at most 0). */
+  notCatalysed: boolean;
+  /** Foulborn unique: 'no' leaves them out, 'yes' searches only them. */
+  foulborn: 'any' | 'yes' | 'no';
   listed: ListedOption;
   currency: string;
 }

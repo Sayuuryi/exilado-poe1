@@ -74,13 +74,33 @@ export function toListingRows(items: FetchedItem[], ctx: ListingContext): Listin
   });
 }
 
-/** Merges repeated listings of the same seller at the same price. */
-export function groupListings(rows: ListingRow[]): ListingRow[] {
+/**
+ * Merges listings of the same seller, like Awakened PoE Trade: same price, or one of the last two rows already added.
+ * Instant buyout listings of equipment stay one per row (`mergeInstant` false): each one is its own offer.
+ */
+export function groupListings(rows: ListingRow[], mergeInstant = true): ListingRow[] {
   const out: ListingRow[] = [];
   for (const r of rows) {
-    const same = out.find((o) => o.account === r.account && o.currency === r.currency && o.amount === r.amount);
+    if (!out.length || (r.instant && !mergeInstant)) {
+      out.push({ ...r });
+      continue;
+    }
+    const same = out.find(
+      (o, i) => o.account === r.account && ((o.currency === r.currency && o.amount === r.amount) || out.length - i <= 2),
+    );
     if (same) same.count++;
     else out.push({ ...r });
   }
   return out;
+}
+
+/** Awakened PoE Trade keeps fetching (10 at a time, up to 100) until it has this many rows and this many single sellers. */
+export const MIN_ROWS = 10;
+export const MIN_SINGLE = 7;
+export const FETCH_LIMIT = 100;
+
+/** True when the grouped list is still short and there are more listings to fetch. */
+export function needsMore(grouped: ListingRow[], fetched: number, total: number): boolean {
+  const single = grouped.filter((r) => r.count <= 2).length;
+  return (single < MIN_SINGLE || grouped.length < MIN_ROWS) && fetched < total && fetched < FETCH_LIMIT;
 }

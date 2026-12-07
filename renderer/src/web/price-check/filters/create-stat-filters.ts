@@ -43,7 +43,7 @@ export function createStatFilters(item: ParsedItem, data: PriceDataService, rang
       if (values.length === 0 && stats.some((x) => x.tradeId === hit.id)) continue;
       const v = value(values);
       const b = bounds(parts);
-      const r = v === null ? { min: null as number | null, max: null as number | null } : withRange(v, item.itemClass === 'Tablets' ? 0 : range, b);
+      const r = v === null ? { min: null as number | null, max: null as number | null } : withRange(v, item.itemClass === 'Tablets' ? 0 : range, b, isUnique);
       // Special origin (fractured, crafted, desecrated) or corruption enhancement: tag and, if there is one, the "normal" id of the same mod.
       const origin: StatFilter['origin'] =
         hit.type === 'fractured' ? 'fractured' : hit.type === 'crafted' ? 'crafted' : hit.type === 'desecrated' ? 'desecrated' : hit.type === 'enchant' && mod.origin === 'corrupted' ? 'corrupted' : undefined;

@@ -28,8 +28,8 @@ const COLUMN = {
   action: '22px',
 };
 
-/** How many listings are shown (the rest is on the site). */
-const MAX_ROWS = 10;
+/** How many listings are shown, like Awakened PoE Trade (the rest is on the site). */
+const MAX_ROWS = 20;
 
 /** Value of the socketed runes, when buying the item just for them is worth it. */
 export interface Extraction {

@@ -11,7 +11,7 @@ const SEED_STRINGS: SavedString[] = [
 ];
 
 /** Config format version; goes up when a default changes and needs migration. */
-const CONFIG_VERSION = 15;
+const CONFIG_VERSION = 16;
 
 /** Default "App text size" (Settings › Appearance). */
 export const APP_SCALE_DEFAULT = 1;
@@ -40,7 +40,7 @@ const DEFAULT_CONFIG: AppConfig = {
   // --- slot: runes ---
   runes: { enabled: true, pos: null, pinned: false },
 
-  price: { enabled: true, league: '', statRange: 10, exact: true, listing: 'securable', coreCurrency: 'chaos', showSeller: false, accountName: '', defaultAll: false },
+  price: { enabled: true, league: '', statRange: 10, exact: false, listing: 'securable', coreCurrency: 'chaos', showSeller: false, accountName: '', defaultAll: false },
   // Optional: off until the player adds a Path of Building build.
   pob: { enabled: false, pobPath: '', activeProfileId: '', profiles: [], overlayPosition: 'cursor' },
   macros: {
@@ -222,6 +222,11 @@ export class ConfigService {
       const mi = cfg.mapInfo;
       const farmProfiles = Object.fromEntries(Object.entries(mi.farmProfiles ?? {}).map(([n, p]) => [n, { ...p, interest: toAtlas(p.interest) }]));
       cfg = { ...cfg, version: 15, window: { ...cfg.window, startMinimized: true }, mapInfo: { ...mi, interest: toAtlas(mi.interest), farmProfiles } };
+      await bridge.config.set(cfg);
+    }
+    if ((cfg.version ?? 1) < 16) {
+      // v16: the price check starts broad (-10% on each roll), the Awakened PoE Trade default; "Exact" is still one click away.
+      cfg = { ...cfg, version: 16, price: { ...cfg.price, exact: false } };
       await bridge.config.set(cfg);
     }
     if (!cfg.regex.seeded) {

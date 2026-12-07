@@ -50,12 +50,20 @@ export function applyPreset(item: ParsedItem, plan: PricePlan, stats: StatFilter
   if (item.itemClass === 'Charms') plan.filters.quality.enabled = q >= 10;
   else if (/Flasks$/.test(item.itemClass)) plan.filters.quality.enabled = q > 20;
   else if (AUG_CLASSES.has(item.itemClass) && q > 20 && rarity !== 'Rare') plan.filters.quality.enabled = true;
-  // Uniques: we check the variable value modifiers (what tells one apart from another) and the variants (Legacy of Silver...);
-  // fixed value ones and runes do not change the price. Few mods and none variable: all checked.
+  // Uniques, like Awakened PoE Trade: the price is the cheapest of that unique, so the variable modifiers stay unchecked
+  // (the player checks the ones that matter); only the variants (Legacy of Silver...) come checked. Fixed value lines and the
+  // base implicit of a clean unique (not a jewel) do not change the price and stay hidden. Three lines or less: all checked.
   if (isUnique) {
+    // Roll ranges only come in the advanced copy (Ctrl+Alt+C): without them nothing is known to be fixed.
+    const hasRolls = stats.some((s) => s.lo !== undefined);
+    for (const s of plan.stats) {
+      if (s.kind !== 'stat' || s.tag === 'rune') continue;
+      if (s.tag === 'implicit' && !item.corrupted && item.itemClass !== 'Jewels') s.hidden = true;
+      else if (hasRolls && s.tag === 'explicit' && !s.ranged && !s.variant && s.option === undefined && !item.corrupted) s.hidden = true;
+    }
     const visible = plan.stats.filter((s) => !s.hidden && s.kind === 'stat' && s.tag !== 'rune');
-    for (const s of visible) s.enabled = !!s.ranged || !!s.variant;
-    if (!visible.some((s) => s.enabled) && visible.length && visible.length <= 3) for (const s of visible) s.enabled = true;
+    for (const s of visible) s.enabled = !!s.variant;
+    if (visible.length && visible.length <= 3) for (const s of visible) s.enabled = true;
   }
   // Corruption enhancement: part of the price (as in Exiled Exchange 2 and PoE Overlay II).
   for (const s of plan.stats) if (s.origin === 'corrupted' && !isWaystone && !s.hidden) s.enabled = true;

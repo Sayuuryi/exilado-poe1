@@ -13,6 +13,16 @@ export function statIds(s: StatFilter): string[] {
   return ids.filter((id): id is string => !!id);
 }
 
+/** The site merges listings of the same seller (Awakened PoE Trade: any status but instant buyout, or a non-equipment item). */
+export function collapses(plan: PricePlan, listing: Listing): boolean {
+  return listing !== 'securable' || !isCraftable(plan);
+}
+
+/** Equipment, jewel, flask, map or unique (not gems): the items Awakened PoE Trade calls "craftable" (the others are sold in bulk). */
+export function isCraftable(plan: PricePlan): boolean {
+  return !!plan.unique || (!!plan.category && !plan.gem);
+}
+
 /** `simple`: without "special OR normal" groups (each counts as 2 filters on the site); used when the site answers "Query is too complex". */
 export function buildSearchQuery(plan: PricePlan, listing: Listing, currencyOption?: string, simple = false): unknown {
   // Like EE2: unchecked filters stay in the search, marked as disabled, so the player can re-enable them on the site. In the simple version they are removed.
@@ -56,12 +66,18 @@ export function buildSearchQuery(plan: PricePlan, listing: Listing, currencyOpti
   setRange('map_filters', 'map_tier', f.tier);
   if (f.corrupted !== 'any') set('misc_filters', 'corrupted', { option: f.corrupted === 'yes' ? 'true' : 'false' });
   if (f.twiceCorrupted === 'yes' && f.corrupted === 'yes') set('misc_filters', 'twice_corrupted', { option: 'true' });
+  else if (f.twiceCorrupted === 'no' && f.corrupted !== 'no') set('misc_filters', 'twice_corrupted', { option: 'false' });
   if (f.mirrored !== 'any') set('misc_filters', 'mirrored', { option: f.mirrored === 'yes' ? 'true' : 'false' });
   if (f.noFractured) set('misc_filters', 'fractured_item', { option: 'false' });
+  if (f.foulborn !== 'any') set('misc_filters', 'foulborn_item', { option: f.foulborn === 'yes' ? 'true' : 'false' });
+  // Not catalysed: quality at most 0 (only when the quality filter is not in use).
+  if (f.notCatalysed && !(f.quality.enabled && f.quality.min)) set('misc_filters', 'quality', { max: 0 });
   const cur = f.currency || currencyOption;
   if (cur) set('trade_filters', 'price', { option: cur });
   if (f.listed) set('trade_filters', 'indexed', { option: f.listed });
-  set('trade_filters', 'collapse', { option: 'true' });
+  // Like Awakened PoE Trade: with "instant buyout" each listing of a merchant tab is its own offer, so the site does not
+  // merge them (the app groups the same seller); other statuses, and items sold in bulk, are merged by the site.
+  if (collapses(plan, listing)) set('trade_filters', 'collapse', { option: 'true' });
 
   const list = (query['stats'] as { filters: unknown[] }[])[0].filters;
   for (const s of plan.stats) {
