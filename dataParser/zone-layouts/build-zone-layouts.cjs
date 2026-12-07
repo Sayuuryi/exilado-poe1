@@ -13,7 +13,8 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const OUT_DIR = path.join(ROOT, 'renderer', 'public', 'layouts');
 const INDEX_FILE = path.join(ROOT, 'renderer', 'public', 'data', 'zone-layouts.json');
 const REPORT_DIR = path.join(ROOT, 'docs', 'wireframes', 'layouts', 'relatorio');
-// Interludes (p1_*, p2_*, p3_*) left the game: their layouts are not drawn.
+// PoE2 interludes (p1_*, p2_*, p3_*) left the game: their layouts are not drawn. Area ids lose a trailing "_" (PoE1
+// "2_8_7_1_"), like normalizeAreaId does with the log's ids.
 const SKIP_AREA = /^p\d+_/;
 const FILE_RE = /^([a-z0-9_]+) ([0-9xy_]+)\.jpg$/i;
 const MIN_RECALL = 0.95;
@@ -45,7 +46,7 @@ function listSources(srcDir) {
   return fs.readdirSync(srcDir)
     .map(f => ({ file: f, m: FILE_RE.exec(f) }))
     .filter(x => x.m && !SKIP_AREA.test(x.m[1]))
-    .map(x => ({ file: path.join(srcDir, x.file), area: x.m[1].toLowerCase(), variant: x.m[2] }))
+    .map(x => ({ file: path.join(srcDir, x.file), area: x.m[1].toLowerCase().replace(/_+$/, ''), variant: x.m[2] }))
     .sort((a, b) => a.area.localeCompare(b.area, 'en', { numeric: true }) || a.variant.localeCompare(b.variant, 'en', { numeric: true }));
 }
 
