@@ -232,6 +232,12 @@ export class StashOverlayComponent implements OnDestroy {
     }
   }
 
+  /** Opens the official site's login window; once signed in the items are read on the next key press (and now). */
+  protected async login(): Promise<void> {
+    const r = await bridge.price.login().catch(() => null);
+    if (r?.ok && r.data.loggedIn) void this.loadPrices();
+  }
+
   /** The player's own items of this tab, from the account (the main process keeps them 1 min). */
   private async loadOwned(league: string, my: number): Promise<void> {
     const type = ACCOUNT_TAB_TYPE[this.tab()];

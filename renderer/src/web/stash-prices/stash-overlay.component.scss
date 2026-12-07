@@ -95,6 +95,12 @@
   background: var(--overlay-bg);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
   user-select: none;
+  // Sign-in button (no login yet): the same tab button, highlighted.
+  .login {
+    margin-left: 8px;
+    border-color: #a9784a !important;
+    color: #f0c98a !important;
+  }
   // Value of everything the player has in this tab.
   .total {
     margin-left: 8px;

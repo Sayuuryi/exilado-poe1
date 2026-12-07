@@ -32,6 +32,9 @@
         }
       </span>
     }
+    @for (t of (s.areaTips ?? []).slice(0, 3); track $index) {
+      <span class="it tip"><app-icon name="compass" [size]="16" [stroke]="2" class="tip-ic" /><span class="txt">{{ t }}</span></span>
+    }
     @for (n of s.stepNotes.slice(0, 2); track $index) {
       <span class="it note"><app-guide-text [text]="n" [iconSize]="16" /></span>
     }

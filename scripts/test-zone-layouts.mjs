@@ -40,6 +40,17 @@ const same = (a, b, msg) => ok(JSON.stringify(a) === JSON.stringify(b), `${msg}:
   same(zl.pickStats({ 'g1_5|1': ['9'] }, 'g1_5', '', '', ['1']), { seen: {}, total: 0 }, 'opção que não existe mais é ignorada');
 }
 
+// HUD navigation tips: every area exists, every tip is short text with at most one direction per idea.
+{
+  const tips = JSON.parse(fs.readFileSync(path.join(root, 'renderer/public/data/area-tips.json'), 'utf8')).areas;
+  const known = new Set(JSON.parse(fs.readFileSync(path.join(root, 'renderer/public/data/areas.json'), 'utf8')).areas.map((a) => String(a.id).toLowerCase()));
+  for (const [id, list] of Object.entries(tips)) {
+    ok(known.has(id), `dica de área que não existe: ${id}`);
+    ok(Array.isArray(list) && list.length > 0 && list.length <= 3, `${id}: 1 a 3 dicas`);
+    for (const t of list) ok(typeof t === 'string' && t.length > 5 && t.length <= 120 && !/\(img:|areaid|\(hint\)/.test(t), `${id}: dica limpa e curta: ${t}`);
+  }
+}
+
 // Area ids from the log.
 same(zl.normalizeAreaId('G1_5'), 'g1_5', 'maiúsculas');
 same(zl.normalizeAreaId('c_g2_9_2_'), 'g2_9_2', 'id torto do log');

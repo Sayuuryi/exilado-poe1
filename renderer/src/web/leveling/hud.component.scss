@@ -402,3 +402,19 @@ button.route {
     opacity: 0.35;
   }
 }
+
+// How to find the way in this area (exit, boss, waypoint), under the objective.
+.line.tip {
+  font-size: 19px;
+  font-weight: 500;
+  align-items: flex-start;
+  color: #9fd3c7;
+  .tip-ic {
+    flex: none;
+    margin-top: 2px;
+    color: #6fbfae;
+  }
+  .tip-text {
+    white-space: normal;
+  }
+}

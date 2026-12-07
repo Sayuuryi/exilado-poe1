@@ -1,4 +1,4 @@
-import { Injectable, Injector, effect, inject } from '@angular/core';
+import { Injectable, Injector, effect, inject, signal } from '@angular/core';
 import { bridge } from '../background/bridge';
 import { ConfigService } from '../background/config.service';
 import { DataService } from '../background/data.service';
@@ -10,6 +10,7 @@ import { TimerService } from './timer.service';
 import { ToolsService } from '../tools/tools.service';
 import { RewardsService } from './rewards.service';
 import type { HudSnapshot } from '../background/models';
+import { normalizeAreaId } from './zone-layouts';
 
 /**
  * The main window owns the state; this class publishes a "snapshot"
@@ -29,6 +30,15 @@ export class HudSyncService {
   private injector = inject(Injector);
 
   private routeHandler: (() => void) | null = null;
+  /** Navigation tips by area id (loaded once). */
+  private readonly tips = signal<Record<string, string[]>>({});
+
+  constructor() {
+    fetch('data/area-tips.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j: { areas?: Record<string, string[]> } | null) => this.tips.set(j?.areas ?? {}))
+      .catch(() => undefined);
+  }
 
   init(onOpenRoute: () => void): void {
     this.routeHandler = onOpenRoute;
@@ -61,6 +71,8 @@ export class HudSyncService {
       stepTitle: focusInfo ? focusInfo.text : step ? this.data.localize(step.title) : '',
       stepKind: focus ? 'optional' : (step?.kind ?? 'quest'),
       stepNotes: focus ? [] : (step?.notes ?? []),
+      // Only for the area the player is really in (from the game log), never a guess from the step.
+      areaTips: here ? (this.tips()[normalizeAreaId(here)] ?? []) : [],
       optionals: focus || !cfg.guide.showOptionals ? [] : (step?.optionals ?? []).map((o) => this.rewards.optionalOf(step!, o)),
       rewards: focusInfo ? (focusItems.length ? [{ items: focusItems }] : []) : step ? this.rewards.forStep(step) : [],
       bonuses: bonuses.map((b) => ({ title: b.title, where: this.rewards.bonusPlace(b, this.data.areaName(focus && here ? here : step?.area)), items: this.rewards.questItems(b) })),

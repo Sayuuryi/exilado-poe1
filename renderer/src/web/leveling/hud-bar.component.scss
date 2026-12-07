@@ -115,6 +115,21 @@
   }
 }
 
+// How to find the way in this area (exit, boss, waypoint): may wrap, so the whole tip is read.
+.tip {
+  align-items: flex-start;
+  color: #9fd3c7;
+  .tip-ic {
+    flex: none;
+    margin-top: 1px;
+    color: #6fbfae;
+  }
+  .txt {
+    white-space: normal;
+    max-width: 340px;
+  }
+}
+
 .note {
   color: #e6dccf;
   overflow: hidden;

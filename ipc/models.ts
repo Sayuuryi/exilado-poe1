@@ -248,6 +248,8 @@ export interface HudSnapshot {
   stepTitle: string;
   stepKind: StepKind;
   stepNotes: string[];
+  /** How to find the way in the area the player is in (exit, boss, waypoint), from area-tips.json. */
+  areaTips?: string[];
   optionals: { text: string; reward: RewardItem[] }[];
   rewards: { from?: string; items: RewardItem[] }[];
   /** Permanent bonuses of the step: title, where (when it is another place) and the quest item to use or hand in. */

@@ -10,7 +10,8 @@ Versão PoE1 (cópia separada do Guia do Exilado, feita com autorização do aut
 
 - Guia do Exilado (PoE2), de zahduk: o app original de onde esta cópia partiu.
 - [Exile-UI](https://github.com/Lailloken/Exile-UI) (MIT): áreas da campanha e modificadores de mapa do PoE1
-  (`[leveltracker] areas.json`, `map-info.txt`).
+  (`[leveltracker] areas.json`, `map-info.txt`) e as dicas de navegação por área do HUD, traduzidas
+  (`[leveltracker] default guide.json` → `area-tips.json`).
 - [poedb.tw](https://poedb.tw): modificadores das bases de itens, nomes em português, livros de habilidade e pontos
   de respec das quests (consultados e resumidos; nenhum texto de guia copiado).
 - Site de trade do Path of Exile e [poe.ninja](https://poe.ninja): filtros, categorias, modificadores e preços (consultados

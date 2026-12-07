@@ -185,8 +185,16 @@
   color: #f3ede4;
 }
 
-// Calibration button: same line style as the padlock.
+// Calibration button: same line style as the padlock, with its name (easy to find).
 .calib-btn {
+  width: auto !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 6px !important;
+  font-size: var(--fs-xs);
+  border: 1px solid #a9784a !important;
+  color: #f0c98a;
   svg {
     fill: none;
     stroke: currentColor;

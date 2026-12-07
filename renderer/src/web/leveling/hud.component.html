@@ -51,6 +51,12 @@
             }
           </div>
         }
+        @for (t of (s.areaTips ?? []).slice(0, 3); track $index) {
+          <div class="line tip">
+            <app-icon name="compass" [size]="19" [stroke]="2" class="tip-ic" />
+            <span class="tip-text">{{ t }}</span>
+          </div>
+        }
         @if (s.destination) {
           <div class="line dest">
             <app-icon name="pin" [size]="21" [stroke]="2" class="pin" />

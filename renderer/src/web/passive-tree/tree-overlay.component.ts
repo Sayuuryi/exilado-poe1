@@ -13,6 +13,8 @@ import { calibTarget, calibrate, type CalibTarget } from './tree-calibrate';
 
 type Point = { x: number; y: number };
 
+/** Set once the player calibrated successfully (the calibration no longer opens by itself). */
+const CALIB_DONE_KEY = 'gde.tree.calibrated';
 const SCALE_MIN = 0.3;
 const SCALE_MAX = 4;
 const ZOOM_STEP = 1.08;
@@ -108,6 +110,7 @@ export class TreeOverlayComponent implements AfterViewInit, OnDestroy {
   private subs: (() => void)[] = [];
   private ro: ResizeObserver | null = null;
   private viewReady = false;
+  private autoCalibTried = false;
 
   private readonly spec = computed(() => this.specs()[this.index()] ?? null);
   private readonly prevSpec = computed(() => (this.index() > 0 ? (this.specs()[this.index() - 1] ?? null) : null));
@@ -197,6 +200,13 @@ export class TreeOverlayComponent implements AfterViewInit, OnDestroy {
       untracked(() => this.queuePaint(sc, vp));
     });
     window.addEventListener('resize', this.onResize);
+    // Never calibrated: the calibration opens by itself once the build's tree is ready (once per app run).
+    effect(() => {
+      const target = this.calibTargetNode();
+      if (!target || this.autoCalibTried || this.demo || localStorage.getItem(CALIB_DONE_KEY)) return;
+      this.autoCalibTried = true;
+      untracked(() => this.startCalib());
+    });
   }
 
   private readonly viewport = computed<Viewport>(() => {
@@ -378,6 +388,7 @@ export class TreeOverlayComponent implements AfterViewInit, OnDestroy {
     this.scale.set(r.scale);
     this.localViewAt = Date.now();
     bridge.tree.saveView({ pos: r.pos, scale: r.scale });
+    localStorage.setItem(CALIB_DONE_KEY, '1');
     this.help.set(false);
     this.calib.set(null);
     this.sendRects();
