@@ -5,6 +5,8 @@ import type { ParsedItem } from '../../../../parser/item-parser';
 /** PoE1 map properties → site filters (map_filters of /api/trade/data/filters). */
 const MAP_PROPS: { label: RegExp; key: string; text: string; on: boolean }[] = [
   { label: /^Item Quantity$/, key: 'map_iiq', text: 'Item Quantity', on: true },
+  // 3.30: map modifiers give Atlas Drops (trade map_bonus) instead of Item Quantity.
+  { label: /^Atlas Drops$/, key: 'map_bonus', text: 'Atlas Drops', on: true },
   { label: /^Item Rarity$/, key: 'map_iir', text: 'Item Rarity', on: false },
   { label: /^Monster Pack Size$/, key: 'map_packsize', text: 'Monster Pack Size', on: true },
   { label: /^Area Level$/, key: 'area_level', text: 'Area Level', on: false },

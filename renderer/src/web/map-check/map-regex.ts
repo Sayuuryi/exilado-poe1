@@ -21,7 +21,8 @@ const COMMON = [
   'item quantity',
   'item rarity',
   'monster pack size',
-  'more scarabs',
+  'more threads',
+  'atlas drops',
   'more currency',
   'more maps',
   'more divination cards',
@@ -148,10 +149,13 @@ export const MAP_PROPS: { key: string; label: string; prefix: string; ptPrefix: 
   { key: 'rarity', label: 'Item Rarity', prefix: 'em rarity: \\+?', ptPrefix: 'raridade de itens: \\+?' },
   { key: 'quantity', label: 'Item Quantity', prefix: 'tity: \\+?', ptPrefix: 'quantidade de itens: \\+?' },
   { key: 'pack', label: 'Monster Pack Size', prefix: 'ck size: \\+?', ptPrefix: 'grupos de monstros: \\+?' },
+  // 3.30: map modifiers give Atlas Drops instead of Item Quantity ("Itens do Atlas" in Portuguese, trade map_bonus).
+  { key: 'atlas', label: 'Atlas Drops', prefix: 'as drops: \\+?', ptPrefix: 'itens do atlas: \\+?' },
   { key: 'currency', label: 'More Currency', prefix: 'e currency: \\+?', ptPrefix: 'mais moedas: \\+?' },
-  { key: 'scarabs', label: 'More Scarabs', prefix: 'e scarabs: \\+?', ptPrefix: 'mais escaravelhos: \\+?' },
+  // 3.30: Threads replaced Scarabs. The Portuguese trade still shows "More Threads" untranslated: both are accepted.
+  { key: 'threads', label: 'More Threads', prefix: 'e threads: \\+?', ptPrefix: '(more threads|mais segmentos): \\+?' },
   { key: 'maps', label: 'More Maps', prefix: 'e maps: \\+?', ptPrefix: 'mais mapas: \\+?' },
-  { key: 'cards', label: 'More Divination Cards', prefix: 'n cards: \\+?', ptPrefix: 'mais cartas: \\+?' },
+  { key: 'cards', label: 'More Divination Cards', prefix: 'n cards: \\+?', ptPrefix: 'cartas de adivinha..o: \\+?' },
 ];
 
 /** Integers >= n (1..199), including 3 digits: 45 → "(4[5-9]|[5-9]\d|\d{3})". */

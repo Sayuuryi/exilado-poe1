@@ -14,7 +14,7 @@ import { RewardsService } from './rewards.service';
 import { TimerService } from './timer.service';
 
 /** Picture formats tried in order for each act; the .svg drawing always exists. */
-const ART_EXTS = ['webp', 'jpg', 'png', 'svg'];
+const ART_EXTS = ['webp', 'jpg', 'png'];
 
 @Component({
   selector: 'app-campaign-detail',
@@ -38,8 +38,8 @@ export class CampaignDetailComponent {
 
   protected artUrl(act?: number): string | null {
     if (!act) return null;
-    // One picture per story act: a painting dropped in art/ (act-<n>.webp, .jpg or .png; epilogue.* for the epilogue
-    // town) wins; when there is none, the drawing made by dataParser/make-act-art.mjs (.svg) is shown.
+    // One painting per story act in art/ (act-<n>.webp, .jpg or .png; epilogue.* for the epilogue town), made by
+    // dataParser/gen-act-art.py (see docs/ARTES_ATOS.md). No picture: the frame stays empty.
     const name = act >= ENDGAME_ACT ? 'epilogue' : `act-${act}`;
     const missing = this.state.artMissing();
     return ART_EXTS.map((ext) => `art/${name}.${ext}`).find((f) => !missing.has(f)) ?? null;

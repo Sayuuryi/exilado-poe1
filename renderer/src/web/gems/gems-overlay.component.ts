@@ -243,7 +243,7 @@ export class GemsOverlayComponent implements AfterViewInit, OnDestroy {
   }
 
   private gameName(en: string): string {
-    return gameGemName(en, this.nameMode(), this.ptByEn());
+    return gameGemName(en, this.nameMode(), this.ptByEn(), !!this.infoOf(en)?.support);
   }
 
   private groupView(g: GroupLike, index: number, isHit: (name: string) => boolean, searchNames: string[]): GroupView {

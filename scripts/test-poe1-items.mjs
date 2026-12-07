@@ -71,7 +71,9 @@ test('transfigured gem and map', () => {
   assert.equal(map.itemClass, 'Maps');
   assert.equal(map.base, 'Strand Map');
   assert.ok(map.properties.some((p) => p.label === 'Map Tier' && p.value === '16'));
-  assert.ok(map.properties.some((p) => p.label === 'Item Quantity'));
+  // 3.30: map modifiers give Atlas Drops (trade map_bonus) instead of Item Quantity; More Threads replaced More Scarabs.
+  assert.ok(map.properties.some((p) => p.label === 'Atlas Drops'));
+  assert.ok(map.properties.some((p) => p.label === 'More Threads'));
 });
 
 test('synthesised and fractured flags in separate sections', () => {

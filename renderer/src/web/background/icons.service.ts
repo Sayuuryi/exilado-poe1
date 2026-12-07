@@ -12,7 +12,7 @@ export class IconsService {
 
   /** Loads the map once (fast: a small JSON). */
   load(): Promise<void> {
-    // icons.json = poe.ninja; icons-extra.json = what poe.ninja does not list (runes, idols, Lesser essences, alloys; from PoE2DB).
+    // icons.json = poe.ninja (PoE1); icons-extra.json = room for what poe.ninja does not list (empty in PoE1: it lists everything we use).
     let failed = false;
     const names = (file: string): Promise<Record<string, string>> =>
       fetch('data/' + file)

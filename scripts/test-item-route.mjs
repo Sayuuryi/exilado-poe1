@@ -1,5 +1,5 @@
-// Checks which special item the omnikey copied (gem, uncut gem, liquid emotion, relic), with the real texts copied from the
-// game in English and Portuguese (scripts/fixtures/itens-gemas-emocoes-reliquias.txt, blocks separated by =====).
+// Checks which special item the omnikey copied in PoE1 (skill/support gem, anoint oil), with texts in the format the game
+// copies in English and Portuguese (scripts/fixtures/itens-gemas-oleos-poe1.txt, blocks separated by =====).
 // Usage: npm run test:items
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,29 +17,17 @@ const ok = (cond, msg) => {
 };
 const same = (a, b, msg) => ok(JSON.stringify(a) === JSON.stringify(b), `${msg}: ${JSON.stringify(a)} != ${JSON.stringify(b)}`);
 
-const fixture = fs.readFileSync(path.join(root, 'scripts/fixtures/itens-gemas-emocoes-reliquias.txt'), 'utf8');
+const fixture = fs.readFileSync(path.join(root, 'scripts/fixtures/itens-gemas-oleos-poe1.txt'), 'utf8');
 const blocks = fixture.split(/^=====\s*$/m).map((b) => b.trim()).filter(Boolean);
 
 /** Expected result of each fixture block, in file order (only the fields that matter). */
 const expected = [
-  { kind: 'gem', lang: 'en', name: 'Ball Lightning', support: false, level: 21, quality: 20, corrupted: true },
-  { kind: 'gem', lang: 'en', name: 'Shock Conduction', support: true },
-  { kind: 'uncutGem', lang: 'en', type: 'spirit', level: 18 },
-  { kind: 'uncutGem', lang: 'en', type: 'skill', level: 17 },
-  { kind: 'emotion', lang: 'en', emotion: 'Despair', ancient: false, count: 30 },
-  { kind: 'emotion', lang: 'en', emotion: 'Contempt', ancient: false, count: 1 },
-  { kind: 'emotion', lang: 'en', emotion: 'Greed', ancient: false, count: 134 },
-  { kind: 'emotion', lang: 'en', emotion: 'Ferocity', ancient: true, count: 5 },
-  { kind: 'relic', lang: 'en', name: "Usurper's Tapestry Relic of Justification", itemLevel: 62, mods: ['Bosses take 20(16-20)% increased Damage', '+29(26-30)% to Honour Resistance'] },
-  { kind: 'relic', lang: 'en', name: 'Honourable Urn Relic of Flowing', itemLevel: 64, mods: ['12(9-12)% increased maximum Honour', 'Fountains have 6(5-6)% chance to grant double Sacred Water'] },
-  { kind: 'relic', lang: 'en', name: 'Galvanising Urn Relic of Worth', itemLevel: 61, mods: ['15(11-15)% increased Honour restored', '+10(8-10)% to Honour Resistance'] },
-  { kind: 'uncutGem', lang: 'en', type: 'support', level: 5 },
-  { kind: 'relic', lang: 'pt', name: 'Relíquia: Tapeçaria do Usurpador da Justificação', itemLevel: 62, mods: ['Chefes sofrem dano aumentado em 20(16-20)%', '+29(26-30)% à Resistência da Honra'] },
-  { kind: 'uncutGem', lang: 'pt', type: 'support', level: 5 },
-  { kind: 'uncutGem', lang: 'pt', type: 'skill', level: 1 },
-  { kind: 'uncutGem', lang: 'pt', type: 'spirit', level: 12 },
-  { kind: 'emotion', lang: 'pt', emotion: 'Despair', ancient: false, count: 30 },
-  { kind: 'emotion', lang: 'pt', emotion: 'Isolation', ancient: true, count: 9 },
+  { kind: 'gem', lang: 'en', name: 'Lightning Arrow of Electrocution', support: false, level: 21, quality: 23, corrupted: true },
+  { kind: 'gem', lang: 'en', name: 'Added Fire Damage Support', support: true, level: 20, quality: 20, corrupted: false },
+  { kind: 'emotion', lang: 'en', emotion: 'Golden', ancient: false, count: 3, max: 10 },
+  { kind: 'emotion', lang: 'en', emotion: 'Clear', ancient: false, count: 25 },
+  { kind: 'emotion', lang: 'pt', emotion: 'Golden', ancient: false, count: 2 },
+  { kind: 'gem', lang: 'pt', name: 'Suporte: Dano Adicional de Fogo', support: true, level: 3, quality: 0 },
 ];
 
 same(blocks.length, expected.length, 'número de blocos do fixture');
@@ -58,30 +46,26 @@ same(routeItem('qualquer texto\ncopiado').kind, null, 'texto que não é item');
 same(routeItem('Item Class: Stackable Currency\nRarity: Currency\nExalted Orb\n--------\nStack Size: 3/20').kind, null, 'moeda comum');
 same(routeItem('Item Class: Rings\nRarity: Rare\nLiquid Band\nRuby Ring').kind, null, 'anel com "Liquid" no nome');
 
-// Every official name of the emotions (English and the Portuguese ones stored in names-pt.json) maps to the same emotion.
+// Every oil (English and the Portuguese names stored in names-pt.json) maps to the same base name.
 const names = JSON.parse(fs.readFileSync(path.join(root, 'renderer/public/data/names-pt.json'), 'utf8'));
-const all = { ...names.items, ...names.bases, ...names.uniques };
+const all = { ...names.items, ...names.bases };
 let ptFound = 0;
-for (const [en, pt] of Object.entries(all)) {
-  const e = emotionOf(en);
-  if (!e || !/Liquid/.test(en)) continue;
-  ok(EMOTIONS.includes(e.emotion), `${en}: emoção desconhecida ${e.emotion}`);
-  same(emotionOf(pt), e, `${en} = ${pt}`);
-  ptFound++;
+for (const oil of EMOTIONS) {
+  same(emotionOf(`${oil} Oil`), { emotion: oil, ancient: false }, `${oil} Oil`);
+  const pt = all[`${oil} Oil`];
+  ok(pt, `${oil} Oil sem nome em português`);
+  if (pt) {
+    same(emotionOf(pt), { emotion: oil, ancient: false }, `${oil} Oil = ${pt}`);
+    ptFound++;
+  }
 }
-// PoE1 has no Liquid emotions (anoints use oils and the anoints tab is off), so the PoE1 names-pt.json brings none;
-// any it does bring must still map right (loop above).
-ok(ptFound === 0 || ptFound >= 10, `poucas emoções em português no names-pt.json (${ptFound})`);
-// Every base name and prefix the game uses (PoB2 Data/LiquidEmotions.lua).
-const ladder = { Ire: 'Diluted ', Guilt: 'Diluted ', Greed: 'Diluted ', Paranoia: '', Envy: '', Disgust: '', Despair: '', Fear: 'Concentrated ', Suffering: 'Concentrated ', Isolation: 'Concentrated ', Melancholy: 'Potent ', Ferocity: 'Potent ', Contempt: 'Potent ' };
-for (const [emo, prefix] of Object.entries(ladder)) {
-  same(emotionOf(`${prefix}Liquid ${emo}`), { emotion: emo, ancient: false }, `${prefix}Liquid ${emo}`);
-  same(emotionOf(`Ancient ${prefix}Liquid ${emo}`), { emotion: emo, ancient: true }, `Ancient ${prefix}Liquid ${emo}`);
-}
-same(EMOTIONS.length, 13, '13 emoções');
+// Other oils are not anoint ingredients.
+same(emotionOf('Tainted Oil'), null, 'Tainted Oil');
+same(emotionOf('Reflective Oil'), null, 'Reflective Oil');
+same(EMOTIONS.length, 14, '14 óleos');
 
 if (errors) {
   console.log(`\n${errors} de ${checked} conferências falharam.`);
   process.exit(1);
 }
-console.log(`itens especiais: ${blocks.length} textos do jogo e ${ptFound} nomes em português, ${checked} conferências OK`);
+console.log(`itens especiais: ${blocks.length} textos do jogo e ${ptFound} óleos em português, ${checked} conferências OK`);

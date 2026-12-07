@@ -58,6 +58,7 @@ export const GAME_TERMS: Record<string, GameTerm> = {
   'kind.Delirium': { en: 'Delirium', pt: 'Delírio' },
   'kind.Breach': { en: 'Breach', pt: 'Fenda', g: 'f' },
   'kind.Fragment': { en: 'Fragments', pt: 'Fragmentos' },
+  'kind.Thread': { en: 'Threads', pt: 'Segmentos' },
   'kind.DivinationCard': { en: 'Divination Cards', pt: 'Cartas de Adivinhação', g: 'f' },
   'kind.Essence': { en: 'Essences', pt: 'Essências', g: 'f' },
   'kind.Fossil': { en: 'Fossils', pt: 'Fósseis' },

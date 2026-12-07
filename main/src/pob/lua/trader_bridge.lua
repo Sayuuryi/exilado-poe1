@@ -277,12 +277,8 @@ local function is_weapon_category(q_str)
 end
 
 local function parse_item_raw(raw)
-	local item = new("Item")
-	if type(item.Item) == "function" then
-		return item:Item(raw)
-	end
-	item:ParseRaw(sanitiseText and sanitiseText(raw) or raw)
-	return item
+	-- PoB1: the constructor parses the text (an object made without it cannot be used).
+	return new("Item"):Item(raw)
 end
 
 local function url_encode_str(str)
@@ -305,10 +301,10 @@ local function encode_trade_url(league, query_table)
 	if tradeHelpers and type(tradeHelpers.B64GzipEncode) == "function" then
 		local encoded_q = tradeHelpers.B64GzipEncode(json_str)
 		if encoded_q then
-			return "https://www.pathofexile.com/trade2/search/poe2/" .. encoded_league .. "/" .. encoded_q
+			return "https://www.pathofexile.com/trade/search/" .. encoded_league .. "/" .. encoded_q
 		end
 	end
-	return "https://www.pathofexile.com/trade2/search/poe2/" .. encoded_league .. "?q=" .. url_encode_str(json_str)
+	return "https://www.pathofexile.com/trade/search/" .. encoded_league .. "?q=" .. url_encode_str(json_str)
 end
 
 local function parse_trade_color_tone(line)
@@ -1597,9 +1593,9 @@ end
 
 function M.parse_url(params)
 	local url = tostring(params.url or ""):gsub("^%s+", ""):gsub("%s+$", "")
-	local subpath = url:match("https?://[^/]+/trade2/search/(.+)$")
+	local subpath = url:match("https?://[^/]+/trade/search/(.+)$")
 	if not subpath then
-		error({ code = "INVALID_URL", message = "Invalid PoE2 trade search URL." })
+		error({ code = "INVALID_URL", message = "Invalid PoE1 trade search URL." })
 	end
 	local path_only, query_part = subpath:match("^([^?]+)%?(.*)$")
 	if not path_only then
@@ -1614,13 +1610,13 @@ function M.parse_url(params)
 	local q_param = query_part and query_part:match("q=([^&]+)")
 	if q_param then
 		if #paths < 1 or #paths > 2 then
-			error({ code = "INVALID_URL", message = "Invalid PoE2 trade search URL path." })
+			error({ code = "INVALID_URL", message = "Invalid PoE1 trade search URL path." })
 		end
 		league = paths[#paths]
 		json_str = url_decode_str(q_param)
 	else
 		if #paths < 2 or #paths > 3 then
-			error({ code = "INVALID_URL", message = "Invalid PoE2 trade search URL path." })
+			error({ code = "INVALID_URL", message = "Invalid PoE1 trade search URL path." })
 		end
 		league = paths[#paths - 1]
 		local query_id = paths[#paths]

@@ -40,7 +40,8 @@ const SUMMARY: Record<string, string> = {
   'Item Rarity': 'raridade',
   'Monster Pack Size': 'pack size',
   'More Currency': 'mais moedas',
-  'More Scarabs': 'mais escaravelhos',
+  'Atlas Drops': 'itens do atlas',
+  'More Threads': 'mais segmentos',
   'More Maps': 'mais mapas',
   'More Divination Cards': 'mais cartas',
 };

@@ -1,6 +1,6 @@
 /**
- * Pictures of the campaign items (quest items and quest rewards), downloaded from PoE2DB by
- * dataParser/import-quest-icons.mjs into icons/quest/; data/item-icons.json lists the names that have one.
+ * Pictures of the campaign items (quest rewards), downloaded from poedb.tw (PoE1) by
+ * dataParser/import-poedb-icons-poe1.mjs into icons/quest/; data/item-icons.json lists the names that have one.
  */
 
 /** File name of an item picture: same rule as the import script. */

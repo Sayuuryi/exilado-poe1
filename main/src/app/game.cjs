@@ -41,7 +41,7 @@ const UPDATE_REPO = '';
  *  - layouts: PoE2 area drawings; tree, pob: Path of Building 2; gems: PoB2 gem groups; stash: PoE2 stash tab grids;
  *    runes: runeshape rewards (PoE2 only).
  */
-const FEATURES_OFF = ['gems', 'tree', 'stash', 'runes', 'pob'];
+const FEATURES_OFF = ['stash', 'runes'];
 
 /** Copy of the config with the features of FEATURES_OFF turned off. */
 function applyFeaturesOff(config) {

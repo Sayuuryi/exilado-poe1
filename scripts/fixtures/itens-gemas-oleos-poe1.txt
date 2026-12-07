@@ -1,0 +1,50 @@
+Item Class: Skill Gems
+Rarity: Gem
+Lightning Arrow of Electrocution
+--------
+Attack, Projectile, Lightning
+Level: 21 (Max)
+Quality: +23% (augmented)
+--------
+Corrupted
+=====
+Item Class: Support Gems
+Rarity: Gem
+Added Fire Damage Support
+--------
+Support, Fire
+Level: 20 (Max)
+Quality: +20% (augmented)
+=====
+Item Class: Stackable Currency
+Rarity: Currency
+Golden Oil
+--------
+Stack Size: 3/10
+--------
+Can be combined with other Oils at Cassia to Enchant Rings or Amulets, or to modify Blighted Maps.
+Shift click to unstack.
+=====
+Item Class: Stackable Currency
+Rarity: Currency
+Clear Oil
+--------
+Stack Size: 25/10
+--------
+Can be combined with other Oils at Cassia to Enchant Rings or Amulets, or to modify Blighted Maps.
+Shift click to unstack.
+=====
+Classe do Item: Moedas Empilháveis
+Raridade: Moeda
+Óleo Dourado
+--------
+Tamanho da Pilha: 2/10
+--------
+Shift + clique para desempilhar.
+=====
+Classe do Item: Gemas de Suporte
+Raridade: Gema
+Suporte: Dano Adicional de Fogo
+--------
+Suporte, Fogo
+Nível: 3

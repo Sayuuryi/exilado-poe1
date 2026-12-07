@@ -119,27 +119,32 @@ const asc = sceneMod.buildScene(toy, diffMod.diffSpecs([2, 6], [2]), 'Pathfinder
 same(asc.nodes.map((n) => `${n.id}:${n.state}`), ['6:added'], 'vista da ascensão só com a ascensão');
 same(sceneMod.buildScene(toy, diffMod.diffSpecs([2, 6], []), null, null).nodes.map((n) => n.id), [2], 'ascensão fora da árvore principal');
 
-/* Real tree.json of the PoB2 installed here (skipped without it) */
-const real = pob2.treeJson('', '0_5');
+/* Real tree of the PoB1 installed here (skipped without it): TreeData/<newest>/tree.lua */
+const real = pob2.treeJson('');
 if (!real.ok) {
-  console.log(`(sem Path of Building 2 com a árvore 0_5 neste computador: ${real.code}; parte da árvore real pulada)`);
+  console.log(`(sem Path of Building (PoE1) neste computador: ${real.code}; parte da árvore real pulada)`);
 } else {
   const t = real.data;
   const progDir = (() => {
-    const cands = [process.env.APPDATA && path.join(process.env.APPDATA, 'Path of Building Community (PoE2)')].filter(Boolean);
-    return cands.find((d) => fs.existsSync(path.join(d, 'TreeData', '0_5', 'tree.json')));
+    const cands = [process.env.APPDATA && path.join(process.env.APPDATA, 'Path of Building Community')].filter(Boolean);
+    return cands.find((d) => fs.existsSync(path.join(d, 'TreeData', t.version, 'tree.lua')));
   })();
-  if (!progDir) console.log('(árvore real lida, mas o tree.json bruto não foi achado em %APPDATA%; comparação pulada)');
+  if (!progDir) console.log('(árvore real lida, mas o tree.lua bruto não foi achado em %APPDATA%; comparação pulada)');
   else {
-    const raw = JSON.parse(fs.readFileSync(path.join(progDir, 'TreeData', '0_5', 'tree.json'), 'utf8'));
+    const raw = pob2.parseLuaTable(fs.readFileSync(path.join(progDir, 'TreeData', t.version, 'tree.lua'), 'utf8'));
     const k = raw.constants;
-    // PoB2 (Classes/PassiveTree.lua): angle = orbitAnglesByOrbit[o+1][oidx+1]; x = gx + sin(a)·r; y = gy − cos(a)·r.
+    // PoB1 (Classes/PassiveTree.lua CalcOrbitAngles): 16 and 40 slots at fixed angles, other orbits even;
+    // x = gx + sin(a)·r; y = gy − cos(a)·r.
+    const A16 = [0, 30, 45, 60, 90, 120, 135, 150, 180, 210, 225, 240, 270, 300, 315, 330];
+    const A40 = [0, 10, 20, 30, 40, 45, 50, 60, 70, 80, 90, 100, 110, 120, 130, 135, 140, 150, 160, 170, 180, 190, 200, 210, 220, 225, 230, 240, 250, 260, 270, 280, 290, 300, 310, 315, 320, 330, 340, 350];
+    const angle = (count, i) => ((count === 16 ? A16[i] : count === 40 ? A40[i] : (360 * i) / count) * Math.PI) / 180;
     const pobPos = (n) => {
-      const g = raw.groups[n.group - 1];
-      const a = k.orbitAnglesByOrbit[n.orbit ?? 0][n.orbitIndex ?? 0];
+      const g = raw.groups[String(n.group)];
+      const a = angle(k.skillsPerOrbit[n.orbit ?? 0], n.orbitIndex ?? 0);
       const r = k.orbitRadii[n.orbit ?? 0];
       return { x: g.x + Math.sin(a) * r, y: g.y - Math.cos(a) * r };
     };
+    raw.nodes = Object.fromEntries(Object.entries(raw.nodes).filter(([id]) => id !== 'root').map(([id, n]) => [id, { ...n, skill: n.skill ?? Number(id) }]));
     let worst = 0;
     let count = 0;
     for (const n of Object.values(raw.nodes)) {
@@ -153,9 +158,9 @@ if (!real.ok) {
       worst = Math.max(worst, Math.abs(mine.x - theirs.x), Math.abs(mine.y - theirs.y));
       count++;
     }
-    ok(count > 4000, `árvore real com ${count} nós`);
-    ok(worst < 1e-6, `posição igual à do PoB2 em todos os nós (maior diferença ${worst})`);
-    // A few fixed nodes, written out (class start of the Ranger/Huntress and one node per kind of orbit).
+    ok(count > 3000, `árvore real com ${count} nós`);
+    ok(worst < 1e-6, `posição igual à do PoB1 em todos os nós (maior diferença ${worst})`);
+    // A few fixed nodes, written out (class start of the Ranger and one node per kind of orbit).
     const sample = [50459, ...Object.values(raw.nodes).filter((n) => n.group != null && n.orbit > 0).filter((_, i) => i % 997 === 0).map((n) => n.skill)];
     for (const id of sample) {
       const a = geo.nodePosition(t, t.nodes[id]);
@@ -195,11 +200,11 @@ if (!real.ok) {
         if (has) ok(sceneMod.ascendancyStartOf(t, a.id) != null, `ascensão ${a.id} com início`);
       }
     }
-    const lichNode = Object.values(t.nodes).find((n) => n.ascendancy === 'Lich' && !n.ascendancyStart);
-    same(sceneMod.ascendancyInNodes(t, [lichNode.id, 50459], 'Abyssal Lich'), 'Lich', 'ascensão pelos nós da árvore');
+    const juggNode = Object.values(t.nodes).find((n) => n.ascendancy === 'Juggernaut' && !n.ascendancyStart);
+    same(sceneMod.ascendancyInNodes(t, [juggNode.id, 47175], 'Chieftain'), 'Juggernaut', 'ascensão pelos nós da árvore');
     same(sceneMod.ascendancyInNodes(t, [50459], 'Deadeye'), 'Deadeye', 'sem nó de ascensão: a da classe');
-    same(diffMod.ascendancyOf(t.classes, 2, 2), 'Pathfinder', 'Ranger 2 = Pathfinder na árvore real');
-    console.log(`árvore real 0_5: ${count} nós iguais ao PoB2, ${arcs} arcos, ${lines} linhas`);
+    same(diffMod.ascendancyOf(t.classes, 2, 2), 'Deadeye', 'Ranger 2 = Deadeye na árvore real do PoE1');
+    console.log(`árvore real ${t.version}: ${count} nós iguais ao PoB1, ${arcs} arcos, ${lines} linhas`);
   }
 }
 

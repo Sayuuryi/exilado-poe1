@@ -28,23 +28,24 @@ const ICONS: Record<string, { color: string; svg: string }> = {
   npc: { color: '#ffd76a', svg: '<circle cx="12" cy="7" r="3.5"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/><path d="M15.5 3.5l2-1.5M17 6h2.5"/>' },
 };
 
-/** Game icons (Path of Exile 2 art © Grinding Gear Games, via Exile-UI), as on the minimap. */
+/**
+ * Game icons (Path of Exile 1 art © Grinding Gear Games): the minimap ones from the PoE1 set of Exile-UI (waypoint,
+ * portal, quest, town, arena, hideout, in-out2) and the item ones (gems, ring, flask, orb) made from the official item
+ * pictures in icons/quest, icons/bases and icons/ninja. PoE1 has no checkpoints: that one stays a drawing.
+ */
 const GAME_PNG: Record<string, string> = {
   waypoint: 'waypoint',
   portal: 'portal',
-  checkpoint: 'checkpoint',
-  npc: 'quest_2',
+  npc: 'quest',
   'gem-skill': 'skill',
   'gem-support': 'support',
-  'gem-spirit': 'spirit',
   ring: 'ring',
-  rune: 'rune',
-  orb: 'artificer',
+  orb: 'orb',
   potion: 'flasks',
   flask: 'flasks',
   entrance: 'in-out2',
   arena: 'arena',
-  town: 'town2',
+  town: 'town',
   hideout: 'hideout',
 };
 

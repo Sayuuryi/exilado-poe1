@@ -38,10 +38,10 @@ const PRICE_AGE_MS = 31 * 60 * 1000;
 const PRICE_INTEREST_MS = 20 * 60 * 1000;
 const DATA_TTL_MS = 12 * 60 * 60 * 1000;
 /** poe.ninja types that have exchange prices. PoE1 types confirmed on /poe1/api/economy/exchange/current/overview
- *  (2026-12); scarabs, uniques, gems and maps are not on it. */
-const NINJA_TYPES = new Set(['Currency', 'Fragment', 'Oil', 'Fossil', 'Resonator', 'Essence', 'DivinationCard', 'Artifact', 'Tattoo', 'Omen', 'Runegraft', 'AllflameEmber', 'Astrolabe', 'DeliriumOrb']);
+ *  (3.30, 2026-12): scarabs were removed from the game (Threads replaced them); uniques, gems and maps are not on it. */
+const NINJA_TYPES = new Set(['Currency', 'Fragment', 'Thread', 'Oil', 'Fossil', 'Resonator', 'Essence', 'DivinationCard', 'Artifact', 'Tattoo', 'Omen', 'Runegraft', 'AllflameEmber', 'Astrolabe', 'DeliriumOrb']);
 /** In PoE1 the trade "static" group ids differ from the poe.ninja types: the screens may ask with either name. */
-const NINJA_ALIASES = { Fragments: 'Fragment', Oils: 'Oil', Essences: 'Essence', Cards: 'DivinationCard', Runegrafts: 'Runegraft', DeliriumOrbs: 'DeliriumOrb' };
+const NINJA_ALIASES = { Threads: 'Thread', Fragments: 'Fragment', Oils: 'Oil', Essences: 'Essence', Cards: 'DivinationCard', Runegrafts: 'Runegraft', DeliriumOrbs: 'DeliriumOrb' };
 
 const { tr } = require('../app/lang.cjs');
 

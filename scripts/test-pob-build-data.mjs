@@ -106,14 +106,15 @@ if (tree.ok) {
   const old = pob2.treeJson('', t.versions[t.versions.length - 1]);
   same(old.data.version, t.versions[t.versions.length - 1], 'versão pedida da árvore');
   const an = pob2.anointRecipes('');
-  ok(an.ok && an.data.recipes.length >= 800, `receitas de unção (${an.data?.recipes.length})`);
-  const emotions = new Set(an.data.recipes.flatMap((r) => r.recipe));
-  same([...emotions].sort(), ['Contempt', 'Despair', 'Disgust', 'Envy', 'Fear', 'Ferocity', 'Greed', 'Guilt', 'Ire', 'Isolation', 'Melancholy', 'Paranoia', 'Suffering'], 'as 13 emoções das receitas');
+  ok(an.ok && an.data.recipes.length >= 400, `receitas de unção (${an.data?.recipes.length})`);
+  // PoE1 anoints use three oils (the PoE2 tree used emotions); the recipes name them without the trailing "Oil".
+  const oils = new Set(an.data.recipes.flatMap((r) => r.recipe));
+  same([...oils].sort(), ['Amber', 'Azure', 'Black', 'Clear', 'Crimson', 'Golden', 'Indigo', 'Opalescent', 'Prismatic', 'Sepia', 'Silver', 'Teal', 'Verdant', 'Violet'], 'os 14 óleos das receitas');
   const gi = pob2.gemsInfo('');
-  ok(gi.ok && Object.keys(gi.data).length > 500, 'gemas do PoB2');
-  installed = ` PoB2: árvore ${t.version} (${t.versions.join(', ')}), ${an.data.recipes.length} receitas, ${Object.keys(gi.data).length} gemas.`;
+  ok(gi.ok && Object.keys(gi.data).length > 500, 'gemas do PoB');
+  installed = ` PoB: árvore ${t.version} (${t.versions.join(', ')}), ${an.data.recipes.length} receitas, ${Object.keys(gi.data).length} gemas.`;
 } else {
-  installed = ' PoB2 não instalado: parte do PoB2 pulada.';
+  installed = ' PoB não instalado: parte do PoB pulada.';
 }
 
 if (errors) {

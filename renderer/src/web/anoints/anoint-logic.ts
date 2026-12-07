@@ -1,35 +1,21 @@
 /*
  * Anoint finder logic (Tools › Anoints), pure and framework free so scripts/test-anoints.mjs can run it in Node.
- * Port of the Exile-UI Enchant Finder (modules/anoints.ahk, PoE2 paths): cost, what the stock pays for, reforging
- * three of an emotion into one of the next, and the keyword filters built from the stat words.
+ * Port of the Exile-UI Enchant Finder (modules/anoints.ahk, PoE1 paths): cost, what the stock pays for, reforging
+ * three of an oil into one of the next, and the keyword filters built from the stat words.
  */
 import { plainText } from '../background/plain-text';
 
-/** The 13 emotions used by anoints, cheapest to rarest (same order as Exile-UI and the PoB2 recipes). */
-export const EMOTIONS: readonly string[] = ['Ire', 'Guilt', 'Greed', 'Paranoia', 'Envy', 'Disgust', 'Despair', 'Fear', 'Suffering', 'Isolation', 'Melancholy', 'Ferocity', 'Contempt'];
+/** The 14 Blight oils used by PoE1 anoints, cheapest to rarest (Exile-UI order, PoB1 recipe names without "Oil"). */
+export const EMOTIONS: readonly string[] = ['Clear', 'Sepia', 'Amber', 'Verdant', 'Teal', 'Azure', 'Indigo', 'Violet', 'Crimson', 'Black', 'Opalescent', 'Silver', 'Golden', 'Prismatic'];
 
-/** Full English item name of each emotion (game names and icons are looked up by it). */
-export const EMOTION_ITEMS: Readonly<Record<string, string>> = {
-  Ire: 'Diluted Liquid Ire',
-  Guilt: 'Diluted Liquid Guilt',
-  Greed: 'Diluted Liquid Greed',
-  Paranoia: 'Liquid Paranoia',
-  Envy: 'Liquid Envy',
-  Disgust: 'Liquid Disgust',
-  Despair: 'Liquid Despair',
-  Fear: 'Concentrated Liquid Fear',
-  Suffering: 'Concentrated Liquid Suffering',
-  Isolation: 'Concentrated Liquid Isolation',
-  Melancholy: 'Potent Liquid Melancholy',
-  Ferocity: 'Potent Liquid Ferocity',
-  Contempt: 'Potent Liquid Contempt',
-};
+/** Full English item name of each oil (game names and icons are looked up by it). */
+export const EMOTION_ITEMS: Readonly<Record<string, string>> = Object.fromEntries(EMOTIONS.map((o) => [o, `${o} Oil`]));
 
 /**
- * Reforging makes one emotion from three of the one before it. Exile-UI (PoE2) only does it for targets below
- * Melancholy (0-based index < 10), so the three Potent emotions are never made, and Ire, having nothing before it, neither.
+ * Reforging (Cassia) makes one oil from three of the one before it. Exile-UI (PoE1) does it for every oil but the
+ * last one, Prismatic (0-based index 13), and Clear, having nothing before it, neither.
  */
-export const REFORGE_BELOW = 10;
+export const REFORGE_BELOW = 13;
 /** Emotions needed to make one of the next. */
 export const REFORGE_COST = 3;
 /** Highest count accepted for one emotion (typed or read from a stack). */

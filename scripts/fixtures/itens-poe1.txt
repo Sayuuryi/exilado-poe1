@@ -94,9 +94,10 @@ Shrieking Valley
 Strand Map
 --------
 Map Tier: 16
-Item Quantity: +98% (augmented)
+Atlas Drops: +98% (augmented)
 Item Rarity: +60% (augmented)
 Monster Pack Size: +36% (augmented)
+More Threads: +40% (augmented)
 --------
 Item Level: 83
 --------

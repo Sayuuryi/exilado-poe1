@@ -1,8 +1,6 @@
 // Checks the anoint finder logic (Tools › Anoints): cost, what the stock pays for, reforging (Exile-UI rule), keyword
-// filters and the game search. Synthetic cases always; the real recipes too when Path of Building 2 is installed.
+// filters and the game search. Synthetic cases always; the real recipes too when Path of Building (PoE1) is installed.
 // Usage: npm run test:anoints
-import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { registerHooks } from 'node:module';
 
@@ -21,46 +19,47 @@ const ok = (cond, msg) => {
 const same = (a, b, msg) => ok(JSON.stringify(a) === JSON.stringify(b), `${msg}: ${JSON.stringify(a)} != ${JSON.stringify(b)}`);
 const stock = (o) => lg.normalizeStock(o);
 
-// Emotions: 13, cheapest to rarest, each with its item name.
-same(lg.EMOTIONS.length, 13, 'treze emoções');
-same(lg.EMOTIONS[0] + '|' + lg.EMOTIONS[12], 'Ire|Contempt', 'ordem das emoções');
-ok(lg.EMOTIONS.every((e) => lg.EMOTION_ITEMS[e]?.endsWith(e)), 'nome do item de cada emoção');
+// Oils: 14, cheapest to rarest, each with its item name.
+same(lg.EMOTIONS.length, 14, 'catorze óleos');
+same(lg.EMOTIONS[0] + '|' + lg.EMOTIONS[13], 'Clear|Prismatic', 'ordem dos óleos');
+ok(lg.EMOTIONS.every((e) => lg.EMOTION_ITEMS[e] === `${e} Oil`), 'nome do item de cada óleo');
 
 // Counts and stock.
 same([lg.clampCount(-3), lg.clampCount('12'), lg.clampCount(2.9), lg.clampCount('x'), lg.clampCount(1e9)], [0, 12, 2, 0, lg.MAX_COUNT], 'quantidade válida');
-same(Object.keys(stock({ Ire: 2, Junk: 5 })).length, 13, 'estoque com as 13 emoções');
-same(lg.stockTotal(stock({ Ire: 2, Fear: 3 })), 5, 'total do estoque');
+same(Object.keys(stock({ Clear: 2, Junk: 5 })).length, 14, 'estoque com os 14 óleos');
+same(lg.stockTotal(stock({ Clear: 2, Violet: 3 })), 5, 'total do estoque');
 
 // Cost: Σ 3^(place).
-same(lg.recipeCost(['Ire', 'Ire', 'Ire']), 3, 'custo Ire x3');
-same(lg.recipeCost(['Paranoia', 'Greed', 'Isolation']), 27 + 9 + 19683, 'custo Fast Acting Toxins');
-ok(lg.recipeCost(['Ire', 'Nope', 'Ire']) === Infinity, 'emoção desconhecida');
+same(lg.recipeCost(['Clear', 'Clear', 'Clear']), 3, 'custo Clear x3');
+same(lg.recipeCost(['Verdant', 'Amber', 'Black']), 27 + 9 + 19683, 'custo Fast Acting Toxins');
+ok(lg.recipeCost(['Clear', 'Nope', 'Clear']) === Infinity, 'óleo desconhecido');
 
 // Affordability without reforging: each use spends one.
-same(lg.affordable(['Ire', 'Ire', 'Guilt'], stock({ Ire: 2, Guilt: 1 }), false), { ok: true, reforges: 0 }, 'paga exato');
-same(lg.affordable(['Ire', 'Ire', 'Ire'], stock({ Ire: 2 }), false).ok, false, 'falta uma');
-same(lg.affordable(['Ire', 'Guilt', 'Greed'], stock({ Ire: 9, Guilt: 9 }), false).ok, false, 'sem Greed e sem reforja');
+same(lg.affordable(['Clear', 'Clear', 'Sepia'], stock({ Clear: 2, Sepia: 1 }), false), { ok: true, reforges: 0 }, 'paga exato');
+same(lg.affordable(['Clear', 'Clear', 'Clear'], stock({ Clear: 2 }), false).ok, false, 'falta uma');
+same(lg.affordable(['Clear', 'Sepia', 'Amber'], stock({ Clear: 9, Sepia: 9 }), false).ok, false, 'sem Amber e sem reforja');
 
-// Reforging: 3 of the previous make 1; one level deeper when the previous is short; never Ire nor the Potent ones.
-same(lg.affordable(['Greed', 'Ire', 'Ire'], stock({ Ire: 2, Guilt: 3 }), true), { ok: true, reforges: 1 }, 'reforja 3 Guilt → Greed');
-same(lg.affordable(['Greed', 'Ire', 'Ire'], stock({ Ire: 5 }), true), { ok: false, reforges: 0 }, 'Greed não vem de Ire (dois níveis abaixo só para completar o anterior)');
-same(lg.affordable(['Paranoia', 'Ire', 'Ire'], stock({ Ire: 2, Guilt: 9, Greed: 0 }), true), { ok: true, reforges: 4 }, 'Guilt → Greed três vezes e Greed → Paranoia');
-same(lg.affordable(['Paranoia'], stock({ Guilt: 6, Greed: 1 }), true), { ok: true, reforges: 3 }, 'completa o anterior com o de dois níveis abaixo');
-same(lg.affordable(['Paranoia'], stock({ Guilt: 5, Greed: 1 }), true).ok, false, 'não completa sem 3 do nível abaixo');
-same(lg.affordable(['Ire'], stock({}), true).ok, false, 'Ire não se reforja');
-same(lg.affordable(['Melancholy'], stock({ Isolation: 9 }), true).ok, false, 'Melancholy não se reforja (limite do Exile-UI)');
-same(lg.affordable(['Isolation'], stock({ Suffering: 3 }), true), { ok: true, reforges: 1 }, 'Isolation se reforja');
-same(lg.affordable(['Greed', 'Greed'], stock({ Guilt: 6 }), true), { ok: true, reforges: 2 }, 'reforja de novo para o segundo uso');
-same(lg.affordable(['Greed', 'Guilt'], stock({ Guilt: 3 }), true).ok, false, 'a reforja gasta o que o resto da receita usaria');
+// Reforging: 3 of the previous make 1; one level deeper when the previous is short; never Clear nor the Potent ones.
+same(lg.affordable(['Amber', 'Clear', 'Clear'], stock({ Clear: 2, Sepia: 3 }), true), { ok: true, reforges: 1 }, 'reforja 3 Sepia → Amber');
+same(lg.affordable(['Amber', 'Clear', 'Clear'], stock({ Clear: 5 }), true), { ok: false, reforges: 0 }, 'Amber não vem de Clear (dois níveis abaixo só para completar o anterior)');
+same(lg.affordable(['Verdant', 'Clear', 'Clear'], stock({ Clear: 2, Sepia: 9, Amber: 0 }), true), { ok: true, reforges: 4 }, 'Sepia → Amber três vezes e Amber → Verdant');
+same(lg.affordable(['Verdant'], stock({ Sepia: 6, Amber: 1 }), true), { ok: true, reforges: 3 }, 'completa o anterior com o de dois níveis abaixo');
+same(lg.affordable(['Verdant'], stock({ Sepia: 5, Amber: 1 }), true).ok, false, 'não completa sem 3 do nível abaixo');
+same(lg.affordable(['Clear'], stock({}), true).ok, false, 'Clear não se reforja');
+same(lg.affordable(['Opalescent'], stock({ Black: 3 }), true), { ok: true, reforges: 1 }, 'Opalescent se reforja (PoE1)');
+same(lg.affordable(['Prismatic'], stock({ Golden: 9 }), true).ok, false, 'Prismatic não se reforja (limite do Exile-UI no PoE1)');
+same(lg.affordable(['Black'], stock({ Crimson: 3 }), true), { ok: true, reforges: 1 }, 'Black se reforja');
+same(lg.affordable(['Amber', 'Amber'], stock({ Sepia: 6 }), true), { ok: true, reforges: 2 }, 'reforja de novo para o segundo uso');
+same(lg.affordable(['Amber', 'Sepia'], stock({ Sepia: 3 }), true).ok, false, 'a reforja gasta o que o resto da receita usaria');
 
 // Sorting: cost, then name.
 const recipes = [
-  { id: 1, name: 'Beta', stats: ['10% increased Fire Damage'], recipe: ['Guilt', 'Ire', 'Ire'] },
-  { id: 2, name: 'Alpha', stats: ['10% increased Cold Damage'], recipe: ['Ire', 'Guilt', 'Ire'] },
-  { id: 3, name: 'Gamma', stats: ['Minions have 10% increased Attack Speed'], recipe: ['Ire', 'Ire', 'Ire'] },
-  { id: 4, name: 'Delta', stats: ['Minion Life is increased'], recipe: ['Contempt', 'Contempt', 'Contempt'] },
+  { id: 1, name: 'Beta', stats: ['10% increased Fire Damage'], recipe: ['Sepia', 'Clear', 'Clear'] },
+  { id: 2, name: 'Alpha', stats: ['10% increased Cold Damage'], recipe: ['Clear', 'Sepia', 'Clear'] },
+  { id: 3, name: 'Gamma', stats: ['Minions have 10% increased Attack Speed'], recipe: ['Clear', 'Clear', 'Clear'] },
+  { id: 4, name: 'Delta', stats: ['Minion Life is increased'], recipe: ['Golden', 'Golden', 'Golden'] },
 ];
-const st = stock({ Ire: 3, Guilt: 1 });
+const st = stock({ Clear: 3, Sepia: 1 });
 same(lg.affordableAnoints(recipes, st, false, false).map((r) => r.anoint.name), ['Gamma', 'Alpha', 'Beta'], 'ordem crescente');
 same(lg.affordableAnoints(recipes, st, false, true).map((r) => r.anoint.name), ['Alpha', 'Beta', 'Gamma'], 'ordem decrescente, empate por nome');
 
@@ -94,32 +93,29 @@ same(lg.anointSearch('A+B (x)'), '^(A\\+B.\\(x\\))$', 'caracteres de regex escap
 same(lg.anointSearch('   '), '', 'nome vazio');
 same(lg.anointSearch('x'.repeat(300)), '', 'longa demais para o jogo');
 
-// Real recipes from the player's PoB2 (skipped when it is not installed).
-const treeRoot = path.join(process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming'), 'Path of Building Community (PoE2)', 'TreeData');
-const versions = fs.existsSync(treeRoot) ? fs.readdirSync(treeRoot).filter((d) => /^\d+_\d+$/.test(d) && fs.existsSync(path.join(treeRoot, d, 'tree.json'))) : [];
-versions.sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
-if (versions.length) {
-  const tree = JSON.parse(fs.readFileSync(path.join(treeRoot, versions[0], 'tree.json'), 'utf8'));
-  const real = Object.values(tree.nodes)
-    .filter((n) => Array.isArray(n.recipe) && n.recipe.length === 3)
-    .map((n) => ({ id: Number(n.skill), name: n.name || '', stats: (n.stats || []).map(String), recipe: n.recipe.map(String) }));
-  ok(real.length > 800, `receitas reais: ${real.length}`);
-  ok(real.every((r) => r.recipe.every((e) => lg.emotionIndex(e) >= 0)), 'toda emoção das receitas é conhecida');
+// Real recipes from the player's PoB1 (skipped when it is not installed).
+const { createRequire } = await import('node:module');
+const pob = createRequire(import.meta.url)('../main/src/pob/pob2-data.cjs');
+const an = pob.anointRecipes('');
+if (an.ok) {
+  const real = an.data.recipes;
+  ok(real.length > 400, `receitas reais: ${real.length}`);
+  ok(real.every((r) => r.recipe.every((e) => lg.emotionIndex(e) >= 0)), 'todo óleo das receitas é conhecido');
   ok(real.every((r) => lg.anointSearch(r.name)), 'toda unção cabe na busca do jogo');
   const all = stock(Object.fromEntries(lg.EMOTIONS.map((e) => [e, 3])));
   same(lg.affordableAnoints(real, all, false, false).length, real.length, '3 de cada pagam todas');
   same(lg.affordableAnoints(real, stock({}), true, false).length, 0, 'sem estoque nada');
-  const lots = stock({ Ire: 500 });
+  const lots = stock({ Clear: 500 });
   const viaReforge = lg.affordableAnoints(real, lots, true, false);
-  ok(viaReforge.length > 0 && viaReforge.every((r) => r.anoint.recipe.every((e) => ['Ire', 'Guilt', 'Greed'].includes(e))), 'só Ire chega no máximo a Greed (dois níveis)');
+  ok(viaReforge.length > 0 && viaReforge.every((r) => r.anoint.recipe.every((e) => ['Clear', 'Sepia', 'Amber'].includes(e))), 'só Clear chega no máximo a Amber (dois níveis)');
   const asc = lg.affordableAnoints(real, all, false, false);
   ok(asc.every((r, i) => !i || asc[i - 1].cost <= r.cost), 'crescente de verdade');
   const realDict = lg.buildDictionary(real);
   ok(realDict.size > 100 && realDict.has('Damage'), `dicionário real: ${realDict.size}`);
   const chipsReal = lg.keywordChips(asc.map((r) => r.anoint.stats), realDict, lg.EMPTY_FILTER);
   ok(chipsReal.length > 20 && chipsReal[0].count >= chipsReal[chipsReal.length - 1].count, 'chips reais ordenados');
-  console.log(`PoB2 ${versions[0]}: ${real.length} receitas, ${realDict.size} palavras-chave`);
-} else console.log('PoB2 não instalado: só os casos sintéticos.');
+  console.log(`PoB1 ${an.data.version}: ${real.length} receitas, ${realDict.size} palavras-chave`);
+} else console.log('PoB (PoE1) não instalado: só os casos sintéticos.');
 
 console.log(`${checked} verificações, ${errors} erro(s)`);
 process.exit(errors ? 1 : 0);

@@ -41,6 +41,7 @@ export type GemType = 'skill' | 'support' | 'spirit';
 export const SEARCH_LIMIT = 250;
 
 const TIER = /\s+(?:I|II|III|IV|V)$/;
+const SUPPORT_SUFFIX = / support$/;
 
 /** Name compared without case, accents of quotes or doubled spaces. */
 export function normName(s: string): string {
@@ -63,8 +64,9 @@ export function stripTier(s: string): string {
  * (Exile-UI rule), 0 = another gem.
  */
 export function matchRank(buildName: string, copied: string): number {
-  const a = normName(buildName);
-  const b = normName(copied);
+  // PoE1: Path of Building calls a support "Added Fire Damage"; the game item is "Added Fire Damage Support".
+  const a = normName(buildName).replace(SUPPORT_SUFFIX, '');
+  const b = normName(copied).replace(SUPPORT_SUFFIX, '');
   if (!a || !b) return 0;
   if (a === b) return 3;
   if (normName(stripTier(buildName)) === normName(stripTier(copied))) return 2;
@@ -190,13 +192,15 @@ export function groupGemNames(group: GroupLike): string[] {
  * Gem name in the game language: the official Portuguese name when the game is in Portuguese (a tiered support
  * missing from the list takes its base name plus the tier), else the English one.
  */
-export function gameGemName(en: string, mode: 'en' | 'pt', ptByEn: Record<string, string>): string {
-  if (mode !== 'pt' || !en) return en;
-  const exact = ptByEn[en];
+export function gameGemName(en: string, mode: 'en' | 'pt', ptByEn: Record<string, string>, support = false): string {
+  // PoE1: the game names a support gem "<PoB name> Support".
+  const english = support && en && !/ support$/i.test(en) ? `${en} Support` : en;
+  if (mode !== 'pt' || !en) return english;
+  const exact = ptByEn[en] ?? ptByEn[english];
   if (exact) return exact;
   const tier = TIER.exec(en)?.[0] ?? '';
   const base = tier ? ptByEn[stripTier(en)] : undefined;
-  return base ? base + tier : en;
+  return base ? base + tier : english;
 }
 
 /** One name as a search term: lower case, regex characters escaped and spaces as "." (the game splits words on spaces). */

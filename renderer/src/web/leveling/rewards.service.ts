@@ -7,31 +7,25 @@ import type { FlatStep, GuideOptional, HudQuestItem, QuestReward, RewardItem } f
 /** Icon for each type of reward item (see ui/game-icon.component.ts). */
 const ICONS: [RegExp, string][] = [
   [/support gem/i, 'gem-support'],
-  [/spirit gem/i, 'gem-spirit'],
-  [/skill gem|uncut/i, 'gem-skill'],
+  [/skill gem/i, 'gem-skill'],
   [/gold/i, 'gold'],
   [/book|tome|scroll/i, 'book'],
   [/passive/i, 'passive'],
-  [/resistance|maximum (life|mana|spirit)|spirit$|attributes?$/i, 'passive'], // permanent boss bonuses
-  [/charm/i, 'charm'],
-  [/rune/i, 'rune'],
+  [/resistance|maximum (life|mana)|attributes?$/i, 'passive'], // permanent bonuses
   [/^ring$|ring$/i, 'ring'],
   [/amulet/i, 'amulet'],
   [/orb/i, 'orb'],
-  [/waystone/i, 'waystone'],
+  [/map/i, 'waystone'],
   [/flask/i, 'flask'], // a common flask is not important (only permanent potions/tonics)
   [/potion|draught/i, 'potion'],
-  [/tattoo|lesson/i, 'relic'],
   [/weapon/i, 'tool'],
-  [/spikes|verisium|charter|horn/i, 'tool'],
 ];
 
 /**
  * Rewards that matter in the campaign (the rest, such as gold, is left out):
- * gems (skill, support, spirit), passive points/books and permanent bonuses
- * (potions/tonics and tattoos that give permanent attributes, life or resistance).
+ * gems (skill and support), Books of Skill (passive points) and permanent bonuses (Bandit, Labyrinth, resistances).
  */
-const IMPORTANT = new Set(['gem-skill', 'gem-support', 'gem-spirit', 'book', 'passive', 'potion', 'relic']);
+const IMPORTANT = new Set(['gem-skill', 'gem-support', 'book', 'passive', 'potion']);
 
 /** Quest reward items already covered by a permanent bonus of each type (not listed twice on the same step). */
 const COVERED: Partial<Record<CampaignBonus['cat'], RegExp>> = {
@@ -126,7 +120,7 @@ export class RewardsService {
     return plain(where) === plain(shownArea) ? '' : where;
   }
 
-  /** Quest items the player takes, hands in, places or uses to get the bonus, in order (pictures from dataParser/import-quest-icons.mjs). */
+  /** Quest items the player takes, hands in, places or uses to get the bonus, in order (pictures from dataParser/import-poedb-icons-poe1.mjs). */
   questItems(b: CampaignBonus): HudQuestItem[] {
     return (b.items ?? []).map(({ item, verb }) => ({ name: this.data.gameName(item, 'items'), icon: this.data.itemIcon(item) ?? itemIconPath(item), verb }));
   }

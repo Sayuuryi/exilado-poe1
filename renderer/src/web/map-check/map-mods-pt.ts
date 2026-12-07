@@ -205,7 +205,8 @@ export const MAP_MOD_LABELS: Record<string, string> = {
   'p-quantity': 'quantidade de itens',
   'p-pack': 'tamanho dos packs',
   'p-currency': 'mais moedas',
-  'p-scarabs': 'mais escaravelhos',
+  'p-atlas': 'itens do atlas',
+  'p-threads': 'mais segmentos',
   'p-maps': 'mais mapas',
   'p-cards': 'mais cartas',
 };
@@ -256,7 +257,8 @@ export const MAP_PROP_MODS: { id: string; key: string }[] = [
   { id: 'p-quantity', key: 'quantity' },
   { id: 'p-pack', key: 'pack' },
   { id: 'p-currency', key: 'currency' },
-  { id: 'p-scarabs', key: 'scarabs' },
+  { id: 'p-atlas', key: 'atlas' },
+  { id: 'p-threads', key: 'threads' },
   { id: 'p-maps', key: 'maps' },
   { id: 'p-cards', key: 'cards' },
 ];

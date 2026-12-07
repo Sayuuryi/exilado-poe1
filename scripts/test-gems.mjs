@@ -25,17 +25,32 @@ const ok = (cond, msg) => {
 };
 const same = (a, b, msg) => ok(JSON.stringify(a) === JSON.stringify(b), `${msg}: ${JSON.stringify(a)} != ${JSON.stringify(b)}`);
 
-const ptByEn = JSON.parse(fs.readFileSync(path.join(root, 'renderer/public/data/gem-names-pt.json'), 'utf8')).gems;
+// The name logic is checked with a fixed list (the synthetic build has PoE2 gems); the real PoE1 list is checked below.
+const ptByEn = {
+  'Ice Shot': 'Disparo de Gelo',
+  'Rapid Attacks': 'Ataques Rápidos',
+  'Rapid Attacks II': 'Ataques Rápidos II',
+  "Garukhan's Resolve": 'Determinação de Garukhan',
+  'Ball Lightning': 'Esfera Relampejante',
+  Despair: 'Desespero',
+  Fork: 'Bifurcação',
+};
 const reverse = gl.reverseNames(ptByEn);
+const realPt = JSON.parse(fs.readFileSync(path.join(root, 'renderer/public/data/gem-names-pt.json'), 'utf8')).gems;
 const build = parseBuildData(fs.readFileSync(path.join(root, 'scripts/fixtures/pob2-build-sintetica.xml'), 'utf8'));
 const sets = build.skillSets;
 
-// Official names used below (if one changes, the data import changed: look at it before fixing the test).
-same(ptByEn['Ice Shot'], 'Disparo de Gelo', 'nome pt: Ice Shot');
-same(ptByEn['Rapid Attacks II'], 'Ataques Rápidos II', 'nome pt: Rapid Attacks II');
-same(ptByEn["Garukhan's Resolve"], 'Determinação de Garukhan', 'nome pt com apóstrofo');
-ok(Object.keys(ptByEn).length > 900, 'lista de nomes pt tem as gemas');
-ok(!Object.keys(ptByEn).some((n) => n.startsWith('[')), 'sem gemas [DNT] na lista');
+// Official PoE1 names (if one changes, the data import changed: look at it before fixing the test).
+same(realPt.Cleave, 'Cutilada', 'nome pt: Cleave');
+same(realPt['Added Fire Damage Support'], 'Suporte: Dano Adicional de Fogo', 'nome pt de suporte (com "Support" no nome do jogo)');
+same(realPt['Lightning Arrow of Electrocution'], 'Flecha Relampejante da Eletrocussão', 'nome pt de gema transfigurada');
+same(realPt["Vaal Grace"], 'Graça Vaal', 'nome pt de gema Vaal');
+ok(Object.keys(realPt).length > 700, 'lista de nomes pt tem as gemas');
+ok(!Object.keys(realPt).some((n) => n.startsWith('[')), 'sem gemas [DNT] na lista');
+// PoE1: Path of Building calls a support "Added Fire Damage"; the game names it "Added Fire Damage Support".
+same(gl.matchRank('Added Fire Damage', 'Added Fire Damage Support'), 3, 'suporte do PoB1 = suporte copiado do jogo');
+same(gl.gameGemName('Added Fire Damage', 'en', realPt, true), 'Added Fire Damage Support', 'busca em inglês com "Support"');
+same(gl.gameGemName('Added Fire Damage', 'pt', realPt, true), 'Suporte: Dano Adicional de Fogo', 'busca em português do suporte');
 
 // Names: case, quotes, tiers and the Exile-UI "X of Y" rule.
 same(gl.normName('  Garukhan’s   Resolve '), "garukhan's resolve", 'normaliza aspas e espaços');
@@ -155,7 +170,7 @@ same(gl.buildSearches(['Ice Shot']).searches, ['^ice.shot$'], 'uma gema');
 same(gl.buildSearches(['Ice Shot', 'Fork', 'ice shot']).searches, ['^(ice.shot|fork)$'], 'grupo sem repetir');
 same(gl.buildSearches(['Disparo de Gelo', 'Ataques Rápidos II']).searches, ['^(disparo.de.gelo|ataques.rápidos.ii)$'], 'nomes em português');
 same(gl.buildSearches([]), { searches: [], split: false, tooLong: false }, 'nada para buscar');
-const many = Object.keys(ptByEn).slice(0, 80);
+const many = Object.keys(realPt).slice(0, 80);
 const big = gl.buildSearches(many);
 ok(big.split && big.searches.length > 1, 'busca grande é dividida');
 ok(big.searches.every((s) => s.length <= gl.SEARCH_LIMIT), 'cada parte cabe no limite do jogo');

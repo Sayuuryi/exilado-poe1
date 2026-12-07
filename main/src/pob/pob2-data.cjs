@@ -1,9 +1,11 @@
 'use strict';
 /**
- * Read-only access to the game data that comes with the player's own Path of Building 2 install (nothing of PoB2 ships
- * with the app): the passive tree (TreeData/<version>/tree.json), the anoint recipes (the `recipe` of each notable in
- * tree.json) and the gems (Data/Gems.lua). Files are never written. No Electron here: the caller passes the PoB2 folder.
- * Without PoB2 every function returns { ok: false, code: 'POB2_MISSING' } and the feature shows a friendly message.
+ * Read-only access to the game data that comes with the player's own Path of Building install (nothing of PoB ships
+ * with the app): the passive tree, the anoint recipes (the `recipe` of each notable: three oils in PoE1) and the gems
+ * (Data/Gems.lua). Files are never written. No Electron here: the caller passes the PoB folder.
+ * PoE1's Path of Building keeps the tree as TreeData/<version>/tree.lua (a Lua table, read here as data and never run);
+ * it is turned into the shape of PoB2's tree.json so the drawing code stays the same.
+ * Without PoB every function returns { ok: false, code: 'POB2_MISSING' } and the feature shows a friendly message.
  */
 const fs = require('node:fs');
 const path = require('node:path');
@@ -59,7 +61,116 @@ function treeVersions(program) {
   } catch {
     return [];
   }
-  return names.filter((n) => TREE_VERSION_RE.test(n) && fs.existsSync(path.join(dir, n, 'tree.json'))).sort(newerFirst);
+  return names
+    .filter((n) => TREE_VERSION_RE.test(n) && (fs.existsSync(path.join(dir, n, 'tree.json')) || fs.existsSync(path.join(dir, n, 'tree.lua'))))
+    .sort(newerFirst);
+}
+
+/**
+ * Parses a generated Lua table literal (`return { ["key"] = value, [12] = { ... }, "item", ... }`) into plain JS:
+ * a table with only positional items becomes an array, any other an object. Strings, numbers, booleans and nil only.
+ */
+function parseLuaTable(text) {
+  const src = String(text);
+  // Newer files: `return { ... }`; the oldest trees: `local tree={ ... }return tree`.
+  const local = /^\s*local\s+\w+\s*=/.exec(src);
+  let i = local ? local[0].length : src.indexOf('return');
+  if (i < 0) throw new Error('not a Lua data file');
+  if (!local) i += 6;
+  const ws = () => {
+    for (;;) {
+      while (i < src.length && /\s/.test(src[i])) i++;
+      if (src.startsWith('--', i)) {
+        const nl = src.indexOf('\n', i);
+        i = nl < 0 ? src.length : nl + 1;
+      } else return;
+    }
+  };
+  const str = () => {
+    const q = src[i++];
+    let out = '';
+    while (i < src.length && src[i] !== q) {
+      if (src[i] === '\\') {
+        const c = src[i + 1];
+        out += c === 'n' ? '\n' : c === 't' ? '\t' : c === 'r' ? '' : c === '\n' ? '\n' : c;
+        i += 2;
+      } else out += src[i++];
+    }
+    i++;
+    return out;
+  };
+  const value = () => {
+    ws();
+    const c = src[i];
+    if (c === '{') return table();
+    if (c === '"' || c === "'") return str();
+    const m = /^(-?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?|true|false|nil)/.exec(src.slice(i, i + 40));
+    if (!m) throw new Error(`unexpected "${src.slice(i, i + 20)}" at ${i}`);
+    i += m[0].length;
+    return m[0] === 'true' ? true : m[0] === 'false' ? false : m[0] === 'nil' ? null : Number(m[0]);
+  };
+  const table = () => {
+    i++;
+    const list = [];
+    const obj = {};
+    let keyed = false;
+    for (;;) {
+      ws();
+      if (src[i] === '}') {
+        i++;
+        break;
+      }
+      let key = null;
+      if (src[i] === '[') {
+        i++;
+        ws();
+        key = src[i] === '"' || src[i] === "'" ? str() : value();
+        ws();
+        i++; // ]
+        ws();
+        i++; // =
+      } else if (/[A-Za-z_]/.test(src[i])) {
+        const m = /^[A-Za-z_]\w*/.exec(src.slice(i, i + 80));
+        const save = i;
+        i += m[0].length;
+        ws();
+        if (src[i] === '=') {
+          i++;
+          key = m[0];
+        } else i = save;
+      }
+      const v = value();
+      if (key === null) list.push(v);
+      else {
+        keyed = true;
+        obj[String(key)] = v;
+      }
+      ws();
+      if (src[i] === ',' || src[i] === ';') i++;
+    }
+    if (!keyed) return list;
+    list.forEach((v, k) => (obj[String(k + 1)] = v));
+    return obj;
+  };
+  ws();
+  return value();
+}
+
+/** PoE1 tree.lua → the tree.json fields trimTree reads (connections from "out", class starts, class ids). */
+function poe1TreeAsJson(tree) {
+  // Old trees write lists with explicit keys ([0] = ..., or { "123", ... } as an object): read them in key order.
+  const list = (v) => (Array.isArray(v) ? v : v && typeof v === 'object' ? Object.keys(v).sort((a, b) => a - b).map((k) => v[k]) : []);
+  const classes = list(tree.classes).map((c, idx) => ({ ...c, ascendancies: list(c.ascendancies ?? c.classes), integerId: idx }));
+  const nodes = {};
+  for (const [k, n] of Object.entries(tree.nodes || {})) {
+    if (!n || typeof n !== 'object' || !Number.isInteger(Number(n.skill ?? k))) continue; // "root" is not a passive
+    const out = { ...n, skill: n.skill ?? Number(k) };
+    out.connections = list(n.out).map((id) => ({ id: Number(id), orbit: 0 }));
+    if (Number.isInteger(n.classStartIndex) && classes[n.classStartIndex]) out.classesStart = [classes[n.classStartIndex].name];
+    if (n.isMastery) out.isOnlyImage = true;
+    nodes[k] = out;
+  }
+  return { ...tree, classes, nodes };
 }
 
 function readJson(file, maxBytes) {
@@ -71,7 +182,15 @@ function readJson(file, maxBytes) {
 /** Raw tree.json of one version (cached). */
 function rawTree(program, version) {
   const key = `${program}|raw-tree|${version}`;
-  if (!cache.has(key)) cache.set(key, readJson(path.join(program, 'TreeData', version, 'tree.json'), MAX_TREE_BYTES));
+  if (!cache.has(key)) {
+    const json = path.join(program, 'TreeData', version, 'tree.json');
+    if (fs.existsSync(json)) cache.set(key, readJson(json, MAX_TREE_BYTES));
+    else {
+      const lua = path.join(program, 'TreeData', version, 'tree.lua');
+      if (fs.statSync(lua).size > MAX_TREE_BYTES) throw new Error('tree.lua too large');
+      cache.set(key, poe1TreeAsJson(parseLuaTable(fs.readFileSync(lua, 'utf8'))));
+    }
+  }
   return cache.get(key);
 }
 
@@ -100,9 +219,9 @@ function trimTree(tree, version) {
     nodes[id] = out;
   }
   const groups = {};
-  (tree.groups || []).forEach((g, i) => {
-    if (g) groups[i + 1] = { x: g.x, y: g.y };
-  });
+  // PoB2's tree.json has a list (group n = item n); PoE1's tree.lua mixes the list with high keys (cluster jewel groups).
+  const groupEntries = Array.isArray(tree.groups) ? tree.groups.map((g, i) => [i + 1, g]) : Object.entries(tree.groups || {});
+  for (const [k, g] of groupEntries) if (g) groups[k] = { x: g.x, y: g.y };
   const startNodes = {};
   for (const n of Object.values(nodes)) for (const cls of n.classesStart || []) startNodes[cls] = n.id;
   const classes = (tree.classes || []).map((c) => ({
@@ -159,7 +278,7 @@ function anointRecipes(pobPath) {
     if (!cache.has(key)) {
       const recipes = Object.values(rawTree(program, v).nodes || {})
         .filter((n) => Array.isArray(n.recipe) && n.recipe.length === 3)
-        .map((n) => ({ id: Number(n.skill), name: n.name || '', stats: Array.isArray(n.stats) ? n.stats.map(String) : [], recipe: n.recipe.map(String) }))
+        .map((n) => ({ id: Number(n.skill), name: n.name || '', stats: Array.isArray(n.stats) ? n.stats.map(String) : [], recipe: n.recipe.map((r) => String(r).replace(/Oil$/, '')) }))
         .sort((a, b) => a.name.localeCompare(b.name));
       cache.set(key, { version: v, recipes });
     }
@@ -252,4 +371,4 @@ function clearPob2Cache() {
   discoveredPath = null;
 }
 
-Object.assign(exports, { treeJson, anointRecipes, gemsInfo, parseGemsLua, treeVersions, clearPob2Cache });
+Object.assign(exports, { treeJson, anointRecipes, gemsInfo, parseGemsLua, parseLuaTable, treeVersions, clearPob2Cache });

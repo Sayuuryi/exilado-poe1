@@ -11,6 +11,8 @@ import { SelectOption } from '../ui/select.component';
 export const KINDS: { id: string; label: string; slug: string; icon: string }[] = [
   { id: 'Currency', label: 'eco.kind.Currency', slug: 'currency', icon: 'coins' },
   { id: 'Fragment', label: 'eco.kind.Fragment', slug: 'fragments', icon: 'layers' },
+  // 3.30: Threads replaced Scarabs.
+  { id: 'Thread', label: 'eco.kind.Thread', slug: 'threads', icon: 'layers' },
   { id: 'DivinationCard', label: 'eco.kind.DivinationCard', slug: 'divination-cards', icon: 'branch' },
   { id: 'Essence', label: 'eco.kind.Essence', slug: 'essences', icon: 'drop' },
   { id: 'Fossil', label: 'eco.kind.Fossil', slug: 'fossils', icon: 'diamond' },

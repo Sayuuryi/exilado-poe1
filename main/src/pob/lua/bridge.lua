@@ -298,8 +298,9 @@ local function set_item_physical(physical_slot, raw, item_cache)
 		build.buildFlag = true
 		return cached_id, true
 	end
-	local item = new("Item")
-	local ok, err = pcall(function() item:ParseRaw(raw) end)
+	-- PoB1 builds the item in its constructor, new("Item"):Item(raw); ParseRaw on an unconstructed object fails there.
+	local item
+	local ok, err = pcall(function() item = new("Item"):Item(raw) end)
 	if not ok then
 		error({ code = "ITEM_PARSE_FAILED", message = tostring(err), details = { slot = physical_slot } })
 	end
@@ -545,8 +546,9 @@ local function item_summary(item)
 end
 
 local function parse_item_object(item_raw)
-	local item = new("Item")
-	local ok, err = pcall(function() item:ParseRaw(item_raw) end)
+	-- PoB1 builds the item in its constructor, new("Item"):Item(raw); ParseRaw on an unconstructed object fails there.
+	local item
+	local ok, err = pcall(function() item = new("Item"):Item(item_raw) end)
 	if not ok then
 		error({ code = "ITEM_PARSE_FAILED", message = tostring(err) })
 	end
@@ -2367,8 +2369,9 @@ local function set_item(slot_name, raw, item_cache)
 		build.buildFlag = true
 		return cached_id, true
 	end
-	local item = new("Item")
-	local ok, err = pcall(function() item:ParseRaw(raw) end)
+	-- PoB1 builds the item in its constructor, new("Item"):Item(raw); ParseRaw on an unconstructed object fails there.
+	local item
+	local ok, err = pcall(function() item = new("Item"):Item(raw) end)
 	if not ok then
 		error({ code = "ITEM_PARSE_FAILED", message = tostring(err), details = { slot = slot_name } })
 	end

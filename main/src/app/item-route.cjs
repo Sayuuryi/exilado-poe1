@@ -10,35 +10,32 @@
  *   relic    -> name, base, rarity, itemLevel, mods
  */
 
-/** The 13 emotions used by anoint recipes (tree.json `recipe`), by their English base name. */
-const EMOTIONS = ['Ire', 'Guilt', 'Greed', 'Paranoia', 'Envy', 'Disgust', 'Despair', 'Fear', 'Suffering', 'Isolation', 'Melancholy', 'Ferocity', 'Contempt'];
-
 /**
- * Portuguese client: first word of the name -> English emotion. From the official names (names-pt.json, PoE2DB:
- * "Desespero Líquido", "Ira Líquida Diluída", "Isolamento Líquido Concentrado Antigo"...). The three Potent ones have no
- * official Portuguese name stored yet; their stems are the plain Portuguese words (to confirm with a copied item).
+ * PoE1 anoint ingredients: the 14 Blight oils, cheapest to rarest, by English base name ("Clear" = Clear Oil), as the
+ * PoB1 tree recipes name them without "Oil". The route keeps the PoE2 name "emotion" so the stock flow stays the same.
  */
-const PT_EMOTION_STEMS = {
-  ira: 'Ire',
-  culpa: 'Guilt',
-  'ganância': 'Greed',
-  paranoia: 'Paranoia',
-  'paranóia': 'Paranoia',
-  inveja: 'Envy',
-  desgosto: 'Disgust',
-  desespero: 'Despair',
-  medo: 'Fear',
-  sofrimento: 'Suffering',
-  isolamento: 'Isolation',
-  melancolia: 'Melancholy',
-  ferocidade: 'Ferocity',
-  desprezo: 'Contempt',
+const EMOTIONS = ['Clear', 'Sepia', 'Amber', 'Verdant', 'Teal', 'Azure', 'Indigo', 'Violet', 'Crimson', 'Black', 'Opalescent', 'Silver', 'Golden', 'Prismatic'];
+
+/** Portuguese client: official oil names (names-pt.json, poedb.tw) -> English base name. */
+const PT_OILS = {
+  'óleo claro': 'Clear',
+  'óleo sépia': 'Sepia',
+  'óleo âmbar': 'Amber',
+  'óleo verdejante': 'Verdant',
+  'óleo cerceta': 'Teal',
+  'óleo azul-celeste': 'Azure',
+  'óleo índigo': 'Indigo',
+  'óleo violeta': 'Violet',
+  'óleo rubro': 'Crimson',
+  'óleo negro': 'Black',
+  'óleo opalescente': 'Opalescent',
+  'óleo prateado': 'Silver',
+  'óleo dourado': 'Golden',
+  'óleo prismático': 'Prismatic',
 };
 
 const SEPARATOR = /^-{8,}$/;
-const EN_EMOTION = /^(Ancient\s+)?(?:(?:Diluted|Concentrated|Potent)\s+)?Liquid\s+([A-Za-z]+)$/;
-const PT_LIQUID = /\bl[ií]quid[oa]\b/i;
-const PT_ANCIENT = /\bantig[oa]\b/i;
+const EN_OIL = /^([A-Za-z]+)\s+Oil$/;
 
 /** Splits the copied text into its header (class, rarity, name lines) and the sections between the dashed lines. */
 function splitItem(text) {
@@ -128,14 +125,13 @@ function routeUncut(it, type) {
   return { kind: 'uncutGem', lang: it.lang, type, level: m ? Number(m[1]) : null };
 }
 
-/** English base name of an emotion from its name in either client language, or '' when it is not one. */
+/** English base name of an oil from its name in either client language, or null when it is not one. */
 function emotionOf(name) {
-  const en = EN_EMOTION.exec(name);
-  if (en) return EMOTIONS.includes(en[2]) ? { emotion: en[2], ancient: !!en[1] } : null;
-  if (!PT_LIQUID.test(name)) return null;
-  const first = name.split(/\s+/)[0].toLowerCase();
-  const emotion = PT_EMOTION_STEMS[first];
-  return emotion ? { emotion, ancient: PT_ANCIENT.test(name) } : null;
+  const clean = String(name || '').trim();
+  const en = EN_OIL.exec(clean);
+  if (en) return EMOTIONS.includes(en[1]) ? { emotion: en[1], ancient: false } : null;
+  const pt = PT_OILS[clean.toLowerCase()];
+  return pt ? { emotion: pt, ancient: false } : null;
 }
 
 function routeEmotion(it, found) {

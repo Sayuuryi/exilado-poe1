@@ -61,6 +61,9 @@ const bases = {};
 const items = {};
 const uniques = {};
 const areas = {};
+/** Skill and support gems, game English name → Portuguese (also written to gem-names-pt.json for the gems overlay). */
+const gems = {};
+const GEM_PAGES = new Set(['Skill_Gems', 'Support_Gems']);
 
 for (const [pages, target] of [
   [BASE_PAGES, bases],
@@ -83,6 +86,7 @@ for (const [pages, target] of [
         target[en] = pt;
         n++;
       }
+      if (GEM_PAGES.has(cat) && en && pt && /gem_(?:red|green|blue|white)/.test(m[0]) && !gems[en]) gems[en] = pt;
     }
     console.log(cat, '→', title, n);
   }
@@ -126,4 +130,10 @@ const out = {
   monsters: {},
 };
 fs.writeFileSync(path.resolve('renderer/public/data/names-pt.json'), JSON.stringify(out, null, 1) + '\n');
+const sortedGems = Object.fromEntries(Object.entries(gems).sort(([a], [b]) => a.localeCompare(b)));
+fs.writeFileSync(
+  path.resolve('renderer/public/data/gem-names-pt.json'),
+  JSON.stringify({ _source: 'Nomes das gemas do Path of Exile 1 em português extraídos de poedb.tw (/us/ e /pt/), que vêm dos dados do jogo.', gems: sortedGems }, null, 1) + '\n',
+);
+console.log('gemas', Object.keys(sortedGems).length);
 console.log('classes', Object.keys(classes).length, 'bases', Object.keys(bases).length, 'itens', Object.keys(items).length, 'únicos', Object.keys(uniques).length, 'áreas', Object.keys(areas).length);
