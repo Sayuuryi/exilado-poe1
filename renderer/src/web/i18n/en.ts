@@ -527,6 +527,8 @@ export const EN: Record<string, string> = {
   'zl.generic': 'General',
   'zl.rotate': 'Rotate',
   'zl.flip': 'Flip',
+  'zl.seen': '{n} of {total}',
+  'zl.seenHint': 'How many times this was the right layout in this area (from your picks). The most common comes first.',
   'settings.hk.zoneLayouts': 'Area layouts',
   'set.hk.zoneLayouts.d': 'Opens and closes the drawings of the area you are in; click the one that matches your minimap.',
   'help.k.layouts': 'Area layouts',

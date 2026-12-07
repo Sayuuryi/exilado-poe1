@@ -109,6 +109,39 @@ export function validPath(variants: readonly string[], path: readonly string[]):
   return out;
 }
 
+/**
+ * How often each option was the right one in this area, from the choices remembered for other maps (other seeds):
+ * `seen[id]` = maps where the player picked `id`, `total` = maps where the player chose at this level (under `parent`).
+ * The current map is left out, so only past maps count. Going back and picking another option fixes the count by itself.
+ */
+export function pickStats(
+  picks: Readonly<Record<string, readonly string[]>>,
+  areaId: string,
+  currentKey: string,
+  parent: string,
+  options: readonly string[],
+): { seen: Record<string, number>; total: number } {
+  const prefix = `${normalizeAreaId(areaId)}|`;
+  const seen: Record<string, number> = {};
+  let total = 0;
+  for (const [key, path] of Object.entries(picks)) {
+    if (key === currentKey || !key.startsWith(prefix)) continue;
+    // The choice made at this level: the step right after `parent` (the first step when there is no parent).
+    const at = parent ? path.indexOf(parent) + 1 : 0;
+    if (parent && at === 0) continue;
+    const id = path[at];
+    if (!id || !options.includes(id)) continue;
+    seen[id] = (seen[id] ?? 0) + 1;
+    total++;
+  }
+  return { seen, total };
+}
+
+/** Options with the most picked first (ties keep the drawing order). */
+export function byLikely(options: readonly string[], seen: Readonly<Record<string, number>>): string[] {
+  return options.map((id, i) => ({ id, i, n: seen[id] ?? 0 })).sort((a, b) => b.n - a.n || a.i - b.i).map((x) => x.id);
+}
+
 /** Key of a remembered choice: the same area with the same seed is the same map. */
 export function pickKey(areaId: string, seed: string): string {
   return `${normalizeAreaId(areaId)}|${seed || ''}`;

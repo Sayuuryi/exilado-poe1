@@ -527,6 +527,8 @@ export const PT_BR: Record<string, string> = {
   'zl.generic': 'Geral',
   'zl.rotate': 'Girar',
   'zl.flip': 'Espelhar',
+  'zl.seen': '{n} de {total}',
+  'zl.seenHint': 'Quantas vezes este foi o layout certo nesta área (pelas suas escolhas). O mais comum vem primeiro.',
   'settings.hk.zoneLayouts': 'Layouts da área',
   'set.hk.zoneLayouts.d': 'Abre e fecha os desenhos da área em que você está; clique no que bate com o minimapa.',
   'help.k.layouts': 'Layouts da área',

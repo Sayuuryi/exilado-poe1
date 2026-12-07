@@ -20,6 +20,26 @@ const ok = (cond, msg) => {
 };
 const same = (a, b, msg) => ok(JSON.stringify(a) === JSON.stringify(b), `${msg}: ${JSON.stringify(a)} != ${JSON.stringify(b)}`);
 
+// History of picks: most picked first, the current map and other areas do not count, going back fixes it.
+{
+  const picks = {
+    'g1_5|1': ['1', '1_2'],
+    'g1_5|2': ['2'],
+    'g1_5|3': ['1', '1_1'],
+    'g1_5|4': ['1', '1_2'],
+    'g1_5|now': ['2'],
+    'g1_6|9': ['2'],
+  };
+  const top = zl.pickStats(picks, 'G1_5', 'g1_5|now', '', ['1', '2']);
+  same(top, { seen: { 1: 3, 2: 1 }, total: 4 }, 'primeiro nível: mapa atual e outra área fora');
+  same(zl.byLikely(['1', '2'], top.seen), ['1', '2'], 'mais escolhido primeiro');
+  same(zl.byLikely(['1', '2', '3'], { 3: 2, 2: 2 }), ['2', '3', '1'], 'empate mantém a ordem do desenho');
+  const deep = zl.pickStats(picks, 'g1_5', 'g1_5|now', '1', ['1_1', '1_2']);
+  same(deep, { seen: { '1_2': 2, '1_1': 1 }, total: 3 }, 'segundo nível: só os mapas que passaram pelo pai');
+  same(zl.pickStats({}, 'g1_5', '', '', ['1']), { seen: {}, total: 0 }, 'sem histórico');
+  same(zl.pickStats({ 'g1_5|1': ['9'] }, 'g1_5', '', '', ['1']), { seen: {}, total: 0 }, 'opção que não existe mais é ignorada');
+}
+
 // Area ids from the log.
 same(zl.normalizeAreaId('G1_5'), 'g1_5', 'maiúsculas');
 same(zl.normalizeAreaId('c_g2_9_2_'), 'g2_9_2', 'id torto do log');

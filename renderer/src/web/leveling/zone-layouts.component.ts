@@ -7,7 +7,9 @@ import { I18n, TPipe } from '../i18n/i18n';
 import { IconComponent } from '../ui/icon.component';
 import { OverlayTopbarComponent } from '../ui/overlay-topbar.component';
 import {
+  byLikely,
   labelView,
+  pickStats,
   normalizeAreaId,
   pickKey,
   trimOldest,
@@ -37,6 +39,11 @@ interface Tile {
   src: string;
   caption: string;
   captionN: string;
+  /** Past maps where this option was the right one, and maps counted at this level (0 = no history yet). */
+  seen: number;
+  total: number;
+  /** Most picked option of this level (only with history and a single leader). */
+  likely: boolean;
   clickable: boolean;
   turn: string;
   canTurn: boolean;
@@ -95,6 +102,11 @@ export class ZoneLayoutsComponent implements AfterViewInit, OnDestroy {
     const view = viewOf(lay.variants, path[path.length - 1] ?? '');
     const lang = this.i18n.lang() === 'en' ? 'en' : 'pt';
     const turns = this.store().turns;
+    // History of other maps of this area: the most picked option comes first and says how often it was right.
+    const { seen, total } = pickStats(this.store().picks, this.areaId(), this.key(), path[path.length - 1] ?? '', view.options);
+    const ordered = byLikely(view.options, seen);
+    const top = ordered.length > 1 ? (seen[ordered[0]] ?? 0) : 0;
+    const leader = top > 0 && top > (seen[ordered[1]] ?? 0) ? ordered[0] : '';
     const tile = (id: string, legend: boolean): Tile => {
       const labels = (lay.labels?.[id] ?? []).map((l) => labelView(l, lang, (en) => this.data.gameName(en)));
       const n = variantNumber(id);
@@ -109,9 +121,12 @@ export class ZoneLayoutsComponent implements AfterViewInit, OnDestroy {
         // Drawings with text are not turned (the text would turn too).
         canTurn: labels.length === 0 && !legend,
         labels,
+        seen: legend ? 0 : (seen[id] ?? 0),
+        total: legend ? 0 : total,
+        likely: !legend && !view.leaf && id === leader,
       };
     };
-    const out = view.options.map((id) => tile(id, false));
+    const out = ordered.map((id) => tile(id, false));
     if (view.legend) out.push(tile(view.legend, true));
     return out;
   });
