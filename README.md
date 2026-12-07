@@ -16,6 +16,7 @@ Ferramenta gratuita para quem joga **Path of Exile 1**, em português e inglês.
 - **Mapas:** marca os mapas perigosos ou bons para farm, busca mapas no trade e guarda o histórico dos mapas que você fez.
 - **Economia e Ferramentas:** preços do poe.ninja, preços em cima do baú (F7), unções com os seus óleos, alarmes, notas e macros de chat.
 - **Upgrader:** compara itens com a sua build do Path of Building.
+- **Craft, Guias e Builds:** simulador de craft com as regras do PoE1, guias para iniciantes e builds da liga atual.
 
 ## FAQ
 
@@ -71,6 +72,10 @@ Atalhos padrão (todos mudam em Configurações → Atalhos):
 - **Unções:** conte seus óleos e veja quais unções da sua build do Path of Building dá para fazer.
 - **Upgrader PoB:** importa a build do Path of Building (PoE1) e compara itens com ela.
 - **Loot filter:** ajustes no filtro NeverSink do PoE1.
+- **Simulador de Craft (BETA):** teste orbes, essências de todos os tiers e a bancada em qualquer base do PoE1, com a
+  chance de cada modificador (dados do poedb) e o gasto em Chaos.
+- **Guias:** defesas e resistências (com as penalidades do Kitava), equipamentos na campanha, regex e craft básico.
+- **Builds:** league starters do 3.30 com o guia do Maxroll e os jogadores de cada build no ladder do poe.ninja.
 - **Ferramentas:** macros, alarmes, notas, calculadora de lucro e histórico de trocas.
 
 | | |
@@ -78,8 +83,8 @@ Atalhos padrão (todos mudam em Configurações → Atalhos):
 | ![Trade de mapas](.github/prints/maps_trade.webp) | ![Histórico de mapas](.github/prints/maps_atlas.webp) |
 | ![Regex de bases](.github/prints/bases.webp) | ![Unções](.github/prints/ferramentas_tab_anoints.webp) |
 | ![Regex salvos](.github/prints/regex.webp) | ![Configurações](.github/prints/configuracoes.webp) |
-
-Ainda não feito no PoE1 (escondido no app): simulador de craft e as abas Guias e Builds. Entram numa próxima versão.
+| ![Simulador de craft](.github/prints/craft.webp) | ![Builds](.github/prints/builds.webp) |
+| ![Guias](.github/prints/guias.webp) | |
 
 ## Atualizações
 
@@ -89,9 +94,11 @@ Também dá para checar em Configurações → Versão.
 
 ## De onde vêm os dados
 
-- **poe.ninja** (PoE1): preços e ícones dos itens.
+- **poe.ninja** (PoE1): preços e ícones dos itens, e os jogadores de cada build no ladder.
 - **Site de trade oficial** (pathofexile.com/trade): buscas de price-check e de mapas.
-- **poedb.tw**: mapas do Atlas, bases de itens e suas imagens, nomes em português.
+- **poedb.tw**: mapas do Atlas, bases de itens e suas imagens, nomes em português, modificadores, essências e bancada do
+  simulador de craft, retratos das ascendências.
+- **Maxroll**: guias das builds (links) e conferência dos guias para iniciantes.
 - **Exile-UI** (MIT): áreas da campanha, modificadores de mapa e posições dos slots do baú.
 - **Path of Building Community** (PoE1): cálculos do Upgrader e receitas de unções.
 
@@ -118,5 +125,5 @@ Path of Exile é marca da Grinding Gear Games; este projeto não é afiliado à 
 
 ## English
 
-Free companion app for **Path of Exile 1**: campaign tracker, price check, search strings (regex), map checks and map trade, poe.ninja prices, a stash price overlay, anoints and a Path of Building upgrader.
+Free companion app for **Path of Exile 1**: campaign tracker, price check, search strings (regex), map checks and map trade, poe.ninja prices, a stash price overlay, anoints, a Path of Building upgrader, a craft simulator with PoE1 rules, beginner guides and current-league builds.
 Follows GGG's rules (one action per key, no screen reading, no memory access). It lives in the Windows tray, opens over the game (hold ESC or Shift+Space) and updates itself. Ported from [Guia do Exilado](https://github.com/zahduk/guia-do-exilado) (PoE2) with the author's permission. [Download](https://github.com/Sayuuryi/exilado-poe1/releases/latest) · MIT license.
