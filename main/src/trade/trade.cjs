@@ -371,6 +371,37 @@ class TradeClient {
    * `at` is when they were downloaded. If a new download fails, the old prices keep being used;
    * with `force` (refresh button) the failure is reported, so the player knows they were not updated.
    */
+  /**
+   * What the player owns in one special stash tab (F7 overlay): item name (lower case) → stack size, read from the
+   * official site with the player's own login (the same account page Acquisition and Exilence use). Only with a login;
+   * the tab list is kept 5 min and the items 1 min, so holding the key again does not ask the site again.
+   * Returns { loggedIn: false } without a login and { loggedIn: true, found: false } when the account has no such tab.
+   */
+  async stashOwned(league, type) {
+    if (!(await this.hasLogin())) return { loggedIn: false };
+    const st = await tradeAuth.status();
+    if (!st.loggedIn || !st.account) return { loggedIn: false };
+    // The profile link writes the account tag as "Name-1234"; the stash page wants "Name#1234".
+    const account = st.account.replace(/-(\d{4})$/, '#$1');
+    const key = `owned|${account}|${league}|${type}`;
+    const hit = this.cached(key, 60_000);
+    if (hit) return hit;
+    const base = `${GGG}/character-window/get-stash-items?accountName=${encodeURIComponent(account)}&realm=pc&league=${encodeURIComponent(league)}`;
+    const listKey = `stash-tabs|${account}|${league}`;
+    let list = this.cached(listKey, 5 * 60_000);
+    if (!list) list = this.remember(listKey, await this.http(`${base}&tabs=1&tabIndex=0`, { fresh: true }));
+    const tab = (list.tabs || []).find((t) => t && t.type === type);
+    if (!tab) return this.remember(key, { loggedIn: true, found: false, counts: {} });
+    const data = tab.i === 0 && Array.isArray(list.items) ? list : await this.http(`${base}&tabs=0&tabIndex=${Number(tab.i) || 0}`, { fresh: true });
+    const counts = {};
+    for (const it of data.items || []) {
+      const name = String(it.typeLine || it.baseType || '').toLowerCase();
+      if (name) counts[name] = (counts[name] || 0) + (Number(it.stackSize) || 1);
+    }
+    this.log('baú: itens lidos', { aba: String(tab.n || '').slice(0, 30), tipo: type, itens: Object.keys(counts).length });
+    return this.remember(key, { loggedIn: true, found: true, tabName: String(tab.n || ''), counts });
+  }
+
   async ninja(league, type, force = false) {
     type = NINJA_ALIASES[type] || type;
     if (!NINJA_TYPES.has(type)) return null;

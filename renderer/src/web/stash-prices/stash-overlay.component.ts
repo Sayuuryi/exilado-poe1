@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, computed, ef
 import { bridge, type StashShow } from '../background/bridge';
 import { ConfigService } from '../background/config.service';
 import { I18n, TPipe } from '../i18n/i18n';
-import { bestIds, formatPrice, layoutTab, passesMin, tabIds, validTab, type CoreCurrency, type StashTabsData } from './stash-layout';
+import { ACCOUNT_TAB_TYPE, bestIds, formatPrice, layoutTab, ownedCount, ownedTotal, passesMin, tabIds, validTab, type CoreCurrency, type StashTabsData } from './stash-layout';
 
 /** Sample only: overlay zoom of a 1080p screen at size 100% (BASE_SCALE in main/src/windowing/zoom.cjs). */
 const DEMO_ZOOM = 0.576;
@@ -17,7 +17,12 @@ interface Tag {
   n: string;
   unit: string;
   best: boolean;
+  /** How many the player has in the slot (only with the account read); 0 = unit price. */
+  count: number;
 }
+
+/** What the account read said: no login, no such tab, the counts, or a failed read (unit prices stay). */
+type Owned = { state: 'idle' | 'login' | 'notab' | 'error' } | { state: 'ok'; counts: Record<string, number> };
 
 /** Browser sample (#/stash-prices?demo=1): made-up prices, Divine worth 400 exalted / 30 chaos. */
 const DEMO_RATES = { exalted: 400, chaos: 30 };
@@ -53,6 +58,8 @@ export class StashOverlayComponent implements OnDestroy {
   /** Price in Divine by poe.ninja id. */
   private readonly prices = signal<Map<string, number>>(new Map());
   private readonly rates = signal<Record<string, number>>({});
+  /** The player's own items in this tab (read from the account with the trade login). */
+  protected readonly owned = signal<Owned>({ state: 'idle' });
   /** CSS px per game pixel: 1 / devicePixelRatio (screen scale and this window's zoom). The sample uses 1 (a 1080p screen at 100%). */
   protected readonly scale = signal(1);
   /** Sample only: the whole 1920x1080 frame is shrunk to fit the browser tab, text included (like the real screen). */
@@ -88,13 +95,27 @@ export class StashOverlayComponent implements OnDestroy {
     const min = Number(this.stash().min) || 0;
     const locale = this.i18n.lang() === 'en' ? 'en-US' : 'pt-BR';
     const k = this.scale();
-    const shown = p.slots.filter((s) => passesMin(prices.get(s.ninjaId) ?? 0, rates, core, min));
-    const best = bestIds(shown.map((s) => ({ id: s.ninjaId, div: prices.get(s.ninjaId) ?? 0 })));
+    const own = this.owned();
+    // With the account read: only what the player has, each tag worth the whole stack. Otherwise the unit price.
+    const counts = own.state === 'ok' ? own.counts : null;
+    const value = (s: { name: string; ninjaId: string }) => (prices.get(s.ninjaId) ?? 0) * (counts ? ownedCount(counts, s.name) : 1);
+    const shown = p.slots.filter((s) => (!counts || ownedCount(counts, s.name) > 0) && passesMin(value(s), rates, core, min));
+    const best = bestIds(shown.map((s) => ({ id: s.ninjaId, div: value(s) })));
     return shown.map((s) => {
-      const text = formatPrice(prices.get(s.ninjaId) ?? 0, rates, core, locale);
+      const text = formatPrice(value(s), rates, core, locale);
       // Anchored at the box's bottom right corner: a longer price grows to the left, like Exile-UI's right-aligned text.
-      return { key: s.name, left: (s.x + s.w) * k, top: (s.y + s.h) * k, width: s.w * k, n: text.n, unit: text.unit, best: best.has(s.ninjaId) };
+      return { key: s.name, left: (s.x + s.w) * k, top: (s.y + s.h) * k, width: s.w * k, n: text.n, unit: text.unit, best: best.has(s.ninjaId), count: counts ? ownedCount(counts, s.name) : 0 };
     });
+  });
+
+  /** Value of everything the player has in this tab (only with the account read). */
+  protected readonly total = computed(() => {
+    const p = this.placed();
+    const own = this.owned();
+    if (!p || own.state !== 'ok' || this.status() !== 'ready') return null;
+    const div = ownedTotal(p.slots, own.counts, this.prices());
+    const items = p.slots.reduce((n, s) => n + (ownedCount(own.counts, s.name) > 0 ? 1 : 0), 0);
+    return { ...formatPrice(div, this.rates(), this.core(), this.i18n.lang() === 'en' ? 'en-US' : 'pt-BR'), items };
   });
 
   /** Sample only: the slot outlines, to see where the tags land. */
@@ -108,7 +129,11 @@ export class StashOverlayComponent implements OnDestroy {
     const st = this.status();
     if (st === 'loading') return 'stashov.loading';
     if (st === 'offline') return 'stashov.offline';
-    if (st === 'ready' && this.placed() && !this.tags().length) return 'stashov.empty';
+    const own = this.owned().state;
+    if (own === 'login') return 'stashov.login';
+    if (own === 'notab') return 'stashov.notab';
+    if (own === 'error') return 'stashov.ownedError';
+    if (st === 'ready' && this.placed() && !this.tags().length) return own === 'ok' ? 'stashov.noneOwned' : 'stashov.empty';
     return '';
   });
 
@@ -173,6 +198,13 @@ export class StashOverlayComponent implements OnDestroy {
       const all = Object.values(this.data()?.tabs ?? {}).flatMap((t) => t.slots);
       this.prices.set(new Map(all.map((s) => [s.ninjaId, demoPrice(s.ninjaId)])));
       this.rates.set(DEMO_RATES);
+      // Made-up stacks in about a third of the slots, as if read from the account.
+      const counts: Record<string, number> = {};
+      for (const sl of all) {
+        const h = Math.round(demoPrice(sl.name) * 1000);
+        if (h % 3 === 0) counts[sl.name.toLowerCase()] = 1 + (h % 40);
+      }
+      this.owned.set({ state: 'ok', counts });
       this.status.set('ready');
       return;
     }
@@ -181,6 +213,7 @@ export class StashOverlayComponent implements OnDestroy {
     if (!this.prices().size) this.status.set('loading');
     try {
       const league = await this.currentLeague();
+      void this.loadOwned(league, my);
       const replies = await Promise.all(types.map((t) => bridge.price.ninja(league, t)));
       if (my !== this.loadToken) return;
       const map = new Map<string, number>();
@@ -197,6 +230,17 @@ export class StashOverlayComponent implements OnDestroy {
     } catch {
       if (my === this.loadToken) this.status.set('offline');
     }
+  }
+
+  /** The player's own items of this tab, from the account (the main process keeps them 1 min). */
+  private async loadOwned(league: string, my: number): Promise<void> {
+    const type = ACCOUNT_TAB_TYPE[this.tab()];
+    if (!type) return this.owned.set({ state: 'idle' });
+    const r = await bridge.stash.owned(league, type).catch(() => null);
+    if (my !== this.loadToken) return;
+    if (!r || !r.ok) return this.owned.set({ state: 'error' });
+    if (!r.data.loggedIn) return this.owned.set({ state: 'login' });
+    this.owned.set(r.data.found ? { state: 'ok', counts: r.data.counts } : { state: 'notab' });
   }
 
   /** League of the price check (Settings), or the current one poe.ninja suggests. */

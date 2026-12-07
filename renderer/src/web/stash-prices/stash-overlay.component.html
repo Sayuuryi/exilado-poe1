@@ -6,6 +6,9 @@
       }
       @for (t of tags(); track t.key) {
         <div class="tag" [class.best]="t.best" [style.left.px]="t.left" [style.top.px]="t.top" [style.min-width.px]="t.width">
+          @if (t.count) {
+            <span class="c">{{ t.count }}×</span>
+          }
           {{ t.n }}<span class="u">{{ t.unit }}</span>
         </div>
       }
@@ -15,6 +18,9 @@
           <span class="lbl">{{ 'stashov.strip' | t }}</span>
           @for (b of tabs(); track b.id) {
             <button type="button" class="tab" [class.on]="b.id === tab()" (click)="pick(b.id)">{{ b.label | t }}</button>
+          }
+          @if (total(); as tot) {
+            <span class="total">{{ 'stashov.total' | t }} <b>≈ {{ tot.n }}<span class="u">{{ tot.unit }}</span></b> <small>{{ (tot.items === 1 ? 'stashov.items1' : 'stashov.items') | t: { n: tot.items } }}</small></span>
           }
         </div>
         @if (message(); as m) {

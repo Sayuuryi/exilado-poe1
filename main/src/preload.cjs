@@ -143,6 +143,7 @@ contextBridge.exposeInMainWorld('exilado', {
     onShow: on('stash:show'),
     rects: (rects) => ipcRenderer.send('stash:rects', rects),
     setTab: (tab) => ipcRenderer.send('stash:tab', String(tab ?? '')),
+    owned: (league, type) => ipcRenderer.invoke('stash:owned', league, type),
   },
 
   // --- slot: runes ---

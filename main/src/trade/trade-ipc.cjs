@@ -42,6 +42,7 @@ function registerTradeIpc() {
   ipcMain.handle('trade:auth-status', priceCall((force) => tradeAuth.status(force === true)));
   ipcMain.handle('trade:auth-login', priceCall(() => tradeAuth.login()));
   ipcMain.handle('trade:auth-logout', priceCall(() => tradeAuth.logout()));
+  ipcMain.handle('stash:owned', priceCall((league, type) => shared.trade.stashOwned(String(league), String(type))));
   ipcMain.handle('price:ninja', priceCall((league, type, force) => shared.trade.ninja(String(league), String(type), force === true)));
 }
 

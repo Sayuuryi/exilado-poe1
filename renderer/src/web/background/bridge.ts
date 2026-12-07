@@ -176,6 +176,7 @@ function browserFallback(): ExiladoBridge {
       },
       rects: () => {},
       setTab: () => {},
+      owned: async () => ({ ok: true as const, data: { loggedIn: false as const } }),
     },
 
     // --- slot: runes ---

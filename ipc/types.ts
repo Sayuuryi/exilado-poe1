@@ -947,7 +947,11 @@ export interface ExiladoStashApi {
   rects(rects: { strip: StashRect[]; follow: (StashRect & { tab: string })[] }): void;
   /** Saves the chosen tab (config.stash.tab) and sends it to every window. */
   setTab(tab: string): void;
+  /** What the player owns in the account's special tab of this type (needs the trade login): item name (lower case) → count. */
+  owned(league: string, type: string): Promise<PriceReply<StashOwned>>;
 }
+
+export type StashOwned = { loggedIn: false } | { loggedIn: true; found: boolean; tabName?: string; counts: Record<string, number> };
 
 // --- slot: runes --- (runeshape rewards price panel, #/runes)
 export interface ExiladoRunesApi {

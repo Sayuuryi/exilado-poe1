@@ -128,5 +128,16 @@ ok(sl.passesMin(0.001, rates, 'exalted', 0), 'sem mínimo mostra tudo com preço
 ok(!sl.passesMin(0, rates, 'exalted', 0), 'sem preço não aparece');
 same([...sl.bestIds([{ id: 'a', div: 1 }, { id: 'b', div: 3 }, { id: 'c', div: 2 }, { id: 'd', div: 3 }, { id: 'e', div: 0 }])], ['b', 'd', 'c'], 'os 3 mais caros, empate na ordem do baú');
 
+// Items read from the account: names in lower case, stacks summed, every overlay tab mapped to an account tab.
+{
+  const counts = { 'chaos orb': 120, 'divine orb': 3 };
+  ok(sl.ownedCount(counts, 'Chaos Orb') === 120, 'nome do baú em minúsculas casa com o da conta');
+  ok(sl.ownedCount(counts, 'Exalted Orb') === 0, 'item que não tem = 0');
+  const prices = new Map([['chaos', 0.005], ['divine', 1]]);
+  const slots = [{ name: 'chaos orb', ninjaId: 'chaos' }, { name: 'divine orb', ninjaId: 'divine' }, { name: 'mirror of kalandra', ninjaId: 'mirror' }];
+  ok(Math.abs(sl.ownedTotal(slots, counts, prices) - 3.6) < 1e-9, 'total = soma de quantidade × preço');
+  for (const t of sl.tabIds(data)) ok(!!sl.ACCOUNT_TAB_TYPE[t], `aba ${t} tem tipo na conta`);
+}
+
 console.log(errors ? `\n${errors} erro(s) em ${checked} checagens` : `ok: ${checked} checagens`);
 process.exit(errors ? 1 : 0);

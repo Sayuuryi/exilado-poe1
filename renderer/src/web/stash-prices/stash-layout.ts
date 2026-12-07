@@ -191,6 +191,35 @@ export function passesMin(div: number, rates: Record<string, number>, core: Core
   return (c ?? div) >= min;
 }
 
+/**
+ * Type of the account's special stash tab behind each overlay tab (the site's stash list names them this way). The
+ * currency sub-tabs are one tab in the account; threads live in the fragment tab.
+ */
+export const ACCOUNT_TAB_TYPE: Readonly<Record<string, string>> = {
+  currency1: 'CurrencyStash',
+  currency2: 'CurrencyStash',
+  currency3: 'CurrencyStash',
+  ultimatum: 'CurrencyStash',
+  fragments: 'FragmentStash',
+  threads: 'FragmentStash',
+  essences: 'EssenceStash',
+  blight: 'BlightStash',
+  delirium: 'DeliriumStash',
+  delve: 'DelveStash',
+};
+
+/** Owned count of a slot (names compared in lower case, like the site's typeLine). */
+export function ownedCount(counts: Readonly<Record<string, number>>, slotName: string): number {
+  return Math.max(0, Number(counts[slotName.toLowerCase()]) || 0);
+}
+
+/** Value in Divine of everything owned in these slots (slots without a price count as 0). */
+export function ownedTotal(slots: readonly { name: string; ninjaId: string }[], counts: Readonly<Record<string, number>>, prices: ReadonlyMap<string, number>): number {
+  let sum = 0;
+  for (const s of slots) sum += ownedCount(counts, s.name) * (prices.get(s.ninjaId) ?? 0);
+  return sum;
+}
+
 /** How many of the most valuable tags are highlighted. */
 export const BEST_COUNT = 3;
 
