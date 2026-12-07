@@ -182,6 +182,8 @@ app.whenReady().then(() => {
   trayMenu.applyLang();
   storeProblem.ready();
   dlog('inicio', { version: app.getVersion(), focus: foregroundInfo().available });
+  const nativeError = require('./app/win32.cjs').nativeLoadError();
+  if (nativeError) dlog('parte nativa não carregou: nenhuma tecla funciona', { erro: nativeError });
 
   logSession.createWatcher();
 
@@ -189,6 +191,8 @@ app.whenReady().then(() => {
   overlays.registerOverlayProtocol();
   mainWindow.createMainWindow();
   trayMenu.createTray();
+  // Without the native part the app never sees the game: no hotkey works. Tells the player instead of failing silently.
+  if (nativeError) trayMenu.nativeFailedNotice();
   hudWindow.createHudWindow();
   // Only creates the manager: the PoB2 engine process starts on the first comparison.
   pobIpc.initPobWorker();

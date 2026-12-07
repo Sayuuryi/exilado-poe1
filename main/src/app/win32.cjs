@@ -16,6 +16,13 @@
 const { GAME_TITLE_RE, OTHER_GAME_RE } = require('./game.cjs');
 
 let api = null;
+/** Why the native part did not load (shown in debug.log and to the player): without it no hotkey works. */
+let loadError = '';
+/** Message of the native load failure, or '' when it loaded. */
+function nativeLoadError() {
+  load();
+  return loadError;
+}
 
 function load() {
   if (api !== null) return api;
@@ -73,6 +80,7 @@ function load() {
     }
   } catch (err) {
     console.warn('[win32] koffi indisponível, detecção de foco desativada:', err.message);
+    loadError = String(err?.message || err);
   }
   return api;
 }
@@ -590,4 +598,4 @@ function windowZOrder(handles) {
   }
 }
 
-module.exports = { matchGame, matchExePath, gameClientRect, windowZOrder, watchForeground, setExtraTitle, foregroundHandle, restoreForeground, focusGameWindow, copyItemForPrice, copyDeadline, COPY_WAIT_MS, modifiersOf, foregroundInfo, gameWindowExists, sendAdvancedCopy, clipboardSequence, sendChatPaste, isKeyDown, keyRepeatDelayMs, vkOf, sendKeyTap, sendCtrlTap };
+module.exports = { nativeLoadError, matchGame, matchExePath, gameClientRect, windowZOrder, watchForeground, setExtraTitle, foregroundHandle, restoreForeground, focusGameWindow, copyItemForPrice, copyDeadline, COPY_WAIT_MS, modifiersOf, foregroundInfo, gameWindowExists, sendAdvancedCopy, clipboardSequence, sendChatPaste, isKeyDown, keyRepeatDelayMs, vkOf, sendKeyTap, sendCtrlTap };

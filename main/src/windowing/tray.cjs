@@ -65,4 +65,17 @@ function startedHiddenNotice() {
   });
 }
 
-Object.assign(exports, { applyLang, createTray, openRoute, startedHiddenNotice });
+/** The native part (game window and keys) did not load: asks the player to reopen the app. */
+function nativeFailedNotice() {
+  if (!tray || process.platform !== 'win32') return;
+  tray.displayBalloon({
+    iconType: 'warning',
+    title: 'Guia do Exilado PoE1',
+    content: tr(
+      'Os atalhos não carregaram. Feche o Guia pela bandeja (Sair) e abra de novo. Se repetir, libere o Guia no antivírus.',
+      'The hotkeys did not load. Quit the Guide from the tray (Quit) and open it again. If it happens again, allow the Guide in your antivirus.',
+    ),
+  });
+}
+
+Object.assign(exports, { applyLang, createTray, openRoute, startedHiddenNotice, nativeFailedNotice });
