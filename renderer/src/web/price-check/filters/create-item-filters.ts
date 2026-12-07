@@ -68,7 +68,8 @@ export function createItemPlan(item: ParsedItem, data: PriceDataService, base: P
 
   const isUnique = rarity === 'Unique';
   const isWaystone = base.category === 'map';
-  const tier = Number(/(\d+)/.exec(prop('Map Tier') ?? '')?.[1]) || null;
+  // PoE1 3.30 maps have no "Map Tier" line: the tier is in the name ("Map (Tier 16)").
+  const tier = Number(/(\d+)/.exec(prop('Map Tier') ?? '')?.[1]) || Number(/\(Tier (\d+)\)/i.exec(`${item.name} ${item.base}`)?.[1]) || null;
   const plan: PricePlan = { ...base };
   if (item.unidentified) {
     plan.filters.byBase = true;
@@ -84,7 +85,8 @@ export function createItemPlan(item: ParsedItem, data: PriceDataService, base: P
     plan.isWaystone = true;
     // PoE1 map: unique maps keep their name; the others are priced by tier and properties, whatever the base.
     if (!isUnique) {
-      plan.title = tier ? `${item.base || item.name} (Tier ${tier})` : item.base || item.name;
+      const name = item.base || item.name;
+      plan.title = tier && !/\(Tier \d+\)/i.test(name) ? `${name} (Tier ${tier})` : name;
       plan.subtitle = '';
     }
     plan.fixedLabel = `${plan.categoryLabel}`;

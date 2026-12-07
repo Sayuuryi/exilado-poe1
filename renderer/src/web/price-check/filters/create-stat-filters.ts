@@ -5,6 +5,9 @@ import { CLASS_TO_CATEGORY, canonicalClass } from './item-classes';
 import type { ParsedItem } from '../../../parser/item-parser';
 import { type PriceDataService, normalizeStat } from '../trade/price-data.service';
 
+/** Map implicits that make another map (Originator's Memories, Shaper, Elder): checked on the search. */
+const MAP_INFLUENCE = new Set(['implicit.stat_2696470877', 'implicit.stat_1792283443']);
+
 export function createStatFilters(item: ParsedItem, data: PriceDataService, range: number, isWaystone: boolean): { stats: StatFilter[]; unmatched: string[] } {
   const isUnique = item.rarity === 'Unique';
   // Mods → site filters. As in Exiled Exchange 2, no mod comes checked: only the pseudo mods
@@ -49,6 +52,7 @@ export function createStatFilters(item: ParsedItem, data: PriceDataService, rang
         hit.type === 'fractured' ? 'fractured' : hit.type === 'crafted' ? 'crafted' : hit.type === 'desecrated' ? 'desecrated' : hit.type === 'enchant' && mod.origin === 'corrupted' ? 'corrupted' : undefined;
       const alt = origin === 'fractured' || origin === 'crafted' || origin === 'desecrated' ? (data.statId(key, ['explicit'])?.id ?? undefined) : undefined;
       // On a waystone the mods (monster extra damage etc.) do not set the price: they stay hidden and unchecked.
+      const influence = isWaystone && MAP_INFLUENCE.has(hit.id.split('|')[0]);
       stats.push({
         key,
         kind: 'stat',
@@ -58,10 +62,11 @@ export function createStatFilters(item: ParsedItem, data: PriceDataService, rang
         value: v,
         tier: mod.tier,
         roll: mod.roll,
-        enabled: false,
+        enabled: influence,
         min: r.min,
         max: r.max,
-        hidden: isWaystone || undefined,
+        // Except the area influence (Originator's Memories = "tier 16.5", Shaper, Elder): a different map, always searched.
+        hidden: (isWaystone && !influence) || undefined,
         origin,
         alt: alt && alt !== hit.id ? alt : undefined,
         localId: data.localOf(hit.id),

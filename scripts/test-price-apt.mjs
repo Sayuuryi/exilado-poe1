@@ -30,7 +30,7 @@ fs.rmSync(dir, { recursive: true, force: true });
 
 // Site data stand-in: every line has a stat id, nothing is an option stat or a currency.
 const data = {
-  statId: (key, types) => ({ id: `${types[0]}.${key}`, type: types[0] }),
+  statId: (key, types) => (/originator/i.test(key) ? { id: 'implicit.stat_2696470877', type: 'implicit' } : { id: `${types[0]}.${key}`, type: types[0] }),
   optionStat: () => null,
   localOf: () => undefined,
   uniquesOf: () => [],
@@ -181,6 +181,40 @@ test('agrupamento: mesmo vendedor e preço junta; instant buyout de equipamento 
   assert.equal(groupListings(inst, true).length, 1);
   assert.equal(needsMore(groupListings(rows), 20, 50), true);
   assert.equal(needsMore(groupListings(rows), 100, 500), false);
+});
+
+test('mapa 16.5: tier pelo nome e Originator marcado', () => {
+  const p = plan(`Item Class: Maps
+Rarity: Normal
+Map (Tier 16)
+--------
+Monster Level: 83
+--------
+Item Level: 84
+--------
+Area is Influenced by the Originator's Memories (implicit)
+--------
+Travel to a Map of this tier or lower by using this in a personal Map Device. Maps can only be used once.`);
+  assert.equal(p.title, 'Map (Tier 16)');
+  const q = query(p);
+  assert.deepEqual(q.filters.map_filters.filters.map_tier, { min: 16, max: 16 });
+  const ids = q.stats[0].filters.map((f) => f.id);
+  assert.ok(ids.includes('implicit.stat_2696470877'), 'Originator na pesquisa: ' + JSON.stringify(ids));
+});
+
+test('mapa comum: sem Originator, só o tier', () => {
+  const p = plan(`Item Class: Maps
+Rarity: Normal
+Map (Tier 16)
+--------
+Monster Level: 83
+--------
+Item Level: 84
+--------
+Travel to a Map of this tier or lower by using this in a personal Map Device. Maps can only be used once.`);
+  const q = query(p);
+  assert.deepEqual(q.filters.map_filters.filters.map_tier, { min: 16, max: 16 });
+  assert.equal(q.stats[0].filters.length, 0);
 });
 
 console.log(errors ? `${errors} de ${checked} testes falharam` : `preço como o Awakened PoE Trade: ${checked} testes OK`);
