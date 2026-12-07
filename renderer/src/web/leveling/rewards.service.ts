@@ -30,9 +30,8 @@ const IMPORTANT = new Set(['gem-skill', 'gem-support', 'book', 'passive', 'potio
 /** Quest reward items already covered by a permanent bonus of each type (not listed twice on the same step). */
 const COVERED: Partial<Record<CampaignBonus['cat'], RegExp>> = {
   resist: /Resistance/i,
-  spirit: /^\+\d+ Spirit$/i,
   vitals: /Maximum (Life|Mana)/i,
-  passive: /Passive|Book of Speciali[sz]ation/i,
+  passive: /Passive|Book of Skill|Book of Speciali[sz]ation/i,
   choice: /Venom Draught/i,
 };
 
@@ -145,7 +144,9 @@ export class RewardsService {
   optional(o: GuideOptional): { text: string; reward: RewardItem[] } {
     if (typeof o === 'string') return { text: this.data.localize(o), reward: [] };
     const text = this.data.localize(this.i18n.lang() === 'en' ? (o.en ?? o.text) : o.text);
-    const items = [...(o.items ? this.parse(o.items, true) : []), ...(o.reward ? this.parse(o.reward.items, true) : [])];
+    // The same item can be named both in "items" and in the quest reward: shown once.
+    const all = [...(o.items ? this.parse(o.items, true) : []), ...(o.reward ? this.parse(o.reward.items, true) : [])];
+    const items = all.filter((it, i) => all.findIndex((x) => x.title === it.title) === i);
     return { text, reward: items };
   }
 }

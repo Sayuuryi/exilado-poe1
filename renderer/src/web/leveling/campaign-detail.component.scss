@@ -204,8 +204,17 @@
   margin-bottom: 6px;
 }
 
+/* Text and reward items on one centred line (wraps on narrow windows). */
+.optionals li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
 .optionals .opt-rw {
-  margin-left: 10px;
+  display: inline-flex;
+  align-items: center;
 }
 
 .notes {
