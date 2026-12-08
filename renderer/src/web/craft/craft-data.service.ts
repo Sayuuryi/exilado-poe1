@@ -6,6 +6,7 @@ import type { CraftClassData, CraftIndex, CraftItem, Omen } from './craft-types'
 const CDN = 'https://web.poecdn.com';
 const CACHE_KEY = 'gde.craft.prices.poe1.v1';
 const CACHE_MS = 6 * 60 * 60 * 1000;
+const MAX_RETRY_S = 15;
 
 // Kept here to survive tab switches (the component is recreated on each visit).
 export interface CraftSession {
@@ -115,24 +116,36 @@ export class CraftDataService {
       const l = await bridge.price.leagues();
       if (!l.ok) return;
       const out: Record<string, MaterialInfo> = { ...this.info() };
-      await Promise.all(
-        ['Currency', 'Essence'].map(async (kind) => {
-          try {
-            const r = await bridge.price.ninja(l.data.suggested, kind);
-            if (!r.ok || !r.data) return;
-            // Values come in Divine; rates.chaos = Chaos per Divine (main/src/trade/trade.cjs).
-            const exRate = r.data.rates['chaos'] ?? 0;
-            if (kind === 'Currency' && exRate) this.exPerDivine.set(exRate);
-            for (const line of Object.values(r.data.lines)) out[line.name.toLowerCase()] = { icon: line.image ? CDN + line.image : '', ex: exRate ? line.value * exRate : null };
-            // Chaos is the base currency: poe.ninja does not quote it, it is worth 1 c.
-            if (kind === 'Currency') out['chaos orb'] = { icon: out['chaos orb']?.icon ?? '', ex: 1 };
-            this.info.set({ ...out });
-          } catch {
-            /* this category stays without icons */
-          }
-        }),
-      );
+      const load = async (kind: string): Promise<number | null> => {
+        try {
+          const r = await bridge.price.ninja(l.data.suggested, kind);
+          if (!r.ok || !r.data) return r.ok ? null : Math.min(MAX_RETRY_S, Math.max(1, r.retry ?? 0));
+          // Values come in Divine; rates.chaos = Chaos per Divine (main/src/trade/trade.cjs).
+          const exRate = r.data.rates['chaos'] ?? 0;
+          if (kind === 'Currency' && exRate) this.exPerDivine.set(exRate);
+          for (const line of Object.values(r.data.lines)) out[line.name.toLowerCase()] = { icon: line.image ? CDN + line.image : '', ex: exRate ? line.value * exRate : null };
+          // Listed with no trades in this league: icon only, no quote.
+          for (const it of Object.values(r.data.unpriced ?? {})) out[it.name.toLowerCase()] ??= { icon: it.image ? CDN + it.image : '', ex: null };
+          // Chaos is the base currency: poe.ninja does not quote it, it is worth 1 c.
+          if (kind === 'Currency') out['chaos orb'] = { icon: out['chaos orb']?.icon ?? '', ex: 1 };
+          this.info.set({ ...out });
+          return null;
+        } catch {
+          return 1;
+        }
+      };
+      const kinds = ['Currency', 'Essence'];
+      const waits = await Promise.all(kinds.map(load));
+      // A request refused by the site's limit used to leave that category without prices until the next visit.
+      const failed = kinds.filter((_, i) => waits[i] !== null);
+      let missing = false;
+      if (failed.length) {
+        await new Promise((r) => setTimeout(r, Math.max(...waits.filter((w): w is number => w !== null)) * 1000));
+        for (const kind of failed) if ((await load(kind)) !== null) missing = true;
+      }
       this.pricesReady.set(true);
+      // With a category still missing, the cache is not saved: the next visit asks again instead of waiting 6 h.
+      if (missing) return;
       try {
         localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), info: out, ex: this.exPerDivine() }));
       } catch {

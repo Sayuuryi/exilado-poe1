@@ -5,7 +5,7 @@ const shared = require('../app/shared.cjs');
 const { DRAG_MS, PRELOAD } = require('../app/constants.cjs');
 const { dlog } = require('../app/debug-log.cjs');
 const { hudSize, applyZoom } = require('./zoom.cjs');
-const mainWindow = require('./main-window.cjs');
+const layoutWindow = require('./layout-window.cjs');
 const overlays = require('./overlays.cjs');
 
 function defaultHudPosition() {
@@ -136,18 +136,15 @@ function registerHudIpc() {
   });
   ipcMain.on('hud:command', (_e, cmd) => {
     dlog('hud-clique', { tipo: String(cmd?.type || '') });
-    // "View route": the current area's layouts over the game (same overlay as Alt+L); the Guide's route page only when
-    // the layouts are turned off in Settings.
     // "All settings" (HUD Options screen): the Guide over the game, on Settings.
     if (cmd?.type === 'openSettings') {
       require('../shortcuts/escape-key.cjs').openGuideOverGame('hud');
       shared.mainWin?.webContents.executeJavaScript(`location.hash = '#/configuracoes'`).catch(() => {});
       return;
     }
-    if (cmd?.type === 'openRoute') {
-      if (shared.config?.layouts?.enabled !== false) return void require('./layout-window.cjs').toggleLayouts(true);
-      if (shared.mainWin) mainWindow.showMainOverGame();
-    }
+    // "View route" opens the area layouts over the game, same as the Alt+L key (a click on our overlay: the game may not
+    // have focus at that moment).
+    if (cmd?.type === 'openRoute') return layoutWindow.toggleLayouts(true);
     overlays.send(shared.mainWin, 'hud:command', cmd);
   });
   ipcMain.on('hud:rects', (_e, rects) => {

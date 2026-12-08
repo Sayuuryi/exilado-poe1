@@ -30,7 +30,6 @@ export class HudSyncService {
   private log = inject(LogWatcherService);
   private injector = inject(Injector);
 
-  private routeHandler: (() => void) | null = null;
   /** Navigation tips by area id (loaded once). */
   private readonly tips = signal<Record<string, string[]>>({});
 
@@ -41,15 +40,13 @@ export class HudSyncService {
       .catch(() => undefined);
   }
 
-  init(onOpenRoute: () => void): void {
-    this.routeHandler = onOpenRoute;
+  init(): void {
     effect(() => bridge.hud.sendState(this.snapshot()), { injector: this.injector });
     bridge.hud.onRequestState(() => bridge.hud.sendState(this.snapshot()));
     bridge.hud.onCommand((cmd) => {
       if (cmd.type === 'next') this.guide.next();
       else if (cmd.type === 'prev') this.guide.prev();
       else if (cmd.type === 'pause') this.timer.togglePause();
-      else if (cmd.type === 'openRoute') this.routeHandler?.();
       else if (cmd.type === 'close') this.cfg.patch('hud', { enabled: false });
       else if (cmd.type === 'option') this.setOption(cmd.key, cmd.value);
     });

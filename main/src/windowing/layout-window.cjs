@@ -63,6 +63,8 @@ function currentArea() {
 
 /** `fromHud`: opened by the campaign HUD's "View route" button (a click on our overlay, so the game may not have focus). */
 async function openLayouts(fromHud = false) {
+  // The HUD button reaches here too, even with the Alt+L key turned off.
+  if (shared.config?.layouts?.enabled === false) return dlog('layouts: não abriu', { motivo: 'desligado' });
   const inGame = () => fromHud || foregroundInfo().poeFocused;
   if (layoutState.booting) return dlog('layouts: tecla ignorada', { motivo: 'abrindo' });
   if (!inGame()) return dlog('layouts: tecla ignorada', { motivo: 'jogo sem foco' });

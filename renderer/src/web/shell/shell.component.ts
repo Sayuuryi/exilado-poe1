@@ -66,7 +66,7 @@ export class ShellComponent {
   ].filter((item) => !NAV_OFF.has(item.path));
 
   constructor() {
-    inject(HudSyncService).init(() => void this.router.navigateByUrl('/campanha'));
+    inject(HudSyncService).init();
     this.lootfilterNotice.init();
     const pob = inject(PobService);
     const unsub = bridge.pobTrader.onOpenFromItem((payload) => {

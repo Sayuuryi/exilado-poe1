@@ -179,6 +179,7 @@ function pickWeighted<T extends { w: number }>(rows: T[], rnd: () => number): T 
 
 const clone = (item: CraftItem): CraftItem => ({ ...item, mods: item.mods.map((m) => ({ ...m, vals: [...m.vals] })), socketed: [...(item.socketed ?? [])], sockets: item.sockets ?? 0 });
 const fail = (key: string, params?: Record<string, string | number>): ApplyResult => ({ ok: false, key, params });
+const sideFull = (item: CraftItem, gen: 1 | 2): ApplyResult => fail(gen === 1 ? 'craft.err.noPrefix' : 'craft.err.noSuffix', { n: sideMax(item, gen) });
 
 const makeMod = (row: CraftRow, rnd: () => number, src: CraftMod['src'] = 'explicit'): CraftMod => ({ uid: newUid(), row, vals: rollValues(row, rnd), src, fractured: false });
 
@@ -396,4 +397,23 @@ export function poolGroups(item: CraftItem, data: CraftClassData, opts: { minLvl
   for (const g of byKey.values()) g.rows.sort((a, b) => b.row.lvl - a.row.lvl);
   const groups = [...byKey.values()].sort((a, b) => a.gen - b.gen || b.chance - a.chance || b.total - a.total);
   return { groups, totalWeight: total };
+}
+
+/**
+ * Picks a modifier straight from the pool (like Craft of Exile): the rarity goes up only as far as the new modifier
+ * needs (normal → magic → rare), within the PoE1 limits of each side.
+ */
+export function addManual(src: CraftItem, row: CraftRow, rnd: () => number = Math.random): ApplyResult {
+  if (src.corrupted) return fail('craft.err.corrupted');
+  if (src.mods.some((m) => m.row.fam === row.fam)) return fail('craft.err.sameFamily');
+  if (row.lvl > src.ilvl) return fail('craft.err.ilvlLow', { n: row.lvl });
+  const fits = (r: Rarity): boolean => ([1, 2] as const).every((g) => count(src, g) + (row.gen === g ? 1 : 0) <= sideMax(src, g, r));
+  const order: Rarity[] = src.rarity === 'rare' ? ['rare'] : ['magic', 'rare'];
+  const rarity = order.find(fits);
+  if (!rarity) return fail(row.gen === 1 ? 'craft.err.noPrefix' : 'craft.err.noSuffix', { n: sideMax(src, row.gen, 'rare') });
+  const item = clone(src);
+  item.rarity = rarity;
+  const m = makeMod(row, rnd);
+  item.mods.push(m);
+  return { ok: true, item, added: [m], removed: [], rerolled: false };
 }
