@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { bridge } from '../background/bridge';
-import { HelpService } from '../background/help.service';
 import { PobService } from '../background/pob.service';
 import { HudSyncService } from '../leveling/hud-sync.service';
 import { I18n, TPipe } from '../i18n/i18n';
@@ -15,13 +14,12 @@ import { UpdateService } from '../background/update.service';
 import { WidgetSyncService } from '../tools/widget-sync.service';
 import { IconComponent } from '../ui/icon.component';
 import { EmblemComponent } from '../ui/emblem.component';
-import { HelpDialogComponent } from '../ui/help-dialog.component';
 import { IntroComponent } from '../ui/intro.component';
 import { NAV_OFF } from '../game';
 
 @Component({
   selector: 'app-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, TPipe, IconComponent, EmblemComponent, IntroComponent, HelpDialogComponent],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, TPipe, IconComponent, EmblemComponent, IntroComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './shell.component.html',
   styleUrl: './shell.component.scss',
@@ -32,7 +30,6 @@ export class ShellComponent {
   protected level = inject(LevelService);
   protected updates = inject(UpdateService);
   protected i18n = inject(I18n);
-  protected help = inject(HelpService);
   private router = inject(Router);
 
   protected readonly problem = computed(() => {
@@ -62,7 +59,6 @@ export class ShellComponent {
     { path: '/guias', icon: 'book', label: 'nav.guides' },
     { path: '/builds', icon: 'swords', label: 'nav.builds' },
     { path: '/ferramentas', icon: 'sliders', label: 'nav.tools' },
-    { path: '/ajuda', icon: 'help', label: 'nav.help' },
   ].filter((item) => !NAV_OFF.has(item.path));
 
   constructor() {

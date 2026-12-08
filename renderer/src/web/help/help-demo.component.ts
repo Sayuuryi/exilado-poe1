@@ -4,21 +4,21 @@ import { I18n, TPipe } from '../i18n/i18n';
 import { IconComponent } from '../ui/icon.component';
 import type { HelpDemo } from './help-types';
 
-// Real data from the author's own run (character, build, filter, favorites), shown as static examples.
+// A PoE1 campaign run (Act 2, Chamber of Sins), shown as static examples. Areas and steps come from the real guide data.
 const RUN = {
-  character: 'epancacoco',
-  className: 'Mercenary',
-  level: 22,
-  actSeconds: [3444, 3334],
-  stepId: 'a2-22',
-  area: 'g2_9_2',
-  next: 'g2_town',
+  character: 'ExiladoDoRanger',
+  className: 'Ranger',
+  level: 13,
+  actSeconds: [1260, 905],
+  stepId: 'a2-20',
+  area: '1_2_5_2',
+  next: '1_2_town',
   build: 'Pathfinder ice shot',
-  filter: 'Zahduk campanha Crossbow',
-  favorites: ['Helm, Bodys, Gloves', 'Boots with movement speed', 'Crossbows — Adds Physical Damage + Adds Fire Damage +6'],
+  filter: 'Campanha Ranger',
+  favorites: ['Boots with movement speed', 'Helmets, Body Armours, Gloves', 'Bows — Adds Physical Damage + Adds Fire Damage'],
   filterMoves: [
     { base: 'Exalted Orb', from: 's', to: 'd' },
-    { base: "Perfect Jeweller's Orb", from: 's', to: 'b' },
+    { base: 'Orb of Fusing', from: 'c', to: 'b' },
   ],
   macros: [
     { key: 'help.demo.m.hideout', cmd: '/hideout' },
@@ -66,8 +66,8 @@ export class HelpDemoComponent {
     }
     return '';
   });
-  protected readonly bonus = computed(() => this.data.bonuses().find((b) => b.area === RUN.area && b.cat === 'resist')?.title ?? '');
+  protected readonly bonus = computed(() => this.data.bonuses().find((b) => b.area === RUN.area && b.cat === 'passive')?.title ?? '');
   protected readonly moves = computed(() => RUN.filterMoves.map((m) => ({ ...m, name: this.data.gameName(m.base, 'items') })));
   protected readonly skill = computed(() => this.data.gameName('Ice Shot', 'items'));
-  protected readonly base = computed(() => this.data.gameName('Dualstring Bow', 'bases'));
+  protected readonly base = computed(() => this.data.gameName('Spine Bow', 'bases'));
 }

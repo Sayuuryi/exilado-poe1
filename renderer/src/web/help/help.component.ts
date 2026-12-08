@@ -3,7 +3,6 @@ import { NgTemplateOutlet } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { bridge } from '../background/bridge';
-import { DISCORD_URL, DOCS_URL } from '../background/channel.service';
 import { ConfigService } from '../background/config.service';
 import { I18n, TPipe } from '../i18n/i18n';
 import { IconComponent } from '../ui/icon.component';
@@ -19,6 +18,10 @@ interface Hit {
   section: HelpSection;
   snippet: string;
 }
+
+// Bugs and ideas for the PoE1 version go to the project's issues page.
+const ISSUES_URL = 'https://github.com/Sayuuryi/exilado-poe1/issues';
+const REPO_URL = 'https://github.com/Sayuuryi/exilado-poe1';
 
 const fold = (s: string): string => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
@@ -91,7 +94,7 @@ export class HelpComponent {
     void this.router.navigateByUrl(route);
   }
 
-  protected url(kind: 'discord' | 'docs'): void {
-    void bridge.files.openExternal(kind === 'discord' ? DISCORD_URL : DOCS_URL);
+  protected url(kind: 'issues' | 'repo'): void {
+    void bridge.files.openExternal(kind === 'issues' ? ISSUES_URL : REPO_URL);
   }
 }

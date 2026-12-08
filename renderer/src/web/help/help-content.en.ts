@@ -6,12 +6,12 @@ export const HELP_EN: HelpSection[] = [
     group: 'start',
     icon: 'compass',
     title: 'Getting started',
-    intro: 'Guia do Exilado is a companion tool for Path of Exile 2. Here, you will learn how to use everything it offers.',
+    intro: 'Guia do Exilado is a companion tool for Path of Exile 1. Here, you will learn how to use everything it offers.',
     blocks: [
       { t: 'h', text: 'Connect to the game' },
       {
         t: 'p',
-        text: 'The app follows the game through the **log file** (Client.txt), which PoE2 writes on its own. It finds this file automatically in Steam, GGG and Epic installs.',
+        text: 'The app follows the game through the **log file** (Client.txt), which the game writes on its own. It finds this file automatically in Steam, GGG and Epic installs.',
       },
       {
         t: 'steps',
@@ -25,7 +25,7 @@ export const HELP_EN: HelpSection[] = [
       { t: 'h', text: 'Display mode' },
       {
         t: 'p',
-        text: 'The panels on top of the game only show with PoE2 in **windowed** or **borderless fullscreen** mode. In exclusive fullscreen, Windows does not let any window stay on top.',
+        text: 'The panels on top of the game only show with Path of Exile in **windowed** or **borderless fullscreen** mode. In exclusive fullscreen, Windows does not let any window stay on top.',
       },
       { t: 'h', text: 'App language and game language' },
       {
@@ -35,7 +35,7 @@ export const HELP_EN: HelpSection[] = [
           '**Game language**: English (default) or Portuguese. Applies to everything from the game: items, currency, gems, modifiers, areas and bosses.',
         ],
       },
-      { t: 'tip', text: 'Pick the same language as your PoE2 client. Regex searches and item reading depend on it.' },
+      { t: 'tip', text: 'Pick the same language as your Path of Exile client. Regex searches and item reading depend on it.' },
       { t: 'goto', label: 'Open Settings → General & interface', route: '/configuracoes?s=interface' },
       { t: 'h', text: 'Open the app during a run' },
       {
@@ -51,6 +51,56 @@ export const HELP_EN: HelpSection[] = [
           'Settings, saved searches, builds and notes stay after updating.',
         ],
       },
+    ],
+  },
+  {
+    id: 'atalhos',
+    group: 'start',
+    icon: 'keyboard',
+    title: 'Quick hotkeys',
+    intro: 'Every Guia do Exilado key, as it is set right now. The hotkeys only work with the game open on screen; outside of it, your keys work as usual.',
+    blocks: [
+      { t: 'h', text: 'General' },
+      {
+        t: 'keys',
+        rows: [
+          { key: 'Hold ESC · Shift+Space', text: 'Opens the Guide on top of the game.' },
+          { hk: 'toggleHud', text: 'Shows or hides the HUD.' },
+        ],
+      },
+      { t: 'h', text: 'Items and prices' },
+      {
+        t: 'keys',
+        rows: [
+          { hk: 'omnikey', text: 'Shows information about the item, map, gems or oils.' },
+          { hk: 'priceCheck', text: 'Checks the price (closes when the mouse moves away).' },
+          { hk: 'priceLocked', text: 'Checks the price (stays on screen).' },
+          { hk: 'pobCompare', text: 'Shows whether the item improves your build.' },
+          { hk: 'stashPrices', text: 'Shows stash prices (hold).' },
+        ],
+      },
+      { t: 'h', text: 'Campaign and maps' },
+      {
+        t: 'keys',
+        rows: [
+          { hk: 'regexMenu', text: 'Opens the quick search menu.' },
+          { hk: 'zoneLayouts', text: 'Shows the area layouts.' },
+          { hk: 'passiveTree', text: 'Shows the build tree on top of the game.' },
+          { hk: 'next', text: 'Moves to the next campaign step.' },
+          { hk: 'prev', text: 'Goes back to the previous campaign step.' },
+          { hk: 'pause', text: 'Pauses or resumes the timer.' },
+        ],
+      },
+      { t: 'h', text: 'Chat' },
+      {
+        t: 'keys',
+        rows: [
+          { hk: 'macroMenu', text: 'Opens the macro menu.' },
+          { hk: 'hideout', text: 'Goes to your hideout.' },
+        ],
+      },
+      { t: 'tip', text: '**Tip:** to change or turn off a key, go to **Settings → Hotkeys**.' },
+      { t: 'goto', label: 'Customize hotkeys', route: '/configuracoes?s=hotkeys' },
     ],
   },
   {
@@ -88,7 +138,7 @@ export const HELP_EN: HelpSection[] = [
       { t: 'h', text: 'Rewards' },
       {
         t: 'p',
-        text: 'A list of every permanent campaign bonus (passive points, Spirit, resistances, life and more), in act order. The **Should have by now** and **Still to get** filters show what was left behind and what comes next. The list follows the current step on its own.',
+        text: 'A list of every permanent campaign bonus (passive points, resistances, life, Labyrinth Trials and more), in act order. The **Should have by now** and **Still to get** filters show what was left behind and what comes next. The list follows the current step on its own.',
       },
       { t: 'h', text: 'Performance and timer' },
       {
@@ -100,7 +150,7 @@ export const HELP_EN: HelpSection[] = [
         t: 'p',
         text: 'The current step also shows on top of the game, in a small panel called the **HUD**. Clicks go through the panel: only the buttons take the mouse. Drag it by the small square in the corner and close it with the X.',
       },
-      { t: 'demo', demo: 'hud', caption: 'HUD in Act 2: area boss, permanent bonus, next destination, times and level (red when below the area level).' },
+      { t: 'demo', demo: 'hud', caption: 'HUD in Act 2: area goal, permanent bonus, next destination, times and level (red when below the area level).' },
       { t: 'goto', label: 'Open the Campaign', route: '/campanha' },
     ],
   },
@@ -129,10 +179,10 @@ export const HELP_EN: HelpSection[] = [
           '**Saved**: all the searches you created or saved. Here you can edit, copy, delete or add a search to the quick menu ([[hk:regexMenu]]). You can also import and export your searches.',
         ],
       },
-      { t: 'h', text: 'Tablets, Relics and Item bases' },
+      { t: 'h', text: 'Item bases' },
       {
         t: 'p',
-        text: 'Besides campaign gear, you can also create searches made for Tablets, Relics and item bases.',
+        text: 'Besides campaign gear, you can also create searches made for item bases.',
       },
       {
         t: 'p',
@@ -148,7 +198,7 @@ export const HELP_EN: HelpSection[] = [
         text: 'With the vendor or the stash open, press [[hk:regexMenu]]. The menu shows up next to the mouse cursor, and you can pick a search with the mouse, with the arrow keys and Enter or with the numbers 1 to 9.',
       },
       { t: 'p', text: 'When you pick a search, the app fills in the game search box for you.' },
-      { t: 'demo', demo: 'f6', caption: 'Favorite searches for a Crossbow campaign.' },
+      { t: 'demo', demo: 'f6', caption: 'Favorite searches for a campaign.' },
       {
         t: 'tip',
         text: '**Tip:** you can change how the quick menu works in **Settings → Regex and maps**, including which searches show up, closing the menu automatically and pasting the Regex into the game.',
@@ -161,7 +211,7 @@ export const HELP_EN: HelpSection[] = [
     group: 'tabs',
     icon: 'target',
     title: 'Maps',
-    intro: 'The Maps tool helps you decide which Waystones are worth running and which ones are better to skip, based on your build. It is inside the Regex tab.',
+    intro: 'The Maps tool helps you decide which maps are worth running and which ones are better to skip, based on your build. It is inside the Regex tab.',
     blocks: [
       {
         t: 'p',
@@ -180,17 +230,17 @@ export const HELP_EN: HelpSection[] = [
       { t: 'h', text: 'RegEx and Trade' },
       {
         t: 'p',
-        text: 'With the profile ready, the **RegEx** tab builds a stash search that hides dangerous Waystones and highlights the ones with what you are looking for. The **Trade** tab uses the same choices to look for Waystones on the trade site, with league, tier, price and corruption filters.',
+        text: 'With the profile ready, the **RegEx** tab builds a stash search that hides dangerous maps and highlights the ones with what you are looking for. The **Trade** tab uses the same choices to look for maps on the trade site, with league, tier, price and corruption filters.',
       },
       { t: 'h', text: 'History' },
       {
         t: 'p',
         text: 'Guia do Exilado keeps track of every map you run. Pick a map from the list to see its layout, its boss and how your runs went: how many times you ran it, the average time, the best time and how many runs had a death.',
       },
-      { t: 'h', text: 'Waystone panel' },
+      { t: 'h', text: 'Map panel' },
       {
         t: 'p',
-        text: 'In the game, hover over a Waystone and press [[hk:omnikey]]. A panel shows the map numbers and a rating (Good, Low, Medium or High risk), with the dangerous and wanted modifiers at the top.',
+        text: 'In the game, hover over a map and press [[hk:omnikey]]. A panel shows the map numbers and a rating (Good, Low, Medium or High risk), with the dangerous and wanted modifiers at the top.',
       },
       { t: 'goto', label: 'Open Regex → Maps', route: '/regex?type=maps' },
     ],
@@ -216,7 +266,7 @@ export const HELP_EN: HelpSection[] = [
           'Click **Apply in game**. In the game, the filter shows up with the name **GuiaDoExilado**.',
         ],
       },
-      { t: 'demo', demo: 'filter', caption: 'Changes to the "Zahduk campanha Crossbow" filter, with two currencies moved to another tier.' },
+      { t: 'demo', demo: 'filter', caption: 'Changes to a campaign filter, with two currencies moved to another tier.' },
       { t: 'h', text: 'Undo changes' },
       {
         t: 'p',
@@ -244,13 +294,13 @@ export const HELP_EN: HelpSection[] = [
     blocks: [
       {
         t: 'p',
-        text: 'To work, it uses Path of Building 2 installed on your computer. You only need to import your build once.',
+        text: 'To work, it uses Path of Building Community installed on your computer. You only need to import your build once.',
       },
       { t: 'h', text: 'How to use it' },
       {
         t: 'steps',
         items: [
-          'Install Path of Building 2. Guia do Exilado finds it on its own; if it does not, point to the folder in **Settings → Integrations**.',
+          'Install Path of Building Community. Guia do Exilado finds it on its own; if it does not, point to the folder in **Settings → Integrations**.',
           'In **My builds**, import your build from the Path of Building file, from the build code or from a pobb.in link. Before that, select your main damage skill in Path of Building.',
           'In the game, hover over an item and press [[hk:pobCompare]]. A card shows a score and what gets better or worse.',
         ],
@@ -271,6 +321,81 @@ export const HELP_EN: HelpSection[] = [
       },
       { t: 'tip', text: '**Tip:** in the top bar you can switch the active build and choose whether to rate the item for **Map** or **Boss**.' },
       { t: 'goto', label: 'Open the Upgrader', route: '/upgrader' },
+    ],
+  },
+  {
+    id: 'economia',
+    group: 'tabs',
+    icon: 'coins',
+    title: 'Economy',
+    intro: 'The Economy tab shows poe.ninja prices inside the app, split by category. It is useful to know what is worth selling and to follow the league market.',
+    blocks: [
+      {
+        t: 'list',
+        items: [
+          '**Categories**: the left menu has Currency, Fragments, Divination Cards, Essences, Fossils, Oils and more. The star saves an item to your **Favorites**.',
+          '**Highlights**: the top shows the items in the spotlight right now, along with the league choice.',
+          '**Change**: each item shows its current value, a small chart and how much the price changed in the last 7 days.',
+          '**Converter**: converts values between currencies, for example how many Chaos Orbs a Divine Orb is worth.',
+        ],
+      },
+      { t: 'tip', text: '**Tip:** the search looks through every category at once.' },
+      { t: 'goto', label: 'Open the Economy', route: '/economia' },
+    ],
+  },
+  {
+    id: 'guias',
+    group: 'tabs',
+    icon: 'book',
+    title: 'Guides and Builds',
+    intro: 'In the Guides tab you find short texts to read inside the app and, in the Builds tab, a library of builds from content creators.',
+    blocks: [
+      { t: 'h', text: 'Guides' },
+      {
+        t: 'p',
+        text: 'Guides are split by topic (Campaign and Crafting for now) and by level (beginner, intermediate and advanced). You can keep the ones you want in **Favorites** or **Read later**, and the **History** shows what you have already read.',
+      },
+      { t: 'h', text: 'Builds' },
+      {
+        t: 'p',
+        text: 'Pick the class, whether the build is for league start or endgame and the guide language. In **View build** you find the summary, the playstyle, the difficulty and the creator links, such as the written guide, video and Path of Building.',
+      },
+      { t: 'goto', label: 'Open the Guides', route: '/guias' },
+    ],
+  },
+  {
+    id: 'ferramentas',
+    group: 'tabs',
+    icon: 'sliders',
+    title: 'Tools',
+    intro: 'The Tools tab brings together smaller features that help with everyday play. Each one has its own item in the side menu.',
+    blocks: [
+      { t: 'h', text: 'Macros' },
+      {
+        t: 'p',
+        text: 'Macros send chat commands without you having to type. Press [[hk:hideout]] to go straight to your hideout or [[hk:macroMenu]] to open a menu with your commands, such as /exit, /dnd and /played. Pick one with the mouse or with the numbers 1 to 9.',
+      },
+      { t: 'demo', demo: 'macros', caption: 'Macro menu with the saved chat commands.' },
+      { t: 'h', text: 'Craft simulator (BETA)' },
+      {
+        t: 'p',
+        text: 'Try currency, essences, fracturing and the crafting bench on a base without spending anything in the game. The **Modifier pool** shows what can roll and the chance of each modifier.',
+      },
+      { t: 'h', text: 'Anoints' },
+      {
+        t: 'p',
+        text: 'Shows which amulet anoints you can make with your oils. Type how many you have or hover over a stack in the game and press [[hk:omnikey]]. Then click a passive to search for it in the game.',
+      },
+      { t: 'h', text: 'Alarms, Notes and Trades' },
+      {
+        t: 'list',
+        items: [
+          '**Alarms**: create a timer or pick a time. The alert plays a sound and shows up on top of the game.',
+          '**Notes**: a notebook with templates and a goal list. You can pin a note on top of the game.',
+          '**Trades**: works out the ratio between currencies and keeps a log of your purchases and sales.',
+        ],
+      },
+      { t: 'goto', label: 'Open the Tools', route: '/ferramentas' },
     ],
   },
   {
@@ -333,10 +458,10 @@ export const HELP_EN: HelpSection[] = [
       {
         t: 'list',
         items: [
-          '**Gear and other items**: shortcuts to the Wiki, PoE2DB and Craft of Exile. With a build in the Upgrader, there is also a button to look for an upgrade.',
-          '**Waystones**: the map rating, explained in the Maps section.',
+          '**Gear and other items**: shortcuts to the Wiki, PoEDB and Craft of Exile. With a build in the Upgrader, there is also a button to look for an upgrade.',
+          '**Maps**: the map rating, explained in the Maps section.',
           '**Gems**: your build gem groups. Use [[hk:gemSetPrev]] and [[hk:gemSetNext]] to switch groups and click a gem to search for it in the game.',
-          '**Emotions (Liquid Ire and the others)**: the amount goes straight to the Instill tool.',
+          '**Oils (Clear Oil and the others)**: the amount goes straight to the Anoints tool.',
         ],
       },
       { t: 'h', text: 'Other panels' },
@@ -344,9 +469,8 @@ export const HELP_EN: HelpSection[] = [
         t: 'keys',
         rows: [
           { hk: 'zoneLayouts', text: 'Shows the layouts of the current area. Pick the one that matches your minimap.' },
-          { hk: 'passiveTree', text: 'Shows your build tree on top of the game tree. Green is a new point, white stays and red goes away.' },
+          { hk: 'passiveTree', text: 'Shows your build tree on top of the game tree. Orange is a new point, blue stays and dashed red goes away.' },
           { hk: 'stashPrices', text: 'Hold it with a special stash tab open, such as Currency or Essences, to see the price of each item.' },
-          { hk: 'runeshape', text: 'Shows the possible rune rewards, with the price of each one.' },
         ],
       },
       { t: 'h', text: 'Move, pin and close' },
@@ -365,113 +489,6 @@ export const HELP_EN: HelpSection[] = [
     ],
   },
   {
-    id: 'economia',
-    group: 'tabs',
-    icon: 'coins',
-    title: 'Economy',
-    intro: 'The Economy tab shows poe.ninja prices inside the app, split by category. It is useful to know what is worth selling and to follow the league market.',
-    blocks: [
-      {
-        t: 'list',
-        items: [
-          '**Categories**: the left menu has Currency, Fragments, Runes, Essences, Gems, Delirium and more. The star saves an item to your **Favorites**.',
-          '**Highlights**: the top shows the items in the spotlight right now, along with the league choice.',
-          '**Change**: each item shows its current value, a small chart and how much the price changed in the last 7 days.',
-          '**Converter**: converts values between currencies, for example how many Exalted Orbs a Divine Orb is worth.',
-        ],
-      },
-      { t: 'tip', text: '**Tip:** the search looks through every category at once.' },
-      { t: 'goto', label: 'Open the Economy', route: '/economia' },
-    ],
-  },
-  {
-    id: 'guias',
-    group: 'tabs',
-    icon: 'book',
-    title: 'Guides and Builds',
-    intro: 'In the Guides tab you find short texts to read inside the app and, in the Builds tab, a library of builds from content creators.',
-    blocks: [
-      { t: 'h', text: 'Guides' },
-      {
-        t: 'p',
-        text: 'Guides are split by topic (Campaign, Endgame, Farm, Crafting and Economy) and by level (beginner, intermediate and advanced). You can keep the ones you want in **Favorites** or **Read later**, and the **History** shows what you have already read.',
-      },
-      { t: 'h', text: 'Builds' },
-      {
-        t: 'p',
-        text: 'Pick the class, whether the build is for league start or endgame and the guide language. In **View build** you find the summary, the playstyle, the difficulty and the creator links, such as the written guide, video and Path of Building.',
-      },
-      { t: 'goto', label: 'Open the Guides', route: '/guias' },
-    ],
-  },
-  {
-    id: 'ferramentas',
-    group: 'tabs',
-    icon: 'sliders',
-    title: 'Tools',
-    intro: 'The Tools tab brings together smaller features that help with everyday play. Each one has its own item in the side menu.',
-    blocks: [
-      { t: 'h', text: 'Macros' },
-      {
-        t: 'p',
-        text: 'Macros send chat commands without you having to type. Press [[hk:hideout]] to go straight to your hideout or [[hk:macroMenu]] to open a menu with your commands, such as /exit, /dnd and /played. Pick one with the mouse or with the numbers 1 to 9.',
-      },
-      { t: 'demo', demo: 'macros', caption: 'Macro menu with the saved chat commands.' },
-      { t: 'h', text: 'Craft simulator' },
-      {
-        t: 'p',
-        text: 'Try currency, essences and omens on a base without spending anything in the game. The **Modifier pool** shows what can roll and the chance of each modifier.',
-      },
-      { t: 'h', text: 'Instill' },
-      {
-        t: 'p',
-        text: 'Shows which passives you can make with your emotions. Type how many you have or hover over a stack in the game and press [[hk:omnikey]]. Then click a passive to search for it in the game.',
-      },
-      { t: 'h', text: 'Alarms, Notes and Trades' },
-      {
-        t: 'list',
-        items: [
-          '**Alarms**: create a timer or pick a time. The alert plays a sound and shows up on top of the game.',
-          '**Notes**: a notebook with templates and a goal list. You can pin a note on top of the game.',
-          '**Trades**: works out the ratio between currencies and keeps a log of your purchases and sales.',
-        ],
-      },
-      { t: 'goto', label: 'Open the Tools', route: '/ferramentas' },
-    ],
-  },
-  {
-    id: 'atalhos',
-    group: 'more',
-    icon: 'keyboard',
-    title: 'Hotkeys',
-    intro: 'Here are all the Guia do Exilado keys, as they are set right now. The hotkeys only work with the game open on screen; outside of it, your keys work as usual.',
-    blocks: [
-      {
-        t: 'keys',
-        rows: [
-          { key: 'Hold ESC · Shift+Space', text: 'Opens the Guide on top of the game.' },
-          { hk: 'omnikey', text: 'Shows information about the item, Waystone, gems or emotions.' },
-          { hk: 'priceCheck', text: 'Checks the price (closes when the mouse moves away).' },
-          { hk: 'priceLocked', text: 'Checks the price (stays on screen).' },
-          { hk: 'pobCompare', text: 'Shows whether the item improves your build.' },
-          { hk: 'regexMenu', text: 'Opens the quick search menu.' },
-          { hk: 'macroMenu', text: 'Opens the macro menu.' },
-          { hk: 'hideout', text: 'Goes to your hideout.' },
-          { hk: 'zoneLayouts', text: 'Shows the area layouts.' },
-          { hk: 'passiveTree', text: 'Shows the build tree on top of the game.' },
-          { hk: 'stashPrices', text: 'Shows stash prices (hold).' },
-          { hk: 'runeshape', text: 'Shows the rune rewards.' },
-          { hk: 'next', text: 'Moves to the next campaign step.' },
-          { hk: 'prev', text: 'Goes back to the previous campaign step.' },
-          { hk: 'pause', text: 'Pauses or resumes the timer.' },
-          { hk: 'toggleHud', text: 'Shows or hides the HUD.' },
-        ],
-      },
-      { t: 'tip', text: '**Tip:** to change or turn off a key, go to **Settings → Hotkeys**.' },
-      { t: 'goto', label: 'Customize hotkeys', route: '/configuracoes?s=hotkeys' },
-    ],
-  },
-  {
     id: 'configuracoes',
     group: 'more',
     icon: 'gear',
@@ -482,7 +499,7 @@ export const HELP_EN: HelpSection[] = [
         t: 'list',
         items: [
           '**General & interface**: languages, window size, opening with ESC and the options for each in-game panel.',
-          '**Integrations**: character, game and Path of Building 2.',
+          '**Integrations**: character, game and Path of Building.',
           '**Hotkeys**: every key. The app warns you when another program already uses the same key.',
           '**Campaign**: how the guide and the timer work.',
           '**Regex and maps**: quick menu options and the active map profile.',
@@ -521,8 +538,8 @@ export const HELP_EN: HelpSection[] = [
             q: 'The campaign guide does not move forward',
             a: 'The guide moves forward when you enter the destination area. Enter an area further ahead so it can catch up, or use **Next step**.',
           },
-          { q: 'Regex searches find nothing', a: 'Check that the **game language** in Settings is the same one you use in Path of Exile 2.' },
-          { q: 'The Upgrader does not find Path of Building 2', a: 'Point to the Path of Building 2 folder in **Settings → Integrations**.' },
+          { q: 'Regex searches find nothing', a: 'Check that the **game language** in Settings is the same one you use in Path of Exile.' },
+          { q: 'The Upgrader does not find Path of Building', a: 'Point to the Path of Building Community folder in **Settings → Integrations**.' },
           {
             q: 'The game freezes with the app open',
             a: 'Turn on **Turn off hardware acceleration** in **Settings → General & interface** and restart the app.',
@@ -541,7 +558,7 @@ export const HELP_EN: HelpSection[] = [
       { t: 'h', text: 'Support' },
       {
         t: 'p',
-        text: 'Questions, bugs and suggestions are handled on Discord. For a bug, send the debug.log file along with it, found in %APPDATA%\\guia-do-exilado.',
+        text: 'Bugs and suggestions for the PoE1 version go to the Issues page of the project on GitHub. For a bug, send the debug.log file along with it, found in %APPDATA%\\guia-do-exilado-poe1.',
       },
       { t: 'support' },
     ],

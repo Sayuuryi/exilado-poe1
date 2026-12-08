@@ -115,10 +115,9 @@
             }
             @case ('support') {
               <div class="support">
-                <button class="link" type="button" (click)="url('discord')"><app-icon name="chat" [size]="18" /><span><b>{{ 'help.discord' | t }}</b><small>{{ 'help.discord.d' | t }}</small></span><i>↗</i></button>
-                <button class="link" type="button" (click)="url('discord')"><app-icon name="bell" [size]="18" /><span><b>{{ 'help.bug' | t }}</b><small>{{ 'help.bug.d' | t }}</small></span><i>↗</i></button>
-                <button class="link" type="button" (click)="url('discord')"><app-icon name="spark" [size]="18" /><span><b>{{ 'help.idea' | t }}</b><small>{{ 'help.idea.d' | t }}</small></span><i>↗</i></button>
-                <button class="link" type="button" (click)="url('docs')"><app-icon name="book" [size]="18" /><span><b>{{ 'help.docs' | t }}</b></span><i>↗</i></button>
+                <button class="link" type="button" (click)="url('issues')"><app-icon name="bell" [size]="18" /><span><b>{{ 'help.bug' | t }}</b><small>{{ 'help.bug.d' | t }}</small></span><i>↗</i></button>
+                <button class="link" type="button" (click)="url('issues')"><app-icon name="spark" [size]="18" /><span><b>{{ 'help.idea' | t }}</b><small>{{ 'help.idea.d' | t }}</small></span><i>↗</i></button>
+                <button class="link" type="button" (click)="url('repo')"><app-icon name="book" [size]="18" /><span><b>{{ 'help.github' | t }}</b></span><i>↗</i></button>
               </div>
             }
           }

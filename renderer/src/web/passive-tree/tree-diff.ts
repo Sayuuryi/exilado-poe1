@@ -1,4 +1,4 @@
-// green = new in this tree, white = kept, red = only in the tree before; the first tree is all new.
+// added (orange) = new in this tree, kept (blue), removed (dashed red) = only in the tree before; the first tree is all new.
 
 export type NodeState = 'added' | 'kept' | 'removed';
 
