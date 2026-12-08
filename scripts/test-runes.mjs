@@ -1,5 +1,4 @@
 // Usage: npm run test:runes
-import fs from 'node:fs';
 import path from 'node:path';
 import { registerHooks } from 'node:module';
 
@@ -9,7 +8,6 @@ registerHooks({
 });
 const rn = await import('../renderer/src/web/runes/runes-logic.ts');
 
-const root = path.resolve(import.meta.dirname, '..');
 let errors = 0;
 let checked = 0;
 const ok = (cond, msg) => {
@@ -103,23 +101,7 @@ const rates = { exalted: 400, chaos: 25 };
 same([rn.toCore(0.5, rates, 'exalted'), rn.toCore(0.5, rates, 'chaos'), rn.toCore(0.5, rates, 'divine'), rn.toCore(0.5, {}, 'exalted'), rn.toCore(null, rates, 'exalted')], [200, 12.5, 0.5, null, null], 'moeda principal');
 same([rn.formatAmount(0.0039, 'en-US'), rn.formatAmount(3.456, 'en-US'), rn.formatAmount(12.34, 'en-US'), rn.formatAmount(1234.5, 'pt-BR')], ['0.0039', '3.46', '12.3', '1.235'], 'formato do preço');
 
-const file = path.join(root, 'renderer/public/data/runeshape-rewards.json');
-const data = JSON.parse(fs.readFileSync(file, 'utf8'));
-const CATS = new Set(['Runes', 'Currency', 'UncutGems', 'Expedition']);
-ok(typeof data._source === 'string' && data._source.includes('poe2db'), 'lista: fonte anotada');
-ok(Array.isArray(data.rewards) && data.rewards.length >= 50, 'lista: recompensas');
-const names = new Set();
-for (const r of data.rewards) {
-  ok(typeof r.name === 'string' && r.name.trim() === r.name && r.name.length > 2, `lista: nome ${JSON.stringify(r.name)}`);
-  ok(CATS.has(r.cat), `lista: categoria do poe.ninja em ${r.name} (${r.cat})`);
-  ok(Array.isArray(r.qty) && r.qty.length > 0 && r.qty.every((q) => Number.isInteger(q) && q >= 1), `lista: quantidades de ${r.name}`);
-  ok(!/\sx\d+$/.test(r.name), `lista: quantidade presa no nome (${r.name})`);
-  ok(!names.has(r.cat + r.name), `lista: repetida (${r.name})`);
-  names.add(r.cat + r.name);
-}
-for (const n of ['Warding Rune of Nourishment', 'Warding Rune of Reinforcement', 'Greater Orb of Augmentation', 'Uncut Skill Gem (Level 19)']) {
-  ok(data.rewards.some((r) => r.name === n), `lista: falta ${n} (visto no jogo)`);
-}
+// The reward list is PoE2 data (runes are off in PoE1): only the logic is checked here.
 
 console.log(errors ? `${errors} erro(s) em ${checked} conferências` : `ok: ${checked} conferências`);
 process.exit(errors ? 1 : 0);

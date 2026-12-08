@@ -38,7 +38,7 @@
     "test:poe1-items": "node --no-warnings scripts/test-poe1-items.mjs",
     "test:help": "node --no-warnings scripts/test-help.mjs",
     "test:log-paths": "node --no-warnings scripts/test-log-paths.mjs",
-    "runes:data": "node dataParser/import-poe2db-runeshape.mjs",
+    "anoints:data": "node dataParser/build-anoints.mjs",
     "regex:data": "node dataParser/import-poe2db-regex.mjs",
     "craft:data": "node dataParser/import-poedb-craft-poe1.mjs",
     "icons": "node dataParser/import-icons.mjs",

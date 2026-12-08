@@ -167,7 +167,7 @@ export class PriceService {
   async loadOils(): Promise<void> {
     const lg = this.league();
     if (!lg) return;
-    const r = await bridge.price.ninja(lg, 'Delirium');
+    const r = await bridge.price.ninja(lg, 'Oil');
     if (!r.ok || !r.data || lg !== this.league()) return;
     const out: Record<string, number> = {};
     for (const [id, l] of Object.entries(r.data.lines)) out[id] = l.value;
