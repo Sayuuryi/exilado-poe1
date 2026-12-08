@@ -88,9 +88,11 @@ function registerHotkeys() {
   if (shared.config?.window?.escMenu !== false) {
     // ESC tells a tap from a hold by itself, so it skips the press guard.
     tryRegister('Escape', escapeKey.onEscHotkey);
-    // A player key already set to Shift+Space is not a conflict to warn about.
-    const ownKeys = Object.values(hk).map((k) => String(k || '').toLowerCase());
-    if (!ownKeys.includes(OPEN_GUIDE_KEY.toLowerCase())) bindFn(OPEN_GUIDE_KEY, escapeKey.onOpenHotkey);
+    // The open key is the player's choice (Shift+Space by default; empty = only ESC held). Another key of the player
+    // set to the same keys wins, without a conflict warning.
+    const openKey = hk.openGuide ?? OPEN_GUIDE_KEY;
+    const ownKeys = Object.entries(hk).filter(([name]) => name !== 'openGuide').map(([, k]) => String(k || '').toLowerCase());
+    if (openKey && !ownKeys.includes(openKey.toLowerCase())) bindFn(openKey, escapeKey.onOpenHotkey);
   }
   // Logged, so "pressed and nothing opened" can be explained.
   bindFn(hk.macroMenu, () => {

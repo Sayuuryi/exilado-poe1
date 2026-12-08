@@ -23,7 +23,7 @@ export class SettingsHotkeysComponent {
 
   protected readonly hotkeyGroups: { id: string; keys: HotkeyName[] }[] = [
     { id: 'campaign', keys: ['next', 'prev', 'pause', 'toggleHud'] },
-    { id: 'game', keys: (['omnikey', 'zoneLayouts', 'passiveTree', 'stashPrices', 'runeshape', 'followBuild', 'pobCompare', 'priceLocked', 'priceCheck', 'regexMenu', 'macroMenu', 'hideout'] as HotkeyName[]).filter((k) => !FEATURES_OFF.has(KEY_FEATURE[k] ?? '')) },
+    { id: 'game', keys: (['openGuide', 'omnikey', 'zoneLayouts', 'passiveTree', 'stashPrices', 'runeshape', 'followBuild', 'pobCompare', 'priceLocked', 'priceCheck', 'regexMenu', 'macroMenu', 'hideout'] as HotkeyName[]).filter((k) => !FEATURES_OFF.has(KEY_FEATURE[k] ?? '')) },
     // Read only while an overlay is open with the mouse over it (the game still gets them).
     { id: 'overlay', keys: ['gemSetPrev', 'gemSetNext', 'treePrev', 'treeNext', 'treeZoomIn', 'treeZoomOut', 'treeUp', 'treeDown', 'treeLeft', 'treeRight'] },
   ];
@@ -31,6 +31,7 @@ export class SettingsHotkeysComponent {
   protected readonly singleKeys = new Set<HotkeyName>(['gemSetPrev', 'gemSetNext', 'treePrev', 'treeNext', 'treeZoomIn', 'treeZoomOut', 'treeUp', 'treeDown', 'treeLeft', 'treeRight']);
 
   protected readonly hint: Partial<Record<HotkeyName, string>> = {
+    openGuide: 'set.hk.openGuide.d',
     zoneLayouts: 'set.hk.zoneLayouts.d',
     passiveTree: 'set.hk.passiveTree.d',
     stashPrices: 'set.hk.stashPrices.d',

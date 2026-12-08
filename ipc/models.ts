@@ -175,8 +175,10 @@ export interface AppConfig {
     show: HudShow;
     position?: { x: number; y: number };
   };
-  // Global keys register only with PoE2 in front; from gemSetPrev on, keys are read inside an open overlay and never taken from the game.
+  // Global keys register only with the game in front; from gemSetPrev on, keys are read inside an open overlay and never taken from the game.
   hotkeys: {
+    /** Opens the whole Guide over the game (Shift+Space by default; empty = only ESC held). */
+    openGuide: string;
     prev: string;
     next: string;
     pause: string;
