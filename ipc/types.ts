@@ -2,6 +2,7 @@ import type {
   AppConfig,
   EnvInfo,
   HudOptionKey,
+  FollowBuild,
   HudSnapshot,
   LayoutArea,
   LogEvent,
@@ -200,7 +201,7 @@ export interface PobEvaluateData {
 }
 
 export interface CompareOverlayState {
-  status: 'loading' | 'ready' | 'no-build' | 'error';
+  status: 'loading' | 'ready' | 'no-build' | 'no-pob' | 'error';
   raw: string;
   data?: PobEvaluateData;
   error?: string;
@@ -803,6 +804,9 @@ export interface ExiladoBridge {
   // --- slot: runes ---
   runes: ExiladoRunesApi;
 
+  // --- slot: follow ---
+  follow: ExiladoFollowApi;
+
   lootfilter: ExiladoLootfilterApi;
   pobTrader: ExiladoPobTraderApi;
   price: ExiladoPriceApi;
@@ -928,6 +932,68 @@ export interface ExiladoStashApi {
 }
 
 export type StashOwned = { loggedIn: false } | { loggedIn: true; found: boolean; tabName?: string; counts: Record<string, number> };
+
+// --- slot: follow --- (followed build: the Minha build tab, the Alt+B card #/follow and the stage notice #/notice)
+export type FollowErrorCode = 'empty' | 'unsupported' | 'network' | 'blocked' | 'not-found' | 'invalid' | 'cancelled';
+export type FollowReply<T> = { ok: true; data: T } | { ok: false; code: FollowErrorCode; error: string };
+
+// What the main window sends to the Alt+B card: the whole build so Q/E can browse, plus the stage for the current level.
+export interface FollowCardState {
+  build: FollowBuild | null;
+  current: number;
+  level: number | null;
+  // Start level of each stage (null = unknown), same order as build.stages.
+  starts: (number | null)[];
+}
+
+// Shown for a few seconds when a level-up enters a new stage.
+export interface FollowNotice {
+  buildName: string;
+  stageTitle: string;
+  level: number;
+  addedGems: string[];
+  removedGems: string[];
+  addedNodes: number;
+  // Gem whose art leads the notice (first new skill gem, else the first gem of the stage).
+  iconGem: string;
+  // Level range of the stage (to = null on the last stage).
+  fromLevel: number;
+  toLevel: number | null;
+  groups: FollowNoticeGroup[];
+}
+
+export interface FollowNoticeGroup {
+  skill: string;
+  isNew: boolean;
+  supports: string[];
+}
+
+export interface ExiladoFollowApi {
+  // Main window. input = PoB code or a link (pobb.in, poe.ninja, Maxroll, Mobalytics, poe2db, pastebin, rentry); saves it and makes it the followed build.
+  import(input: string): Promise<FollowReply<FollowBuild>>;
+  active(): Promise<FollowReply<FollowBuild | null>>;
+  setStageLevel(stageId: string, level: number | null): Promise<FollowReply<FollowBuild>>;
+  // Main window: skip a stage (a branch the player does not take) or bring it back.
+  setStageSkip(stageId: string, skipped: boolean): Promise<FollowReply<FollowBuild>>;
+  // Upgrader › Minhas builds: follows that build (it is the same build in both places).
+  fromProfile(profileId: string): Promise<FollowReply<FollowBuild>>;
+  stop(): Promise<void>;
+  onChanged(cb: (build: FollowBuild | null) => void): Unsub;
+  publish(state: FollowCardState): void;
+  notify(notice: FollowNotice): void;
+  // #/follow card
+  onState(cb: (state: FollowCardState) => void): Unsub;
+  // Page pixels (the window is this times the overlay zoom).
+  size(width: number, height: number): void;
+  close(): void;
+  dragStart(): void;
+  dragEnd(): void;
+  pin(pinned: boolean): void;
+  resetPosition(): void;
+  // #/notice
+  onNotice(cb: (notice: FollowNotice) => void): Unsub;
+  noticeSize(width: number, height: number): void;
+}
 
 // --- slot: runes --- (runeshape rewards price panel, #/runes)
 export interface ExiladoRunesApi {

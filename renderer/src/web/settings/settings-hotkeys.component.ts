@@ -23,7 +23,7 @@ export class SettingsHotkeysComponent {
 
   protected readonly hotkeyGroups: { id: string; keys: HotkeyName[] }[] = [
     { id: 'campaign', keys: ['next', 'prev', 'pause', 'toggleHud'] },
-    { id: 'game', keys: (['omnikey', 'zoneLayouts', 'passiveTree', 'stashPrices', 'runeshape', 'pobCompare', 'priceLocked', 'priceCheck', 'regexMenu', 'macroMenu', 'hideout'] as HotkeyName[]).filter((k) => !FEATURES_OFF.has(KEY_FEATURE[k] ?? '')) },
+    { id: 'game', keys: (['omnikey', 'zoneLayouts', 'passiveTree', 'stashPrices', 'runeshape', 'followBuild', 'pobCompare', 'priceLocked', 'priceCheck', 'regexMenu', 'macroMenu', 'hideout'] as HotkeyName[]).filter((k) => !FEATURES_OFF.has(KEY_FEATURE[k] ?? '')) },
     // Read only while an overlay is open with the mouse over it (the game still gets them).
     { id: 'overlay', keys: ['gemSetPrev', 'gemSetNext', 'treePrev', 'treeNext', 'treeZoomIn', 'treeZoomOut', 'treeUp', 'treeDown', 'treeLeft', 'treeRight'] },
   ];
@@ -35,6 +35,7 @@ export class SettingsHotkeysComponent {
     passiveTree: 'set.hk.passiveTree.d',
     stashPrices: 'set.hk.stashPrices.d',
     runeshape: 'set.hk.runeshape.d',
+    followBuild: 'set.hk.followBuild.d',
     pobCompare: 'set.pob.key.d',
     priceLocked: 'set.price.key2.d',
     priceCheck: 'set.price.key1.d',

@@ -22,6 +22,10 @@ const stashWindow = require('../windowing/stash-window.cjs');
 // --- slot: runes ---
 const runesWindow = require('../windowing/runes-window.cjs');
 
+// --- slot: follow ---
+const followWindow = require('../windowing/follow-window.cjs');
+const noticeWindow = require('../windowing/notice-window.cjs');
+
 // Held 250 ms: opens the Guide (the game gets no ESC). Quick tap: closes ours first, else forwards ONE ESC.
 let escWatch = null;
 
@@ -44,6 +48,10 @@ function openGuideOverGame(via = 'tecla') {
 
   // --- slot: runes ---
   runesWindow.closeRunes();
+
+  // --- slot: follow ---
+  followWindow.closeFollow();
+  noticeWindow.hideNotice();
 
   mainWindow.showMainOverGame();
 }

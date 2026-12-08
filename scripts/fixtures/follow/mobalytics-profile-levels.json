@@ -1,0 +1,5327 @@
+{
+ "source": "https://mobalytics.gg/poe/profile/exemplo/builds/00000000-0000-4000-8000-00000000000c",
+ "field": null,
+ "document": {
+  "id": "00000000-0000-4000-8000-00000000000c",
+  "data": {
+   "name": "Guia de leveling - Grenade Gladiator",
+   "pobCode": null,
+   "buildVariants": {
+    "values": {
+     "0": {
+      "id": "856212c4-d8c5-495a-93f0-19aa09e44c23",
+      "equipment": {
+       "amulet": {
+        "commonItem": {
+         "name": "Jade Amulet",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+6% to Cold Resistance"
+          },
+          {
+           "description": "+1 to Level of all Projectile Skills"
+          }
+         ]
+        }
+       },
+       "belt": {
+        "commonItem": {
+         "name": "Leather Belt",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+6% to Cold Resistance"
+          },
+          {
+           "description": "+5 to Strength"
+          }
+         ]
+        }
+       },
+       "body": {
+        "commonItem": {
+         "name": "Plate Vest",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+70 to maximum Life"
+          },
+          {
+           "description": "+6% to Cold Resistance"
+          },
+          {
+           "description": "+9 to Armour"
+          },
+          {
+           "description": "+5 to maximum Energy Shield"
+          },
+          {
+           "description": "15% increased Armour and Energy Shield"
+          }
+         ]
+        }
+       },
+       "boots": {
+        "commonItem": {
+         "name": "Rawhide Boots",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+70 to maximum Life"
+          },
+          {
+           "description": "+6% to Cold Resistance"
+          },
+          {
+           "description": "10% increased Movement Speed"
+          }
+         ]
+        }
+       },
+       "flask1": {
+        "commonItem": {
+         "name": "Greater Life Flask",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "41% increased Recovery rate"
+          }
+         ]
+        }
+       },
+       "flask2": {
+        "commonItem": {
+         "name": "Greater Mana Flask",
+         "isUnique": false,
+         "explicitDescriptions": []
+        }
+       },
+       "gloves": {
+        "commonItem": {
+         "name": "Rawhide Gloves",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+70 to maximum Life"
+          },
+          {
+           "description": "+6% to Cold Resistance"
+          },
+          {
+           "description": "Adds 2 to 4 Physical Damage to Attacks"
+          },
+          {
+           "description": "Adds 3 to 6 Fire damage to Attacks"
+          }
+         ]
+        }
+       },
+       "helmet": {
+        "commonItem": {
+         "name": "Iron Hat",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+70 to maximum Life"
+          },
+          {
+           "description": "+6% to Cold Resistance"
+          },
+          {
+           "description": "+78 to Armour"
+          }
+         ]
+        }
+       },
+       "leftRing": {
+        "commonItem": {
+         "name": "Iron Ring",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+6% to Cold Resistance"
+          },
+          {
+           "description": "Adds 1 to 3 Physical Damage to Attacks"
+          },
+          {
+           "description": "Adds 1 to 3 Fire damage to Attacks"
+          },
+          {
+           "description": "Adds 1 to 4 Lightning damage to Attacks"
+          }
+         ]
+        }
+       },
+       "extraRing": null,
+       "mainHand": {
+        "set1": {
+         "commonItem": {
+          "name": "Thicket Bow",
+          "isUnique": false,
+          "explicitDescriptions": [
+           {
+            "description": "Adds 6 to 10 Fire Damage"
+           },
+           {
+            "description": "40% increased Physical Damage"
+           },
+           {
+            "description": "Adds 2 to 5 Physical Damage"
+           },
+           {
+            "description": "+2 to Level of all Projectile Skills"
+           }
+          ]
+         }
+        }
+       },
+       "offHand": {
+        "set1": {
+         "commonItem": null
+        }
+       },
+       "rightRing": {
+        "commonItem": {
+         "name": "Iron Ring",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+6% to Cold Resistance"
+          },
+          {
+           "description": "Adds 1 to 3 Fire damage to Attacks"
+          },
+          {
+           "description": "Adds 2 to 8 Lightning damage to Attacks"
+          }
+         ]
+        }
+       }
+      },
+      "skillGems": {
+       "gems": [
+        {
+         "activeSkill": {
+          "name": "Absolution",
+          "gemSlug": "absolution",
+          "level": 1
+         },
+         "subSkills": null
+        },
+        {
+         "activeSkill": {
+          "name": "Absolution of Inspiring",
+          "gemSlug": "absolution-of-inspiring",
+          "level": 5
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-chaos-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "added-cold-damage-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Frost Bomb",
+          "gemSlug": "frost-bomb",
+          "level": 3
+         },
+         "subSkills": null
+        },
+        {
+         "activeSkill": {
+          "name": "Alchemist's Mark",
+          "gemSlug": "alchemists-mark",
+          "level": 3
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-chaos-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "brutality-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Ambush",
+          "gemSlug": "ambush",
+          "level": 3
+         },
+         "subSkills": null
+        },
+        {
+         "activeSkill": {
+          "name": "Herald of Ash",
+          "gemSlug": "herald-of-ash",
+          "level": 4
+         },
+         "subSkills": null
+        },
+        {
+         "activeSkill": {
+          "name": "Ancestral Cry",
+          "gemSlug": "ancestral-cry",
+          "level": 5
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-cold-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "added-chaos-damage-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        }
+       ]
+      },
+      "passiveTree": {
+       "mainTree": {
+        "selectedSlugs": [
+         "node-6",
+         "node-224",
+         "node-409",
+         "node-529",
+         "node-662",
+         "node-861",
+         "node-930",
+         "node-1203",
+         "node-1354",
+         "node-1564",
+         "node-1652",
+         "node-1729",
+         "node-1909",
+         "node-2081",
+         "node-2225",
+         "node-2348",
+         "node-2474",
+         "node-2715"
+        ]
+       },
+       "ascendancyTree": {
+        "selectedSlugs": null
+       }
+      }
+     },
+     "1": {
+      "id": "6c98b00a-2213-44f9-bf77-47a3af5da8ac",
+      "equipment": {
+       "amulet": {
+        "commonItem": {
+         "name": "Amber Amulet",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+8 to all Attributes"
+          },
+          {
+           "description": "+19% to all Elemental Resistances"
+          },
+          {
+           "description": "+70 to maximum Life"
+          },
+          {
+           "description": "+3 to Level of all Projectile Skills"
+          }
+         ]
+        }
+       },
+       "belt": {
+        "commonItem": {
+         "name": "Leather Belt",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+36 to maximum Life"
+          },
+          {
+           "description": "+14% to Fire Resistance"
+          },
+          {
+           "description": "+6% to Lightning Resistance"
+          },
+          {
+           "description": "+38 to Stun Threshold"
+          },
+          {
+           "description": "2 to 3 Physical Thorns damage"
+          }
+         ]
+        }
+       },
+       "body": {
+        "commonItem": {
+         "name": "Plate Vest",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+5 to Armour"
+          },
+          {
+           "description": "30% increased Armour"
+          },
+          {
+           "description": "+8% to Fire Resistance"
+          },
+          {
+           "description": "1 to 3 Physical Thorns damage"
+          }
+         ]
+        }
+       },
+       "boots": {
+        "commonItem": {
+         "name": "Iron Greaves",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "15% increased Movement Speed"
+          },
+          {
+           "description": "+19 to Armour"
+          },
+          {
+           "description": "15% increased Armour"
+          },
+          {
+           "description": "+11% to Fire Resistance"
+          },
+          {
+           "description": "+36 to Stun Threshold"
+          }
+         ]
+        }
+       },
+       "flask1": {
+        "commonItem": {
+         "name": "Grand Life Flask",
+         "isUnique": false,
+         "explicitDescriptions": []
+        }
+       },
+       "flask2": {
+        "commonItem": {
+         "name": "Grand Mana Flask",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "29% increased Charges gained"
+          }
+         ]
+        }
+       },
+       "gloves": {
+        "commonItem": {
+         "name": "Rawhide Gloves",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+6% to Cold Resistance"
+          },
+          {
+           "description": "+6% to Lightning Resistance"
+          },
+          {
+           "description": "Adds 12 to 20 Fire damage to Attacks"
+          },
+          {
+           "description": "65% increased Physical Damage"
+          }
+         ]
+        }
+       },
+       "helmet": {
+        "commonItem": {
+         "name": "Iron Hat",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "29% increased Armour and Evasion"
+          },
+          {
+           "description": "+14 to maximum Life"
+          },
+          {
+           "description": "+14 to maximum Mana"
+          },
+          {
+           "description": "+8 to Dexterity"
+          },
+          {
+           "description": "+14% to Lightning Resistance"
+          },
+          {
+           "description": "3.6 Life Regeneration per second"
+          }
+         ]
+        }
+       },
+       "leftRing": {
+        "commonItem": {
+         "name": "Iron Ring",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+70 to maximum Life"
+          },
+          {
+           "description": "+6% to Fire Resistance"
+          },
+          {
+           "description": "+6% to Lightning Resistance"
+          },
+          {
+           "description": "Adds 2 to 4 Physical Damage to Attacks"
+          },
+          {
+           "description": "Adds 3 to 5 Cold damage to Attacks"
+          }
+         ]
+        }
+       },
+       "extraRing": null,
+       "mainHand": {
+        "set1": {
+         "commonItem": {
+          "name": "Thicket Bow",
+          "isUnique": false,
+          "explicitDescriptions": [
+           {
+            "description": "Adds 9 to 22 Physical Damage"
+           },
+           {
+            "description": "Adds 7 to 11 Fire Damage"
+           },
+           {
+            "description": "Adds 13 to 19 Cold Damage"
+           },
+           {
+            "description": "+1.96% to Critical Hit Chance"
+           },
+           {
+            "description": "7% increased Attack Speed"
+           },
+           {
+            "description": "Gain 6 Life per enemy killed"
+           }
+          ]
+         }
+        }
+       },
+       "offHand": {
+        "set1": {
+         "commonItem": null
+        }
+       },
+       "rightRing": {
+        "commonItem": {
+         "name": "Iron Ring",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+70 to maximum Life"
+          },
+          {
+           "description": "+6% to Fire Resistance"
+          },
+          {
+           "description": "+6% to Lightning Resistance"
+          },
+          {
+           "description": "Adds 2 to 4 Physical Damage to Attacks"
+          },
+          {
+           "description": "Adds 1 to 10 Lightning damage to Attacks"
+          }
+         ]
+        }
+       }
+      },
+      "skillGems": {
+       "gems": [
+        {
+         "activeSkill": {
+          "name": "Anger",
+          "gemSlug": "anger",
+          "level": 8
+         },
+         "subSkills": null
+        },
+        {
+         "activeSkill": {
+          "name": "Frost Bomb",
+          "gemSlug": "frost-bomb",
+          "level": 6
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-fire-damage-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Alchemist's Mark",
+          "gemSlug": "alchemists-mark",
+          "level": 8
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-lightning-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "brutality-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Herald of Ash",
+          "gemSlug": "herald-of-ash-2",
+          "level": 5
+         },
+         "subSkills": [
+          {
+           "gemSlug": "swift-affliction-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "additional-accuracy-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Ambush",
+          "gemSlug": "ambush",
+          "level": 3
+         },
+         "subSkills": [
+          {
+           "gemSlug": "advanced-traps-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "cooldown-recovery-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Absolution",
+          "gemSlug": "absolution",
+          "level": 1
+         },
+         "subSkills": null
+        },
+        {
+         "activeSkill": {
+          "name": "Absolution of Inspiring",
+          "gemSlug": "absolution-of-inspiring",
+          "level": 7
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-lightning-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "ancestral-call-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "annihilation-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Ancestral Cry",
+          "gemSlug": "ancestral-cry",
+          "level": 8
+         },
+         "subSkills": [
+          {
+           "gemSlug": "ancestral-call-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "added-lightning-damage-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        }
+       ]
+      },
+      "passiveTree": {
+       "mainTree": {
+        "selectedSlugs": [
+         "node-6",
+         "node-224",
+         "node-409",
+         "node-529",
+         "node-662",
+         "node-861",
+         "node-930",
+         "node-1203",
+         "node-1354",
+         "node-1564",
+         "node-1652",
+         "node-1729",
+         "node-1909",
+         "node-2081",
+         "node-2225",
+         "node-2348",
+         "node-2959",
+         "node-2474",
+         "node-2715",
+         "node-3184",
+         "node-3362",
+         "node-3533",
+         "node-3656",
+         "node-4011",
+         "node-4207",
+         "node-4300",
+         "node-4424",
+         "node-4565",
+         "node-4788",
+         "node-4940",
+         "node-5068",
+         "node-5197",
+         "node-5296",
+         "node-5430",
+         "node-5574",
+         "node-5629",
+         "node-5819",
+         "node-5929",
+         "node-6043",
+         "node-6204",
+         "node-6289",
+         "node-6427",
+         "node-6580",
+         "node-6712",
+         "node-6783",
+         "node-6913",
+         "node-7069"
+        ]
+       },
+       "ascendancyTree": {
+        "selectedSlugs": [
+         "node-7162",
+         "node-7364",
+         "node-7444"
+        ]
+       }
+      }
+     },
+     "2": {
+      "id": "2",
+      "equipment": {
+       "amulet": {
+        "commonItem": {
+         "name": "Jade Amulet",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+3 to Level of all Projectile Skills"
+          }
+         ]
+        }
+       },
+       "belt": {
+        "commonItem": {
+         "name": "Leather Belt",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+100 to maximum Life"
+          },
+          {
+           "description": "+21% to Fire Resistance"
+          },
+          {
+           "description": "+16% to Lightning Resistance"
+          }
+         ]
+        }
+       },
+       "body": {
+        "commonItem": {
+         "name": "Full Plate",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+85 to maximum Life"
+          },
+          {
+           "description": "+16% to Cold Resistance"
+          },
+          {
+           "description": "+16% to Lightning Resistance"
+          },
+          {
+           "description": "56% increased Armour"
+          }
+         ]
+        }
+       },
+       "boots": {
+        "commonItem": {
+         "name": "Rawhide Boots",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+100 to maximum Life"
+          },
+          {
+           "description": "+21% to Cold Resistance"
+          },
+          {
+           "description": "15% increased Movement Speed"
+          }
+         ]
+        }
+       },
+       "flask1": null,
+       "flask2": null,
+       "gloves": {
+        "commonItem": {
+         "name": "Rawhide Gloves",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+11% to Cold Resistance"
+          },
+          {
+           "description": "+16% to Lightning Resistance"
+          },
+          {
+           "description": "Adds 4 to 8 Physical Damage to Attacks"
+          },
+          {
+           "description": "Adds 9 to 14 Fire damage to Attacks"
+          },
+          {
+           "description": "Adds 1 to 23 Lightning damage to Attacks"
+          }
+         ]
+        }
+       },
+       "helmet": {
+        "commonItem": {
+         "name": "Iron Hat",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+85 to maximum Life"
+          },
+          {
+           "description": "+16% to Fire Resistance"
+          },
+          {
+           "description": "+16% to Lightning Resistance"
+          },
+          {
+           "description": "+47 to Armour"
+          },
+          {
+           "description": "+16 to maximum Energy Shield"
+          },
+          {
+           "description": "43% increased Armour"
+          }
+         ]
+        }
+       },
+       "leftRing": {
+        "commonItem": {
+         "name": "Sapphire Ring",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+16% to Cold Resistance"
+          },
+          {
+           "description": "Adds 2 to 5 Physical Damage to Attacks"
+          },
+          {
+           "description": "Adds 6 to 10 Fire damage to Attacks"
+          },
+          {
+           "description": "Adds 1 to 16 Lightning damage to Attacks"
+          }
+         ]
+        }
+       },
+       "extraRing": null,
+       "mainHand": {
+        "set1": {
+         "commonItem": {
+          "name": "Thicket Bow",
+          "isUnique": false,
+          "explicitDescriptions": [
+           {
+            "description": "Adds 11 to 19 Fire Damage"
+           },
+           {
+            "description": "40% increased Physical Damage"
+           },
+           {
+            "description": "Adds 5 to 10 Physical Damage"
+           },
+           {
+            "description": "+2 to Level of all Projectile Skills"
+           }
+          ]
+         }
+        }
+       },
+       "offHand": {
+        "set1": {
+         "commonItem": null
+        }
+       },
+       "rightRing": {
+        "commonItem": {
+         "name": "Ruby Ring",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+16% to Cold Resistance"
+          },
+          {
+           "description": "Adds 2 to 5 Physical Damage to Attacks"
+          },
+          {
+           "description": "Adds 6 to 10 Fire damage to Attacks"
+          },
+          {
+           "description": "Adds 1 to 16 Lightning damage to Attacks"
+          }
+         ]
+        }
+       }
+      },
+      "skillGems": {
+       "gems": [
+        {
+         "activeSkill": {
+          "name": "Absolution of Inspiring",
+          "gemSlug": "absolution-of-inspiring",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-lightning-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "ancestral-call-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "annihilation-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Animate Guardian",
+          "gemSlug": "animate-guardian",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-fire-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "arcane-surge-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Ancestral Cry",
+          "gemSlug": "ancestral-cry",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-lightning-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "ancestral-call-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "archmage-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Alchemist's Mark",
+          "gemSlug": "alchemists-mark",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-lightning-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "brutality-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Herald of Ash",
+          "gemSlug": "herald-of-ash",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "swift-affliction-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "additional-accuracy-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Ambush",
+          "gemSlug": "ambush",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "advanced-traps-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "cooldown-recovery-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Anger",
+          "gemSlug": "anger",
+          "level": null
+         },
+         "subSkills": null
+        },
+        {
+         "activeSkill": {
+          "name": "Animate Guardian of Smiting",
+          "gemSlug": "animate-guardian-of-smiting",
+          "level": null
+         },
+         "subSkills": null
+        }
+       ]
+      },
+      "passiveTree": {
+       "mainTree": {
+        "selectedSlugs": [
+         "node-6",
+         "node-224",
+         "node-409",
+         "node-529",
+         "node-662",
+         "node-861",
+         "node-930",
+         "node-1203",
+         "node-1354",
+         "node-1564",
+         "node-1652",
+         "node-1729",
+         "node-1909",
+         "node-2081",
+         "node-2225",
+         "node-2348",
+         "node-2474",
+         "node-2715",
+         "node-2959",
+         "node-3184",
+         "node-3362",
+         "node-4424",
+         "node-7609",
+         "node-4565",
+         "node-4788",
+         "node-4940",
+         "node-5068",
+         "node-5574",
+         "node-5629",
+         "node-7728",
+         "node-7938",
+         "node-8081",
+         "node-8281",
+         "node-8458",
+         "node-5929",
+         "node-6043",
+         "node-3533",
+         "node-3656",
+         "node-4011",
+         "node-4207",
+         "node-4300",
+         "node-5197",
+         "node-5296",
+         "node-5430",
+         "node-8592",
+         "node-8656",
+         "node-8930",
+         "node-9015",
+         "node-9194",
+         "node-6204",
+         "node-6289",
+         "node-6427",
+         "node-6580",
+         "node-6712",
+         "node-6783",
+         "node-6913",
+         "node-9294",
+         "node-9392",
+         "node-9458",
+         "node-9586",
+         "node-9864",
+         "node-9995",
+         "node-10115",
+         "node-10221",
+         "node-10490",
+         "node-10555",
+         "node-10696",
+         "node-10843",
+         "node-10992",
+         "node-11150",
+         "node-11412",
+         "node-11497"
+        ]
+       },
+       "ascendancyTree": {
+        "selectedSlugs": [
+         "node-7162",
+         "node-7364",
+         "node-7444",
+         "node-11645",
+         "node-11716"
+        ]
+       }
+      }
+     },
+     "3": {
+      "id": "3",
+      "equipment": {
+       "amulet": {
+        "commonItem": {
+         "name": "Jade Amulet",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+3 to Level of all Projectile Skills"
+          }
+         ]
+        }
+       },
+       "belt": {
+        "commonItem": {
+         "name": "Heavy Belt",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+85 to maximum Life"
+          },
+          {
+           "description": "+6% to Fire Resistance"
+          },
+          {
+           "description": "+6% to Cold Resistance"
+          },
+          {
+           "description": "+13 to Strength"
+          }
+         ]
+        }
+       },
+       "body": {
+        "commonItem": {
+         "name": "Colosseum Plate",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+85 to maximum Life"
+          },
+          {
+           "description": "+16% to Fire Resistance"
+          },
+          {
+           "description": "+16% to Lightning Resistance"
+          },
+          {
+           "description": "+99 to Armour"
+          }
+         ]
+        }
+       },
+       "boots": {
+        "commonItem": {
+         "name": "Rawhide Boots",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+85 to maximum Life"
+          },
+          {
+           "description": "+6% to Fire Resistance"
+          },
+          {
+           "description": "+6% to Lightning Resistance"
+          },
+          {
+           "description": "20% increased Movement Speed"
+          }
+         ]
+        }
+       },
+       "flask1": null,
+       "flask2": null,
+       "gloves": {
+        "commonItem": {
+         "name": "Rawhide Gloves",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+85 to maximum Life"
+          },
+          {
+           "description": "+16% to Cold Resistance"
+          },
+          {
+           "description": "+16% to Lightning Resistance"
+          },
+          {
+           "description": "+69 to Armour"
+          },
+          {
+           "description": "43% increased Armour, Evasion and Energy Shield"
+          }
+         ]
+        }
+       },
+       "helmet": {
+        "commonItem": {
+         "name": "Iron Hat",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+92 to maximum Life"
+          },
+          {
+           "description": "+16% to Fire Resistance"
+          },
+          {
+           "description": "+16% to Lightning Resistance"
+          },
+          {
+           "description": "6% increased Armour"
+          }
+         ]
+        }
+       },
+       "leftRing": {
+        "commonItem": {
+         "name": "Sapphire Ring",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+11% to Fire Resistance"
+          },
+          {
+           "description": "Adds 2 to 5 Physical Damage to Attacks"
+          },
+          {
+           "description": "Adds 6 to 10 Fire damage to Attacks"
+          },
+          {
+           "description": "Adds 1 to 16 Lightning damage to Attacks"
+          }
+         ]
+        }
+       },
+       "extraRing": null,
+       "mainHand": {
+        "set1": {
+         "commonItem": {
+          "name": "Thicket Bow",
+          "isUnique": false,
+          "explicitDescriptions": [
+           {
+            "description": "Adds 1 to 80 Lightning Damage"
+           },
+           {
+            "description": "85% increased Physical Damage"
+           },
+           {
+            "description": "Adds 11 to 20 Physical Damage"
+           },
+           {
+            "description": "+3 to Level of all Projectile Skills"
+           }
+          ]
+         }
+        }
+       },
+       "offHand": {
+        "set1": {
+         "commonItem": null
+        }
+       },
+       "rightRing": {
+        "commonItem": {
+         "name": "Sapphire Ring",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+11% to Fire Resistance"
+          },
+          {
+           "description": "+11% to Cold Resistance"
+          },
+          {
+           "description": "Adds 2 to 5 Physical Damage to Attacks"
+          },
+          {
+           "description": "Adds 6 to 10 Fire damage to Attacks"
+          },
+          {
+           "description": "Adds 1 to 16 Lightning damage to Attacks"
+          }
+         ]
+        }
+       }
+      },
+      "skillGems": {
+       "gems": [
+        {
+         "activeSkill": {
+          "name": "Absolution of Inspiring",
+          "gemSlug": "absolution-of-inspiring",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-lightning-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "ancestral-call-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "annihilation-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "archmage-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Animate Weapon",
+          "gemSlug": "animate-weapon",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-lightning-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "cooldown-recovery-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "archmage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "annihilation-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Animate Guardian",
+          "gemSlug": "animate-guardian",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-fire-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "arcane-surge-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "arrogance-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Ancestral Cry",
+          "gemSlug": "ancestral-cry",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-lightning-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "ancestral-call-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "archmage-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Alchemist's Mark",
+          "gemSlug": "alchemists-mark",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-lightning-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "stun-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Herald of Ash",
+          "gemSlug": "herald-of-ash",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "swift-affliction-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "additional-accuracy-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Ambush",
+          "gemSlug": "ambush",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "advanced-traps-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "cooldown-recovery-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Anger",
+          "gemSlug": "anger",
+          "level": null
+         },
+         "subSkills": null
+        },
+        {
+         "activeSkill": {
+          "name": "Animate Guardian of Smiting",
+          "gemSlug": "animate-guardian-of-smiting",
+          "level": null
+         },
+         "subSkills": null
+        }
+       ]
+      },
+      "passiveTree": {
+       "mainTree": {
+        "selectedSlugs": [
+         "node-11849",
+         "node-6",
+         "node-224",
+         "node-409",
+         "node-529",
+         "node-662",
+         "node-861",
+         "node-930",
+         "node-1203",
+         "node-1354",
+         "node-1564",
+         "node-1652",
+         "node-1729",
+         "node-1909",
+         "node-2081",
+         "node-2225",
+         "node-2348",
+         "node-2474",
+         "node-2715",
+         "node-2959",
+         "node-3184",
+         "node-3362",
+         "node-3533",
+         "node-3656",
+         "node-12033",
+         "node-12161",
+         "node-12246",
+         "node-5574",
+         "node-5629",
+         "node-7728",
+         "node-7938",
+         "node-8081",
+         "node-8281",
+         "node-8458",
+         "node-4424",
+         "node-7609",
+         "node-4565",
+         "node-4788",
+         "node-4940",
+         "node-5068",
+         "node-5929",
+         "node-6043",
+         "node-10992",
+         "node-11150",
+         "node-11412",
+         "node-11497",
+         "node-4011",
+         "node-4207",
+         "node-4300",
+         "node-5197",
+         "node-5296",
+         "node-5430",
+         "node-8592",
+         "node-8656",
+         "node-8930",
+         "node-9015",
+         "node-9194",
+         "node-6204",
+         "node-6289",
+         "node-6427",
+         "node-6580",
+         "node-6712",
+         "node-6783",
+         "node-6913",
+         "node-9294",
+         "node-9392",
+         "node-9458",
+         "node-9586",
+         "node-9864",
+         "node-12407",
+         "node-9995",
+         "node-10115",
+         "node-10221",
+         "node-10490",
+         "node-10555",
+         "node-10696",
+         "node-12536",
+         "node-12720",
+         "node-12824",
+         "node-12888",
+         "node-13120",
+         "node-13219",
+         "node-13375",
+         "node-10843"
+        ]
+       },
+       "ascendancyTree": {
+        "selectedSlugs": [
+         "node-7162",
+         "node-7364",
+         "node-7444",
+         "node-11645",
+         "node-11716"
+        ]
+       }
+      }
+     },
+     "4": {
+      "id": "6",
+      "equipment": {
+       "amulet": {
+        "commonItem": {
+         "name": "Jade Amulet",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+3 to Level of all Projectile Skills"
+          }
+         ]
+        }
+       },
+       "belt": {
+        "commonItem": {
+         "name": "Heavy Belt",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+85 to maximum Life"
+          },
+          {
+           "description": "+6% to Fire Resistance"
+          },
+          {
+           "description": "+6% to Cold Resistance"
+          },
+          {
+           "description": "+13 to Strength"
+          }
+         ]
+        }
+       },
+       "body": {
+        "commonItem": {
+         "name": "Colosseum Plate",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+85 to maximum Life"
+          },
+          {
+           "description": "+16% to Fire Resistance"
+          },
+          {
+           "description": "+16% to Lightning Resistance"
+          },
+          {
+           "description": "+99 to Armour"
+          }
+         ]
+        }
+       },
+       "boots": {
+        "commonItem": {
+         "name": "Rawhide Boots",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+85 to maximum Life"
+          },
+          {
+           "description": "+6% to Fire Resistance"
+          },
+          {
+           "description": "+6% to Lightning Resistance"
+          },
+          {
+           "description": "20% increased Movement Speed"
+          }
+         ]
+        }
+       },
+       "flask1": null,
+       "flask2": null,
+       "gloves": {
+        "commonItem": {
+         "name": "Rawhide Gloves",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+85 to maximum Life"
+          },
+          {
+           "description": "+16% to Cold Resistance"
+          },
+          {
+           "description": "+16% to Lightning Resistance"
+          },
+          {
+           "description": "+69 to Armour"
+          },
+          {
+           "description": "43% increased Armour, Evasion and Energy Shield"
+          }
+         ]
+        }
+       },
+       "helmet": {
+        "commonItem": {
+         "name": "Iron Hat",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+92 to maximum Life"
+          },
+          {
+           "description": "+16% to Fire Resistance"
+          },
+          {
+           "description": "+16% to Lightning Resistance"
+          },
+          {
+           "description": "6% increased Armour"
+          }
+         ]
+        }
+       },
+       "leftRing": {
+        "commonItem": {
+         "name": "Sapphire Ring",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+11% to Fire Resistance"
+          },
+          {
+           "description": "Adds 2 to 5 Physical Damage to Attacks"
+          },
+          {
+           "description": "Adds 6 to 10 Fire damage to Attacks"
+          },
+          {
+           "description": "Adds 1 to 16 Lightning damage to Attacks"
+          }
+         ]
+        }
+       },
+       "extraRing": null,
+       "mainHand": {
+        "set1": {
+         "commonItem": {
+          "name": "Thicket Bow",
+          "isUnique": false,
+          "explicitDescriptions": [
+           {
+            "description": "Adds 1 to 80 Lightning Damage"
+           },
+           {
+            "description": "85% increased Physical Damage"
+           },
+           {
+            "description": "Adds 11 to 20 Physical Damage"
+           },
+           {
+            "description": "+3 to Level of all Projectile Skills"
+           }
+          ]
+         }
+        }
+       },
+       "offHand": {
+        "set1": {
+         "commonItem": null
+        }
+       },
+       "rightRing": {
+        "commonItem": {
+         "name": "Sapphire Ring",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+11% to Fire Resistance"
+          },
+          {
+           "description": "+11% to Cold Resistance"
+          },
+          {
+           "description": "Adds 2 to 5 Physical Damage to Attacks"
+          },
+          {
+           "description": "Adds 6 to 10 Fire damage to Attacks"
+          },
+          {
+           "description": "Adds 1 to 16 Lightning damage to Attacks"
+          }
+         ]
+        }
+       }
+      },
+      "skillGems": {
+       "gems": [
+        {
+         "activeSkill": {
+          "name": "Absolution of Inspiring",
+          "gemSlug": "absolution-of-inspiring",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-lightning-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "ancestral-call-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "annihilation-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "archmage-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Animate Weapon",
+          "gemSlug": "animate-weapon",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-lightning-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "cooldown-recovery-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "archmage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "annihilation-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Animate Guardian",
+          "gemSlug": "animate-guardian",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-fire-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "arcane-surge-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "arrogance-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Ancestral Cry",
+          "gemSlug": "ancestral-cry",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-lightning-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "ancestral-call-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "archmage-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Alchemist's Mark",
+          "gemSlug": "alchemists-mark",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-lightning-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "stun-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Herald of Ash",
+          "gemSlug": "herald-of-ash",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "swift-affliction-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "additional-accuracy-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Ambush",
+          "gemSlug": "ambush",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "advanced-traps-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "cooldown-recovery-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Anger",
+          "gemSlug": "anger",
+          "level": null
+         },
+         "subSkills": null
+        },
+        {
+         "activeSkill": {
+          "name": "Animate Guardian of Smiting",
+          "gemSlug": "animate-guardian-of-smiting",
+          "level": null
+         },
+         "subSkills": null
+        }
+       ]
+      },
+      "passiveTree": {
+       "mainTree": {
+        "selectedSlugs": [
+         "node-11849",
+         "node-6",
+         "node-224",
+         "node-409",
+         "node-529",
+         "node-662",
+         "node-861",
+         "node-930",
+         "node-1203",
+         "node-1354",
+         "node-1564",
+         "node-1652",
+         "node-1729",
+         "node-1909",
+         "node-2081",
+         "node-2225",
+         "node-2348",
+         "node-2474",
+         "node-2715",
+         "node-2959",
+         "node-3184",
+         "node-3362",
+         "node-3533",
+         "node-3656",
+         "node-12033",
+         "node-12161",
+         "node-12246",
+         "node-5574",
+         "node-5629",
+         "node-7728",
+         "node-7938",
+         "node-8081",
+         "node-8281",
+         "node-8458",
+         "node-13712",
+         "node-4424",
+         "node-7609",
+         "node-13862",
+         "node-4565",
+         "node-4788",
+         "node-4940",
+         "node-5068",
+         "node-5929",
+         "node-6043",
+         "node-10992",
+         "node-11150",
+         "node-11412",
+         "node-11497",
+         "node-4011",
+         "node-4207",
+         "node-4300",
+         "node-5197",
+         "node-5296",
+         "node-5430",
+         "node-8592",
+         "node-8656",
+         "node-8930",
+         "node-9015",
+         "node-9194",
+         "node-6204",
+         "node-6289",
+         "node-6427",
+         "node-6580",
+         "node-6712",
+         "node-6783",
+         "node-6913",
+         "node-9294",
+         "node-9392",
+         "node-9458",
+         "node-9586",
+         "node-9864",
+         "node-12407",
+         "node-9995",
+         "node-10115",
+         "node-10221",
+         "node-10490",
+         "node-10555",
+         "node-10696",
+         "node-12536",
+         "node-12720",
+         "node-12824",
+         "node-12888",
+         "node-13120",
+         "node-13219",
+         "node-13375"
+        ]
+       },
+       "ascendancyTree": {
+        "selectedSlugs": [
+         "node-7162",
+         "node-7364",
+         "node-7444",
+         "node-14001",
+         "node-14103",
+         "node-14190",
+         "node-11645",
+         "node-11716"
+        ]
+       }
+      }
+     },
+     "5": {
+      "id": "9f6c1c02-1d23-4906-8dbe-0923ddb6fd50",
+      "equipment": {
+       "amulet": {
+        "commonItem": {
+         "name": "Gold Amulet",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "28% increased Spell Damage"
+          },
+          {
+           "description": "33% increased Evasion Rating"
+          },
+          {
+           "description": "+2 to Level of all Spell Skills"
+          },
+          {
+           "description": "9.2 Life Regeneration per second"
+          },
+          {
+           "description": "16% increased Rarity of Items found"
+          },
+          {
+           "description": "+321 to Accuracy Rating"
+          }
+         ]
+        }
+       },
+       "belt": {
+        "commonItem": {
+         "name": "Leather Belt",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+243 to Armour"
+          },
+          {
+           "description": "+113 to maximum Life"
+          },
+          {
+           "description": "+31 to Strength"
+          },
+          {
+           "description": "+36% to Cold Resistance"
+          },
+          {
+           "description": "+25% to Lightning Resistance"
+          },
+          {
+           "description": "68 to 121 Physical Thorns damage"
+          }
+         ]
+        }
+       },
+       "body": {
+        "commonItem": {
+         "name": "Plate Vest",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+47 to Armour"
+          },
+          {
+           "description": "+46 to Evasion Rating"
+          },
+          {
+           "description": "148% increased Armour and Evasion"
+          },
+          {
+           "description": "+149 to maximum Life"
+          },
+          {
+           "description": "+33% to Fire Resistance"
+          },
+          {
+           "description": "+36% to Lightning Resistance"
+          },
+          {
+           "description": "+275 to Stun Threshold"
+          }
+         ]
+        }
+       },
+       "boots": {
+        "commonItem": {
+         "name": "Rawhide Boots",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+115 to maximum Life"
+          },
+          {
+           "description": "+70 to maximum Mana"
+          },
+          {
+           "description": "+34% to Cold Resistance"
+          },
+          {
+           "description": "+25% to Chaos Resistance"
+          },
+          {
+           "description": "8.7 Life Regeneration per second"
+          },
+          {
+           "description": "20% increased Movement Speed"
+          }
+         ]
+        }
+       },
+       "flask1": {
+        "commonItem": {
+         "name": "Small Life Flask",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "75% increased Amount Recovered"
+          },
+          {
+           "description": "27% Chance to gain a Charge when you kill an enemy"
+          }
+         ]
+        }
+       },
+       "flask2": {
+        "commonItem": {
+         "name": "Small Mana Flask",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "56% increased Amount Recovered"
+          }
+         ]
+        }
+       },
+       "gloves": {
+        "commonItem": {
+         "name": "Rawhide Gloves",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "42% increased Energy Shield"
+          },
+          {
+           "description": "Adds 2 to 3 Fire damage to Attacks"
+          },
+          {
+           "description": "Adds 9 to 15 Cold damage to Attacks"
+          },
+          {
+           "description": "+49 to maximum Life"
+          },
+          {
+           "description": "+26 to Dexterity"
+          },
+          {
+           "description": "+26 to Intelligence"
+          },
+          {
+           "description": "+40% to Fire Resistance"
+          }
+         ]
+        }
+       },
+       "helmet": {
+        "commonItem": {
+         "name": "Iron Hat",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+106 to maximum Life"
+          },
+          {
+           "description": "+94 to maximum Mana"
+          },
+          {
+           "description": "+31% to Lightning Resistance"
+          },
+          {
+           "description": "+22% to Chaos Resistance"
+          },
+          {
+           "description": "+38% of Armour also applies to Elemental Damage"
+          }
+         ]
+        }
+       },
+       "leftRing": {
+        "commonItem": {
+         "name": "Amethyst Ring",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "24% increased Lightning Damage"
+          },
+          {
+           "description": "+56 to maximum Life"
+          },
+          {
+           "description": "+20 to maximum Mana"
+          },
+          {
+           "description": "+10 to all Attributes"
+          },
+          {
+           "description": "+28 to Intelligence"
+          },
+          {
+           "description": "+18% to Cold Resistance"
+          }
+         ]
+        }
+       },
+       "extraRing": null,
+       "mainHand": {
+        "set1": {
+         "commonItem": {
+          "name": "Thicket Bow",
+          "isUnique": false,
+          "explicitDescriptions": [
+           {
+            "description": "198% increased Spell Damage"
+           },
+           {
+            "description": "+246 to maximum Mana"
+           },
+           {
+            "description": "15% reduced Attribute Requirements"
+           },
+           {
+            "description": "+6 to Level of all Fire Spell Skills"
+           },
+           {
+            "description": "Gain 40 Mana per enemy killed"
+           }
+          ]
+         }
+        }
+       },
+       "offHand": {
+        "set1": {
+         "commonItem": null
+        }
+       },
+       "rightRing": {
+        "commonItem": {
+         "name": "Ruby Ring",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "24% increased Fire Damage"
+          },
+          {
+           "description": "30% increased Chaos Damage"
+          },
+          {
+           "description": "+89 to maximum Life"
+          },
+          {
+           "description": "+29 to Dexterity"
+          },
+          {
+           "description": "+36% to Cold Resistance"
+          },
+          {
+           "description": "+35% to Lightning Resistance"
+          }
+         ]
+        }
+       }
+      },
+      "skillGems": {
+       "gems": [
+        {
+         "activeSkill": {
+          "name": "Anger",
+          "gemSlug": "anger",
+          "level": null
+         },
+         "subSkills": null
+        },
+        {
+         "activeSkill": {
+          "name": "Animate Weapon of Ranged Arms",
+          "gemSlug": "animate-weapon-of-ranged-arms",
+          "level": 18
+         },
+         "subSkills": null
+        },
+        {
+         "activeSkill": {
+          "name": "Animate Guardian",
+          "gemSlug": "animate-guardian",
+          "level": 17
+         },
+         "subSkills": [
+          {
+           "gemSlug": "arrow-nova-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "ballista-totem-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "added-lightning-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "barrage-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Tornado",
+          "gemSlug": "tornado",
+          "level": 17
+         },
+         "subSkills": null
+        },
+        {
+         "activeSkill": {
+          "name": "Flameblast",
+          "gemSlug": "flameblast",
+          "level": 17
+         },
+         "subSkills": [
+          {
+           "gemSlug": "behead-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "blasphemy-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "blastchain-mine-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "blessed-call-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Animate Weapon of Self Reflection",
+          "gemSlug": "animate-weapon-of-self-reflection",
+          "level": 15
+         },
+         "subSkills": [
+          {
+           "gemSlug": "elemental-weakness",
+           "gemType": "ACTIVE"
+          },
+          {
+           "gemSlug": "blind-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "block-chance-reduction-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Arctic Armour",
+          "gemSlug": "arctic-armour",
+          "level": 15
+         },
+         "subSkills": null
+        }
+       ]
+      },
+      "passiveTree": {
+       "mainTree": {
+        "selectedSlugs": [
+         "node-11849",
+         "node-14419",
+         "node-14726",
+         "node-14930",
+         "node-15064",
+         "node-1729",
+         "node-1652",
+         "node-3184",
+         "node-3362",
+         "node-3533",
+         "node-3656",
+         "node-4011",
+         "node-4207",
+         "node-6204",
+         "node-9294",
+         "node-10115",
+         "node-12536",
+         "node-12720",
+         "node-12824",
+         "node-12888",
+         "node-13120",
+         "node-13219",
+         "node-13375",
+         "node-15144",
+         "node-15344",
+         "node-15438",
+         "node-15549",
+         "node-15697",
+         "node-15837",
+         "node-15973",
+         "node-16167",
+         "node-16246",
+         "node-16633",
+         "node-16790",
+         "node-16954",
+         "node-17101",
+         "node-17297",
+         "node-17411",
+         "node-17566",
+         "node-17749",
+         "node-17833",
+         "node-17988",
+         "node-18097",
+         "node-18229",
+         "node-18359",
+         "node-18519",
+         "node-18705",
+         "node-4300",
+         "node-8592",
+         "node-5574",
+         "node-5629",
+         "node-11497"
+        ]
+       },
+       "ascendancyTree": {
+        "selectedSlugs": [
+         "node-7364",
+         "node-7444",
+         "node-11645",
+         "node-11716",
+         "node-14001",
+         "node-14103",
+         "node-14190",
+         "node-7162"
+        ]
+       }
+      }
+     },
+     "6": {
+      "id": "7",
+      "equipment": {
+       "amulet": {
+        "commonItem": {
+         "name": "Jade Amulet",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+3 to Level of all Projectile Skills"
+          }
+         ]
+        }
+       },
+       "belt": {
+        "commonItem": {
+         "name": "Heavy Belt",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+85 to maximum Life"
+          },
+          {
+           "description": "+6% to Fire Resistance"
+          },
+          {
+           "description": "+6% to Cold Resistance"
+          },
+          {
+           "description": "+13 to Strength"
+          }
+         ]
+        }
+       },
+       "body": {
+        "commonItem": {
+         "name": "Colosseum Plate",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+85 to maximum Life"
+          },
+          {
+           "description": "+16% to Fire Resistance"
+          },
+          {
+           "description": "+16% to Lightning Resistance"
+          },
+          {
+           "description": "+99 to Armour"
+          }
+         ]
+        }
+       },
+       "boots": {
+        "commonItem": {
+         "name": "Rawhide Boots",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+85 to maximum Life"
+          },
+          {
+           "description": "+6% to Fire Resistance"
+          },
+          {
+           "description": "+6% to Lightning Resistance"
+          },
+          {
+           "description": "20% increased Movement Speed"
+          }
+         ]
+        }
+       },
+       "flask1": null,
+       "flask2": null,
+       "gloves": {
+        "commonItem": {
+         "name": "Rawhide Gloves",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+85 to maximum Life"
+          },
+          {
+           "description": "+16% to Cold Resistance"
+          },
+          {
+           "description": "+16% to Lightning Resistance"
+          },
+          {
+           "description": "+69 to Armour"
+          },
+          {
+           "description": "43% increased Armour, Evasion and Energy Shield"
+          }
+         ]
+        }
+       },
+       "helmet": {
+        "commonItem": {
+         "name": "Iron Hat",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+92 to maximum Life"
+          },
+          {
+           "description": "+16% to Fire Resistance"
+          },
+          {
+           "description": "+16% to Lightning Resistance"
+          },
+          {
+           "description": "6% increased Armour"
+          }
+         ]
+        }
+       },
+       "leftRing": {
+        "commonItem": {
+         "name": "Sapphire Ring",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+11% to Fire Resistance"
+          },
+          {
+           "description": "Adds 2 to 5 Physical Damage to Attacks"
+          },
+          {
+           "description": "Adds 6 to 10 Fire damage to Attacks"
+          },
+          {
+           "description": "Adds 1 to 16 Lightning damage to Attacks"
+          }
+         ]
+        }
+       },
+       "extraRing": null,
+       "mainHand": {
+        "set1": {
+         "commonItem": {
+          "name": "Thicket Bow",
+          "isUnique": false,
+          "explicitDescriptions": [
+           {
+            "description": "Adds 1 to 80 Lightning Damage"
+           },
+           {
+            "description": "85% increased Physical Damage"
+           },
+           {
+            "description": "Adds 11 to 20 Physical Damage"
+           },
+           {
+            "description": "+3 to Level of all Projectile Skills"
+           }
+          ]
+         }
+        }
+       },
+       "offHand": {
+        "set1": {
+         "commonItem": null
+        }
+       },
+       "rightRing": {
+        "commonItem": {
+         "name": "Sapphire Ring",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+11% to Fire Resistance"
+          },
+          {
+           "description": "+11% to Cold Resistance"
+          },
+          {
+           "description": "Adds 2 to 5 Physical Damage to Attacks"
+          },
+          {
+           "description": "Adds 6 to 10 Fire damage to Attacks"
+          },
+          {
+           "description": "Adds 1 to 16 Lightning damage to Attacks"
+          }
+         ]
+        }
+       }
+      },
+      "skillGems": {
+       "gems": [
+        {
+         "activeSkill": {
+          "name": "Absolution of Inspiring",
+          "gemSlug": "absolution-of-inspiring",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-lightning-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "ancestral-call-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "archmage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "annihilation-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "bloodlust-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Animate Weapon",
+          "gemSlug": "animate-weapon",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-lightning-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "archmage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "behead-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "bloodlust-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Animate Guardian",
+          "gemSlug": "animate-guardian",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-fire-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "arcane-surge-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "arrow-nova-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "bloodsoaked-banner-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Alchemist's Mark",
+          "gemSlug": "alchemists-mark",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-lightning-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "stun-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "block-chance-reduction-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Ancestral Cry",
+          "gemSlug": "ancestral-cry",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-lightning-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "ancestral-call-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "archmage-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Herald of Ash",
+          "gemSlug": "herald-of-ash",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "swift-affliction-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "block-chance-reduction-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Arc",
+          "gemSlug": "arc",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "animate-weapon",
+           "gemType": "ACTIVE"
+          },
+          {
+           "gemSlug": "added-lightning-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "cooldown-recovery-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "annihilation-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Anger",
+          "gemSlug": "anger",
+          "level": null
+         },
+         "subSkills": null
+        }
+       ]
+      },
+      "passiveTree": {
+       "mainTree": {
+        "selectedSlugs": [
+         "node-11849",
+         "node-6",
+         "node-224",
+         "node-409",
+         "node-529",
+         "node-662",
+         "node-861",
+         "node-930",
+         "node-1203",
+         "node-1354",
+         "node-1564",
+         "node-1652",
+         "node-1729",
+         "node-1909",
+         "node-2081",
+         "node-2225",
+         "node-2348",
+         "node-2474",
+         "node-2715",
+         "node-2959",
+         "node-3184",
+         "node-3362",
+         "node-3533",
+         "node-3656",
+         "node-12033",
+         "node-12161",
+         "node-12246",
+         "node-5574",
+         "node-5629",
+         "node-7728",
+         "node-7938",
+         "node-8081",
+         "node-8281",
+         "node-8458",
+         "node-13712",
+         "node-4424",
+         "node-7609",
+         "node-13862",
+         "node-4565",
+         "node-4788",
+         "node-4940",
+         "node-5068",
+         "node-5929",
+         "node-6043",
+         "node-10992",
+         "node-11150",
+         "node-11412",
+         "node-11497",
+         "node-4011",
+         "node-4207",
+         "node-4300",
+         "node-5197",
+         "node-5296",
+         "node-5430",
+         "node-8592",
+         "node-8656",
+         "node-8930",
+         "node-9015",
+         "node-9194",
+         "node-6204",
+         "node-6289",
+         "node-6427",
+         "node-6580",
+         "node-6712",
+         "node-6783",
+         "node-6913",
+         "node-9294",
+         "node-9392",
+         "node-9458",
+         "node-9586",
+         "node-9864",
+         "node-12407",
+         "node-9995",
+         "node-10115",
+         "node-10221",
+         "node-10490",
+         "node-10555",
+         "node-10696",
+         "node-12536",
+         "node-12720",
+         "node-12824",
+         "node-12888",
+         "node-13120",
+         "node-13219",
+         "node-13375",
+         "node-18769",
+         "node-19050",
+         "node-19196",
+         "node-19355",
+         "node-19506",
+         "node-19679",
+         "node-19750",
+         "node-19919",
+         "node-20127",
+         "node-20402",
+         "node-20675",
+         "node-20832",
+         "node-20954",
+         "node-21143",
+         "node-18097",
+         "node-21264",
+         "node-21435",
+         "node-21678",
+         "node-18229",
+         "node-21929",
+         "node-22061",
+         "node-18705",
+         "node-22180",
+         "node-22356",
+         "node-22488",
+         "node-22628",
+         "node-22748",
+         "node-22970",
+         "node-23066",
+         "node-23199",
+         "node-23439",
+         "node-23547",
+         "node-23760",
+         "node-23950",
+         "node-24089",
+         "node-24256",
+         "node-24426"
+        ]
+       },
+       "ascendancyTree": {
+        "selectedSlugs": [
+         "node-7162",
+         "node-7364",
+         "node-7444",
+         "node-11645",
+         "node-11716",
+         "node-14001",
+         "node-14103",
+         "node-14190",
+         "node-24528",
+         "node-24704"
+        ]
+       }
+      }
+     },
+     "7": {
+      "id": "8",
+      "equipment": {
+       "amulet": {
+        "commonItem": {
+         "name": "Jade Amulet",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+3 to Level of all Projectile Skills"
+          }
+         ]
+        }
+       },
+       "belt": {
+        "commonItem": {
+         "name": "Heavy Belt",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+85 to maximum Life"
+          },
+          {
+           "description": "+6% to Fire Resistance"
+          },
+          {
+           "description": "+6% to Cold Resistance"
+          },
+          {
+           "description": "+13 to Strength"
+          }
+         ]
+        }
+       },
+       "body": {
+        "commonItem": {
+         "name": "Colosseum Plate",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+85 to maximum Life"
+          },
+          {
+           "description": "+16% to Fire Resistance"
+          },
+          {
+           "description": "+16% to Lightning Resistance"
+          },
+          {
+           "description": "+99 to Armour"
+          }
+         ]
+        }
+       },
+       "boots": {
+        "commonItem": {
+         "name": "Rawhide Boots",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+85 to maximum Life"
+          },
+          {
+           "description": "+6% to Fire Resistance"
+          },
+          {
+           "description": "+6% to Lightning Resistance"
+          },
+          {
+           "description": "20% increased Movement Speed"
+          }
+         ]
+        }
+       },
+       "flask1": null,
+       "flask2": null,
+       "gloves": {
+        "commonItem": {
+         "name": "Rawhide Gloves",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+85 to maximum Life"
+          },
+          {
+           "description": "+16% to Cold Resistance"
+          },
+          {
+           "description": "+16% to Lightning Resistance"
+          },
+          {
+           "description": "+69 to Armour"
+          },
+          {
+           "description": "43% increased Armour, Evasion and Energy Shield"
+          }
+         ]
+        }
+       },
+       "helmet": {
+        "commonItem": {
+         "name": "Goldrim",
+         "isUnique": true,
+         "explicitDescriptions": []
+        }
+       },
+       "leftRing": {
+        "commonItem": {
+         "name": "Sapphire Ring",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+11% to Fire Resistance"
+          },
+          {
+           "description": "Adds 2 to 5 Physical Damage to Attacks"
+          },
+          {
+           "description": "Adds 6 to 10 Fire damage to Attacks"
+          },
+          {
+           "description": "Adds 1 to 16 Lightning damage to Attacks"
+          }
+         ]
+        }
+       },
+       "extraRing": null,
+       "mainHand": {
+        "set1": {
+         "commonItem": {
+          "name": "Quill Rain",
+          "isUnique": true,
+          "explicitDescriptions": []
+         }
+        }
+       },
+       "offHand": {
+        "set1": {
+         "commonItem": null
+        }
+       },
+       "rightRing": {
+        "commonItem": {
+         "name": "Sapphire Ring",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+11% to Fire Resistance"
+          },
+          {
+           "description": "+11% to Cold Resistance"
+          },
+          {
+           "description": "Adds 2 to 5 Physical Damage to Attacks"
+          },
+          {
+           "description": "Adds 6 to 10 Fire damage to Attacks"
+          },
+          {
+           "description": "Adds 1 to 16 Lightning damage to Attacks"
+          }
+         ]
+        }
+       }
+      },
+      "skillGems": {
+       "gems": [
+        {
+         "activeSkill": {
+          "name": "Absolution of Inspiring",
+          "gemSlug": "absolution-of-inspiring",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-lightning-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "ancestral-call-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "bloodthirst-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "fire-penetration-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "bonechill-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Animate Weapon",
+          "gemSlug": "animate-weapon",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-lightning-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "bonechill-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "cooldown-recovery-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "behead-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "archmage-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Animate Guardian",
+          "gemSlug": "animate-guardian",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-fire-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "arcane-surge-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "arrow-nova-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "bloodsoaked-banner-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Alchemist's Mark",
+          "gemSlug": "alchemists-mark",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-lightning-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "stun-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "block-chance-reduction-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "brutality-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Ancestral Cry",
+          "gemSlug": "ancestral-cry",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-lightning-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "ancestral-call-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "block-chance-reduction-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Herald of Ash",
+          "gemSlug": "herald-of-ash",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "swift-affliction-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "block-chance-reduction-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "bonespire-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Arc",
+          "gemSlug": "arc",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "animate-weapon",
+           "gemType": "ACTIVE"
+          },
+          {
+           "gemSlug": "added-lightning-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "cooldown-recovery-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "bloodsoaked-banner-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Anger",
+          "gemSlug": "anger",
+          "level": null
+         },
+         "subSkills": null
+        },
+        {
+         "activeSkill": {
+          "name": "Arc of Oscillating",
+          "gemSlug": "arc-of-oscillating",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "cooldown-recovery-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        }
+       ]
+      },
+      "passiveTree": {
+       "mainTree": {
+        "selectedSlugs": [
+         "node-11849",
+         "node-6",
+         "node-224",
+         "node-409",
+         "node-529",
+         "node-662",
+         "node-861",
+         "node-930",
+         "node-1203",
+         "node-1354",
+         "node-1564",
+         "node-1652",
+         "node-1729",
+         "node-1909",
+         "node-2081",
+         "node-2225",
+         "node-2348",
+         "node-2474",
+         "node-2715",
+         "node-2959",
+         "node-3184",
+         "node-3362",
+         "node-3533",
+         "node-3656",
+         "node-12033",
+         "node-12161",
+         "node-12246",
+         "node-5574",
+         "node-5629",
+         "node-7728",
+         "node-7938",
+         "node-8081",
+         "node-8281",
+         "node-8458",
+         "node-13712",
+         "node-4424",
+         "node-7609",
+         "node-13862",
+         "node-4565",
+         "node-4788",
+         "node-4940",
+         "node-5068",
+         "node-5929",
+         "node-6043",
+         "node-10992",
+         "node-11150",
+         "node-11412",
+         "node-11497",
+         "node-4011",
+         "node-4207",
+         "node-4300",
+         "node-5197",
+         "node-5296",
+         "node-5430",
+         "node-8592",
+         "node-8656",
+         "node-8930",
+         "node-9015",
+         "node-9194",
+         "node-6204",
+         "node-6289",
+         "node-6427",
+         "node-6580",
+         "node-6712",
+         "node-9294",
+         "node-9392",
+         "node-9458",
+         "node-9586",
+         "node-9864",
+         "node-12407",
+         "node-9995",
+         "node-10115",
+         "node-10221",
+         "node-10490",
+         "node-10555",
+         "node-10696",
+         "node-12536",
+         "node-12720",
+         "node-12824",
+         "node-12888",
+         "node-13120",
+         "node-13219",
+         "node-13375",
+         "node-18769",
+         "node-19679",
+         "node-19750",
+         "node-19919",
+         "node-20127",
+         "node-20402",
+         "node-20675",
+         "node-20832",
+         "node-20954",
+         "node-21143",
+         "node-18097",
+         "node-21264",
+         "node-21435",
+         "node-21678",
+         "node-18229",
+         "node-21929",
+         "node-22061",
+         "node-18705",
+         "node-24798",
+         "node-24924",
+         "node-25067",
+         "node-25187",
+         "node-25309",
+         "node-25409",
+         "node-25511",
+         "node-25732",
+         "node-25789",
+         "node-25959",
+         "node-26067",
+         "node-26270",
+         "node-26471",
+         "node-26596",
+         "node-26725",
+         "node-27054",
+         "node-27137"
+        ]
+       },
+       "ascendancyTree": {
+        "selectedSlugs": [
+         "node-7162",
+         "node-7364",
+         "node-7444",
+         "node-11645",
+         "node-11716",
+         "node-14001",
+         "node-14103",
+         "node-14190",
+         "node-24528",
+         "node-24704"
+        ]
+       }
+      }
+     },
+     "8": {
+      "id": "9",
+      "equipment": {
+       "amulet": {
+        "commonItem": {
+         "name": "Gold Amulet",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "41% increased Armour"
+          },
+          {
+           "description": "28% increased maximum Energy Shield"
+          },
+          {
+           "description": "+47 to Spirit"
+          },
+          {
+           "description": "+13% to all Elemental Resistances"
+          },
+          {
+           "description": "16% increased Rarity of Items found"
+          },
+          {
+           "description": "+4% to Quality of all Skills"
+          }
+         ]
+        }
+       },
+       "belt": {
+        "commonItem": {
+         "name": "Leather Belt",
+         "isUnique": false,
+         "explicitDescriptions": []
+        }
+       },
+       "body": {
+        "commonItem": {
+         "name": "Plate Vest",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+158 to Armour"
+          },
+          {
+           "description": "+147 to Evasion Rating"
+          },
+          {
+           "description": "141% increased Armour and Evasion"
+          },
+          {
+           "description": "+42 to maximum Life"
+          },
+          {
+           "description": "+24% to Fire Resistance"
+          },
+          {
+           "description": "+31% to Cold Resistance"
+          },
+          {
+           "description": "+41% of Armour also applies to Elemental Damage"
+          }
+         ]
+        }
+       },
+       "boots": {
+        "commonItem": {
+         "name": "Rawhide Boots",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "30% increased Movement Speed"
+          },
+          {
+           "description": "28% increased Armour and Evasion"
+          },
+          {
+           "description": "+31 to maximum Mana"
+          },
+          {
+           "description": "+37% to Fire Resistance"
+          },
+          {
+           "description": "+46 to Stun Threshold"
+          },
+          {
+           "description": "+31% to Lightning Resistance"
+          },
+          {
+           "description": "+14 to Strength and Intelligence"
+          }
+         ]
+        }
+       },
+       "flask1": {
+        "commonItem": {
+         "name": "Small Life Flask",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "70% more Recovery if used while on Low Life"
+          },
+          {
+           "description": "17% reduced Charges per use"
+          }
+         ]
+        }
+       },
+       "flask2": {
+        "commonItem": {
+         "name": "Small Mana Flask",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "76% increased Mana Recovered"
+          },
+          {
+           "description": "Removes 15% of Mana Recovered from Life when used"
+          },
+          {
+           "description": "27% reduced Charges per use"
+          }
+         ]
+        }
+       },
+       "gloves": {
+        "commonItem": {
+         "name": "Rawhide Gloves",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "31% increased Armour"
+          },
+          {
+           "description": "Adds 18 to 23 Physical Damage to Attacks"
+          },
+          {
+           "description": "+94 to maximum Life"
+          },
+          {
+           "description": "+23 to Dexterity"
+          },
+          {
+           "description": "+38% to Lightning Resistance"
+          },
+          {
+           "description": "+41% of Armour also applies to Elemental Damage"
+          }
+         ]
+        }
+       },
+       "helmet": {
+        "commonItem": {
+         "name": "Iron Hat",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+213 to Armour"
+          },
+          {
+           "description": "31% increased Armour"
+          },
+          {
+           "description": "+130 to maximum Life"
+          },
+          {
+           "description": "+35% to Cold Resistance"
+          },
+          {
+           "description": "+22% to Lightning Resistance"
+          },
+          {
+           "description": "+23% of Armour also applies to Elemental Damage"
+          }
+         ]
+        }
+       },
+       "leftRing": {
+        "commonItem": {
+         "name": "Gold Ring",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "Adds 9 to 17 Cold damage to Attacks"
+          },
+          {
+           "description": "20% increased Fire Damage"
+          },
+          {
+           "description": "+16% to all Elemental Resistances"
+          },
+          {
+           "description": "+40% to Cold Resistance"
+          },
+          {
+           "description": "15% increased Rarity of Items found"
+          },
+          {
+           "description": "+156 to maximum Mana"
+          }
+         ]
+        }
+       },
+       "extraRing": null,
+       "mainHand": {
+        "set1": {
+         "commonItem": {
+          "name": "Thicket Bow",
+          "isUnique": false,
+          "explicitDescriptions": [
+           {
+            "description": "204% increased Spell Damage"
+           },
+           {
+            "description": "+68 to maximum Mana"
+           },
+           {
+            "description": "+5 to Level of all Fire Spell Skills"
+           },
+           {
+            "description": "29% increased Critical Spell Damage Bonus"
+           },
+           {
+            "description": "80% increased Flammability Magnitude"
+           },
+           {
+            "description": "Gain 53% of Damage as Extra Fire Damage"
+           }
+          ]
+         }
+        }
+       },
+       "offHand": {
+        "set1": {
+         "commonItem": null
+        }
+       },
+       "rightRing": {
+        "commonItem": {
+         "name": "Gold Ring",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "20% increased Fire Damage"
+          },
+          {
+           "description": "25% increased Chaos Damage"
+          },
+          {
+           "description": "13% increased Rarity of Items found"
+          },
+          {
+           "description": "+38% to Fire Resistance"
+          },
+          {
+           "description": "Gain 21 Mana per enemy killed"
+          },
+          {
+           "description": "+32% to Lightning Resistance"
+          }
+         ]
+        }
+       }
+      },
+      "skillGems": {
+       "gems": [
+        {
+         "activeSkill": {
+          "name": "Arc of Surging",
+          "gemSlug": "arc-of-surging",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "swift-affliction-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "added-lightning-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "blind-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "archmage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "burning-damage-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Anger",
+          "gemSlug": "anger",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "cast-on-critical-strike-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Animate Weapon of Ranged Arms",
+          "gemSlug": "animate-weapon-of-ranged-arms",
+          "level": 17
+         },
+         "subSkills": null
+        },
+        {
+         "activeSkill": {
+          "name": "Elemental Weakness",
+          "gemSlug": "elemental-weakness",
+          "level": 18
+         },
+         "subSkills": [
+          {
+           "gemSlug": "cast-on-death-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "cast-on-melee-kill-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "block-chance-reduction-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "cast-on-ward-break-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Arctic Armour",
+          "gemSlug": "arctic-armour",
+          "level": 18
+         },
+         "subSkills": [
+          {
+           "gemSlug": "cast-when-damage-taken-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "cooldown-recovery-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "cast-when-stunned-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "knockback-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Frost Bomb",
+          "gemSlug": "frost-bomb",
+          "level": 18
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-fire-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "cast-while-channelling-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "spell-echo-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "cooldown-recovery-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Animate Guardian",
+          "gemSlug": "animate-guardian",
+          "level": 18
+         },
+         "subSkills": [
+          {
+           "gemSlug": "ballista-totem-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "block-chance-reduction-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "barrage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "added-lightning-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "arrow-nova-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Flameblast",
+          "gemSlug": "flameblast",
+          "level": 19
+         },
+         "subSkills": [
+          {
+           "gemSlug": "blessed-call-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "chain-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "behead-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "blastchain-mine-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "controlled-destruction-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Arcane Cloak",
+          "gemSlug": "arcane-cloak",
+          "level": 18
+         },
+         "subSkills": [
+          {
+           "gemSlug": "tornado",
+           "gemType": "ACTIVE"
+          },
+          {
+           "gemSlug": "chance-to-bleed-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "chance-to-flee-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "cast-on-ward-break-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Arcane Link",
+          "gemSlug": "arcane-link",
+          "level": 17
+         },
+         "subSkills": [
+          {
+           "gemSlug": "chance-to-poison-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "charged-mines-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Tornado",
+          "gemSlug": "tornado",
+          "level": 16
+         },
+         "subSkills": [
+          {
+           "gemSlug": "charged-traps-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "close-combat-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "lifetap-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        }
+       ]
+      },
+      "passiveTree": {
+       "mainTree": {
+        "selectedSlugs": [
+         "node-6",
+         "node-27195",
+         "node-27307",
+         "node-27444",
+         "node-27604",
+         "node-1564",
+         "node-1652",
+         "node-3184",
+         "node-3362",
+         "node-3533",
+         "node-3656",
+         "node-4011",
+         "node-4207",
+         "node-6204",
+         "node-9294",
+         "node-10115",
+         "node-12536",
+         "node-12720",
+         "node-12824",
+         "node-15144",
+         "node-15344",
+         "node-15438",
+         "node-15549",
+         "node-15697",
+         "node-15837",
+         "node-15973",
+         "node-16167",
+         "node-16246",
+         "node-27709",
+         "node-27806",
+         "node-27929",
+         "node-28076",
+         "node-28449",
+         "node-28609",
+         "node-28758",
+         "node-28887",
+         "node-29034",
+         "node-29171",
+         "node-17749",
+         "node-17833",
+         "node-17988",
+         "node-6289",
+         "node-29353",
+         "node-19679",
+         "node-19750",
+         "node-19919",
+         "node-20127",
+         "node-20402",
+         "node-20675",
+         "node-20832",
+         "node-20954",
+         "node-21143",
+         "node-18229",
+         "node-21929",
+         "node-22061",
+         "node-18705",
+         "node-4300",
+         "node-8592",
+         "node-29543",
+         "node-29712",
+         "node-29870",
+         "node-30038",
+         "node-30205",
+         "node-30335",
+         "node-30439",
+         "node-30675",
+         "node-22748",
+         "node-22628",
+         "node-22488",
+         "node-30745",
+         "node-30919",
+         "node-31080",
+         "node-31291",
+         "node-31371",
+         "node-31508",
+         "node-31604",
+         "node-31758",
+         "node-31958",
+         "node-32059",
+         "node-5574",
+         "node-5629",
+         "node-32210",
+         "node-6043",
+         "node-12033",
+         "node-12161",
+         "node-12246"
+        ]
+       },
+       "ascendancyTree": {
+        "selectedSlugs": [
+         "node-7364",
+         "node-7444",
+         "node-11645",
+         "node-11716",
+         "node-14001",
+         "node-14103",
+         "node-32251",
+         "node-24528",
+         "node-24704"
+        ]
+       }
+      }
+     },
+     "9": {
+      "id": "a8843893-6832-4e37-890a-991c8c4f67ba",
+      "equipment": {
+       "amulet": {
+        "commonItem": {
+         "name": "Gold Amulet",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "41% increased Armour"
+          },
+          {
+           "description": "28% increased maximum Energy Shield"
+          },
+          {
+           "description": "+47 to Spirit"
+          },
+          {
+           "description": "+13% to all Elemental Resistances"
+          },
+          {
+           "description": "16% increased Rarity of Items found"
+          },
+          {
+           "description": "+4% to Quality of all Skills"
+          }
+         ]
+        }
+       },
+       "belt": {
+        "commonItem": {
+         "name": "Mageblood",
+         "isUnique": true,
+         "explicitDescriptions": [
+          {
+           "description": "Legacy of Gold"
+          },
+          {
+           "description": "Legacy of Gold"
+          },
+          {
+           "description": "Legacy of Basalt"
+          },
+          {
+           "description": "Legacy of Topaz"
+          },
+          {
+           "description": "All Mage's Legacies have 33% increased effect per duplicate Mage's Legacy you have"
+          }
+         ]
+        }
+       },
+       "body": {
+        "commonItem": {
+         "name": "Plate Vest",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+158 to Armour"
+          },
+          {
+           "description": "+147 to Evasion Rating"
+          },
+          {
+           "description": "141% increased Armour and Evasion"
+          },
+          {
+           "description": "+42 to maximum Life"
+          },
+          {
+           "description": "+24% to Fire Resistance"
+          },
+          {
+           "description": "+31% to Cold Resistance"
+          },
+          {
+           "description": "+41% of Armour also applies to Elemental Damage"
+          }
+         ]
+        }
+       },
+       "boots": {
+        "commonItem": {
+         "name": "Rawhide Boots",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "30% increased Movement Speed"
+          },
+          {
+           "description": "28% increased Armour and Evasion"
+          },
+          {
+           "description": "+31 to maximum Mana"
+          },
+          {
+           "description": "+37% to Fire Resistance"
+          },
+          {
+           "description": "+46 to Stun Threshold"
+          },
+          {
+           "description": "+31% to Lightning Resistance"
+          },
+          {
+           "description": "+14 to Strength and Intelligence"
+          }
+         ]
+        }
+       },
+       "flask1": {
+        "commonItem": {
+         "name": "Small Life Flask",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "70% more Recovery if used while on Low Life"
+          },
+          {
+           "description": "17% reduced Charges per use"
+          }
+         ]
+        }
+       },
+       "flask2": {
+        "commonItem": {
+         "name": "Small Mana Flask",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "76% increased Mana Recovered"
+          },
+          {
+           "description": "Removes 15% of Mana Recovered from Life when used"
+          },
+          {
+           "description": "27% reduced Charges per use"
+          }
+         ]
+        }
+       },
+       "gloves": {
+        "commonItem": {
+         "name": "Rawhide Gloves",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "31% increased Armour"
+          },
+          {
+           "description": "Adds 18 to 23 Physical Damage to Attacks"
+          },
+          {
+           "description": "+94 to maximum Life"
+          },
+          {
+           "description": "+23 to Dexterity"
+          },
+          {
+           "description": "+38% to Lightning Resistance"
+          },
+          {
+           "description": "+41% of Armour also applies to Elemental Damage"
+          }
+         ]
+        }
+       },
+       "helmet": {
+        "commonItem": {
+         "name": "Iron Hat",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "+213 to Armour"
+          },
+          {
+           "description": "31% increased Armour"
+          },
+          {
+           "description": "+130 to maximum Life"
+          },
+          {
+           "description": "+35% to Cold Resistance"
+          },
+          {
+           "description": "+22% to Lightning Resistance"
+          },
+          {
+           "description": "+23% of Armour also applies to Elemental Damage"
+          }
+         ]
+        }
+       },
+       "leftRing": {
+        "commonItem": {
+         "name": "Gold Ring",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "Adds 9 to 17 Cold damage to Attacks"
+          },
+          {
+           "description": "20% increased Fire Damage"
+          },
+          {
+           "description": "+16% to all Elemental Resistances"
+          },
+          {
+           "description": "+40% to Cold Resistance"
+          },
+          {
+           "description": "15% increased Rarity of Items found"
+          },
+          {
+           "description": "+156 to maximum Mana"
+          }
+         ]
+        }
+       },
+       "extraRing": null,
+       "mainHand": {
+        "set1": {
+         "commonItem": {
+          "name": "Thicket Bow",
+          "isUnique": false,
+          "explicitDescriptions": [
+           {
+            "description": "204% increased Spell Damage"
+           },
+           {
+            "description": "+68 to maximum Mana"
+           },
+           {
+            "description": "+5 to Level of all Fire Spell Skills"
+           },
+           {
+            "description": "29% increased Critical Spell Damage Bonus"
+           },
+           {
+            "description": "80% increased Flammability Magnitude"
+           },
+           {
+            "description": "Gain 53% of Damage as Extra Fire Damage"
+           }
+          ]
+         }
+        }
+       },
+       "offHand": {
+        "set1": {
+         "commonItem": null
+        }
+       },
+       "rightRing": {
+        "commonItem": {
+         "name": "Gold Ring",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "20% increased Fire Damage"
+          },
+          {
+           "description": "25% increased Chaos Damage"
+          },
+          {
+           "description": "13% increased Rarity of Items found"
+          },
+          {
+           "description": "+38% to Fire Resistance"
+          },
+          {
+           "description": "Gain 21 Mana per enemy killed"
+          },
+          {
+           "description": "+32% to Lightning Resistance"
+          }
+         ]
+        }
+       }
+      },
+      "skillGems": {
+       "gems": [
+        {
+         "activeSkill": {
+          "name": "Arc of Surging",
+          "gemSlug": "arc-of-surging",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "swift-affliction-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "added-lightning-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "blind-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "archmage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "burning-damage-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Anger",
+          "gemSlug": "anger",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "cast-on-critical-strike-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Animate Weapon of Ranged Arms",
+          "gemSlug": "animate-weapon-of-ranged-arms",
+          "level": 17
+         },
+         "subSkills": null
+        },
+        {
+         "activeSkill": {
+          "name": "Elemental Weakness",
+          "gemSlug": "elemental-weakness",
+          "level": 18
+         },
+         "subSkills": [
+          {
+           "gemSlug": "cast-on-death-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "cast-on-melee-kill-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "block-chance-reduction-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "cast-on-ward-break-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Arctic Armour",
+          "gemSlug": "arctic-armour",
+          "level": 18
+         },
+         "subSkills": [
+          {
+           "gemSlug": "cast-when-damage-taken-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "cooldown-recovery-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "cast-when-stunned-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "knockback-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Seismic Cry",
+          "gemSlug": "seismic-cry",
+          "level": 12
+         },
+         "subSkills": [
+          {
+           "gemSlug": "cluster-traps-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "corrupting-cry-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "cold-penetration-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Shockwave Totem",
+          "gemSlug": "shockwave-totem",
+          "level": 9
+         },
+         "subSkills": [
+          {
+           "gemSlug": "charged-traps-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "cold-to-fire-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Arcanist Brand",
+          "gemSlug": "arcanist-brand",
+          "level": 17
+         },
+         "subSkills": [
+          {
+           "gemSlug": "brutality-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "behead-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "archmage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "combustion-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Frost Bomb",
+          "gemSlug": "frost-bomb",
+          "level": 18
+         },
+         "subSkills": [
+          {
+           "gemSlug": "added-fire-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "cast-while-channelling-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "spell-echo-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "cooldown-recovery-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Animate Guardian",
+          "gemSlug": "animate-guardian",
+          "level": 18
+         },
+         "subSkills": [
+          {
+           "gemSlug": "ballista-totem-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "block-chance-reduction-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "barrage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "added-lightning-damage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "arrow-nova-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Flameblast",
+          "gemSlug": "flameblast",
+          "level": 19
+         },
+         "subSkills": [
+          {
+           "gemSlug": "blessed-call-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "chain-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "behead-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "blastchain-mine-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "controlled-destruction-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Arcane Cloak",
+          "gemSlug": "arcane-cloak",
+          "level": 18
+         },
+         "subSkills": [
+          {
+           "gemSlug": "tornado",
+           "gemType": "ACTIVE"
+          },
+          {
+           "gemSlug": "chance-to-bleed-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "chance-to-flee-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "cast-on-ward-break-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Arcane Link",
+          "gemSlug": "arcane-link",
+          "level": 17
+         },
+         "subSkills": [
+          {
+           "gemSlug": "chance-to-poison-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "charged-mines-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Tornado",
+          "gemSlug": "tornado",
+          "level": 16
+         },
+         "subSkills": [
+          {
+           "gemSlug": "charged-traps-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "close-combat-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "lifetap-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        }
+       ]
+      },
+      "passiveTree": {
+       "mainTree": {
+        "selectedSlugs": [
+         "node-6",
+         "node-27195",
+         "node-27307",
+         "node-27444",
+         "node-27604",
+         "node-1564",
+         "node-1652",
+         "node-3184",
+         "node-3362",
+         "node-3533",
+         "node-3656",
+         "node-4011",
+         "node-4207",
+         "node-6204",
+         "node-9294",
+         "node-10115",
+         "node-12536",
+         "node-12720",
+         "node-12824",
+         "node-12888",
+         "node-13120",
+         "node-13219",
+         "node-15144",
+         "node-15344",
+         "node-15438",
+         "node-15549",
+         "node-15697",
+         "node-15837",
+         "node-15973",
+         "node-16167",
+         "node-16246",
+         "node-27709",
+         "node-27806",
+         "node-27929",
+         "node-28076",
+         "node-28449",
+         "node-28609",
+         "node-28758",
+         "node-28887",
+         "node-29034",
+         "node-29171",
+         "node-32417",
+         "node-32509",
+         "node-16633",
+         "node-16790",
+         "node-16954",
+         "node-17749",
+         "node-17833",
+         "node-17988",
+         "node-10221",
+         "node-6289",
+         "node-29353",
+         "node-19679",
+         "node-19750",
+         "node-19919",
+         "node-20127",
+         "node-20402",
+         "node-20675",
+         "node-20832",
+         "node-20954",
+         "node-21143",
+         "node-18097",
+         "node-18229",
+         "node-21929",
+         "node-22061",
+         "node-18705",
+         "node-4300",
+         "node-8592",
+         "node-29543",
+         "node-29712",
+         "node-29870",
+         "node-30038",
+         "node-30205",
+         "node-30335",
+         "node-30439",
+         "node-30675",
+         "node-22748",
+         "node-22628",
+         "node-22488",
+         "node-30745",
+         "node-30919",
+         "node-31080",
+         "node-31291",
+         "node-31371",
+         "node-31508",
+         "node-31604",
+         "node-31758",
+         "node-31958",
+         "node-32059",
+         "node-5574",
+         "node-5629"
+        ]
+       },
+       "ascendancyTree": {
+        "selectedSlugs": [
+         "node-7364",
+         "node-7444",
+         "node-11645",
+         "node-11716",
+         "node-14001",
+         "node-14103",
+         "node-32251",
+         "node-24528",
+         "node-24704"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "content": [
+   {
+    "__typename": "NgfDocumentCmWidgetContentVariantsV1",
+    "id": "f7d82102-7e77-4a44-ad24-33b67e8ae7bf",
+    "data": {
+     "childrenVariants": [
+      {
+       "id": "856212c4-d8c5-495a-93f0-19aa09e44c23",
+       "title": "Até level 14",
+       "childrenIds": [
+        "b7e49b88-80b1-45d9-94b8-6d6416f59efe",
+        "cc991c05-592c-42fe-8804-6d2115bcc062",
+        "62398513-5c62-4772-8fbd-b84edb89bde8",
+        "b97a1ab8-bd05-4987-a5a3-22f3c1f1e10e"
+       ]
+      },
+      {
+       "id": "6c98b00a-2213-44f9-bf77-47a3af5da8ac",
+       "title": "Do 15 ao 30",
+       "childrenIds": [
+        "88505f2d-a505-4067-b4c3-8a52eafd41b8",
+        "a81162bc-ffc6-480b-a6e7-312afb06e332",
+        "50783c30-7026-4816-bd01-b2e9877de9b0",
+        "6aede49a-b334-4717-9ab5-caa0e196d05b"
+       ]
+      },
+      {
+       "id": "2",
+       "title": "Do 31 ao 51",
+       "childrenIds": [
+        "65a03cd9-d46c-4fa3-807b-3245996b1625",
+        "4b857708-8ebe-4db1-b26f-09e54d95f91b",
+        "2b550eb2-5abb-431b-8a9c-6d3bedf4b85a",
+        "c971b702-f3d9-4216-b11d-5aaefe0135f5"
+       ]
+      },
+      {
+       "id": "3",
+       "title": "Do 52 ao 58",
+       "childrenIds": [
+        "af522fa7-5e6a-4df8-b170-6fd215075883",
+        "18040a0a-424e-4116-b5f8-fc92f47d0a7e",
+        "112fd235-776d-441e-beb6-c41df5d68413",
+        "ef3787d2-6dc3-47b7-86b6-8d3d45262cc8"
+       ]
+      },
+      {
+       "id": "6",
+       "title": "59+",
+       "childrenIds": [
+        "39ce488f-7b5a-4155-a6ea-d08fbaa74449",
+        "5eb984c8-91f7-49cc-997b-9fe2a40ee829",
+        "e7e86a8f-5efb-4f5a-ad78-6d66621bd743",
+        "692683a9-1c26-40f1-8051-333674a64abe"
+       ]
+      },
+      {
+       "id": "9f6c1c02-1d23-4906-8dbe-0923ddb6fd50",
+       "title": "59+ Flameblast Swap (Opcional)",
+       "childrenIds": [
+        "c9573317-3014-41ac-aee6-36a049383bce",
+        "26d2f91e-6526-40c7-a2c0-d1fdc2b5e308",
+        "8e5c345f-7886-4d78-ab08-4b8088e1f9c9",
+        "1d9d58fe-53a4-4b79-9d8a-617133b7ae6c"
+       ]
+      },
+      {
+       "id": "7",
+       "title": "Early Endgame (Grenades)",
+       "childrenIds": [
+        "f3e8357e-7366-44a3-b8bd-8620cf661c86",
+        "9aff2b2c-814f-401d-a520-a958cffbbcf4",
+        "6ee228b4-af85-411c-acd1-887bb1f37c4c",
+        "bf9a68e0-729c-4dd7-ac2e-eee887bef2aa"
+       ]
+      },
+      {
+       "id": "8",
+       "title": "Mid Endgame (Grenades)",
+       "childrenIds": [
+        "cadad72f-07fe-48c9-9f13-e706b5fb0195",
+        "6d6f0464-1ea2-4e45-b5cc-8a37fd2693c9",
+        "ef4450c6-dd65-4243-ac64-be7677504cf1",
+        "7abc61a6-71f8-4b3e-96e2-65e2e7d2f0f7"
+       ]
+      },
+      {
+       "id": "9",
+       "title": "Mid Endgame (Flameblast)",
+       "childrenIds": [
+        "454ae9fa-4ade-4b57-991f-925ff9767cb2",
+        "081e039b-7a9d-4cd1-94ce-b7f92e58146f",
+        "e10d2a46-fdb9-4cb9-a130-0b70a06bb021",
+        "40cb2900-685b-4275-95de-75b695762597"
+       ]
+      },
+      {
+       "id": "a8843893-6832-4e37-890a-991c8c4f67ba",
+       "title": "Uber Endgame (Flameblast)",
+       "childrenIds": [
+        "8e273bdd-ebfe-4d6a-b800-f9589527298b",
+        "c31ff31b-2bc5-4a50-ae77-b5ecd6631de7",
+        "8d407ad9-a72d-43aa-b55a-f7f1227faa09",
+        "819f34cd-d13d-46f5-8494-90bad240e20a"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetEquipmentV1",
+    "id": "b7e49b88-80b1-45d9-94b8-6d6416f59efe",
+    "data": {
+     "descriptionPoeEquipment": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetSkillGemsV1",
+    "id": "cc991c05-592c-42fe-8804-6d2115bcc062",
+    "data": {
+     "descriptionPoeSkillGems": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetPassiveTreeV1",
+    "id": "62398513-5c62-4772-8fbd-b84edb89bde8",
+    "data": {
+     "descriptionPoe2PassiveTree": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetAtlasTreeV1",
+    "id": "b97a1ab8-bd05-4987-a5a3-22f3c1f1e10e",
+    "data": {
+     "descriptionPoe2AtlasTree": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetEquipmentV1",
+    "id": "88505f2d-a505-4067-b4c3-8a52eafd41b8",
+    "data": {
+     "descriptionPoeEquipment": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetSkillGemsV1",
+    "id": "a81162bc-ffc6-480b-a6e7-312afb06e332",
+    "data": {
+     "descriptionPoeSkillGems": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetPassiveTreeV1",
+    "id": "50783c30-7026-4816-bd01-b2e9877de9b0",
+    "data": {
+     "descriptionPoe2PassiveTree": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetAtlasTreeV1",
+    "id": "6aede49a-b334-4717-9ab5-caa0e196d05b",
+    "data": {
+     "descriptionPoe2AtlasTree": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetEquipmentV1",
+    "id": "65a03cd9-d46c-4fa3-807b-3245996b1625",
+    "data": {
+     "descriptionPoeEquipment": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetSkillGemsV1",
+    "id": "4b857708-8ebe-4db1-b26f-09e54d95f91b",
+    "data": {
+     "descriptionPoeSkillGems": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetPassiveTreeV1",
+    "id": "2b550eb2-5abb-431b-8a9c-6d3bedf4b85a",
+    "data": {
+     "descriptionPoe2PassiveTree": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetAtlasTreeV1",
+    "id": "c971b702-f3d9-4216-b11d-5aaefe0135f5",
+    "data": {
+     "descriptionPoe2AtlasTree": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetEquipmentV1",
+    "id": "af522fa7-5e6a-4df8-b170-6fd215075883",
+    "data": {
+     "descriptionPoeEquipment": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetSkillGemsV1",
+    "id": "18040a0a-424e-4116-b5f8-fc92f47d0a7e",
+    "data": {
+     "descriptionPoeSkillGems": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetPassiveTreeV1",
+    "id": "112fd235-776d-441e-beb6-c41df5d68413",
+    "data": {
+     "descriptionPoe2PassiveTree": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetAtlasTreeV1",
+    "id": "ef3787d2-6dc3-47b7-86b6-8d3d45262cc8",
+    "data": {
+     "descriptionPoe2AtlasTree": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetEquipmentV1",
+    "id": "39ce488f-7b5a-4155-a6ea-d08fbaa74449",
+    "data": {
+     "descriptionPoeEquipment": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetSkillGemsV1",
+    "id": "5eb984c8-91f7-49cc-997b-9fe2a40ee829",
+    "data": {
+     "descriptionPoeSkillGems": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetPassiveTreeV1",
+    "id": "e7e86a8f-5efb-4f5a-ad78-6d66621bd743",
+    "data": {
+     "descriptionPoe2PassiveTree": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetAtlasTreeV1",
+    "id": "692683a9-1c26-40f1-8051-333674a64abe",
+    "data": {
+     "descriptionPoe2AtlasTree": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetEquipmentV1",
+    "id": "c9573317-3014-41ac-aee6-36a049383bce",
+    "data": {
+     "descriptionPoeEquipment": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetSkillGemsV1",
+    "id": "26d2f91e-6526-40c7-a2c0-d1fdc2b5e308",
+    "data": {
+     "descriptionPoeSkillGems": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetPassiveTreeV1",
+    "id": "8e5c345f-7886-4d78-ab08-4b8088e1f9c9",
+    "data": {
+     "descriptionPoe2PassiveTree": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetAtlasTreeV1",
+    "id": "1d9d58fe-53a4-4b79-9d8a-617133b7ae6c",
+    "data": {
+     "descriptionPoe2AtlasTree": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetEquipmentV1",
+    "id": "f3e8357e-7366-44a3-b8bd-8620cf661c86",
+    "data": {
+     "descriptionPoeEquipment": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetSkillGemsV1",
+    "id": "9aff2b2c-814f-401d-a520-a958cffbbcf4",
+    "data": {
+     "descriptionPoeSkillGems": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetPassiveTreeV1",
+    "id": "6ee228b4-af85-411c-acd1-887bb1f37c4c",
+    "data": {
+     "descriptionPoe2PassiveTree": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetAtlasTreeV1",
+    "id": "bf9a68e0-729c-4dd7-ac2e-eee887bef2aa",
+    "data": {
+     "descriptionPoe2AtlasTree": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetEquipmentV1",
+    "id": "cadad72f-07fe-48c9-9f13-e706b5fb0195",
+    "data": {
+     "descriptionPoeEquipment": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetSkillGemsV1",
+    "id": "6d6f0464-1ea2-4e45-b5cc-8a37fd2693c9",
+    "data": {
+     "descriptionPoeSkillGems": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetPassiveTreeV1",
+    "id": "ef4450c6-dd65-4243-ac64-be7677504cf1",
+    "data": {
+     "descriptionPoe2PassiveTree": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetAtlasTreeV1",
+    "id": "7abc61a6-71f8-4b3e-96e2-65e2e7d2f0f7",
+    "data": {
+     "descriptionPoe2AtlasTree": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetEquipmentV1",
+    "id": "454ae9fa-4ade-4b57-991f-925ff9767cb2",
+    "data": {
+     "descriptionPoeEquipment": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetSkillGemsV1",
+    "id": "081e039b-7a9d-4cd1-94ce-b7f92e58146f",
+    "data": {
+     "descriptionPoeSkillGems": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetPassiveTreeV1",
+    "id": "e10d2a46-fdb9-4cb9-a130-0b70a06bb021",
+    "data": {
+     "descriptionPoe2PassiveTree": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetAtlasTreeV1",
+    "id": "40cb2900-685b-4275-95de-75b695762597",
+    "data": {
+     "descriptionPoe2AtlasTree": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetEquipmentV1",
+    "id": "8e273bdd-ebfe-4d6a-b800-f9589527298b",
+    "data": {
+     "descriptionPoeEquipment": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetSkillGemsV1",
+    "id": "c31ff31b-2bc5-4a50-ae77-b5ecd6631de7",
+    "data": {
+     "descriptionPoeSkillGems": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetPassiveTreeV1",
+    "id": "8d407ad9-a72d-43aa-b55a-f7f1227faa09",
+    "data": {
+     "descriptionPoe2PassiveTree": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetAtlasTreeV1",
+    "id": "819f34cd-d13d-46f5-8494-90bad240e20a",
+    "data": {
+     "descriptionPoe2AtlasTree": {
+      "value": null
+     }
+    }
+   }
+  ],
+  "tags": {
+   "data": [
+    {
+     "groupSlug": "class",
+     "slug": "duelist",
+     "name": "Duelist"
+    },
+    {
+     "groupSlug": "ascendancy",
+     "slug": "gladiator",
+     "name": "Gladiator"
+    }
+   ]
+  }
+ }
+}

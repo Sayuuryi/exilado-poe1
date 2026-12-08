@@ -1,0 +1,1184 @@
+{
+ "source": "https://mobalytics.gg/poe/builds/exemplo-a",
+ "field": "userGeneratedDocumentBySlug",
+ "document": {
+  "id": "00000000-0000-4000-8000-00000000000a",
+  "data": {
+   "name": "Build de exemplo A",
+   "pobCode": null,
+   "buildVariants": {
+    "values": {
+     "0": {
+      "id": "default-variant",
+      "equipment": {
+       "amulet": null,
+       "belt": {
+        "commonItem": {
+         "name": "Leather Belt",
+         "isUnique": false,
+         "explicitDescriptions": []
+        }
+       },
+       "body": null,
+       "boots": {
+        "commonItem": {
+         "name": "Rawhide Boots",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "10% increased Movement Speed"
+          }
+         ]
+        }
+       },
+       "flask1": {
+        "commonItem": {
+         "name": "Medium Life Flask",
+         "isUnique": false,
+         "explicitDescriptions": []
+        }
+       },
+       "flask2": {
+        "commonItem": {
+         "name": "Medium Mana Flask",
+         "isUnique": false,
+         "explicitDescriptions": []
+        }
+       },
+       "gloves": {
+        "commonItem": {
+         "name": "Rawhide Gloves",
+         "isUnique": false,
+         "explicitDescriptions": []
+        }
+       },
+       "helmet": {
+        "commonItem": {
+         "name": "Iron Hat",
+         "isUnique": false,
+         "explicitDescriptions": []
+        }
+       },
+       "leftRing": null,
+       "extraRing": null,
+       "mainHand": {
+        "set1": {
+         "commonItem": {
+          "name": "Thicket Bow",
+          "isUnique": false,
+          "explicitDescriptions": []
+         }
+        }
+       },
+       "offHand": {
+        "set1": {
+         "commonItem": null
+        }
+       },
+       "rightRing": null
+      },
+      "skillGems": {
+       "gems": [
+        {
+         "activeSkill": {
+          "name": "Assassin's Mark",
+          "gemSlug": "assassins-mark",
+          "level": 1
+         },
+         "subSkills": [
+          {
+           "gemSlug": "rage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "communion-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Autoexertion",
+          "gemSlug": "autoexertion",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "crystalfall-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "War Banner",
+          "gemSlug": "war-banner",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "charged-traps-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Automation",
+          "gemSlug": "automation",
+          "level": null
+         },
+         "subSkills": null
+        },
+        {
+         "activeSkill": {
+          "name": "Barrage",
+          "gemSlug": "barrage",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "cull-the-weak-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Ball Lightning",
+          "gemSlug": "ball-lightning",
+          "level": null
+         },
+         "subSkills": null
+        },
+        {
+         "activeSkill": {
+          "name": "Ball Lightning of Orbiting",
+          "gemSlug": "ball-lightning-of-orbiting",
+          "level": null
+         },
+         "subSkills": null
+        }
+       ]
+      },
+      "passiveTree": {
+       "mainTree": {
+        "selectedSlugs": [
+         "node-32662",
+         "node-32739",
+         "node-32942",
+         "node-33167",
+         "node-33435",
+         "node-33582",
+         "node-33718",
+         "node-33779",
+         "node-33897",
+         "node-33988",
+         "node-45317",
+         "node-45372",
+         "node-45558",
+         "node-40841"
+        ]
+       },
+       "ascendancyTree": {
+        "selectedSlugs": null
+       }
+      }
+     },
+     "1": {
+      "id": "2",
+      "equipment": {
+       "amulet": null,
+       "belt": {
+        "commonItem": {
+         "name": "Leather Belt",
+         "isUnique": false,
+         "explicitDescriptions": []
+        }
+       },
+       "body": {
+        "commonItem": {
+         "name": "Plate Vest",
+         "isUnique": false,
+         "explicitDescriptions": []
+        }
+       },
+       "boots": {
+        "commonItem": {
+         "name": "Rawhide Boots",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "15% increased Movement Speed"
+          }
+         ]
+        }
+       },
+       "flask1": {
+        "commonItem": {
+         "name": "Grand Life Flask",
+         "isUnique": false,
+         "explicitDescriptions": []
+        }
+       },
+       "flask2": {
+        "commonItem": {
+         "name": "Grand Mana Flask",
+         "isUnique": false,
+         "explicitDescriptions": []
+        }
+       },
+       "gloves": {
+        "commonItem": {
+         "name": "Rawhide Gloves",
+         "isUnique": false,
+         "explicitDescriptions": []
+        }
+       },
+       "helmet": {
+        "commonItem": {
+         "name": "Iron Hat",
+         "isUnique": false,
+         "explicitDescriptions": []
+        }
+       },
+       "leftRing": {
+        "commonItem": {
+         "name": "Topaz Ring",
+         "isUnique": false,
+         "explicitDescriptions": []
+        }
+       },
+       "extraRing": null,
+       "mainHand": {
+        "set1": {
+         "commonItem": {
+          "name": "Thicket Bow",
+          "isUnique": false,
+          "explicitDescriptions": [
+           {
+            "description": "5% increased Attack Speed"
+           }
+          ]
+         }
+        }
+       },
+       "offHand": {
+        "set1": {
+         "commonItem": null
+        }
+       },
+       "rightRing": {
+        "commonItem": {
+         "name": "Ruby Ring",
+         "isUnique": false,
+         "explicitDescriptions": []
+        }
+       }
+      },
+      "skillGems": {
+       "gems": [
+        {
+         "activeSkill": {
+          "name": "Autoexertion",
+          "gemSlug": "autoexertion",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "culling-strike-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "cursed-ground-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "ancestral-call-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Assassin's Mark",
+          "gemSlug": "assassins-mark",
+          "level": 1
+         },
+         "subSkills": [
+          {
+           "gemSlug": "rage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "communion-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Herald of Ice",
+          "gemSlug": "herald-of-ice",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "additional-accuracy-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "ancestral-call-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Armageddon Brand of Volatility",
+          "gemSlug": "armageddon-brand-of-volatility",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "charged-traps-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "War Banner",
+          "gemSlug": "war-banner",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "charged-traps-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Armageddon Brand of Recall",
+          "gemSlug": "armageddon-brand-of-recall",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "ancestral-call-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "crystalfall-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Barrage",
+          "gemSlug": "barrage",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "cull-the-weak-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Automation",
+          "gemSlug": "automation",
+          "level": null
+         },
+         "subSkills": null
+        }
+       ]
+      },
+      "passiveTree": {
+       "mainTree": {
+        "selectedSlugs": [
+         "node-32662",
+         "node-32739",
+         "node-32942",
+         "node-33167",
+         "node-33435",
+         "node-33582",
+         "node-33718",
+         "node-33779",
+         "node-33897",
+         "node-33988",
+         "node-45317",
+         "node-45558",
+         "node-40841",
+         "node-41026",
+         "node-35910",
+         "node-36017",
+         "node-35756",
+         "node-35706",
+         "node-35503",
+         "node-35334",
+         "node-34952",
+         "node-34225",
+         "node-34400",
+         "node-34487",
+         "node-34579",
+         "node-34661",
+         "node-34814",
+         "node-34144"
+        ]
+       },
+       "ascendancyTree": {
+        "selectedSlugs": null
+       }
+      }
+     },
+     "2": {
+      "id": "3",
+      "equipment": {
+       "amulet": null,
+       "belt": {
+        "commonItem": {
+         "name": "Leather Belt",
+         "isUnique": false,
+         "explicitDescriptions": []
+        }
+       },
+       "body": {
+        "commonItem": {
+         "name": "Plate Vest",
+         "isUnique": false,
+         "explicitDescriptions": []
+        }
+       },
+       "boots": {
+        "commonItem": {
+         "name": "Rawhide Boots",
+         "isUnique": false,
+         "explicitDescriptions": [
+          {
+           "description": "15% increased Movement Speed"
+          }
+         ]
+        }
+       },
+       "flask1": {
+        "commonItem": {
+         "name": "Grand Life Flask",
+         "isUnique": false,
+         "explicitDescriptions": []
+        }
+       },
+       "flask2": {
+        "commonItem": {
+         "name": "Grand Mana Flask",
+         "isUnique": false,
+         "explicitDescriptions": []
+        }
+       },
+       "gloves": {
+        "commonItem": {
+         "name": "Rawhide Gloves",
+         "isUnique": false,
+         "explicitDescriptions": []
+        }
+       },
+       "helmet": {
+        "commonItem": {
+         "name": "Hunter Hood",
+         "isUnique": false,
+         "explicitDescriptions": []
+        }
+       },
+       "leftRing": {
+        "commonItem": {
+         "name": "Topaz Ring",
+         "isUnique": false,
+         "explicitDescriptions": []
+        }
+       },
+       "extraRing": null,
+       "mainHand": {
+        "set1": {
+         "commonItem": {
+          "name": "Thicket Bow",
+          "isUnique": false,
+          "explicitDescriptions": [
+           {
+            "description": "5% increased Attack Speed"
+           }
+          ]
+         }
+        }
+       },
+       "offHand": {
+        "set1": {
+         "commonItem": null
+        }
+       },
+       "rightRing": {
+        "commonItem": {
+         "name": "Ruby Ring",
+         "isUnique": false,
+         "explicitDescriptions": []
+        }
+       }
+      },
+      "skillGems": {
+       "gems": [
+        {
+         "activeSkill": {
+          "name": "Autoexertion",
+          "gemSlug": "autoexertion",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "damage-on-full-life-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "deadly-ailments-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "ancestral-call-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "decay-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Assassin's Mark",
+          "gemSlug": "assassins-mark",
+          "level": 1
+         },
+         "subSkills": [
+          {
+           "gemSlug": "rage-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "destitution-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "knockback-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Artillery Ballista of Cross Strafe",
+          "gemSlug": "artillery-ballista-of-cross-strafe",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "devour-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Armageddon Brand of Volatility",
+          "gemSlug": "armageddon-brand-of-volatility",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "bloodsoaked-banner-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "critical-strike-affliction-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "War Banner",
+          "gemSlug": "war-banner",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "bloodsoaked-banner-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Armageddon Brand of Recall",
+          "gemSlug": "armageddon-brand-of-recall",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "ancestral-call-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "damage-on-full-life-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "cooldown-recovery-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Barrage",
+          "gemSlug": "barrage",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "coursing-current-support",
+           "gemType": "SUPPORT"
+          },
+          {
+           "gemSlug": "diminishment-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Ball Lightning of Static",
+          "gemSlug": "ball-lightning-of-static",
+          "level": null
+         },
+         "subSkills": [
+          {
+           "gemSlug": "destitution-support",
+           "gemType": "SUPPORT"
+          }
+         ]
+        },
+        {
+         "activeSkill": {
+          "name": "Bane",
+          "gemSlug": "bane",
+          "level": null
+         },
+         "subSkills": null
+        }
+       ]
+      },
+      "passiveTree": {
+       "mainTree": {
+        "selectedSlugs": [
+         "node-32662",
+         "node-32739",
+         "node-32942",
+         "node-33167",
+         "node-33435",
+         "node-33582",
+         "node-33718",
+         "node-33779",
+         "node-33897",
+         "node-33988",
+         "node-45317",
+         "node-45558",
+         "node-40841",
+         "node-41026",
+         "node-35910",
+         "node-35756",
+         "node-35706",
+         "node-35503",
+         "node-35334",
+         "node-34952",
+         "node-34225",
+         "node-36490",
+         "node-36704",
+         "node-37147",
+         "node-38662",
+         "node-40104",
+         "node-45696",
+         "node-40196",
+         "node-40351",
+         "node-40483",
+         "node-45887",
+         "node-46277",
+         "node-41169",
+         "node-41273",
+         "node-42133",
+         "node-46469",
+         "node-46636",
+         "node-46704",
+         "node-46896",
+         "node-47058",
+         "node-47212",
+         "node-47362",
+         "node-47471",
+         "node-47630",
+         "node-47902",
+         "node-48109",
+         "node-48156",
+         "node-48282",
+         "node-48406",
+         "node-48505",
+         "node-37419",
+         "node-37512",
+         "node-37623",
+         "node-48660",
+         "node-48760",
+         "node-34144",
+         "node-48823",
+         "node-48971",
+         "node-49153",
+         "node-44797"
+        ]
+       },
+       "ascendancyTree": {
+        "selectedSlugs": null
+       }
+      }
+     }
+    }
+   }
+  },
+  "content": [
+   {
+    "__typename": "NgfDocumentCmWidgetContentVariantsV1",
+    "id": "f7d82102-7e77-4a44-ad24-33b67e8ae7bf",
+    "data": {
+     "childrenVariants": [
+      {
+       "id": "default-variant",
+       "title": "Level 1-14 (Act 1)",
+       "childrenIds": [
+        "4b46748c-2c9b-4cb5-b49e-7d4dddb609b6",
+        "1585fa3f-2f44-4b0f-9f68-7b135bec985c",
+        "739a0a0f-6bd0-4807-8096-eee5ae1617ec",
+        "7a2a5b46-bdb0-4d8c-aa13-0c4a3b136141"
+       ]
+      },
+      {
+       "id": "2",
+       "title": "Level 15-28 (Act 2)",
+       "childrenIds": [
+        "7ea65746-5cdb-46be-a1db-b2fba515bfb8",
+        "d1248e7b-e77a-41d4-bb40-c0e84aaf4287",
+        "b9163e20-edc1-4a27-a7a0-cf3cd3208f27",
+        "26be9390-acc9-47b6-91d5-afe04ee7a121"
+       ]
+      },
+      {
+       "id": "3",
+       "title": "Level 29-58+ (Act 3+)",
+       "childrenIds": [
+        "0c115235-1b05-4fd8-8dac-0f1eda189f02",
+        "47152ced-526b-4009-9629-3ceac469068b",
+        "deb32975-e1df-4edb-8796-5d77c0f47021",
+        "556606ff-7db8-4859-bf20-936a0a2a02c0"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetEquipmentV1",
+    "id": "4b46748c-2c9b-4cb5-b49e-7d4dddb609b6",
+    "data": {
+     "descriptionPoeEquipment": {
+      "value": {
+       "root": {
+        "type": "root",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "text": "Nota de exemplo 1"
+           }
+          ]
+         },
+         {
+          "type": "list",
+          "children": [
+           {
+            "type": "listitem",
+            "children": [
+             {
+              "type": "text",
+              "text": "Primeiro ponto"
+             }
+            ]
+           },
+           {
+            "type": "listitem",
+            "children": [
+             {
+              "type": "text",
+              "text": "Segundo"
+             },
+             {
+              "type": "linebreak"
+             },
+             {
+              "type": "text",
+              "text": "linha"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetSkillGemsV1",
+    "id": "1585fa3f-2f44-4b0f-9f68-7b135bec985c",
+    "data": {
+     "descriptionPoeSkillGems": {
+      "value": {
+       "root": {
+        "type": "root",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "text": "Nota de exemplo 2"
+           }
+          ]
+         },
+         {
+          "type": "list",
+          "children": [
+           {
+            "type": "listitem",
+            "children": [
+             {
+              "type": "text",
+              "text": "Primeiro ponto"
+             }
+            ]
+           },
+           {
+            "type": "listitem",
+            "children": [
+             {
+              "type": "text",
+              "text": "Segundo"
+             },
+             {
+              "type": "linebreak"
+             },
+             {
+              "type": "text",
+              "text": "linha"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetPassiveTreeV1",
+    "id": "739a0a0f-6bd0-4807-8096-eee5ae1617ec",
+    "data": {
+     "descriptionPoe2PassiveTree": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetAtlasTreeV1",
+    "id": "7a2a5b46-bdb0-4d8c-aa13-0c4a3b136141",
+    "data": {
+     "descriptionPoe2AtlasTree": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetEquipmentV1",
+    "id": "7ea65746-5cdb-46be-a1db-b2fba515bfb8",
+    "data": {
+     "descriptionPoeEquipment": {
+      "value": {
+       "root": {
+        "type": "root",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "text": "Nota de exemplo 3"
+           }
+          ]
+         },
+         {
+          "type": "list",
+          "children": [
+           {
+            "type": "listitem",
+            "children": [
+             {
+              "type": "text",
+              "text": "Primeiro ponto"
+             }
+            ]
+           },
+           {
+            "type": "listitem",
+            "children": [
+             {
+              "type": "text",
+              "text": "Segundo"
+             },
+             {
+              "type": "linebreak"
+             },
+             {
+              "type": "text",
+              "text": "linha"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetSkillGemsV1",
+    "id": "d1248e7b-e77a-41d4-bb40-c0e84aaf4287",
+    "data": {
+     "descriptionPoeSkillGems": {
+      "value": {
+       "root": {
+        "type": "root",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "text": "Nota de exemplo 4"
+           }
+          ]
+         },
+         {
+          "type": "list",
+          "children": [
+           {
+            "type": "listitem",
+            "children": [
+             {
+              "type": "text",
+              "text": "Primeiro ponto"
+             }
+            ]
+           },
+           {
+            "type": "listitem",
+            "children": [
+             {
+              "type": "text",
+              "text": "Segundo"
+             },
+             {
+              "type": "linebreak"
+             },
+             {
+              "type": "text",
+              "text": "linha"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetPassiveTreeV1",
+    "id": "b9163e20-edc1-4a27-a7a0-cf3cd3208f27",
+    "data": {
+     "descriptionPoe2PassiveTree": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetAtlasTreeV1",
+    "id": "26be9390-acc9-47b6-91d5-afe04ee7a121",
+    "data": {
+     "descriptionPoe2AtlasTree": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetEquipmentV1",
+    "id": "0c115235-1b05-4fd8-8dac-0f1eda189f02",
+    "data": {
+     "descriptionPoeEquipment": {
+      "value": {
+       "root": {
+        "type": "root",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "text": "Nota de exemplo 5"
+           }
+          ]
+         },
+         {
+          "type": "list",
+          "children": [
+           {
+            "type": "listitem",
+            "children": [
+             {
+              "type": "text",
+              "text": "Primeiro ponto"
+             }
+            ]
+           },
+           {
+            "type": "listitem",
+            "children": [
+             {
+              "type": "text",
+              "text": "Segundo"
+             },
+             {
+              "type": "linebreak"
+             },
+             {
+              "type": "text",
+              "text": "linha"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetSkillGemsV1",
+    "id": "47152ced-526b-4009-9629-3ceac469068b",
+    "data": {
+     "descriptionPoeSkillGems": {
+      "value": {
+       "root": {
+        "type": "root",
+        "children": [
+         {
+          "type": "paragraph",
+          "children": [
+           {
+            "type": "text",
+            "text": "Nota de exemplo 6"
+           }
+          ]
+         },
+         {
+          "type": "list",
+          "children": [
+           {
+            "type": "listitem",
+            "children": [
+             {
+              "type": "text",
+              "text": "Primeiro ponto"
+             }
+            ]
+           },
+           {
+            "type": "listitem",
+            "children": [
+             {
+              "type": "text",
+              "text": "Segundo"
+             },
+             {
+              "type": "linebreak"
+             },
+             {
+              "type": "text",
+              "text": "linha"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetPassiveTreeV1",
+    "id": "deb32975-e1df-4edb-8796-5d77c0f47021",
+    "data": {
+     "descriptionPoe2PassiveTree": {
+      "value": null
+     }
+    }
+   },
+   {
+    "__typename": "Poe2DocumentUgWidgetAtlasTreeV1",
+    "id": "556606ff-7db8-4859-bf20-936a0a2a02c0",
+    "data": {
+     "descriptionPoe2AtlasTree": {
+      "value": null
+     }
+    }
+   }
+  ],
+  "tags": {
+   "data": [
+    {
+     "groupSlug": "class",
+     "slug": "ranger",
+     "name": "Ranger"
+    }
+   ]
+  }
+ }
+}

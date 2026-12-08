@@ -258,7 +258,8 @@ export class GemsOverlayComponent implements AfterViewInit, OnDestroy {
     const icons = this.icons();
     // The icon list uses the straight apostrophe ("Sniper's Mark"); some build texts bring the curly one.
     const key = (s: string) => s.replace(/’/g, "'").toLowerCase();
-    return icons[key(en)] ?? icons[key(stripTier(en))] ?? '';
+    // Path of Building writes PoE1 supports without "Support"; the picture list uses the in-game name.
+    return icons[key(en)] ?? icons[`${key(en)} support`] ?? icons[key(stripTier(en))] ?? '';
   }
 
   private groupView(g: GroupLike, index: number, isHit: (name: string) => boolean, searchNames: string[]): GroupView {
