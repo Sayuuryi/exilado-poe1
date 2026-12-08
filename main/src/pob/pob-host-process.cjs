@@ -112,7 +112,7 @@ class HostState {
   loadBuild({ pob_path = '', build_path = '', context = 'MAP', item_set = '', tree_set = '', loadout = '' } = {}) {
     const rawBuild = String(build_path || '').trim();
     if (!rawBuild) {
-      throw new PobError('NO_BUILD_LOADED', 'No PoB2 build file path was provided.');
+      throw new PobError('NO_BUILD_LOADED', 'No PoB build file path was provided.');
     }
     const resolvedBuild = path.resolve(rawBuild);
     if (!fs.existsSync(resolvedBuild)) {
@@ -170,7 +170,7 @@ class HostState {
 
   setPreset({ context, item_set, tree_set, loadout } = {}) {
     if (!this.host || !this.buildPath) {
-      throw new PobError('NO_BUILD_LOADED', 'Load a PoB2 build before changing presets.');
+      throw new PobError('NO_BUILD_LOADED', 'Load a PoB build before changing presets.');
     }
     return this.loadBuild({
       pob_path: this.pobPath,
@@ -232,7 +232,7 @@ const HANDLERS = {
 
   list_presets(state) {
     if (!state.host || !state.buildPath) {
-      throw new PobError('NO_BUILD_LOADED', 'Load a PoB2 build before listing presets.');
+      throw new PobError('NO_BUILD_LOADED', 'Load a PoB build before listing presets.');
     }
     return { ...state._collectPresets(state.host), context: state.context };
   },
@@ -249,7 +249,7 @@ const HANDLERS = {
   evaluate_item(state, params) {
     const buildPath = String(params?.build_path || state.buildPath || '').trim();
     if (!buildPath) {
-      throw new PobError('NO_BUILD_LOADED', 'No PoB2 build is configured or loaded.');
+      throw new PobError('NO_BUILD_LOADED', 'No PoB build is configured or loaded.');
     }
     const pobPath = params?.pob_path || state.pobPath;
     const context = normalizeContext(params?.context || state.context || 'MAP');
@@ -315,7 +315,7 @@ function toErrorPayload(err) {
   if (err && typeof err === 'object' && err.code && err.message) {
     return { code: String(err.code), message: String(err.message), details: err.details ?? null };
   }
-  return { code: 'HOST_ERROR', message: String(err?.message || err || 'Unknown PoB2 host error'), details: null };
+  return { code: 'HOST_ERROR', message: String(err?.message || err || 'Unknown PoB host error'), details: null };
 }
 
 function sendReply(payload) {

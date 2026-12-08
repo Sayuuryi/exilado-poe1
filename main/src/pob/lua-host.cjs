@@ -11,7 +11,7 @@ const LUA_GLOBALSINDEX = -10002;
 
 class PobError extends Error {
   constructor(code, message, details = null) {
-    super(String(message || code || 'PoB2 error'));
+    super(String(message || code || 'PoB error'));
     this.name = 'PobError';
     this.code = String(code || 'SIDECAR_ERROR');
     this.details = details ?? null;

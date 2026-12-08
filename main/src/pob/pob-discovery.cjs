@@ -135,8 +135,8 @@ function analyzeManifest(xmlText) {
       manifestVersion: version,
       reason:
         provenance === 'mismatch'
-          ? 'manifest identity does not match a validated PoB2 installation'
-          : 'manifest has no trusted PoB2 provenance field',
+          ? 'manifest identity does not match a validated Path of Building Community installation'
+          : 'manifest has no trusted Path of Building Community provenance field',
     };
   }
 
@@ -219,7 +219,7 @@ function resolvePobLayout(rawPath) {
 function validatePobPath(rawPath) {
   const clean = String(rawPath || '').trim();
   if (!clean) {
-    return { valid: false, code: 'POB_PATH_INVALID', message: 'No PoB2 path provided.', details: null };
+    return { valid: false, code: 'POB_PATH_INVALID', message: 'No Path of Building path provided.', details: null };
   }
 
   const resolved = resolvePobLayout(clean);

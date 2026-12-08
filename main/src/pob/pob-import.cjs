@@ -107,7 +107,7 @@ function parseAndExtractBuildMeta(xmlText) {
   const targetVersion = readAttr('targetVersion');
   const displayClass = ascendancy && ascendancy.toLowerCase() !== 'none' ? ascendancy : className;
   const parts = [displayClass, level ? `Lv ${level}` : ''].filter(Boolean);
-  const suggestedName = parts.length ? parts.join(' · ') : 'Imported PoB2 Build';
+  const suggestedName = parts.length ? parts.join(' · ') : 'Imported PoB Build';
 
   return {
     xmlBytes: Buffer.from(stripped, 'utf8'),
@@ -144,7 +144,7 @@ function atomicWriteBytes(destPath, data) {
 async function importPobCode(rawInput, destPath = '') {
   const input = String(rawInput || '').trim();
   if (!input) {
-    throw new Error('No PoB2 code, XML, or pobb.in link was provided.');
+    throw new Error('No PoB code, XML, or pobb.in link was provided.');
   }
 
   let sourceKind = 'code';

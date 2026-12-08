@@ -203,7 +203,7 @@ async function buildData(profileId) {
     if (!isPobXml(xml)) return { ok: false, code: 'INVALID_XML', error: tr('O arquivo da build não é do Path of Building.', 'The build file is not a Path of Building file.') };
     return { ok: true, data: { profileId: profile.id, name: profile.name || '', ...parseBuildData(xml) } };
   } catch (err) {
-    dlog('build do PoB2: leitura falhou', { code: err?.code || 'erro' });
+    dlog('build do PoB: leitura falhou', { code: err?.code || 'erro' });
     return { ok: false, code: 'READ_FAILED', error: tr('Não foi possível ler o arquivo da build.', 'Could not read the build file.') };
   }
 }

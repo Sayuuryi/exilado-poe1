@@ -81,7 +81,7 @@ class PobWorker {
       const { utilityProcess } = require('electron');
       return utilityProcess.fork(hostScript, [], {
         stdio: 'pipe',
-        serviceName: 'PoB2 Lua Host',
+        serviceName: 'PoB Lua Host',
       });
     }
     return fork(hostScript, [], {
@@ -167,7 +167,7 @@ class PobWorker {
       const errObj = msg.error || {};
       entry.resolve({
         ok: false,
-        error: String(errObj.message || 'Unknown error in PoB2 engine.'),
+        error: String(errObj.message || 'Unknown error in the PoB engine.'),
         code: String(errObj.code || 'SIDECAR_ERROR'),
         details: errObj.details ?? null,
       });

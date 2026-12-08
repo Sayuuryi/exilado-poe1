@@ -108,7 +108,7 @@ function ensureBuildFromParams(state, params = {}) {
   const buildPath = String(params.build_path || '').trim();
   if (!buildPath) {
     if (!state.host || !state.buildPath) {
-      throw new PobError('NO_BUILD_LOADED', 'No PoB2 build is configured or loaded.');
+      throw new PobError('NO_BUILD_LOADED', 'No PoB build is configured or loaded.');
     }
     return;
   }
@@ -129,7 +129,7 @@ function ensureBuildFromParams(state, params = {}) {
 
 function dispatchTrader(state, method, params = {}) {
   if (!state.host || !state.buildPath) {
-    throw new PobError('NO_BUILD_LOADED', 'Load a PoB2 build before using the Trade upgrade finder.');
+    throw new PobError('NO_BUILD_LOADED', 'Load a PoB build before using the Trade upgrade finder.');
   }
   // Drain any deferred restore transaction before reading or simulating.
   state.host.dispatchBridge('get_build_info');
