@@ -21,6 +21,10 @@ const BASE_CLASSES: VendorOption[] = [
   ...VENDOR_CLASSES.flatMap((g) => g.options),
   { id: 'lflasks', en: 'Life Flasks', pt: 'Frascos de Vida', pattern: 's: life f', ptPattern: 'm: frascos de v' },
   { id: 'mflasks', en: 'Mana Flasks', pt: 'Frascos de Mana', pattern: 's: mana f', ptPattern: 'm: frascos de m' },
+  { id: 'uflasks', en: 'Utility Flasks', pt: 'Frascos de Utilidade', pattern: 's: util', ptPattern: 'm: frascos de u' },
+  { id: 'tinctures', en: 'Tinctures', pt: 'Tinturas', pattern: 's: tinc', ptPattern: 'm: tint' },
+  { id: 'jewels', en: 'Jewels', pt: 'Joias', pattern: 's: jew', ptPattern: 'm: joias$' },
+  { id: 'ajewels', en: 'Abyss Jewels', pt: 'Joias Abissais', pattern: 's: abyss j', ptPattern: 'm: joias ab' },
 ];
 const RARITIES: Record<ModKind, string[]> = { tablet: ['rare', 'magic', 'normal'], relic: [], base: ['rare', 'magic', 'normal'] };
 

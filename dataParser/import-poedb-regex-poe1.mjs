@@ -28,13 +28,22 @@ const SETS = {
   quivers: single('Quivers'),
   wands: single('Wands'),
   sceptres: single('Sceptres'),
-  swords1: [['', 'One_Hand_Swords'], ['', 'Thrusting_One_Hand_Swords']],
+  swords1: [
+    ['', 'One_Hand_Swords'],
+    ['', 'Thrusting_One_Hand_Swords'],
+  ],
   axes1: single('One_Hand_Axes'),
   maces1: single('One_Hand_Maces'),
   claws: single('Claws'),
-  daggers: [['', 'Daggers'], ['', 'Rune_Daggers']],
+  daggers: [
+    ['', 'Daggers'],
+    ['', 'Rune_Daggers'],
+  ],
   bows: single('Bows'),
-  staves: [['', 'Staves'], ['', 'Warstaves']],
+  staves: [
+    ['', 'Staves'],
+    ['', 'Warstaves'],
+  ],
   swords2: single('Two_Hand_Swords'),
   axes2: single('Two_Hand_Axes'),
   maces2: single('Two_Hand_Maces'),
@@ -43,6 +52,17 @@ const SETS = {
   belts: single('Belts'),
   lflasks: single('Life_Flasks'),
   mflasks: single('Mana_Flasks'),
+  uflasks: single('Utility_Flasks'),
+  tinctures: single('Tinctures'),
+  // Jewel class pages list the bases but not the modifiers: those come from each base page (third item).
+  jewels: [['', 'Jewels', ['Crimson_Jewel', 'Viridian_Jewel', 'Cobalt_Jewel', 'Prismatic_Jewel']]],
+  ajewels: [
+    [
+      '',
+      'Abyss_Jewels',
+      ['Murderous_Eye_Jewel', 'Searching_Eye_Jewel', 'Hypnotic_Eye_Jewel', 'Ghastly_Eye_Jewel'],
+    ],
+  ],
 };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -100,11 +120,19 @@ function modsView(html) {
 const NUM = /\(\s*-?[\d.]+\s*[—–-]\s*-?[\d.]+\s*\)|\d+(?:\.\d+)?/g;
 /** "(5—8)% increased X" → "#% increased X". */
 const template = (line) => line.replace(NUM, '#').trim();
-const lines = (html) => text(html).split('\n').map((l) => l.trim()).filter(Boolean);
-const maxOf = (line) => Math.max(0, ...[...line.matchAll(/\d+(?:\.\d+)?/g)].map((m) => Number(m[0])));
+const lines = (html) =>
+  text(html)
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean);
+const maxOf = (line) =>
+  Math.max(0, ...[...line.matchAll(/\d+(?:\.\d+)?/g)].map((m) => Number(m[0])));
 
 /** Implicit and property lines of a piece of HTML. */
-const shown = (html) => [...html.matchAll(/<div class="(?:implicitMod|property)">(.*?)<\/div>/g)].flatMap((m) => lines(m[1]));
+const shown = (html) =>
+  [...html.matchAll(/<div class="(?:implicitMod|property)">(.*?)<\/div>/g)].flatMap((m) =>
+    lines(m[1]),
+  );
 
 /** Base items of a class page (white item cards): name, implicit and property lines. */
 function cards(html) {
@@ -123,39 +151,52 @@ async function build(id, pages) {
   const bases = new Map();
   const mods = new Map();
   const extra = { en: new Set(), pt: new Set() };
-  for (const [sub, slug] of pages) {
+  for (const [sub, slug, modPages] of pages) {
     const us = await page('us', slug);
     const pt = await page('pt', slug);
-    if (!us.includes('new ModsView(')) continue;
-    const en = modsView(us);
-    const br = modsView(pt);
-    const enCards = cards(us);
-    const ptCards = cards(pt);
-    if (!enCards.length) throw new Error(`${slug}: no bases found`);
-    enCards.forEach((c, i) => {
-      const p = ptCards[i];
-      if (!bases.has(c.name)) bases.set(c.name, { en: c.name, pt: p?.name ?? c.name, sub });
-      c.extra.forEach((l) => extra.en.add(template(l)));
-      p?.extra.forEach((l) => extra.pt.add(template(l)));
-    });
-    // Portuguese rows are matched by the modifier code (same hover id); position is the fallback.
-    const byHover = new Map((br.normal ?? []).filter((r) => r.hover).map((r) => [r.hover, r]));
-    (en.normal ?? []).forEach((r, i) => {
-      const gen = Number(r.ModGenerationTypeID);
-      if (!(Number(r.DropChance) > 0) || (gen !== 1 && gen !== 2)) return;
-      const p = byHover.get(r.hover) ?? br.normal?.[i];
-      const raw = lines(r.str);
-      const enLines = raw.map(template);
-      // Rows poedb has no game text for show the internal stat name ("some stat +% [#]").
-      if (!enLines.length || enLines.some((l) => /^[a-z]/.test(l))) return;
-      const key = `${gen}|${enLines.join('|')}`;
-      const cur = mods.get(key) ?? { gen, en: enLines, pt: p ? lines(p.str).map(template) : [], max: 0, subs: new Set() };
-      cur.max = Math.max(cur.max, maxOf(raw[0]));
-      const dec = decimals(raw);
-      if (dec.length) cur.dec = [...new Set([...(cur.dec ?? []), ...dec])];
-      if (sub) cur.subs.add(sub);
-      mods.set(key, cur);
-    });
+    // With base pages given, only those bases (the class page also lists unique-only bases such as Timeless Jewel).
+    const only = (list) => (modPages ? list.filter((c) => modPages.includes(c.name.replace(/ /g, '_'))) : list);
+    const enCards = only(cards(us));
+    const ptCards = cards(pt).filter((_, i) => !modPages || modPages.includes(cards(us)[i]?.name.replace(/ /g, '_')));
+    // One request at a time (poedb asks for a pause between pages).
+    const sources = [];
+    for (const m of modPages ?? []) sources.push([await page('us', m), await page('pt', m)]);
+    for (const [modUs, modPt] of modPages ? sources : [[us, pt]]) {
+      if (!modUs.includes('new ModsView(')) continue;
+      const en = modsView(modUs);
+      const br = modsView(modPt);
+      if (!enCards.length) throw new Error(`${slug}: no bases found`);
+      enCards.forEach((c, i) => {
+        const p = ptCards[i];
+        if (!bases.has(c.name)) bases.set(c.name, { en: c.name, pt: p?.name ?? c.name, sub });
+        c.extra.forEach((l) => extra.en.add(template(l)));
+        p?.extra.forEach((l) => extra.pt.add(template(l)));
+      });
+      // Portuguese rows are matched by the modifier code (same hover id); position is the fallback.
+      const byHover = new Map((br.normal ?? []).filter((r) => r.hover).map((r) => [r.hover, r]));
+      (en.normal ?? []).forEach((r, i) => {
+        const gen = Number(r.ModGenerationTypeID);
+        if (!(Number(r.DropChance) > 0) || (gen !== 1 && gen !== 2)) return;
+        const p = byHover.get(r.hover) ?? br.normal?.[i];
+        const raw = lines(r.str);
+        const enLines = raw.map(template);
+        // Rows poedb has no game text for show the internal stat name ("some stat +% [#]").
+        if (!enLines.length || enLines.some((l) => /^[a-z]/.test(l))) return;
+        const key = `${gen}|${enLines.join('|')}`;
+        const cur = mods.get(key) ?? {
+          gen,
+          en: enLines,
+          pt: p ? lines(p.str).map(template) : [],
+          max: 0,
+          subs: new Set(),
+        };
+        cur.max = Math.max(cur.max, maxOf(raw[0]));
+        const dec = decimals(raw);
+        if (dec.length) cur.dec = [...new Set([...(cur.dec ?? []), ...dec])];
+        if (sub) cur.subs.add(sub);
+        mods.set(key, cur);
+      });
+    }
   }
   const data = {
     bases: [...bases.values()],
