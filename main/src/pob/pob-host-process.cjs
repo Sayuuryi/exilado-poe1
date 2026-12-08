@@ -77,7 +77,7 @@ class HostState {
       if (!candidate) {
         throw new PobError(
           'POB_PATH_INVALID',
-          'Path of Building 2 installation folder was not found. Select it in settings.',
+          'Path of Building Community installation folder was not found. Select it in settings.',
         );
       }
     }

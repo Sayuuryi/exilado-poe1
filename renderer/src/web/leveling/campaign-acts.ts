@@ -23,3 +23,12 @@ export function actFromAreaId(areaId: string): number | null {
   if (m[1] === '1') return act >= 1 && act <= 5 ? act : null;
   return act >= 6 && act <= ENDGAME_ACT ? act : null;
 }
+
+// Campaign labyrinths (normal, cruel, merciless) and their entrance count; the Eternal one ("EndGame_...") is endgame.
+const CAMPAIGN_LAB_RE = /^([123]_Labyrinth|Labyrinth_Airlock)/i;
+
+/** Area of the campaign (acts 1-10 and their labyrinths); maps, Synthesis, Maven and the rest are endgame. */
+export function isCampaignArea(areaId: string, act: number | null): boolean {
+  if (CAMPAIGN_LAB_RE.test(areaId)) return true;
+  return act !== null && act < ENDGAME_ACT;
+}

@@ -27,4 +27,10 @@ assert.equal(seedSeconds(0, T0, T0 + 5 * MIN), 0, 'sem entrada conhecida');
 assert.equal(seedSeconds(T0 + MIN, T0, T0 + 3 * MIN), 120, 'conta desde a entrada do personagem novo');
 assert.equal(seedSeconds(T0 + MIN, T0, T0 + 60 * MIN), 600, 'no máximo 10 min');
 
-console.log('reinício do cronômetro: 18 testes OK');
+// Only the campaign counts (area ids as the PoE1 log writes them).
+const { isCampaignArea, actFromAreaId } = await import('../renderer/src/web/leveling/campaign-acts.ts');
+const camp = (id) => isCampaignArea(id, actFromAreaId(id));
+for (const id of ['1_1_1', '1_1_town', '2_6_7_1', '2_10_6', '1_Labyrinth_boss_1', '2_Labyrinth_boss_3', '3_Labyrinth_boss_2', 'Labyrinth_Airlock']) assert.equal(camp(id), true, 'campanha: ' + id);
+for (const id of ['MapWorldsDunes', 'Synthesis_MapGuardian1', 'MavenHub', 'EndGame_Labyrinth_boss_1', 'Delve_Main', 'HeistHub', '2_11_endgame_town']) assert.equal(camp(id), false, 'fora da campanha: ' + id);
+
+console.log('reinício do cronômetro: 18 testes OK; áreas da campanha: 15 OK');

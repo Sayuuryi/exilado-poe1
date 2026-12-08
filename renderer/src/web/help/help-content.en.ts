@@ -143,7 +143,7 @@ export const HELP_EN: HelpSection[] = [
       { t: 'h', text: 'Performance and timer' },
       {
         t: 'p',
-        text: 'The **Performance** view shows the time of each act, the record and the difference, and saves it all to a spreadsheet with **Export CSV**. The timer pauses on its own when the game loses focus, when the character stands still and on the login screen. The rules are in **Settings → Campaign**.',
+        text: 'The **Performance** view shows the time of each act, the record and the difference, and saves it all to a spreadsheet with **Export CSV**. The timer pauses on its own with the game closed, after 10 seconds without touching the keyboard and mouse, in maps and when you play another character. The rules are in **Settings → Campaign**.',
       },
       { t: 'h', text: 'HUD' },
       {

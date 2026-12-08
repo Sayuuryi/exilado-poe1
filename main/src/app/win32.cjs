@@ -43,6 +43,7 @@ function load() {
       MapVirtualKeyW: user32.func('uint32_t __stdcall MapVirtualKeyW(uint32_t code, uint32_t mapType)'),
       GetWindowThreadProcessId: user32.func('uint32_t __stdcall GetWindowThreadProcessId(void* hWnd, _Out_ uint32_t* pid)'),
       FindWindowW: user32.func('void* __stdcall FindWindowW(str16 cls, str16 title)'),
+      FindWindowExW: user32.func('void* __stdcall FindWindowExW(void* parent, void* after, str16 cls, str16 title)'),
       SystemParametersInfoW: user32.func('bool __stdcall SystemParametersInfoW(uint32_t action, uint32_t param, _Out_ uint32_t* pv, uint32_t winIni)'),
       // Read only: draws the app's windows in OBS in the same order.
       GetTopWindow: user32.func('void* __stdcall GetTopWindow(void* hWnd)'),
@@ -241,12 +242,30 @@ function matchExePath(full, title) {
   return OTHER_GAME_RE.test(full) || OTHER_GAME_RE.test(String(title)) ? '' : 'executável';
 }
 
-// Finds the window by class only (the process is not opened); null = could not check.
+// PoE2 uses the same window class: a POEWindowClass window counts only when its title and install folder are not PoE2's.
+let poeWinCache = { at: 0, hwnd: null };
+const POE_WIN_TTL_MS = 1000;
+
+function poe1Window(a) {
+  const now = Date.now();
+  if (now - poeWinCache.at < POE_WIN_TTL_MS) return poeWinCache.hwnd;
+  let found = null;
+  for (let h = a.FindWindowExW(null, null, 'POEWindowClass', null), n = 0; h && n < 64; h = a.FindWindowExW(null, h, 'POEWindowClass', null), n++) {
+    const title = readWide(a.GetWindowTextW, h);
+    if (OTHER_GAME_RE.test(title) || OTHER_GAME_RE.test(exePathOf(a, h))) continue;
+    found = h;
+    break;
+  }
+  poeWinCache = { at: now, hwnd: found };
+  return found;
+}
+
+// Finds the PoE1 window by class (the process is only opened to tell PoE2 apart); null = could not check.
 function gameWindowExists() {
   const a = load();
-  if (!a || !a.FindWindowW) return null;
+  if (!a || !a.FindWindowExW) return null;
   try {
-    return !!a.FindWindowW('POEWindowClass', null);
+    return !!poe1Window(a);
   } catch {
     return null;
   }
@@ -255,9 +274,9 @@ function gameWindowExists() {
 // Windows only allows this right after a player click in the Guide.
 function focusGameWindow() {
   const a = load();
-  if (!a || !a.FindWindowW) return false;
+  if (!a || !a.FindWindowExW) return false;
   try {
-    const hwnd = a.FindWindowW('POEWindowClass', null);
+    const hwnd = poe1Window(a);
     return !!hwnd && !!a.SetForegroundWindow(hwnd);
   } catch {
     return false;
@@ -273,7 +292,7 @@ function gameClientRect() {
     const fgClass = fg ? readWide(a.GetClassNameW, fg) : '';
     const fgTitle = fg ? readWide(a.GetWindowTextW, fg) : '';
     const fgIsGame = !!fg && !!(matchGame(fgClass, fgTitle) || matchByExe(a, fg, fgClass, fgTitle));
-    const hwnd = fgIsGame ? fg : a.FindWindowW('POEWindowClass', null);
+    const hwnd = fgIsGame ? fg : a.FindWindowExW ? poe1Window(a) : null;
     if (!hwnd || a.IsIconic(hwnd)) return null;
     const rect = {};
     if (!a.GetClientRect(hwnd, rect)) return null;

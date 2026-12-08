@@ -8,7 +8,7 @@ import { PersistedStateService } from './persisted-state.service';
 import { restartDecision, seedSeconds } from './timer-reset';
 import type { TimerRun } from '../background/models';
 
-import { CAMPAIGN_ACTS, ENDGAME_ACT, FIRST_AREA } from './campaign-acts';
+import { CAMPAIGN_ACTS, ENDGAME_ACT, FIRST_AREA, isCampaignArea } from './campaign-acts';
 
 /** One time slot per story act (1 to 10). */
 export const TIMER_ACTS = CAMPAIGN_ACTS;
@@ -35,10 +35,11 @@ export function formatSeconds(total: number): string {
   return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
 }
 
-export type TimerReason = '' | 'off' | 'manual' | 'nogame' | 'afk';
+export type TimerReason = '' | 'off' | 'manual' | 'nogame' | 'afk' | 'outside' | 'other';
 
 // No input for this long counts as AFK.
 const AFK_SECONDS = 10;
+const HIDEOUT_RE = /hideout/i;
 
 // Counts while the game is open; stops only on manual pause, AFK or campaign end (alt-tab, hideout and login still count).
 @Injectable({ providedIn: 'root' })
@@ -61,6 +62,13 @@ export class TimerService {
   // So the first minutes of a new character are not lost.
   private firstAreaAt = 0;
   private lastArea = '';
+  // Last area played that was not a hideout: the hideout counts as campaign or endgame depending on where you came from.
+  private readonly playArea = signal('');
+  readonly outsideCampaign = computed(() => {
+    const here = this.log.areaId() ?? '';
+    const area = HIDEOUT_RE.test(here) ? this.playArea() : here;
+    return !!area && !isCampaignArea(area, this.data.actOf(area));
+  });
 
   readonly pauseReason = computed<TimerReason>(() => {
     const t = this.cfg.config().timer;
@@ -70,6 +78,11 @@ export class TimerService {
     // Game closed: only counts while the game runs.
     if (env.focusDetection && env.gameMissing) return 'nogame';
     if (env.idleSec >= AFK_SECONDS) return 'afk';
+    // Only the campaign counts: a run left unfinished must not keep growing while mapping (or on another character).
+    if (this.outsideCampaign()) return 'outside';
+    const owner = this.run()?.character;
+    const now = this.log.character();
+    if (owner && now && owner !== now) return 'other';
     return '';
   });
 
@@ -199,6 +212,7 @@ export class TimerService {
     // Coming back from Act 1 (town, death) is the same character; arriving from elsewhere is a fresh start.
     if (areaId === FIRST_AREA && this.data.actOf(this.lastArea) !== 1 && !/hideout/i.test(this.lastArea)) this.firstAreaAt = Date.now();
     this.lastArea = areaId;
+    if (!HIDEOUT_RE.test(areaId)) this.playArea.set(areaId);
     const t = this.cfg.config().timer;
     if (t.enabled && t.autoStart && areaId === FIRST_AREA && (!this.run() || this.run()!.finished)) {
       this.start();
