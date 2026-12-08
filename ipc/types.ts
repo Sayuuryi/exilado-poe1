@@ -934,7 +934,7 @@ export interface ExiladoStashApi {
 export type StashOwned = { loggedIn: false } | { loggedIn: true; found: boolean; tabName?: string; counts: Record<string, number> };
 
 // --- slot: follow --- (followed build: the Minha build tab, the Alt+B card #/follow and the stage notice #/notice)
-export type FollowErrorCode = 'empty' | 'unsupported' | 'network' | 'blocked' | 'not-found' | 'invalid' | 'cancelled';
+export type FollowErrorCode = 'empty' | 'unsupported' | 'network' | 'blocked' | 'not-found' | 'invalid' | 'cancelled' | 'wait';
 export type FollowReply<T> = { ok: true; data: T } | { ok: false; code: FollowErrorCode; error: string };
 
 // What the main window sends to the Alt+B card: the whole build so Q/E can browse, plus the stage for the current level.
@@ -969,9 +969,11 @@ export interface FollowNoticeGroup {
 }
 
 export interface ExiladoFollowApi {
-  // Main window. input = PoB code or a link (pobb.in, poe.ninja, Maxroll, Mobalytics, poe2db, pastebin, rentry); saves it and makes it the followed build.
+  // Main window. input = PoB code or a link (pobb.in, poe.ninja, Maxroll, Mobalytics, poedb, pastebin, rentry); saves it and makes it the followed build.
   import(input: string): Promise<FollowReply<FollowBuild>>;
   active(): Promise<FollowReply<FollowBuild | null>>;
+  // Main window, Update button: a poe.ninja character read again (30 s between clicks). changed = the site had a newer build.
+  refresh(): Promise<FollowReply<{ build: FollowBuild; changed: boolean }>>;
   setStageLevel(stageId: string, level: number | null): Promise<FollowReply<FollowBuild>>;
   // Main window: skip a stage (a branch the player does not take) or bring it back.
   setStageSkip(stageId: string, skipped: boolean): Promise<FollowReply<FollowBuild>>;

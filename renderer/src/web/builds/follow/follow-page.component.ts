@@ -14,6 +14,9 @@ import { previousStage } from './follow-stage';
 import { FollowTreeComponent } from './follow-tree.component';
 import { FollowService } from './follow.service';
 
+// PoE1 character pages: /poe1/profile/<account>/<league>/character/<name> and /poe1/builds/<league>/character/<account>/<name>.
+const NINJA_CHARACTER = /^https:\/\/poe\.ninja\/poe1\/(?:profile\/[^/]+\/[^/]+\/character|builds\/[^/]+\/character\/[^/]+)\/[^/]+$/;
+
 @Component({
   selector: 'app-follow-page',
   imports: [TPipe, IconComponent, FollowStagesComponent, FollowGemsComponent, FollowDollComponent, FollowTreeComponent, FollowNotesComponent, FollowImportComponent, FollowHowtoComponent],
@@ -68,6 +71,12 @@ export class FollowPageComponent {
     const i = this.follow.current();
     if (!b || i < 0 || this.follow.level() == null) return '';
     return b.stages[i]?.title.trim() || this.i18n.t('follow.stage.n', { n: i + 1 });
+  });
+
+  // Same rule as canRefresh in main/src/follow/import-input.cjs: only a poe.ninja character link changes over time.
+  protected readonly canRefresh = computed(() => {
+    const src = this.build()?.source;
+    return src?.kind === 'ninja' && NINJA_CHARACTER.test(src.url);
   });
 
   protected readonly imported = computed(() => {

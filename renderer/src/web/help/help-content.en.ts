@@ -319,7 +319,7 @@ export const HELP_EN: HelpSection[] = [
         t: 'p',
         text: 'A score of **50** means the item is the same as the one you are already using. Above 50 it is better; below, it is worse. If the item drops a resistance below the cap or you lack mana, level or attributes to use it, the card warns you, even with a high score.',
       },
-      { t: 'tip', text: '**Tip:** the Upgrader build is the same one you follow in the **My build** tab. In the top bar you can switch builds (the new one becomes the followed build) and choose whether to rate the item for **Map** or **Boss**.' },
+      { t: 'tip', text: '**Tip:** the Upgrader build is the same as the **My build** tab. In the top bar you can switch builds (the new one becomes your build) and choose whether to rate the item for **Map** or **Boss**.' },
       { t: 'goto', label: 'Open the Upgrader', route: '/upgrader' },
     ],
   },
@@ -348,7 +348,7 @@ export const HELP_EN: HelpSection[] = [
     group: 'tabs',
     icon: 'book',
     title: 'Guides and Builds',
-    intro: 'In the Guides tab you find short texts to read inside the app, in the Builds tab, a library of builds from content creators, and in the My build tab, the build you are following.',
+    intro: 'In the Guides tab you find short texts to read inside the app, in the Builds tab, a library of builds from content creators, and in the My build tab, your build.',
     blocks: [
       { t: 'h', text: 'Guides' },
       {
@@ -367,7 +367,7 @@ export const HELP_EN: HelpSection[] = [
       },
       {
         t: 'tip',
-        text: '**One build:** the build you follow is the same one the Upgrader, the gems and the tree ([[hk:passiveTree]]) use. If it has no Path of Building (Maxroll and most of Mobalytics), the Upgrader has no build.',
+        text: '**One build:** your build is the same one the Upgrader, the gems and the tree ([[hk:passiveTree]]) use. If it has no Path of Building (Maxroll and most of Mobalytics), the Upgrader has no build.',
       },
       { t: 'goto', label: 'Open the Guides', route: '/guias' },
       { t: 'goto', label: 'Open My build', route: '/minha-build' },
@@ -470,7 +470,7 @@ export const HELP_EN: HelpSection[] = [
         items: [
           '**Gear and other items**: shortcuts to the Wiki, PoEDB and Craft of Exile. With a build in the Upgrader, there is also a button to look for an upgrade.',
           '**Maps**: the map rating, explained in the Maps section.',
-          '**Gems**: the gem groups of the build you follow, at the stage of your level. Use [[hk:gemSetPrev]] and [[hk:gemSetNext]] to switch groups and click a gem to search for it in the game.',
+          '**Gems**: the gem groups of your build, at the stage of your level. Use [[hk:gemSetPrev]] and [[hk:gemSetNext]] to switch groups and click a gem to search for it in the game.',
           '**Oils (Clear Oil and the others)**: the amount goes straight to the Anoints tool.',
         ],
       },
