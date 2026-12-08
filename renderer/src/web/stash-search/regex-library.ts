@@ -124,7 +124,7 @@ export const REGEX_LIBRARY: LibraryEntry[] = [
     'lib-gems',
     'essentials',
     'gem',
-    { name: '+ nível de habilidades', desc: 'Qualquer "+# to Level of all ... Skills".' },
+    { name: '+ nível de habilidades', desc: 'Qualquer "+# to Level of all ... Skill Gems".' },
     { name: '+ level of skills', desc: 'Any "+# to Level of all ... Skill Gems".' },
     { mods: ['skills:anyskill'] },
   ),

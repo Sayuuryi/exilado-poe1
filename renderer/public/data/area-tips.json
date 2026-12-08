@@ -20,13 +20,13 @@
     "1_2_9": ["Siga a estrada até o waypoint."],
     "1_2_10": ["Procure o lado sem waypoint.", "Siga a borda ←; se não der, vá mais ← ou ↓ e depois ↗."],
     "1_2_15": ["Siga a estrada até The Crypt."],
-    "1_2_5_2": ["Início e a saída ficam em cantos opostos.", "Início e o altar ficam em cantos opostos."],
+    "1_2_5_2": ["Início e o altar ficam em cantos opostos."],
     "1_2_12": ["Siga o caminho entre 2 pilares.", "Costuma ficar ↖ ou ↗, raramente ↙."],
     "1_2_8": ["A área costuma ter forma de S ou V (raramente espiral para fora).", "A borda ↖ leva a The Caverns."],
     "1_2_14_3": ["Depois do waypoint: canto ↖, ↑ ou ↗.", "1ª sala do chefe num canto qualquer; as próximas em cantos opostos."],
     "1_3_1": ["Clarissa: ↖. Sarn Encampment: ↙."],
     "1_3_2": ["Início e Crematorium ficam em cantos opostos."],
-    "1_3_3_1": ["Início e a saída ficam em cantos opostos."],
+    "1_3_3_1": ["Início e a saída ficam em cantos opostos.", "Início e o trial ficam em cantos vizinhos."],
     "1_3_10_1": ["Busto 1: ↖. Waypoint: ↗.", "Sala pequena? O busto 3 fica →; senão ↖.", "Marketplace: ↑."],
     "1_3_5": ["Siga a borda ↑ até o waypoint.", "Catacombs: ↑. Procure nos cantos."],
     "1_3_7": ["Waypoint: ↖; depois ↙ para o carretel.", "The Docks: ↖."],
@@ -93,7 +93,7 @@
     "2_9_4": ["O Shakari fica no fosso de areia, pela borda →."],
     "2_9_5": ["Vá ↗ até o waypoint.", "The Tunnel: ↖."],
     "2_9_6": ["Vá ↗ até o basilisco."],
-    "2_9_7": ["O trial fica no caminho lateral com o ícone de ajuda."],
+    "2_9_7": ["O trial fica no caminho lateral com o ícone de ajuda.", "No trial, a alavanca fica na parede ↑."],
     "2_9_8": ["Waypoint: ↖. Saída (Refinery): ↗.", "Garukhan: santuário ← / ↙."],
     "2_9_9": ["Vá ↖ e depois ↗ até o ícone de quest."],
     "2_9_10_1": ["Vá ↓ e veja se o leste está bloqueado:", "Bloqueado: vá ← e depois ↗. Livre: vá ← sempre que der."],
@@ -104,6 +104,8 @@
     "2_10_4": ["Siga a borda ↑ até o Avarius."],
     "2_10_7": ["Vá longe ← até a Vilenta."],
     "2_10_5": ["Siga a área para ↖."],
-    "2_10_6": ["Vá ↖ até o Kitava."]
+    "2_10_6": ["Vá ↖ até o Kitava."],
+    "1_2_5_1": ["Início e a saída ficam em cantos opostos."],
+    "2_10_9": ["No trial, a alavanca fica num canto logo no começo; depois siga a borda.", "A bancada de craft e o trial ficam perto do Elixir of Allure (2 pontos de respec)."]
   }
 }

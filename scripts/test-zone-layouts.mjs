@@ -47,6 +47,18 @@ const same = (a, b, msg) => ok(JSON.stringify(a) === JSON.stringify(b), `${msg}:
     ok(Array.isArray(list) && list.length > 0 && list.length <= 3, `${id}: 1 a 3 dicas`);
     for (const t of list) ok(typeof t === 'string' && t.length > 5 && t.length <= 120 && !/\(img:|areaid|\(hint\)/.test(t), `${id}: dica limpa e curta: ${t}`);
   }
+  // The English tips (HUD in English) say the same thing: same areas, same number of tips, same arrows.
+  const en = JSON.parse(fs.readFileSync(path.join(root, 'renderer/public/data/en/area-tips.json'), 'utf8')).areas;
+  const arrows = (t) => (t.match(/[↑↗→↘↓↙←↖]/g) || []).join('');
+  same(Object.keys(en).sort(), Object.keys(tips).sort(), 'dicas em inglês: mesmas áreas');
+  for (const [id, list] of Object.entries(tips)) {
+    same((en[id] || []).length, list.length, `${id}: mesmo número de dicas em inglês`);
+    for (let i = 0; i < list.length; i++) {
+      const e = (en[id] || [])[i] || '';
+      same(arrows(e), arrows(list[i]), `${id}: mesmas setas em inglês`);
+      ok(e.length > 5 && e.length <= 120, `${id}: dica em inglês curta: ${e}`);
+    }
+  }
 }
 
 // Area ids from the log.

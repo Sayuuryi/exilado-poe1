@@ -60,7 +60,7 @@ export const VENDOR_CLASSES: VendorGroup[] = [
     options: [
       o('wands', 'Wands', 'Varinhas', 's: wa', 'm: va'),
       o('sceptres', 'Sceptres', 'Cetros', 's: sc', 'm: ce'),
-      o('swords1', 'One Hand Swords', 'Espadas de Uma Mão', 's: one hand sw', 'm: espadas de u'),
+      o('swords1', 'One Hand Swords', 'Espadas de Uma Mão', 's: (thrusting )?one hand sw', 'm: espadas de (estocada de )?u'),
       o('axes1', 'One Hand Axes', 'Machados de Uma Mão', 's: one hand ax', 'm: machados de u'),
       o('maces1', 'One Hand Maces', 'Maças de Uma Mão', 's: one hand m', 'm: ma.as de u'),
       o('claws', 'Claws', 'Garras', 's: cl', 'm: ga'),

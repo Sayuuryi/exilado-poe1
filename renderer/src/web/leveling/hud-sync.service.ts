@@ -30,14 +30,19 @@ export class HudSyncService {
   private log = inject(LogWatcherService);
   private injector = inject(Injector);
 
-  /** Navigation tips by area id (loaded once). */
-  private readonly tips = signal<Record<string, string[]>>({});
+  /** Navigation tips by area id, in Portuguese and English (loaded once). */
+  private readonly tipsPt = signal<Record<string, string[]>>({});
+  private readonly tipsEn = signal<Record<string, string[]>>({});
+  private readonly tips = () => (this.cfg.config().ui?.lang === 'en' && Object.keys(this.tipsEn()).length ? this.tipsEn() : this.tipsPt());
 
   constructor() {
-    fetch('data/area-tips.json')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j: { areas?: Record<string, string[]> } | null) => this.tips.set(j?.areas ?? {}))
-      .catch(() => undefined);
+    const load = (file: string, into: (v: Record<string, string[]>) => void) =>
+      fetch(file)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((j: { areas?: Record<string, string[]> } | null) => into(j?.areas ?? {}))
+        .catch(() => undefined);
+    load('data/area-tips.json', (v) => this.tipsPt.set(v));
+    load('data/en/area-tips.json', (v) => this.tipsEn.set(v));
   }
 
   init(): void {

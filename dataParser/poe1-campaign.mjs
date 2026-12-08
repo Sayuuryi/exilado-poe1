@@ -138,7 +138,7 @@ export const ACTS = {
     }],
     ['a3-20', '1_3_18_1', 'travel', '1_3_18_2', ['Suba até Upper Sceptre of God', 'Climb to Upper Sceptre of God']],
     ['a3-21', '1_3_18_2', 'boss', '1_4_1', ['Derrote Dominus no topo da torre e siga para o ato 4', 'Defeat Dominus at the top of the tower and move on to act 4'], {
-      notes: [['Com as 6 provas dos atos 1 a 3, o Labirinto (Aspirants\' Plaza) já pode ser feito.', 'With the 6 trials of acts 1 to 3, the Labyrinth (Aspirants\' Plaza) is open.']],
+      notes: [['Com as 6 Trials of Ascendancy dos atos 1 a 3, o Labirinto (Aspirants\' Plaza) já pode ser feito.', 'With the 6 Trials of Ascendancy of acts 1 to 3, the Labyrinth (Aspirants\' Plaza) is open.']],
     }],
   ],
   4: [
