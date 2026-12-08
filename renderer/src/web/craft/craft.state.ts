@@ -1,4 +1,3 @@
-// Shared state of the craft workbench: the item, the material in hand, omens, history and spending.
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { DataService } from '../background/data.service';
 import { I18n } from '../i18n/i18n';
@@ -21,8 +20,7 @@ export interface Group {
   list: Material[];
 }
 
-/** Modifier row ready to show on the item card. */
-export interface ModView {
+interface ModView {
   uid: number;
   text: string;
   tier: number;
@@ -40,7 +38,7 @@ export const MAX_HISTORY = 200;
 
 const TIER_ORDER: Record<Material['tier'], number> = { lesser: 0, normal: 1, greater: 2, perfect: 3, corrupted: 4, alloy: 5 };
 
-/** Desecrated reveal: options rolled for one item (`for`), rerolled once at most by Abyssal Echoes. */
+// Options rolled for one item (`for`), rerolled at most once by Abyssal Echoes.
 export interface Reveal {
   opts: CraftRow[];
   rerolled: boolean;
@@ -62,7 +60,6 @@ export class CraftState {
   readonly item = signal<CraftItem | null>(null);
   readonly matQuery = signal('');
 
-  /** Collapsed material sections (remembered between app launches). */
   readonly collapsed = signal<Set<string>>(CraftState.loadCollapsed());
 
   private static loadCollapsed(): Set<string> {
@@ -75,19 +72,16 @@ export class CraftState {
 
   readonly sel = signal<Material | null>(null);
 
-  /** Active omens (several at once, as long as they serve the same currency). */
+  // Several at once, as long as they serve the same currency.
   readonly omens = signal<Omen[]>([]);
 
-  /** Keep the omens selected after using. */
   readonly keepOmens = signal(false);
 
-  /** How many times the click on the item repeats the material (spam). */
   readonly repeat = signal(1);
 
   readonly overMats = signal(false);
   readonly hover = signal<Material | null>(null);
 
-  /** Omen under the mouse (the floating tooltip shows the effect). */
   readonly hoverOmen = signal<Omen | null>(null);
 
   readonly history = signal<Step[]>([]);
@@ -101,9 +95,8 @@ export class CraftState {
   readonly open = signal<Set<string>>(new Set());
   readonly origin = signal<OriginTab>('base');
 
-  /** Desecrated reveal in progress: the rolled options and the item they were rolled for. */
   readonly revealing = signal<Reveal | null>(null);
-  /** The reveal only stays open while the item is the one it was rolled for (another material, undo or setup closes it). */
+  // Only open while the item is the one it was rolled for.
   readonly openReveal = computed(() => {
     const r = this.revealing();
     return r && r.for === this.item() ? r : null;
@@ -113,10 +106,9 @@ export class CraftState {
   my = -100;
   private toastTimer: ReturnType<typeof setTimeout> | null = null;
   private flashTimer: ReturnType<typeof setTimeout> | null = null;
-  /** Last class asked for: a slower answer for an older choice is ignored. */
+  // A slower answer for an older class choice is ignored.
   private classReq = 0;
 
-  /** Game term in the game language (tabs, origins, badges). */
   gt(key: string): string {
     return this.game.term(key);
   }
@@ -148,7 +140,6 @@ export class CraftState {
   /** All the materials of the class (to dim what cannot be used and for the spending). */
   readonly allMats = computed(() => [...CURRENCIES, ...this.essenceMats(), ...this.benchMats(), ...this.alloyMats(), ...this.bones(), ...FLUXES, ...this.socketMats()]);
 
-  /** What each material cannot do right now (to dim the icon). */
   readonly blocked = computed(() => {
     const it = this.item();
     const d = this.data();
@@ -244,7 +235,6 @@ export class CraftState {
     return this.cd.iconOf(name);
   }
 
-  /** Icon of a specific material (falls back to the type without Lesser/Greater/Perfect if the tier has no image). */
   matIcon(m: Material): string {
     this.cd.info();
     return this.cd.iconAny([m.name, essenceType(m.name)]);
@@ -282,7 +272,7 @@ export class CraftState {
     this.undoTo(this.history().length - 1);
   }
 
-  /** Returns the item to the state before step `i` (0 = the oldest), item level field included. */
+  // Item level field included.
   undoTo(i: number): void {
     const h = this.history();
     const st = h[i];

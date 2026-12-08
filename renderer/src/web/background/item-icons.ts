@@ -1,10 +1,4 @@
-/**
- * Pictures of the campaign items (quest rewards), downloaded from poedb.tw (PoE1) by
- * dataParser/import-poedb-icons-poe1.mjs into icons/quest/; data/item-icons.json lists the names that have one.
- */
-
-/** File name of an item picture: same rule as the import script. */
-export function itemSlug(name: string): string {
+function itemSlug(name: string): string {
   return name
     .replace(/['’]/g, '')
     .replace(/[^A-Za-z0-9-]+/g, '_')
@@ -15,5 +9,5 @@ export function itemIconPath(name: string): string {
   return `icons/quest/${itemSlug(name)}.webp`;
 }
 
-/** Shorter names are too generic to be spotted in free text ("Gold"): they only show on reward lines. */
+// Shorter names are too generic to spot in free text ("Gold").
 export const MIN_TEXT_NAME = 5;

@@ -1,4 +1,3 @@
-// The empty plan of any item, and the item filters of equipment, uniques and waystones (name, base, rarity, tier).
 import type { PricePlan } from './interfaces';
 import { categoryOf } from './item-classes';
 import { nf } from './util';
@@ -61,7 +60,7 @@ export function createBasePlan(item: ParsedItem): PricePlan {
   return base;
 }
 
-/** Fills the item filters. The result has mode "unsupported" when the site cannot search the item. */
+// Mode "unsupported" when the site cannot search the item.
 export function createItemPlan(item: ParsedItem, data: PriceDataService, base: PricePlan): PricePlan {
   const rarity = item.rarity;
   const prop = (label: string) => item.properties.find((p) => p.label === label)?.value;

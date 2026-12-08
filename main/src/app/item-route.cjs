@@ -37,7 +37,6 @@ const PT_OILS = {
 const SEPARATOR = /^-{8,}$/;
 const EN_OIL = /^([A-Za-z]+)\s+Oil$/;
 
-/** Splits the copied text into its header (class, rarity, name lines) and the sections between the dashed lines. */
 function splitItem(text) {
   const lines = String(text || '')
     .replace(/\r\n?/g, '\n')
@@ -77,7 +76,6 @@ function splitItem(text) {
   return { cls, rarity, lang, names, sections: clean.slice(1) };
 }
 
-/** First number in a property line ("Level: 21 (augmented)", "Quality: +20% (augmented)"). */
 function propNumber(sections, re) {
   for (const s of sections) {
     for (const line of s) {
@@ -155,17 +153,12 @@ const ITEM_LEVEL = /^(?:Item Level|Nível do Item):\s*(\d+)/;
 function routeRelic(it) {
   const ilvlAt = it.sections.findIndex((s) => s.some((l) => ITEM_LEVEL.test(l)));
   const itemLevel = ilvlAt >= 0 ? propNumber([it.sections[ilvlAt]], ITEM_LEVEL) : null;
-  // Modifiers: the first section after the item level that is not the altar text; "{ Prefix Modifier ... }" lines are
-  // the advanced copy annotations, not modifiers.
+  // "{ Prefix Modifier ... }" lines are advanced-copy annotations, not modifiers.
   const modSection = it.sections.slice(ilvlAt + 1).find((s) => s.length && !s.some((l) => RELIC_FOOTER.test(l))) || [];
   const mods = modSection.filter((l) => !/^\{.*\}$/.test(l));
   return { kind: 'relic', lang: it.lang, name: it.names[0] || '', base: it.names[1] || '', rarity: it.rarity, itemLevel, mods };
 }
 
-/**
- * @param {string} text item text copied from the game (Ctrl+C or Ctrl+Alt+C)
- * @returns {{ kind: 'gem' | 'uncutGem' | 'emotion' | 'relic' | null, lang?: 'en' | 'pt' } & Record<string, unknown>}
- */
 function routeItem(text) {
   const it = splitItem(text);
   if (!it.cls) return { kind: null };

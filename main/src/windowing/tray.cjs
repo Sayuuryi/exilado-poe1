@@ -13,7 +13,7 @@ const mainWindow = require('./main-window.cjs');
 
 let tray = null;
 
-/** Interface language in the main process (tray and messages): config.ui.lang, or the Windows language on first launch. */
+// config.ui.lang, or the Windows language on first launch.
 function applyLang() {
   const l = shared.config?.ui?.lang || (String(app.getLocale()).toLowerCase().startsWith('pt') ? 'pt-BR' : 'en');
   setLang(l);

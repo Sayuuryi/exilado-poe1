@@ -1,4 +1,3 @@
-// Guides tab: the library or the open guide. Shared state lives in guides.state.ts.
 import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
 import { I18n, TPipe } from '../i18n/i18n';
 import { IconComponent } from '../ui/icon.component';
@@ -9,6 +8,7 @@ import { GuideFiltersComponent } from './guide-filters.component';
 import { GuideIconsService } from './guide-icons.service';
 import { GuideTocComponent } from './guide-toc.component';
 import { GUIDE_CATEGORIES, type Guide, type GuideBlock } from './guide-types';
+import { TWITCH_PATH, YOUTUBE_PATH } from '../ui/brand-paths';
 import { GuidesState, KEY, KEY2, View } from './guides.state';
 import { plainText } from '../background/plain-text';
 
@@ -16,6 +16,7 @@ import { plainText } from '../background/plain-text';
 function blockText(b: GuideBlock): string {
   switch (b.t) {
     case 'p':
+    case 'h':
     case 'callout':
       return b.text;
     case 'rarity':
@@ -36,10 +37,6 @@ function blockText(b: GuideBlock): string {
   }
 }
 
-/**
- * Guides tab: library (search, categories, difficulty, favorites, read later, history) and reader with
- * chapters. The content lives in content/guides. Currency icons come from poe.ninja; without network, the guide works without them.
- */
 @Component({
   selector: 'app-guides',
   imports: [TPipe, IconComponent, PageHeadComponent, GuideFiltersComponent, GuideCardComponent, GuideTocComponent, GuideChapterComponent],
@@ -53,8 +50,9 @@ export class GuidesComponent {
   protected readonly state = inject(GuidesState);
 
   private i18n = inject(I18n);
+  protected readonly youtubePath = YOUTUBE_PATH;
+  protected readonly twitchPath = TWITCH_PATH;
 
-  /** Top tabs (one choice): Favorites, Read later, All, the categories and, at the right end, History. */
   protected readonly tabs = computed<PageHeadTab[]>(() => {
     const s = this.state.saved();
     const tab = (id: View, key: string, n: number, end = false): PageHeadTab => ({ id, label: key, text: `${this.i18n.t(key)} (${n})`, end });
@@ -74,13 +72,12 @@ export class GuidesComponent {
     this.state.cat.set(saved ? 'all' : (id as never));
   }
 
-  /** Searchable text of each guide (title, description, chapters and content), without accents. */
   private readonly index = computed(
     () =>
       new Map<string, string>(
         this.state.all().map((g) => [
           g.id,
-          plainText([g.title, g.desc, ...(g.about ?? []).map(blockText), ...g.chapters.map((c) => [c.title, c.intro ?? '', ...c.blocks.map(blockText)].join(' '))].join(' ')),
+          plainText([g.title, g.desc, this.state.creator(g.creator)?.name ?? '', ...(g.about ?? []).map(blockText), ...g.chapters.map((c) => [c.title, c.intro ?? '', ...c.blocks.map(blockText)].join(' '))].join(' ')),
         ]),
       ),
   );
@@ -89,12 +86,14 @@ export class GuidesComponent {
     const words = plainText(this.state.query().trim()).split(/\s+/).filter(Boolean);
     const cat = this.state.cat();
     const lvl = this.state.level();
+    const who = this.state.creatorId();
     const view = this.state.view();
     const s = this.state.saved();
     const idx = this.index();
     const list = this.state.all().filter((g) => {
       if (cat !== 'all' && g.category !== cat) return false;
       if (lvl && g.level !== lvl) return false;
+      if (who && g.creator !== who) return false;
       if (view === 'fav' && !s.fav.includes(g.id)) return false;
       if (view === 'later' && !s.later.includes(g.id)) return false;
       if (view === 'recent' && !s.recent.includes(g.id)) return false;
@@ -104,9 +103,8 @@ export class GuidesComponent {
     return view === 'recent' ? [...list].sort((a, b) => s.recent.indexOf(a.id) - s.recent.indexOf(b.id)) : list;
   });
 
-  /** Empty library text: search or level hide everything, or the list/category itself is empty. */
   protected readonly emptyKey = computed(() => {
-    if (this.state.query().trim() || this.state.level()) return 'guides.empty';
+    if (this.state.query().trim() || this.state.level() || this.state.creatorId()) return 'guides.empty';
     const view = this.state.view();
     if (view === 'fav') return 'guides.emptyFav';
     if (view === 'later') return 'guides.emptyLater';
@@ -118,7 +116,7 @@ export class GuidesComponent {
     this.icons.load();
     effect(() => {
       const g = this.state.openId();
-      // Step 00 is not saved, so visiting it does not lose the chapter you stopped at
+      // Step 00 is not saved, so visiting it does not lose the chapter you stopped at.
       if (g && this.state.chapter() >= 0) {
         this.state.progress[g] = this.state.chapter();
         try {

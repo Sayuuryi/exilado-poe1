@@ -1,10 +1,8 @@
-/** Search of the permanent rewards: every word typed must appear, ignoring case and accents. */
-
 import { plainText as plain } from '../background/plain-text';
 
 export type RewardKind = 'passive' | 'respec' | 'spirit' | 'resist' | 'life' | 'mana' | 'choice' | 'other';
 
-/** Words that find a whole type of reward in either language, whatever the game language (never shown). */
+// Never shown: finds a whole type of reward in either language.
 export const KIND_WORDS: Record<RewardKind, string> = {
   passive: 'pontos passivos passive points',
   respec: 'pontos de respec respec points refund',

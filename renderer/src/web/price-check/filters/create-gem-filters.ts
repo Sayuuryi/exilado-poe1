@@ -1,4 +1,3 @@
-// Search plan of a skill or support gem.
 import type { PricePlan } from './interfaces';
 import { SPECIAL_SUPPORT } from './item-classes';
 import { nf } from './util';

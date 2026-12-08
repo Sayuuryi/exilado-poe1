@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { NgTemplateOutlet } from '@angular/common';
 import type { HudLayout, OverlaySizeKind } from '../background/models';
 import { bridge } from '../background/bridge';
-import { ConfigService, OVERLAY_SCALE_MAX, OVERLAY_SCALE_MIN, clampOverlayScale } from '../background/config.service';
+import { ConfigService, OVERLAY_SCALE_MAX, OVERLAY_SCALE_MIN, OVERLAY_SIZE_MAX, OVERLAY_SIZE_MIN, clampOverlayScale } from '../background/config.service';
 import { IconComponent } from '../ui/icon.component';
 import { SelectComponent, type SelectOption } from '../ui/select.component';
 import { I18n, TPipe } from '../i18n/i18n';
@@ -11,15 +11,12 @@ import { ToolsService } from '../tools/tools.service';
 import { SettingsAppearanceComponent } from './settings-appearance.component';
 import { SettingsBehaviorComponent } from './settings-behavior.component';
 
-/** Overlay blocks that open and close (one per overlay shown over the game). */
-// Phase 1 overlays: each sets its own block id in its slot (e.g. `type GemsBlock = 'gems';`) and adds it to `blocks`.
 // --- slot: gems ---
 type GemsBlock = 'gems';
 
 // --- slot: tree ---
 import { treeSettingsActions, type TreeSettingsActions } from '../passive-tree/tree-settings';
 type TreeBlock = 'tree';
-/** The passive tree block carries its own Settings actions (Restore, opacity): this component has no method for them. */
 interface Block {
   treeActions?: TreeSettingsActions;
 }
@@ -43,11 +40,10 @@ interface Block {
   title: string;
 }
 
-const SIZE_MIN = 0.6;
-const SIZE_MAX = 1.6;
+const SIZE_MIN = OVERLAY_SIZE_MIN;
+const SIZE_MAX = OVERLAY_SIZE_MAX;
 const RESTORED_MS = 1800;
 
-/** Settings › General and interface: language and scale, app behavior, then everything shown over the game in one expandable block per overlay. */
 @Component({
   selector: 'app-settings-overlays',
   imports: [TPipe, IconComponent, SelectComponent, NgTemplateOutlet, SettingsAppearanceComponent, SettingsBehaviorComponent],
@@ -60,7 +56,6 @@ export class SettingsOverlaysComponent {
   protected readonly state = inject(SettingsState);
   private cfg = inject(ConfigService);
   private i18n = inject(I18n);
-  /** Alarm overlay switch (Tools › Alarms keeps it in its own storage; sound and volume stay in the Alarms tab). */
   protected readonly tools = inject(ToolsService);
 
   protected readonly scaleMin = OVERLAY_SCALE_MIN;
@@ -92,7 +87,6 @@ export class SettingsOverlaysComponent {
     // --- slot: runes ---
     runes: { id: 'runes', icon: 'coins', title: 'runesov.title' },
   };
-  /** Open blocks (all start closed; the player opens the ones they want to change). */
   private readonly open = signal<ReadonlySet<BlockId>>(new Set());
 
   protected isOpen(id: BlockId): boolean {
@@ -109,12 +103,10 @@ export class SettingsOverlaysComponent {
     });
   }
 
-  /** Key that opens a quick menu (Settings › Hotkeys), or a dash when it is turned off. */
   protected keyName(k: 'regexMenu' | 'macroMenu'): string {
     return this.state.c().hotkeys[k] || '—';
   }
 
-  /** Overlay whose Restore button shows the confirmation for a moment. */
   protected readonly restored = signal<string>('');
 
   protected readonly posOptions = computed<SelectOption[]>(() => [
@@ -127,7 +119,7 @@ export class SettingsOverlaysComponent {
     { value: 'bar', label: this.i18n.t('settings.hudLayout.bar') },
   ]);
 
-  /** Act tracker look: the tall panel or the horizontal bar (the main process resizes the window). */
+  // The main process resizes the window.
   protected setLayout(layout: HudLayout): void {
     this.cfg.patch('hud', { layout: layout === 'bar' ? 'bar' : 'panel' });
   }
@@ -141,7 +133,6 @@ export class SettingsOverlaysComponent {
     return this.state.c().hud.sizes?.[kind] ?? 1;
   }
 
-  /** Own size of one overlay, on top of the general size (kept between 60% and 160%). */
   protected setSize(kind: OverlaySizeKind, v: number | string): void {
     const value = Math.max(SIZE_MIN, Math.min(SIZE_MAX, Number(v) || 1));
     const sizes = { ...this.state.c().hud.sizes, [kind]: value };
@@ -160,7 +151,6 @@ export class SettingsOverlaysComponent {
     this.cfg.patch('pob', { overlayPosition });
   }
 
-  /** Puts the HUD, the alarm, the note or a game overlay back where it starts. */
   protected resetPosition(kind: 'hud' | 'alarm' | 'note' | 'layouts' | 'gems' | 'runes'): void {
     if (kind === 'hud') bridge.hud.resetPosition();
     else if (kind === 'layouts') bridge.layouts.resetPosition();

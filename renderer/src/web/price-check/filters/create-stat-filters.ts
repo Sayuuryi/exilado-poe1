@@ -1,4 +1,3 @@
-// Turns each modifier line of the item into a search filter.
 import type { StatFilter } from './interfaces';
 import { bounds, lineText, typesFor, value, withRange } from './util';
 import { CLASS_TO_CATEGORY, canonicalClass } from './item-classes';
@@ -10,8 +9,7 @@ const MAP_INFLUENCE = new Set(['implicit.stat_2696470877', 'implicit.stat_179228
 
 export function createStatFilters(item: ParsedItem, data: PriceDataService, range: number, isWaystone: boolean): { stats: StatFilter[]; unmatched: string[] } {
   const isUnique = item.rarity === 'Unique';
-  // Mods → site filters. As in Exiled Exchange 2, no mod comes checked: only the pseudo mods
-  // (resistances and life) and important properties (pure defense, high elemental damage, waystone rarity).
+  // No mod comes checked: only pseudo mods (resistances, life) and important properties.
   const stats: StatFilter[] = [];
   const unmatched: string[] = [];
   // Weapons and armour pieces carry the "(Local)" version of attack speed, accuracy and defences (quivers do not).
@@ -21,7 +19,7 @@ export function createStatFilters(item: ParsedItem, data: PriceDataService, rang
     for (const parts of mod.lines) {
       const text = lineText(parts);
       const { key, values } = normalizeStat(text);
-      // Tablet: "8 uses remaining" becomes the pseudo "# uses remaining (Tablets)" (EE2); the "Empowers the Map Boss" line does not set the price.
+      // Tablet: "8 uses remaining" becomes the pseudo "# uses remaining (Tablets)"; the "Empowers the Map Boss" line does not set the price.
       if (item.itemClass === 'Tablets') {
         const uses = /^(\d+) uses? remaining$/i.exec(text);
         if (uses) {

@@ -18,7 +18,6 @@ import { NAV_OFF, TOOLS_OFF } from '../game';
 type Tab = 'alarm' | 'notes' | 'trades' | 'macros' | 'craft' | 'anoints' | 'profit';
 const TAB_IDS: Tab[] = (['macros', 'craft', 'anoints', 'profit', 'alarm', 'notes', 'trades'] as Tab[]).filter((t) => !TOOLS_OFF.has(t));
 
-/** Tools tab: side menu (shared app-side-nav) with Macros, Craft, Profit Calculator, Alarms, Notes and Trades. Opens on one of them with ?tab=alarm etc. */
 @Component({
   selector: 'app-tools',
   imports: [SideNavComponent, AlarmsComponent, CraftComponent, NotesComponent, TradesComponent, MacrosComponent, ComingSoonComponent, AnointsComponent],
@@ -27,7 +26,7 @@ const TAB_IDS: Tab[] = (['macros', 'craft', 'anoints', 'profit', 'alarm', 'notes
   styleUrl: './tools.component.scss',
 })
 export class ToolsComponent {
-  /** Instantiates the service here too so the alarms show on the tab card. */
+  // Injected here too so the alarms show on the tab card.
   protected tools = inject(ToolsService);
 
   protected readonly tab = signal<Tab>('macros');

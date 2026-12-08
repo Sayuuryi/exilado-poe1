@@ -9,15 +9,13 @@ import { SEARCH_LIMIT } from './regex';
 
 export interface VendorOption {
   id: string;
-  /** Name in English (as in game) */
   en: string;
   pt: string;
   pattern: string;
-  /** Pattern for the Portuguese client (if missing, the English one is used). */
+  // If missing, the English one is used.
   ptPattern?: string;
 }
 
-/** Game client language (decides which pattern goes into the search). */
 export type RegexLang = 'en' | 'pt';
 
 export interface VendorGroup {
@@ -29,13 +27,11 @@ export interface VendorGroup {
 
 const o = (id: string, en: string, pt: string, pattern: string, ptPattern?: string): VendorOption => ({ id, en, pt, pattern, ptPattern });
 
-/** Option pattern in the client language. */
 export const optPattern = (x: VendorOption, lang: RegexLang): string => (lang === 'pt' ? (x.ptPattern ?? x.pattern) : x.pattern);
 
-/** Game name of the movement speed modifier (library cards and summary). */
 export const MOVE_SPEED_NAME = { en: 'Movement Speed', pt: 'Velocidade de movimento' };
 
-/** Item classes sold during the campaign. The pattern "s: xx" matches "Item Class: Xx...". */
+// The pattern "s: xx" matches "Item Class: Xx...".
 export const VENDOR_CLASSES: VendorGroup[] = [
   {
     id: 'armour',
@@ -91,7 +87,7 @@ export const VENDOR_CLASSES: VendorGroup[] = [
   },
 ];
 
-/** Property/modifier groups. Each group becomes a term (OR inside, AND between groups). */
+// Each group becomes a term (OR inside, AND between groups).
 export const VENDOR_GROUPS: VendorGroup[] = [
   {
     id: 'rarity',
@@ -212,11 +208,7 @@ const RANGEDW = ['bows'];
 const ATTACKW = [...MELEEW, ...RANGEDW];
 const ALLW = [...ATTACKW, ...SPELLW];
 
-/**
- * On which item classes each option (group:id) can exist. An option not listed here applies to all.
- * Used to hide, when a class is chosen, modifiers it never has (Spirit on boots, added damage on a helmet...).
- * Based on the PoE2DB modifier lists; classes without data of their own follow the game default.
- */
+// Classes each option (group:id) can exist on; unlisted = all. Hides mods a chosen class never has.
 const ALLOWED: Record<string, string[]> = {
   'defence:ar': [...ARM, ...SH],
   'defence:ev': [...ARM, ...SH],
@@ -253,7 +245,6 @@ const ALLOWED: Record<string, string[]> = {
   'skills:socketed': [...ARM, ...SH, ...ALLW],
 };
 
-/** Can the option appear on the chosen classes? With no class chosen, everything shows. */
 export function optionAllowed(classes: ReadonlySet<string>, group: string, id: string): boolean {
   const list = ALLOWED[group + ':' + id];
   if (!list || !classes.size) return true;
@@ -288,19 +279,16 @@ export function atMost(n: number): string {
 
 export interface VendorSelection {
   classes: Set<string>;
-  options: Set<string>; // "group:option"
-  /** Modifier groups: 'any' = one is enough (OR), 'all' = all of them (AND). */
+  options: Set<string>;
   modMode: 'any' | 'all';
   moveSpeed: number; // 0 = off
   minItemLevel: number; // 0 = off
   maxReqLevel: number; // 0 = off
-  /** Game client language; English by default. */
   lang?: RegexLang;
 }
 
 const MOD_GROUPS = new Set(['res', 'defmods', 'damage', 'speed', 'skills', 'attr', 'other']);
 
-/** Builds the final search. Returns the terms (each in quotes) and the full text. */
 export function buildVendorRegex(sel: VendorSelection): { terms: string[]; text: string; over: boolean } {
   const lang: RegexLang = sel.lang ?? 'en';
   const pt = lang === 'pt';

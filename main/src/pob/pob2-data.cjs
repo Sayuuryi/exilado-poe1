@@ -15,16 +15,14 @@ const TREE_VERSION_RE = /^\d+_\d+$/;
 const MAX_TREE_BYTES = 64 * 1024 * 1024;
 const MAX_GEMS_BYTES = 32 * 1024 * 1024;
 
-/** Folder found by the discovery when the config has none (looked up once per session). */
 let discoveredPath = null;
-/** Parsed data by `<program folder>|<what>`: the PoB2 files only change when PoB2 updates (the app restarts the cache then). */
 const cache = new Map();
 
 function fail(code, error) {
   return { ok: false, code, error };
 }
 
-/** Program folder of the PoB2 install (where Data/ and TreeData/ live), or null. */
+/** Folder holding Data/ and TreeData/, or null. */
 function programFolder(pobPath) {
   let root = String(pobPath || '').trim();
   if (!root) {
@@ -52,7 +50,6 @@ function newerFirst(a, b) {
   return b1 - a1 || b2 - a2;
 }
 
-/** Tree versions the install has (folders with a tree.json), newest first. */
 function treeVersions(program) {
   const dir = path.join(program, 'TreeData');
   let names = [];
@@ -179,7 +176,6 @@ function readJson(file, maxBytes) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
 
-/** Raw tree.json of one version (cached). */
 function rawTree(program, version) {
   const key = `${program}|raw-tree|${version}`;
   if (!cache.has(key)) {
@@ -194,7 +190,7 @@ function rawTree(program, version) {
   return cache.get(key);
 }
 
-/** Only what drawing the tree needs. Node `group` is the 1-based index used by tree.json (key of `groups`). */
+/** Node `group` is the 1-based index used by tree.json. */
 function trimTree(tree, version) {
   const nodes = {};
   for (const n of Object.values(tree.nodes || {})) {
@@ -243,11 +239,7 @@ function trimTree(tree, version) {
 
 const MISSING = () => fail('POB2_MISSING', 'Path of Building 2 not found.');
 
-/**
- * Passive tree for drawing.
- * @param {string} pobPath PoB2 folder (config `pob.pobPath`; empty = discovery)
- * @param {string} [version] e.g. '0_5'; missing or unknown = newest
- */
+/** `version` e.g. '0_5'; missing or unknown = newest. */
 function treeJson(pobPath, version) {
   const program = programFolder(pobPath);
   if (!program) return MISSING();
@@ -263,10 +255,7 @@ function treeJson(pobPath, version) {
   }
 }
 
-/**
- * Anoint recipes of the newest tree: notables with three emotions (`recipe`, English base names, as in the game).
- * @returns {{ ok: true, data: { version: string, recipes: { id: number, name: string, stats: string[], recipe: string[] }[] } } | { ok: false, code: string, error: string }}
- */
+/** Anoint recipes of the newest tree: the notables' three-emotion `recipe` (English base names). */
 function anointRecipes(pobPath) {
   const program = programFolder(pobPath);
   if (!program) return MISSING();
@@ -290,7 +279,7 @@ function anointRecipes(pobPath) {
 
 const ATTRIBUTE_COLOR = { str: 'red', dex: 'green', int: 'blue', none: 'white' };
 
-/** Main attribute of a gem: the biggest requirement (ties and no requirement: from the tags). */
+/** Biggest requirement; ties and no requirement fall back to tags. */
 function attributeOf(entry) {
   const req = [
     ['str', entry.reqStr],
@@ -305,10 +294,7 @@ function attributeOf(entry) {
   return 'none';
 }
 
-/**
- * Parses the generated Data/Gems.lua (one `["Metadata/..."] = { name = "...", tags = { x = true, }, ... },` per gem).
- * Only the plain fields are read; the file is data, never run.
- */
+/** Parses the generated Data/Gems.lua as data; it is never run. */
 function parseGemsLua(text) {
   const out = {};
   const entries = String(text || '').split(/\n\t\["/).slice(1);
@@ -345,10 +331,6 @@ function parseGemsLua(text) {
   return out;
 }
 
-/**
- * Gems by English name: support, attribute and color, type, tags, tier, natural max level, support family.
- * @returns {{ ok: true, data: Record<string, object> } | { ok: false, code: string, error: string }}
- */
 function gemsInfo(pobPath) {
   const program = programFolder(pobPath);
   if (!program) return MISSING();

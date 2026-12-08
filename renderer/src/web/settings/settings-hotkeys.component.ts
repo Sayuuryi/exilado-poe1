@@ -24,9 +24,12 @@ export class SettingsHotkeysComponent {
   protected readonly hotkeyGroups: { id: string; keys: HotkeyName[] }[] = [
     { id: 'campaign', keys: ['next', 'prev', 'pause', 'toggleHud'] },
     { id: 'game', keys: (['omnikey', 'zoneLayouts', 'passiveTree', 'stashPrices', 'runeshape', 'pobCompare', 'priceLocked', 'priceCheck', 'regexMenu', 'macroMenu', 'hideout'] as HotkeyName[]).filter((k) => !FEATURES_OFF.has(KEY_FEATURE[k] ?? '')) },
+    // Read only while an overlay is open with the mouse over it (the game still gets them).
+    { id: 'overlay', keys: ['gemSetPrev', 'gemSetNext', 'treePrev', 'treeNext', 'treeZoomIn', 'treeZoomOut', 'treeUp', 'treeDown', 'treeLeft', 'treeRight'] },
   ];
 
-  /** Short explanation under some keys (what the key does beyond its name). */
+  protected readonly singleKeys = new Set<HotkeyName>(['gemSetPrev', 'gemSetNext', 'treePrev', 'treeNext', 'treeZoomIn', 'treeZoomOut', 'treeUp', 'treeDown', 'treeLeft', 'treeRight']);
+
   protected readonly hint: Partial<Record<HotkeyName, string>> = {
     zoneLayouts: 'set.hk.zoneLayouts.d',
     passiveTree: 'set.hk.passiveTree.d',
@@ -35,8 +38,17 @@ export class SettingsHotkeysComponent {
     pobCompare: 'set.pob.key.d',
     priceLocked: 'set.price.key2.d',
     priceCheck: 'set.price.key1.d',
+    gemSetPrev: 'set.hk.gemSet.d',
+    gemSetNext: 'set.hk.gemSet.d',
+    treePrev: 'set.hk.treeBar.d',
+    treeNext: 'set.hk.treeBar.d',
+    treeZoomIn: 'set.hk.treeZoom.d',
+    treeZoomOut: 'set.hk.treeZoom.d',
+    treeUp: 'set.hk.treeMove.d',
+    treeDown: 'set.hk.treeMove.d',
+    treeLeft: 'set.hk.treeMove.d',
+    treeRight: 'set.hk.treeMove.d',
   };
 
-  /** Hotkeys Windows refused (another program uses the combination). */
   protected readonly conflicts = computed(() => this.log.env().hotkeyConflicts ?? []);
 }

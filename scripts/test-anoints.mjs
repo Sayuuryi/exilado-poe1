@@ -24,7 +24,6 @@ same(lg.EMOTIONS.length, 14, 'catorze óleos');
 same(lg.EMOTIONS[0] + '|' + lg.EMOTIONS[13], 'Clear|Prismatic', 'ordem dos óleos');
 ok(lg.EMOTIONS.every((e) => lg.EMOTION_ITEMS[e] === `${e} Oil`), 'nome do item de cada óleo');
 
-// Counts and stock.
 same([lg.clampCount(-3), lg.clampCount('12'), lg.clampCount(2.9), lg.clampCount('x'), lg.clampCount(1e9)], [0, 12, 2, 0, lg.MAX_COUNT], 'quantidade válida');
 same(Object.keys(stock({ Clear: 2, Junk: 5 })).length, 14, 'estoque com os 14 óleos');
 same(lg.stockTotal(stock({ Clear: 2, Violet: 3 })), 5, 'total do estoque');
@@ -52,7 +51,6 @@ same(lg.affordable(['Black'], stock({ Crimson: 3 }), true), { ok: true, reforges
 same(lg.affordable(['Amber', 'Amber'], stock({ Sepia: 6 }), true), { ok: true, reforges: 2 }, 'reforja de novo para o segundo uso');
 same(lg.affordable(['Amber', 'Sepia'], stock({ Sepia: 3 }), true).ok, false, 'a reforja gasta o que o resto da receita usaria');
 
-// Sorting: cost, then name.
 const recipes = [
   { id: 1, name: 'Beta', stats: ['10% increased Fire Damage'], recipe: ['Sepia', 'Clear', 'Clear'] },
   { id: 2, name: 'Alpha', stats: ['10% increased Cold Damage'], recipe: ['Clear', 'Sepia', 'Clear'] },
@@ -63,7 +61,6 @@ const st = stock({ Clear: 3, Sepia: 1 });
 same(lg.affordableAnoints(recipes, st, false, false).map((r) => r.anoint.name), ['Gamma', 'Alpha', 'Beta'], 'ordem crescente');
 same(lg.affordableAnoints(recipes, st, false, true).map((r) => r.anoint.name), ['Alpha', 'Beta', 'Gamma'], 'ordem decrescente, empate por nome');
 
-// Keywords.
 same(lg.statWords('Damage Penetrates 15% Cold Resistance.'), ['Damage', 'Penetrates', 'Cold', 'Resistance'], 'palavras com maiúscula');
 const dict = lg.buildDictionary(recipes);
 ok(dict.has('Minion') && !dict.has('Minions'), '"Minions" vai para "Minion"');
@@ -86,7 +83,6 @@ ok(!chips2.some((c) => c.word === 'Minion'), 'escolhida não volta como chip');
 const chips3 = lg.keywordChips([['20% increased Critical Hit Chance', 'Critical Damage Bonus']], new Map([['Critical', 5], ['Hit', 5], ['Damage', 5]]), f(['Critical']));
 ok(chips3.some((c) => c.word === 'Critical Hit') && chips3.some((c) => c.word === 'Critical Damage'), 'grupos de duas palavras: ' + JSON.stringify(chips3));
 
-// Game search.
 same(lg.anointSearch('Fast Acting Toxins'), '^(Fast.Acting.Toxins)$', 'busca no jogo');
 same(lg.anointSearch('Morgana, the Storm Seer'), '^(Morgana,.the.Storm.Seer)$', 'vírgula');
 same(lg.anointSearch('A+B (x)'), '^(A\\+B.\\(x\\))$', 'caracteres de regex escapados');

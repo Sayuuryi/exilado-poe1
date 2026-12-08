@@ -11,13 +11,12 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { GAME_NAME, FILTER_OTHER_REALM } = require('../app/game.cjs');
 
-/** Name of the filter the app writes (file `GuiaDoExilado.filter`, `/itemfilter GuiaDoExilado`). No spaces on purpose. */
+// No spaces on purpose (`/itemfilter GuiaDoExilado`).
 const LOCAL_NAME = 'GuiaDoExilado';
 const GAME_FOLDER = path.join('My Games', GAME_NAME);
 const HEADER_LINES = 20;
 const MAX_FILTER_BYTES = 5 * 1024 * 1024;
 
-/** `#name:` / `#realm:` / `#version:` from the first lines of a filter. */
 function readHeader(text) {
   const header = { name: '', realm: '', version: '' };
   const lines = String(text || '').split('\n', HEADER_LINES);
@@ -28,7 +27,6 @@ function readHeader(text) {
   return header;
 }
 
-/** Possible game folders, most likely first (duplicates removed). */
 function gameDirCandidates(documentsDir, env = process.env) {
   const roots = [documentsDir];
   for (const base of [env.OneDrive, env.OneDriveConsumer, env.OneDriveCommercial]) {
@@ -50,7 +48,6 @@ const isDir = (p) => {
   }
 };
 
-/** `OnlineFilters` folder inside the game folder (any letter case), or null. */
 function onlineDirOf(gameDir) {
   try {
     const name = fs.readdirSync(gameDir).find((f) => f.toLowerCase() === 'onlinefilters');
@@ -60,7 +57,6 @@ function onlineDirOf(gameDir) {
   }
 }
 
-/** First candidate that has an `OnlineFilters` folder, else the first that exists, else null. */
 function findGameDir(candidates) {
   const existing = candidates.filter(isDir);
   return existing.find((d) => onlineDirOf(d)) || existing[0] || null;
@@ -111,7 +107,6 @@ function listOnlineFilters(gameDir) {
   return list.sort((a, b) => a.name.localeCompare(b.name));
 }
 
-/** Path of the filter the app writes, next to the player's other filters. */
 const localFilterPath = (gameDir) => path.join(gameDir, LOCAL_NAME + '.filter');
 
 Object.assign(exports, {

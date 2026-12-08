@@ -35,9 +35,9 @@
           }
         </svg>
       </button>
-      <button class="close nav" [disabled]="index() === 0" [title]="'treeov.prev' | t" [attr.aria-label]="'treeov.prev' | t" (click)="step(-1)">‹</button>
+      <button class="close nav" [disabled]="index() === 0" [title]="'treeov.prev' | t: { key: keys().prev }" [attr.aria-label]="'treeov.prev' | t: { key: keys().prev }" (click)="step(-1)">‹</button>
       <span class="title">{{ title() }}</span>
-      <button class="close nav" [disabled]="index() >= specs().length - 1" [title]="'treeov.next' | t" [attr.aria-label]="'treeov.next' | t" (click)="step(1)">›</button>
+      <button class="close nav" [disabled]="index() >= specs().length - 1" [title]="'treeov.next' | t: { key: keys().next }" [attr.aria-label]="'treeov.next' | t: { key: keys().next }" (click)="step(1)">›</button>
       @if (ascLabel()) {
         <button
           class="asc"
@@ -54,9 +54,9 @@
         <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" /><circle cx="7" cy="7" r="1.6" /><path d="M7 0v3M7 11v3M0 7h3M11 7h3" /></svg>
         <span>{{ 'treeov.calib.label' | t }}</span>
       </button>
-      <button class="close" [title]="'treeov.zoomOut' | t" [attr.aria-label]="'treeov.zoomOut' | t" (click)="zoom(-1)">−</button>
+      <button class="close" [title]="'treeov.zoomOut' | t: { key: keys().zoomOut }" [attr.aria-label]="'treeov.zoomOut' | t: { key: keys().zoomOut }" (click)="zoom(-1)">−</button>
       <span class="val">{{ scalePct() }}%</span>
-      <button class="close" [title]="'treeov.zoomIn' | t" [attr.aria-label]="'treeov.zoomIn' | t" (click)="zoom(1)">+</button>
+      <button class="close" [title]="'treeov.zoomIn' | t: { key: keys().zoomIn }" [attr.aria-label]="'treeov.zoomIn' | t: { key: keys().zoomIn }" (click)="zoom(1)">+</button>
       <input
         class="op"
         type="range"
@@ -97,7 +97,7 @@
       <span class="key kept">{{ 'treeov.kept' | t }}</span>
       <span class="key removed">{{ 'treeov.removed' | t }}</span>
       @if (help() && !calib()) {
-        <span class="hint">{{ 'treeov.hint' | t }}</span>
+        <span class="hint">{{ 'treeov.hint' | t: keys() }}</span>
       }
     </div>
     @if (message()) {

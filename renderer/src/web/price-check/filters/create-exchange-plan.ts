@@ -16,7 +16,6 @@ export function createExchangePlan(item: ParsedItem, data: PriceDataService, bas
     if (u) return { ...base, mode: 'bulk', title: u.text, subtitle: stack ? `x${stack}` : '', bulk: { id: u.id, text: u.text, image: u.image, group: u.group, stack: Number(stack) || 1 } };
   }
 
-  // Currencies, fragments, essences...: exchange market.
   const cur = (item.name && data.currency(item.name)) || (item.base && data.currency(item.base)) || undefined;
   const stackable = !!stack || rarity === 'Currency' || /Currency|Fragments|Divination Card|Omens|Essences|Fossil|Resonator|Oil|Scarab|Tattoo|Runegraft|Incubator|Catalyst|Delirium|Breach|Ritual|Expedition|Embers?|Astrolabe|Vaal/i.test(item.itemClass);
   // Lineage gems are sold on the exchange, not in the regular search (as in Exiled Exchange 2).

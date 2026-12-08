@@ -1,5 +1,3 @@
-// Settings screen (the only place with settings; the other tabs have none): the sections menu and the open section. Each section is its own part (settings-*.component);
-// what they share lives in settings.state.ts and the common look in settings-sections.scss.
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, effect, inject, signal, viewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -55,7 +53,7 @@ export class SettingsComponent {
   private frame = 0;
 
   constructor() {
-    // Filter again when the text changes and when the page changes under it (sections drawing, lists loading).
+    // Also when the page changes under it (sections drawing, lists loading).
     effect(() => {
       this.state.query();
       this.scheduleFilter();
@@ -69,14 +67,13 @@ export class SettingsComponent {
       });
     });
 
-    // Links like the red (!) button (?s=hotkeys) or the PoB2 tab (?s=pob) open their section, even with Settings already open.
+    // Links like ?s=hotkeys open their section even with Settings already open.
     this.router.events.pipe(filter((e) => e instanceof NavigationEnd), takeUntilDestroyed()).subscribe(() => {
       const s = sectionAlias(/[?&]s=([a-z]+)/.exec(location.hash)?.[1]);
       if (s && SECTIONS.some((x) => x.id === s)) this.state.section.set(s);
     });
   }
 
-  /** Ctrl+F jumps to the settings search. */
   protected focusSearch(ev: Event): void {
     ev.preventDefault();
     this.searchInput().nativeElement.focus();
@@ -86,7 +83,7 @@ export class SettingsComponent {
   private scheduleFilter(): void {
     cancelAnimationFrame(this.frame);
     this.frame = requestAnimationFrame(() => {
-      // Out of search mode the count goes back to "unknown", so an old "nothing found" never flashes on the next search.
+      // Back to unknown, so an old "nothing found" never flashes on the next search.
       if (!this.state.searching()) this.found.set(-1);
       else this.found.set(applySettingsFilter(this.body().nativeElement, this.state.query()));
     });

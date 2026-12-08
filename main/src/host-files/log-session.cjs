@@ -1,7 +1,4 @@
 'use strict';
-/**
- * Which Client.txt is being followed and what it tells about the game.
- */
 const fs = require('node:fs');
 const { findClientLogs } = require('./poe-paths.cjs');
 const { LogWatcher } = require('./log-watcher.cjs');
@@ -31,7 +28,6 @@ function resolveLogFile() {
   return found.length ? found[0].file : null;
 }
 
-/** Follows the log and tells the interface about areas, levels and logins. */
 function createWatcher() {
   watcher = new LogWatcher((ev) => {
     if (ev.type === 'area') {
@@ -61,7 +57,7 @@ function startWatcher() {
   watcher.start(file);
   if (autoDetectTimer) clearInterval(autoDetectTimer);
   if (!shared.config?.log?.file) {
-    // Automatic mode: if the game creates a newer log (e.g. LatestClient.txt), switch to it.
+    // Automatic mode: if another install's log becomes the most recent one, switch to it.
     autoDetectTimer = setInterval(() => {
       const found = findClientLogs();
       if (found.length && found[0].file !== watcher.file) watcher.start(found[0].file);

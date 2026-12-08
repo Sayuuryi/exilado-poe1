@@ -4,10 +4,25 @@ import { bridge } from './bridge';
 import { ConfigService } from './config.service';
 import type { EnvInfo, LogAreaEvent, LogEvent, LogLevelEvent } from './models';
 
-/**
- * Receives from the main process the Client.txt events (area, level, login)
- * and the environment state (game focus, inactivity).
- */
+const LEVEL_KEY = 'gde.lastLevel';
+
+interface SavedLevel {
+  character: string;
+  className: string;
+  level: number;
+}
+
+function readSavedLevel(): SavedLevel | null {
+  try {
+    const v = JSON.parse(localStorage.getItem(LEVEL_KEY) ?? 'null') as Partial<SavedLevel> | null;
+    if (!v || typeof v.character !== 'string' || !v.character || typeof v.level !== 'number') return null;
+    if (!Number.isInteger(v.level) || v.level < 1 || v.level > 100) return null;
+    return { character: v.character, className: typeof v.className === 'string' ? v.className : '', level: v.level };
+  } catch {
+    return null;
+  }
+}
+
 @Injectable({ providedIn: 'root' })
 export class LogWatcherService {
   readonly areaId = signal<string | null>(null);
@@ -19,25 +34,24 @@ export class LogWatcherService {
   readonly status = signal<'waiting' | 'ok' | 'not-found' | 'error'>('waiting');
   readonly env = signal<EnvInfo>({ focusDetection: false, poeFocused: true, appFocused: true, idleSec: 0 });
 
-  /** "Live" area events (does not include the initial history read). */
+  // Live only (excludes the initial history read).
   readonly areaEntered$ = new Subject<LogAreaEvent>();
   readonly levelUp$ = new Subject<LogLevelEvent>();
-  /** All areas, including the one recovered from history when the app opens (initial=true). */
   readonly area$ = new Subject<LogAreaEvent>();
-  /** Went back to the login/character selection screen. */
   readonly login$ = new Subject<void>();
-  /** The character died: the next area is the respawn, not an advance on the route. */
+  // The next area is the respawn, not a route advance.
   readonly death$ = new Subject<void>();
 
   private started = false;
+  private seeded = false;
   private cfg = inject(ConfigService);
 
   start(): void {
     if (this.started) return;
     this.started = true;
+    this.seedLevel();
     bridge.log.onEvent((ev) => this.handle(ev));
     bridge.env.onUpdate((env) => this.env.set(env));
-    // Asks the main process to (re)start reading now that we are listening.
     void bridge.log.restart().then((s) => {
       this.file.set(s.file);
       if (!bridge.isElectron) this.status.set('waiting');
@@ -57,21 +71,44 @@ export class LogWatcherService {
         if (!ev.initial) this.areaEntered$.next(ev);
         break;
       case 'level':
-        // No character configured: follows the first one seen and ignores party members.
-        // A new character (level ≤ 2) takes its place.
-        if (!this.cfg.config().log.character && this.character() && ev.character !== this.character() && ev.level > 2 && !ev.initial) break;
+        // No character set: follow the first seen and ignore party; a new one (level ≤ 2) takes over; a seeded level never blocks a real one.
+        if (!this.seeded && !this.cfg.config().log.character && this.character() && ev.character !== this.character() && ev.level > 2 && !ev.initial) break;
+        this.seeded = false;
         this.character.set(ev.character);
         this.className.set(ev.className);
         this.level.set(ev.level);
+        this.saveLevel(ev);
         if (!ev.initial) this.levelUp$.next(ev);
         break;
       case 'death':
         // Ignores deaths of other characters (party) once we know which one is ours.
-        if (!ev.initial && (!this.character() || ev.character === this.character())) this.death$.next();
+        if (!ev.initial && (this.seeded || !this.character() || ev.character === this.character())) this.death$.next();
         break;
       case 'login':
         this.login$.next();
         break;
+    }
+  }
+
+  // The log only has level lines on level-up, so show the last known level until it does.
+  private seedLevel(): void {
+    if (this.level() != null) return;
+    const saved = readSavedLevel();
+    if (!saved) return;
+    const wanted = (this.cfg.config().log.character ?? '').trim().toLowerCase();
+    if (wanted && saved.character.toLowerCase() !== wanted) return;
+    this.seeded = true;
+    this.character.set(saved.character);
+    this.className.set(saved.className);
+    this.level.set(saved.level);
+  }
+
+  private saveLevel(ev: LogLevelEvent): void {
+    const saved: SavedLevel = { character: ev.character, className: ev.className, level: ev.level };
+    try {
+      localStorage.setItem(LEVEL_KEY, JSON.stringify(saved));
+    } catch {
+      /* storage full or blocked: the level just is not remembered */
     }
   }
 }

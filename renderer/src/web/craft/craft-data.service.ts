@@ -7,7 +7,7 @@ const CDN = 'https://web.poecdn.com';
 const CACHE_KEY = 'gde.craft.prices.poe1.v1';
 const CACHE_MS = 6 * 60 * 60 * 1000;
 
-/** Workbench state, kept here to survive switching app tabs (the component is recreated on each visit). */
+// Kept here to survive tab switches (the component is recreated on each visit).
 export interface CraftSession {
   slug: string;
   baseName: string;
@@ -34,12 +34,10 @@ export interface MaterialInfo {
 export class CraftDataService {
   readonly index = signal<CraftIndex | null>(null);
   readonly error = signal('');
-  /** Icon and price by item name in English (lowercase). */
   readonly info = signal<Record<string, MaterialInfo>>({});
   readonly pricesReady = signal(false);
-  /** Last craft workbench (null = never used this session). */
   session: CraftSession | null = null;
-  /** Goes up when the local icon map arrives (so the screen rereads the icons). */
+  // Bumped when the local icon map arrives so the screen rereads the icons.
   readonly localReady = signal(0);
   private readonly classes = new Map<string, Promise<CraftClassData>>();
   private pricesLoading = false;
@@ -71,7 +69,6 @@ export class CraftDataService {
     }
   }
 
-  /** One class (each file is 70 to 120 KB; stays in memory after the 1st time). */
   loadClass(slug: string): Promise<CraftClassData> {
     let p = this.classes.get(slug);
     if (!p) {
@@ -89,7 +86,7 @@ export class CraftDataService {
     return this.info()[name.toLowerCase()];
   }
 
-  /** The first icon that exists among the names (Lesser, Normal, Greater...: poe.ninja does not always have all). */
+  // First icon that exists among the names (not every tier is always listed).
   iconAny(names: string[]): string {
     for (const n of names) {
       const i = this.iconOf(n);
@@ -106,7 +103,7 @@ export class CraftDataService {
     return this.info1(name)?.icon ?? '';
   }
 
-  /** poe.ninja quotes, asked each time the tool opens (the main process answers from memory unless they are old). */
+  // The main process answers from memory unless the quotes are old.
   loadPrices(): void {
     if (this.pricesLoading) return;
     this.pricesLoading = true;
@@ -118,7 +115,6 @@ export class CraftDataService {
       const l = await bridge.price.leagues();
       if (!l.ok) return;
       const out: Record<string, MaterialInfo> = { ...this.info() };
-      // All categories at the same time; each one shows on screen as soon as it arrives.
       await Promise.all(
         ['Currency', 'Essence'].map(async (kind) => {
           try {

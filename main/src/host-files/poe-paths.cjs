@@ -45,10 +45,7 @@ function steamLibraries() {
   return [...new Set(roots)];
 }
 
-/**
- * The folder list is computed once and kept for 10 minutes: building it looks at every drive letter, and a
- * disconnected network drive can freeze the app for several seconds on each call (automatic mode calls every 15 s).
- */
+// Cached 10 min: scanning every drive letter can freeze on a disconnected network drive.
 let foldersCache = { at: 0, list: [] };
 
 function gameFolders() {
@@ -67,10 +64,36 @@ function gameFolders() {
   return foldersCache.list;
 }
 
-/** Returns the candidates found, most recently modified first. */
-function findClientLogs() {
+/** A log this much older than the newest one in its folder is treated as abandoned. */
+const STALE_MS = 24 * 60 * 60 * 1000;
+
+// Only Client.txt has the level lines of earlier sessions; LatestClient.txt is the current session only.
+const NAME_RANK = { 'client.txt': 0, 'kakaoclient.txt': 1, 'latestclient.txt': 2 };
+
+function nameRank(file) {
+  const r = NAME_RANK[path.basename(file).toLowerCase()];
+  return r == null ? 9 : r;
+}
+
+function rankClientLogs(found) {
+  const folderMtime = new Map();
+  for (const f of found) {
+    const dir = path.dirname(f.file).toLowerCase();
+    folderMtime.set(dir, Math.max(folderMtime.get(dir) ?? 0, f.mtime));
+  }
+  return [...found].sort((a, b) => {
+    const da = path.dirname(a.file).toLowerCase();
+    const db = path.dirname(b.file).toLowerCase();
+    if (da !== db) return folderMtime.get(db) - folderMtime.get(da) || (da < db ? -1 : 1);
+    // A leftover file the game no longer writes (much older than its sibling) goes last.
+    const stale = (f, dir) => (folderMtime.get(dir) - f.mtime > STALE_MS ? 1 : 0);
+    return stale(a, da) - stale(b, db) || nameRank(a.file) - nameRank(b.file) || b.mtime - a.mtime;
+  });
+}
+
+function findClientLogs(folders = gameFolders()) {
   const found = [];
-  for (const folder of gameFolders()) {
+  for (const folder of folders) {
     for (const name of LOG_NAMES) {
       const file = path.join(folder, 'logs', name);
       try {
@@ -81,8 +104,7 @@ function findClientLogs() {
       }
     }
   }
-  found.sort((a, b) => b.mtime - a.mtime);
-  return found;
+  return rankClientLogs(found);
 }
 
-module.exports = { findClientLogs };
+module.exports = { findClientLogs, rankClientLogs };

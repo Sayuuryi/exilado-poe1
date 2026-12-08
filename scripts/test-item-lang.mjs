@@ -41,7 +41,6 @@ const fail = (msg) => {
   console.log('ERRO: ' + msg);
 };
 
-/** Mod line without what the price window does not show: the origin in parentheses and "unscalable". */
 const bare = (line) =>
   line
     .replace(/ㅤ/g, '')
@@ -62,7 +61,6 @@ for (const raw of items) {
     fail(`não leu o item: ${ptLines[2]}`);
     continue;
   }
-  // Every modifier line the parser kept, shown back in Portuguese, must be one of the item's own lines.
   const own = new Set(ptLines.map(bare));
   for (const mod of parsed.mods) {
     for (const parts of mod.lines) {
@@ -73,13 +71,12 @@ for (const raw of items) {
         notRead.push(text);
         continue;
       }
-      // Same English text for two ids with different Portuguese wording: the app picks by the trade id, this test cannot.
+      // Same English text for two ids with different Portuguese wording: the app picks by trade id, this test cannot.
       if (!own.has(bare(back)) && !SAME_TEXT.has(text)) fail(`"${text}" voltou como "${back}"`);
     }
   }
 }
 
-// Texts the app builds itself (pseudo mods, properties).
 const cases = [
   ['+38% total Elemental Resistance', 'pseudo.pseudo_total_elemental_resistance', '+38% total de Resistências Elementais'],
   ['+55 total maximum Life', 'pseudo.pseudo_total_life', '+55 total de Vida máxima'],

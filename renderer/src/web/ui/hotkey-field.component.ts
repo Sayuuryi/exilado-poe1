@@ -2,10 +2,13 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { ConfigService } from '../background/config.service';
 import { TPipe } from '../i18n/i18n';
 import type { AppConfig } from '../background/models';
+import { singleKeyName } from './key-label';
 
 export type HotkeyName = keyof AppConfig['hotkeys'];
 
-/** Hotkey field: click and press the key; Esc, Backspace or Delete clear it. Saves into hotkeys.<name>. */
+// `single`: a key read inside an open overlay (one key, no modifiers, saved as Windows names it; see singleKeyName).
+const RESERVED = new Set(['Ctrl+Alt+C', 'Ctrl+C', 'Ctrl+V', 'Ctrl+F', 'Ctrl+A']);
+
 @Component({
   selector: 'app-hotkey-field',
   imports: [TPipe],
@@ -35,10 +38,11 @@ export type HotkeyName = keyof AppConfig['hotkeys'];
 export class HotkeyFieldComponent {
   private cfg = inject(ConfigService);
   readonly name = input.required<HotkeyName>();
+  readonly single = input(false);
   protected readonly value = computed(() => this.cfg.config().hotkeys[this.name()]);
 
-  /** Converts the pressed key into an Electron "accelerator". */
   protected capture(ev: KeyboardEvent): void {
+    if (ev.key === 'Tab') return; // Tab / Shift+Tab move between fields (never captured)
     ev.preventDefault();
     const name = this.name();
     if (ev.key === 'Escape' || ev.key === 'Backspace' || ev.key === 'Delete') {
@@ -46,6 +50,20 @@ export class HotkeyFieldComponent {
       return;
     }
     if (['Control', 'Shift', 'Alt', 'Meta'].includes(ev.key)) return;
+    if (this.single()) {
+      const key = ev.ctrlKey || ev.altKey || ev.shiftKey ? '' : singleKeyName(ev);
+      if (!key) return;
+      // One key = one action inside the same overlay: another action of the group holding this key loses it.
+      const group = name.startsWith('gem') ? 'gem' : name.startsWith('tree') ? 'tree' : '';
+      const hotkeys = this.cfg.config().hotkeys as unknown as Record<string, string>;
+      const cleared = Object.fromEntries(
+        Object.entries(hotkeys)
+          .filter(([k, v]) => group && k !== name && k.startsWith(group) && v === key)
+          .map(([k]) => [k, '']),
+      );
+      this.cfg.patch('hotkeys', { ...cleared, [name]: key } as never);
+      return;
+    }
     if (ev.key === 'CapsLock') {
       this.cfg.patch('hotkeys', { [name]: 'Capslock' } as never);
       return;
@@ -56,6 +74,9 @@ export class HotkeyFieldComponent {
     const mods = [ev.ctrlKey && 'Ctrl', ev.altKey && 'Alt', ev.shiftKey && 'Shift'].filter(Boolean);
     const isF = /^F\d{1,2}$/.test(key);
     if (!mods.length && !isF && !/^(PageUp|PageDown|Home|End|Insert)$/.test(key)) return; // requires a modifier for common keys
-    this.cfg.patch('hotkeys', { [name]: [...mods, key].join('+') } as never);
+    const combo = [...mods, key].join('+');
+    // Shift+letter would eat capitals in chat; the others are the keys the app itself sends to the game.
+    if ((mods.length === 1 && mods[0] === 'Shift' && key.length === 1) || RESERVED.has(combo)) return;
+    this.cfg.patch('hotkeys', { [name]: combo } as never);
   }
 }

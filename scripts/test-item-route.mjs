@@ -20,7 +20,6 @@ const same = (a, b, msg) => ok(JSON.stringify(a) === JSON.stringify(b), `${msg}:
 const fixture = fs.readFileSync(path.join(root, 'scripts/fixtures/itens-gemas-oleos-poe1.txt'), 'utf8');
 const blocks = fixture.split(/^=====\s*$/m).map((b) => b.trim()).filter(Boolean);
 
-/** Expected result of each fixture block, in file order (only the fields that matter). */
 const expected = [
   { kind: 'gem', lang: 'en', name: 'Lightning Arrow of Electrocution', support: false, level: 21, quality: 23, corrupted: true },
   { kind: 'gem', lang: 'en', name: 'Added Fire Damage Support', support: true, level: 20, quality: 20, corrupted: false },
@@ -36,11 +35,9 @@ blocks.forEach((text, i) => {
   const want = expected[i] || {};
   const label = `bloco ${i + 1} (${text.split('\n')[2] || ''})`;
   for (const [k, v] of Object.entries(want)) same(got[k], v, `${label}.${k}`);
-  // CRLF from the Windows clipboard gives the same answer.
   same(routeItem(text.replace(/\n/g, '\r\n')), got, `${label} com CRLF`);
 });
 
-// Not special items: nothing is routed.
 same(routeItem('').kind, null, 'texto vazio');
 same(routeItem('qualquer texto\ncopiado').kind, null, 'texto que não é item');
 same(routeItem('Item Class: Stackable Currency\nRarity: Currency\nExalted Orb\n--------\nStack Size: 3/20').kind, null, 'moeda comum');

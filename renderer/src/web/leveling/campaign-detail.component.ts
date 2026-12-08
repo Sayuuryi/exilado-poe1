@@ -1,5 +1,4 @@
-// Current objective: art, area, rewards, notes and the step buttons.
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, linkedSignal } from '@angular/core';
 import { Router } from '@angular/router';
 import { ConfigService } from '../background/config.service';
 import { LogWatcherService } from '../background/log-watcher.service';
@@ -12,6 +11,9 @@ import { CampaignState } from './campaign.state';
 import { GuideEngine } from './guide-engine.service';
 import { RewardsService } from './rewards.service';
 import { TimerService } from './timer.service';
+import { normalizeAreaId } from './zone-layouts';
+import { ZoneLayoutsDialogComponent } from './zone-layouts-dialog.component';
+import { ZoneLayoutsIndexService } from './zone-layouts-index.service';
 
 /** Picture formats tried in order for each act; the .svg drawing always exists. */
 const ART_EXTS = ['webp', 'jpg', 'png'];
@@ -19,7 +21,7 @@ const ART_EXTS = ['webp', 'jpg', 'png'];
 @Component({
   selector: 'app-campaign-detail',
   host: { style: 'display: contents' },
-  imports: [TPipe, IconComponent, GuideTextComponent, RewardLineComponent, SceneComponent],
+  imports: [TPipe, IconComponent, GuideTextComponent, RewardLineComponent, SceneComponent, ZoneLayoutsDialogComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './campaign-detail.component.html',
   styleUrl: './campaign-detail.component.scss',
@@ -32,9 +34,21 @@ export class CampaignDetailComponent {
   protected rewards = inject(RewardsService);
   private router = inject(Router);
   private timer = inject(TimerService);
+  private layouts = inject(ZoneLayoutsIndexService);
   protected readonly state = inject(CampaignState);
 
   protected readonly step = this.guide.current;
+
+  protected readonly hasLayouts = computed(() => !!this.layouts.of(normalizeAreaId(this.step()?.area)));
+  // Resets only when the step moves to another area: the step is rebuilt on every config save.
+  protected readonly layoutsArea = linkedSignal<string | undefined, string | null>({
+    source: () => this.step()?.area,
+    computation: (area, prev) => (prev && prev.source === area ? prev.value : null),
+  });
+
+  constructor() {
+    this.layouts.load();
+  }
 
   protected artUrl(act?: number): string | null {
     if (!act) return null;
@@ -55,7 +69,6 @@ export class CampaignDetailComponent {
     void this.router.navigateByUrl('/regex?tab=saved');
   }
 
-  /** The timer has not started yet (or the campaign is over): the button starts it. */
   private readonly timerStopped = computed(() => this.timer.status() === 'idle' || this.timer.status() === 'finished');
   protected readonly timerIcon = computed(() => (this.timerStopped() || this.timer.manualPause() ? 'play' : 'pause'));
   protected readonly timerTitle = computed(() => 'timer.' + (this.timerStopped() ? 'start' : this.timer.manualPause() ? 'resume' : 'pause'));
@@ -68,6 +81,8 @@ export class CampaignDetailComponent {
   protected resetGuide(): void {
     if (!confirm(this.i18n.t('campaign.resetConfirm'))) return;
     this.guide.reset();
+    // Starting the guide over is a new run, so the timer goes back to zero too.
+    this.timer.reset();
     this.state.showCurrentAct();
   }
 }

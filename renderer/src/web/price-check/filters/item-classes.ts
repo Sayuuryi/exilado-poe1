@@ -98,7 +98,7 @@ export const PDPS_CLASSES = new Set([
   'Warstaves',
 ]);
 
-/** Properties with decimals (the minimum cannot be rounded to an integer). */
+// The minimum cannot be rounded to an integer.
 export const DECIMAL_PROPS = new Set(['aps', 'crit', 'reload_time']);
 
 /** PoE1 has no rune sockets: no class comes with "extra" sockets to price (kept for the shared preset logic). */
@@ -111,7 +111,7 @@ export function ilvlCap(itemClass: string): number {
   return /Flasks$|Jewels$/.test(itemClass) ? 84 : 86;
 }
 
-/** The game writes the class sometimes in plural, sometimes in singular ("Tablet", "Tablets"); finds the form the app knows. */
+// The game writes the class sometimes in plural, sometimes singular ("Tablet", "Tablets").
 export function canonicalClass(cls: string): string {
   const c = cls.trim();
   if (CLASS_TO_CATEGORY[c] || AUG_CLASSES.has(c)) return c;

@@ -6,7 +6,7 @@
 /** Trade site search page, followed by the league and the search id (PoE1: /trade/search/{league}/{id}). */
 export const TRADE_SEARCH_BASE = 'https://www.pathofexile.com/trade/search/';
 /** Recognizes a trade search link pasted by the player. */
-export const TRADE_SEARCH_URL_RE = /^https:\/\/(www\.)?pathofexile\.com\/trade\/search\//i;
+export const TRADE_SEARCH_URL_RE = /^https:\/\/(www\.|br\.)?pathofexile\.com\/trade\/search\//i;
 /** poe.ninja economy pages. */
 export const NINJA_ECONOMY_BASE = 'https://poe.ninja/poe1/economy';
 /** Community wiki search. */

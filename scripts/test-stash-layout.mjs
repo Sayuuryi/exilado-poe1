@@ -1,6 +1,4 @@
-// Checks the stash prices overlay: slot positions against Exile-UI's formulas (Init_stash in modules/stash-ninja.ahk)
-// at 1080p, 1440p and 2160p, the data file, and the price text/threshold rules.
-// Usage: npm run test:stash   (with the Exile-UI clone next to the project, every slot of every tab is compared too)
+// Usage: npm run test:stash (with the reference clone next to the project, every slot of every tab is compared too)
 import fs from 'node:fs';
 import path from 'node:path';
 import { registerHooks } from 'node:module';
@@ -47,7 +45,6 @@ same(btn.map((b) => [b.tab, b.x, b.y, b.w, b.h]), [['currency1', 125, 186, 180, 
 const fbtn = sl.layoutTab(data.tabs.fragments, 1440).buttons;
 same(fbtn.map((b) => [b.tab, b.w, b.h]), [['fragments', 152, 38], ['threads', 152, 38]], '1440p botões de fragmentos e segmentos');
 
-/* 2) Data file */
 const tabs = sl.tabIds(data);
 same(tabs.length, 10, 'abas do Exile-UI (PoE1)');
 for (const id of tabs) {
@@ -57,7 +54,6 @@ for (const id of tabs) {
   // Shards and the scroll fragment have no poe.ninja id (no price, as in Exile-UI).
   ok(t.slots.every((s) => s.ninjaId === '' || /^[a-z0-9-]+$/.test(s.ninjaId)), `${id}: id do poe.ninja estranho`);
   ok(t.types.length > 0, `${id}: sem tipo do poe.ninja`);
-  // Every slot stays inside a 16:9 game window and inside the stash's left part (Exile-UI: width h * 37/60).
   for (const h of [1080, 1440, 2160]) {
     const placed = sl.layoutTab(t, h).slots;
     ok(placed.every((s) => s.x >= 0 && s.y >= 0 && s.x + s.w <= Math.floor((h * 37) / 60) + s.w && s.y + s.h <= h), `${id} ${h}p: slot fora do baú`);
@@ -66,8 +62,7 @@ for (const id of tabs) {
 same(sl.validTab(data, 'nada'), 'currency1', 'aba que sumiu volta para a primeira');
 same(sl.validTab(data, 'threads'), 'threads', 'aba que existe');
 
-/* 3) Every slot of every tab against an independent copy of Exile-UI's loop, reading its own file */
-// EXILE_UI=<folder>, or a _referencia/Exile-UI folder next to the project (also from a git worktree inside it).
+// EXILE_UI=<folder>, or the reference folder next to the project.
 const findExileUi = () => {
   if (process.env.EXILE_UI) return process.env.EXILE_UI;
   for (let dir = root; ; dir = path.dirname(dir)) {
@@ -111,7 +106,6 @@ if (fs.existsSync(rawFile)) {
   console.log(`(comparado com o Exile-UI: ${compared} posições)`);
 } else console.log('(Exile-UI não encontrado em _referencia: só as posições escritas à mão)');
 
-/* 4) Price text and the player's minimum */
 const rates = { exalted: 400, chaos: 30 };
 same(sl.formatPrice(1.5, rates, 'exalted', 'pt-BR'), { n: '1,5', unit: 'div' }, 'a partir de 0,8 div em Divine');
 same(sl.formatPrice(0.8, rates, 'exalted', 'en-US'), { n: '0.8', unit: 'div' }, 'limite de 0,8 div');

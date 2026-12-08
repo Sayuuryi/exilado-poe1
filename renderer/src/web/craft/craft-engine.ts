@@ -27,7 +27,6 @@ export const essenceMax = (_item: CraftItem): number => 1;
 /** Side limit (1 = prefix, 2 = suffix). */
 export const sideMax = (item: CraftItem, _gen: 1 | 2, rarity: Rarity = item.rarity): number => (rarity === 'rare' && isJewel(item) ? 2 : MAX_PER_SIDE[rarity]);
 
-/** Total number of modifiers the rare item accepts. */
 export const totalMax = (item: CraftItem): number => sideMax(item, 1, 'rare') + sideMax(item, 2, 'rare');
 
 /* ------------------------------------------------------------------ how many modifiers */
@@ -103,11 +102,8 @@ export function benchMaterials(data: CraftClassData): Material[] {
 /** Essence type without the tier ("Deafening Essence of Greed" → "Essence of Greed"). */
 export const essenceType = (name: string): string => name.replace(new RegExp(`^(${ESSENCE_TIERS.join('|')}) `), '');
 
-/* ------------------------------------------------------------------ values and texts */
-
 const RANGE = /\((-?\d+(?:\.\d+)?)[—–-](-?\d+(?:\.\d+)?)\)/g;
 
-/** The "(a—b)" ranges of the text, in order. */
 function rangesOf(text: string): [number, number][] {
   return [...text.matchAll(RANGE)].map((m) => [Number(m[1]), Number(m[2])]);
 }
@@ -120,21 +116,17 @@ const roll = (min: number, max: number, rnd: () => number): number => {
 
 const rollValues = (row: CraftRow, rnd: () => number): number[] => rangesOf(row.en).map(([a, b]) => roll(a, b, rnd));
 
-/** Modifier text with the rolled values in place of the ranges (language 'en' or 'pt'). */
 export function modText(m: CraftMod, lang: 'en' | 'pt'): string {
   const t = lang === 'pt' && m.row.pt ? m.row.pt : m.row.en;
   let i = 0;
   return t.replace(RANGE, () => String(m.vals[i++] ?? ''));
 }
 
-/** Generic family text ("Adds # to # Physical Damage"): ranges become "#". */
 export const genericText = (row: CraftRow, lang: 'en' | 'pt'): string => (lang === 'pt' && row.pt ? row.pt : row.en).replace(RANGE, '#');
-
-/* ------------------------------------------------------------------ tiers */
 
 export type TierMap = Map<string, number>;
 
-/** T1 = the highest level of the family (as in game). Key: family + side. */
+// T1 = the family's highest level (as in game).
 export function tierMap(data: CraftClassData): TierMap {
   const byFam = new Map<string, Set<number>>();
   for (const r of [...data.mods, ...data.essences]) {
@@ -148,14 +140,11 @@ export function tierMap(data: CraftClassData): TierMap {
 
 export const tierOf = (tm: TierMap, r: CraftRow): number => tm.get(r.fam + '|' + r.gen + '|' + r.lvl) ?? 1;
 
-/* ------------------------------------------------------------------ pool */
-
 let uidSeq = 1;
 const newUid = (): number => uidSeq++;
 
 const count = (item: CraftItem, gen: 1 | 2): number => item.mods.filter((m) => m.row.gen === gen).length;
 
-/** Does one more modifier of this side fit? (within the limit of the rarity the item will have.) */
 const slotOpen = (item: CraftItem, gen: 1 | 2, rarity: Rarity = item.rarity): boolean => count(item, gen) < sideMax(item, gen, rarity);
 
 /**
@@ -187,8 +176,6 @@ function pickWeighted<T extends { w: number }>(rows: T[], rnd: () => number): T 
   }
   return rows[rows.length - 1];
 }
-
-/* ------------------------------------------------------------------ apply */
 
 const clone = (item: CraftItem): CraftItem => ({ ...item, mods: item.mods.map((m) => ({ ...m, vals: [...m.vals] })), socketed: [...(item.socketed ?? [])], sockets: item.sockets ?? 0 });
 const fail = (key: string, params?: Record<string, string | number>): ApplyResult => ({ ok: false, key, params });
@@ -235,7 +222,6 @@ export function chaosPoolItem(item: CraftItem, _side?: 1 | 2): CraftItem {
 
 export const sideOf = (_omens: Omen[]): 1 | 2 | undefined => undefined;
 
-/** Why a material cannot be used now (null = it can). Does not change the item. */
 export function whyNot(item: CraftItem, data: CraftClassData, mat: Material, omen: Omen[]): { key: string; params?: Record<string, string | number> } | null {
   const r = apply(item, data, mat, omen, () => 0.5);
   return r.ok ? null : { key: r.key, params: r.params };
@@ -377,17 +363,13 @@ export const firstUnrevealed = (item: CraftItem): CraftMod | undefined => item.m
 export const revealOptions = (_item: CraftItem, _data: CraftClassData, _rnd: () => number = Math.random): CraftRow[] => [];
 export const reveal = (_src: CraftItem, _row: CraftRow, _rnd: () => number = Math.random): { item: CraftItem; added: CraftMod } | null => null;
 
-/* ------------------------------------------------------------------ chances (pool panel) */
-
 export interface PoolGroup {
   fam: string;
   gen: 1 | 2;
   rows: { row: CraftRow; chance: number }[];
-  /** Family chance (sum of the eligible tiers) in 0..1. */
+  // 0..1, sum of the eligible tiers.
   chance: number;
-  /** Already on the item. */
   onItem: boolean;
-  /** Sum of the family spawn weights (tie-break when sorting). */
   total: number;
 }
 

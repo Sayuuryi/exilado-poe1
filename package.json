@@ -30,6 +30,7 @@
     "test:window": "node --no-warnings scripts/test-game-window.mjs",
     "test:campaign": "node --no-warnings scripts/test-campaign-poe1.mjs",
     "test:poe1-items": "node --no-warnings scripts/test-poe1-items.mjs",
+    "test:log-paths": "node --no-warnings scripts/test-log-paths.mjs",
     "runes:data": "node dataParser/import-poe2db-runeshape.mjs",
     "regex:data": "node dataParser/import-poe2db-regex.mjs",
     "craft:data": "node dataParser/import-poedb-craft-poe1.mjs",

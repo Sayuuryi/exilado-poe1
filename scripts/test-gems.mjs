@@ -52,7 +52,6 @@ same(gl.matchRank('Added Fire Damage', 'Added Fire Damage Support'), 3, 'suporte
 same(gl.gameGemName('Added Fire Damage', 'en', realPt, true), 'Added Fire Damage Support', 'busca em inglês com "Support"');
 same(gl.gameGemName('Added Fire Damage', 'pt', realPt, true), 'Suporte: Dano Adicional de Fogo', 'busca em português do suporte');
 
-// Names: case, quotes, tiers and the Exile-UI "X of Y" rule.
 same(gl.normName('  Garukhan’s   Resolve '), "garukhan's resolve", 'normaliza aspas e espaços');
 same(gl.stripTier('Rapid Attacks II'), 'Rapid Attacks', 'tira o nível do reforço');
 same(gl.stripTier('Herald of Ice'), 'Herald of Ice', 'nome sem nível fica igual');
@@ -92,7 +91,6 @@ same(gl.copiedToEnglish('Gema Desconhecida', 'pt', reverse), ['Gema Desconhecida
 same(gl.copiedToEnglish('', 'en', reverse), [], 'nome vazio');
 ok((reverse.get(gl.normName(ptByEn.Despair)) ?? []).length >= 1, 'nome pt repetido guarda os nomes em inglês');
 
-// Copied gem in the synthetic build (Ice Shot in set 1, Tornado Shot and Rapid Attacks II in set 2; set 2 is active).
 same(sets.map((s) => s.active), [false, true, false], 'conjunto ativo da build');
 const ice = gl.findGem(sets, ['Ice Shot']);
 same([ice.rank, ice.hits], [3, [{ set: 0, group: 0, gem: 0 }]], 'acha Disparo de Gelo no conjunto 1');
@@ -104,11 +102,9 @@ same(gl.initialSet(sets, tornado.hits), 1, 'gema no conjunto ativo: abre nele');
 const none = gl.findGem(sets, ['Ball Lightning']);
 same([none.rank, none.hits.length, gl.initialSet(sets, none.hits)], [0, 0, 1], 'gema fora da build: conjunto ativo');
 same([gl.stepSet(3, 0, -1), gl.stepSet(3, 2, 1), gl.stepSet(3, 1, 1), gl.stepSet(0, 0, 1)], [2, 0, 2, 0], 'Q/E dão a volta');
-// An exact match wins over another tier in the same build.
 const tiers = [{ id: 1, title: '', active: true, groups: [{ label: '', enabled: true, slot: '', source: '', gems: [{ name: 'Rapid Attacks I', support: true, enabled: true, level: 1 }, { name: 'Rapid Attacks II', support: true, enabled: true, level: 1 }] }] }];
 same(gl.findGem(tiers, ['Rapid Attacks II']).hits, [{ set: 0, group: 0, gem: 1 }], 'nome exato vence outro nível');
 
-// Uncut gem type: support, spirit (persistent) or skill. Hand-made info, as Gems.lua gives it.
 const info = {
   'Ice Shot': { support: false, color: 'green', tags: ['attack', 'projectile'] },
   'Tornado Shot': { support: false, color: 'green', tags: ['attack'] },
@@ -138,7 +134,6 @@ same(gl.gemsOfType(withSpirit.groups, 'support', infoOf), ["Garukhan's Resolve",
 same(gl.gemsOfType([...withSpirit.groups, ...withSpirit.groups], 'skill', infoOf), ['Tornado Shot'], 'sem repetir');
 same(gl.groupGemNames(sets[0].groups[0]), ['Ice Shot', 'Fork'], 'gemas do grupo');
 
-// Real PoB2 data, when this computer has it: spirit gems are the persistent ones (Exile-UI list).
 const gemsLua = path.join(process.env.APPDATA || '', 'Path of Building Community (PoE2)', 'Data', 'Gems.lua');
 if (fs.existsSync(gemsLua)) {
   const real = parseGemsLua(fs.readFileSync(gemsLua, 'utf8').replace(/\r\n?/g, '\n'));
@@ -148,13 +143,11 @@ if (fs.existsSync(gemsLua)) {
   same(typeOf('Shock Conduction'), 'support', 'PoB2: reforço');
 } else console.log('(PoB2 não instalado: parte com o Gems.lua real pulada)');
 
-// Game language names.
 same(gl.gameGemName('Ice Shot', 'en', ptByEn), 'Ice Shot', 'jogo em inglês');
 same(gl.gameGemName('Ice Shot', 'pt', ptByEn), 'Disparo de Gelo', 'jogo em português');
 same(gl.gameGemName('Unknown Gem', 'pt', ptByEn), 'Unknown Gem', 'sem nome pt: inglês');
 same(gl.gameGemName('Fork IV', 'pt', ptByEn), ptByEn.Fork + ' IV', 'nível que falta: nome base + nível');
 
-// Searches: lower case, escaped, spaces as ".", one term without the group, 250-character limit.
 same(gl.searchTerm("Garukhan's Resolve"), "garukhan's.resolve", 'termo com apóstrofo');
 same(gl.searchTerm('Spectre: {0}'), 'spectre:.\\{0\\}', 'termo escapado');
 same(gl.buildSearches(['Ice Shot']).searches, ['^ice.shot$'], 'uma gema');

@@ -6,13 +6,11 @@
   padding: var(--space-lg) var(--page-x) var(--space-xl);
 }
 
-/* Grid: 2 columns in a small window, 3 in a normal one, 4 from 1200px */
 .lib {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-md);
   margin-top: var(--space-md);
-  /* Cards stretch to the row height */
   align-items: stretch;
 }
 
@@ -43,7 +41,6 @@
   font-size: var(--fs-sm);
 }
 
-/* Reader */
 .rtop {
   position: sticky;
   top: 0;
@@ -59,7 +56,6 @@
   border-bottom: 1px solid var(--line);
 }
 
-/* Stays fixed at the top while the guide scrolls, to go back to the library at any time */
 .rtop .crumb {
   color: #c9a27a;
   font-size: var(--fs-sm);
@@ -89,12 +85,12 @@
 }
 
 .hero {
-  width: 50%;
-  min-width: min(100%, 18rem);
+  width: 100%;
   overflow: hidden;
   border-radius: 20px;
   border: 1px solid var(--line);
-  aspect-ratio: 12 / 5;
+  // The image is cropped, never stretched.
+  aspect-ratio: 24 / 5;
 }
 
 .hero img {
@@ -161,4 +157,66 @@
   grid-template-columns: 14.5rem minmax(0, 1fr);
   gap: 28px;
   align-items: start;
+}
+
+.creator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin: var(--space-sm) 0 var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #15110d;
+}
+
+.creator small {
+  display: block;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.creator b {
+  font-family: var(--font-body);
+  font-size: var(--fs-lg);
+  color: #f4ebde;
+}
+
+.creator .csoc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.creator .ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  cursor: pointer;
+}
+
+.creator .ghost:hover {
+  border-color: var(--copper-dim);
+}
+
+.creator .ghost svg {
+  fill: currentColor;
+}
+
+.creator .ghost.yt {
+  color: #ff4a3a;
+}
+
+.creator .ghost.tw {
+  color: #b38bff;
 }

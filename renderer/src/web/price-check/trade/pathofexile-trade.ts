@@ -25,7 +25,7 @@ export function isCraftable(plan: PricePlan): boolean {
 
 /** `simple`: without "special OR normal" groups (each counts as 2 filters on the site); used when the site answers "Query is too complex". */
 export function buildSearchQuery(plan: PricePlan, listing: Listing, currencyOption?: string, simple = false): unknown {
-  // Like EE2: unchecked filters stay in the search, marked as disabled, so the player can re-enable them on the site. In the simple version they are removed.
+  // Unchecked filters stay in the search as disabled so the player can re-enable them on the site.
   const withDisabled = !simple;
   const filters: Record<string, { filters: Record<string, unknown> }> = {};
   const set = (group: string, key: string, value: unknown) => {
@@ -99,8 +99,7 @@ export function buildSearchQuery(plan: PricePlan, listing: Listing, currencyOpti
       // Fractured/crafted/desecrated OR normal, and local OR global: "count" group with at least one.
       (query['stats'] as unknown[]).push({ type: 'count', value: { min: 1 }, filters: statIds(s).map((id) => ({ id, value, disabled: false })) });
     } else if (s.kind === 'stat') {
-      // Simplified search (the site found it too complex): one id only, the normal version (most listings have it),
-      // local on weapons and armour.
+      // Simplified search: one id only, the normal version (most listings have it), local on weapons and armour.
       const base = s.anyOrigin && s.alt ? s.alt : s.tradeId;
       const local = s.anyOrigin && s.alt ? s.altLocal : s.localId;
       list.push({ id: s.preferLocal && local ? local : base, value, disabled: false });

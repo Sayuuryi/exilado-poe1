@@ -1,4 +1,3 @@
-// Pseudo mods: sums of resistances, life, mana, energy shield and attributes.
 import type { StatFilter } from '../interfaces';
 import { withRange } from '../util';
 
@@ -15,7 +14,6 @@ const PSEUDO = {
   int: 'pseudo.pseudo_total_intelligence',
 };
 
-/** Resistance lines: how much each one adds to elemental and to chaos. */
 const RES: Record<string, { ele: number; chaos: number }> = {
   '#% to fire resistance': { ele: 1, chaos: 0 },
   '#% to cold resistance': { ele: 1, chaos: 0 },
@@ -31,7 +29,6 @@ const RES: Record<string, { ele: number; chaos: number }> = {
   '#% to lightning and chaos resistances': { ele: 1, chaos: 1 },
 };
 
-/** Attribute lines: how much each one adds to strength, dexterity and intelligence. */
 const ATTR: Record<string, { str: number; dex: number; int: number }> = {
   '# to strength': { str: 1, dex: 0, int: 0 },
   '# to dexterity': { str: 0, dex: 1, int: 0 },
@@ -109,13 +106,13 @@ export function pseudoFilters(stats: StatFilter[], range: number): StatFilter[] 
     const r = withRange(v, range);
     out.push({ key: `pseudo.pseudo_total_${k}_resistance`, kind: 'stat', tradeId: `pseudo.pseudo_total_${k}_resistance`, tag: 'pseudo', text: `+${v}% total to ${k[0].toUpperCase() + k.slice(1)} Resistance`, value: v, enabled: false, hidden: true, min: r.min, max: r.max });
   }
-  // All attributes equal (and the item has "to all Attributes"): a single pseudo, like EE2.
+  // All attributes equal (and the item has "to all Attributes"): a single pseudo.
   if (sum.str > 0 && sum.str === sum.dex && sum.dex === sum.int && stats.some((s) => s.key === '# to all attributes')) {
     const r = withRange(sum.str, range);
     out.push({ key: 'pseudo.pseudo_total_all_attributes', kind: 'stat', tradeId: 'pseudo.pseudo_total_all_attributes', tag: 'pseudo', text: `+${sum.str} total to all Attributes`, value: sum.str, enabled: false, min: r.min, max: r.max });
     return out;
   }
-  // Attributes: only the ones the item has and that are not small next to the highest (like EE2); unchecked.
+  // Attributes: only the ones the item has and not small next to the highest; unchecked.
   const attrs: [keyof typeof sum, string, string][] = [['str', PSEUDO.str, 'Strength'], ['dex', PSEUDO.dex, 'Dexterity'], ['int', PSEUDO.int, 'Intelligence']];
   const biggest = Math.max(sum.str, sum.dex, sum.int);
   for (const [k, id, label] of attrs) {
