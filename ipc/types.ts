@@ -2,6 +2,7 @@
 import type {
   AppConfig,
   EnvInfo,
+  HudOptionKey,
   HudSnapshot,
   LayoutArea,
   LogEvent,
@@ -45,9 +46,10 @@ export interface QuickRegexPayload {
   last: string | null;
 }
 
-export interface HudCommand {
-  type: 'prev' | 'next' | 'openRoute' | 'openSettings' | 'pause' | 'close';
-}
+export type HudCommand =
+  | { type: 'prev' | 'next' | 'openRoute' | 'openSettings' | 'pause' | 'close' }
+  /** A change on the act tracker's Options screen (the main window saves it). */
+  | { type: 'option'; key: HudOptionKey; value: boolean | string };
 
 /** Response of price requests (the main process never throws: it returns ok/error). */
 export type PriceReply<T> = { ok: true; data: T } | { ok: false; error: string; retry?: number };

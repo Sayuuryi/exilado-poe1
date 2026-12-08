@@ -15,7 +15,7 @@ const ICONS: [RegExp, string][] = [
   [/^ring$|ring$/i, 'ring'],
   [/amulet/i, 'amulet'],
   [/orb/i, 'orb'],
-  [/map/i, 'waystone'],
+  [/\bmap\b/i, 'waystone'],
   [/flask/i, 'flask'], // a common flask is not important (only permanent potions/tonics)
   [/potion|draught/i, 'potion'],
   [/weapon/i, 'tool'],

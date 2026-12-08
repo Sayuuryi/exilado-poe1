@@ -4,9 +4,9 @@ import { IconComponent } from '../ui/icon.component';
 import { GuideTextComponent, RewardLineComponent } from '../ui/guide-text.component';
 import type { HudSnapshot } from '../background/models';
 import { HudBonusComponent } from './hud-bonus.component';
-import { hudKindIcon, hudTitleParts } from './hud-text';
+import { hudArrowParts, hudKindIcon, hudTitleParts } from './hud-text';
 
-export type HudCommand = 'prev' | 'next' | 'openRoute' | 'openSettings' | 'close';
+export type HudCommand = 'prev' | 'next' | 'openRoute' | 'openSettings' | 'options' | 'close';
 
 /**
  * Act tracker as a wide, short bar (Settings › Overlays › HUD › Layout): act and area on the left, the objective
@@ -25,4 +25,5 @@ export class HudBarComponent {
 
   protected readonly titleParts = hudTitleParts;
   protected readonly kindIcon = hudKindIcon;
+  protected readonly arrows = hudArrowParts;
 }

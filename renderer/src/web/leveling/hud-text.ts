@@ -13,3 +13,30 @@ export function hudTitleParts(title: string): { pre: string; hl: string; post: s
 export function hudKindIcon(kind: string | undefined): string {
   return kind === 'boss' ? 'skull' : kind === 'travel' ? 'route' : kind === 'optional' ? 'plus' : 'diamond';
 }
+
+/** Which HUD option shows a reward item (by its icon, see RewardsService): gems, passive points or other items. */
+export function hudRewardKind(icon: string): 'gems' | 'passives' | 'items' {
+  return icon === 'gem-skill' || icon === 'gem-support' ? 'gems' : icon === 'book' || icon === 'passive' ? 'passives' : 'items';
+}
+
+/** Text about the Trials of Ascendancy or the Labyrinth (hidden when the player turns them off in the HUD Options). */
+export function isTrialText(text: string): boolean {
+  return /\btrials?\b|labirinto|labyrinth|aspirant/i.test(text);
+}
+
+const TRIAL_LEAD = /^(?:Faça a Trial of Ascendancy|Do the Trial of Ascendancy)(?:, | e | and )/i;
+
+/** "Faça a Trial of Ascendancy e derrote Fidelitas" → "Derrote Fidelitas" (titles that only start with the trial). */
+export function withoutTrial(title: string): string {
+  if (!TRIAL_LEAD.test(title)) return title;
+  const rest = title.replace(TRIAL_LEAD, '');
+  return rest.charAt(0).toUpperCase() + rest.slice(1);
+}
+
+/** Splits a tip into text and minimap arrows (↑ ↗ → …), so the arrows can be drawn bigger and in colour. */
+export function hudArrowParts(tip: string): { text: string; arrow: boolean }[] {
+  return tip
+    .split(/([\u2190-\u2199])/)
+    .filter(Boolean)
+    .map((text) => ({ text, arrow: /^[\u2190-\u2199]$/.test(text) }));
+}

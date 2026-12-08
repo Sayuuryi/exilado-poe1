@@ -107,6 +107,8 @@ export interface AppConfig {
     sizes: OverlaySizes;
     /** Act tracker look: the tall panel or a wide, short bar. */
     layout: HudLayout;
+    /** What the act tracker shows (its own Options screen over the game). */
+    show: HudShow;
     position?: { x: number; y: number };
   };
   hotkeys: { prev: string; next: string; pause: string; toggleHud: string; omnikey: string; hideout: string; macroMenu: string; regexMenu: string; priceCheck: string; priceLocked: string; pobCompare: string; zoneLayouts: string; passiveTree: string; stashPrices: string; runeshape: string };
@@ -268,9 +270,35 @@ export interface HudSnapshot {
   alarms: { label: string; time: string; ringing: boolean; paused: boolean }[];
   opacity: number;
   layout: HudLayout;
+  options: HudOptions;
 }
 
 export type HudLayout = 'panel' | 'bar';
+
+/**
+ * Parts of the act tracker the player can hide: tips = how to find the exit; gems; passives = Books of Skill and +1 passive
+ * point bonuses; bonuses = the other permanent bonuses (resistances, Bandits, respec); trials = Trials of Ascendancy and the
+ * Labyrinth; items = other quest items worth taking (flasks, potions).
+ */
+export interface HudShow {
+  tips: boolean;
+  gems: boolean;
+  passives: boolean;
+  bonuses: boolean;
+  trials: boolean;
+  items: boolean;
+}
+
+/** Current state of the act tracker's Options screen (sent with the snapshot: the HUD has no config of its own). */
+export interface HudOptions {
+  show: HudShow;
+  optionals: boolean;
+  campaignOnly: boolean;
+  timer: boolean;
+  layout: HudLayout;
+}
+
+export type HudOptionKey = keyof HudShow | 'optionals' | 'campaignOnly' | 'timer' | 'layout';
 
 /** What the player does with a quest item to get a campaign bonus. */
 export type QuestVerb = 'use' | 'give' | 'take' | 'place' | 'sacrifice';

@@ -118,16 +118,21 @@
 // How to find the way in this area (exit, boss, waypoint): may wrap, so the whole tip is read.
 .tip {
   align-items: flex-start;
-  color: #9fd3c7;
-  .tip-ic {
-    flex: none;
-    margin-top: 1px;
-    color: #6fbfae;
-  }
+  color: #d6efe9;
   .txt {
     white-space: normal;
     max-width: 340px;
   }
+}
+.arr {
+  display: inline-block;
+  margin: 0 0.08em;
+  text-align: center;
+  font-size: 1.3em;
+  line-height: 0.9;
+  font-weight: 700;
+  color: #ffe08a;
+  vertical-align: -0.06em;
 }
 
 .note {
@@ -140,9 +145,12 @@
   .pin {
     color: #7fb2f0;
   }
+  .muted {
+    color: #9fd3c7;
+  }
   .dest-name {
     color: #ffc57e;
-    font-weight: 600;
+    font-weight: 700;
   }
 }
 
@@ -277,6 +285,10 @@
   &:hover {
     background: rgba(255, 173, 92, 0.12);
     color: #ffd0a0;
+  }
+  &.opts-btn {
+    border: 1px solid #6a5238;
+    padding: 1px 10px;
   }
 }
 

@@ -9,8 +9,9 @@ import { LogWatcherService } from '../background/log-watcher.service';
 import { TimerService } from './timer.service';
 import { ToolsService } from '../tools/tools.service';
 import { RewardsService } from './rewards.service';
-import type { HudSnapshot } from '../background/models';
+import type { HudOptionKey, HudShow, HudSnapshot, RewardItem } from '../background/models';
 import { normalizeAreaId } from './zone-layouts';
+import { hudRewardKind, isTrialText, withoutTrial } from './hud-text';
 
 /**
  * The main window owns the state; this class publishes a "snapshot"
@@ -50,7 +51,18 @@ export class HudSyncService {
       else if (cmd.type === 'pause') this.timer.togglePause();
       else if (cmd.type === 'openRoute') this.routeHandler?.();
       else if (cmd.type === 'close') this.cfg.patch('hud', { enabled: false });
+      else if (cmd.type === 'option') this.setOption(cmd.key, cmd.value);
     });
+  }
+
+  /** A change made on the HUD's own Options screen, over the game. */
+  private setOption(key: HudOptionKey, value: boolean | string): void {
+    const hud = this.cfg.config().hud;
+    if (key === 'layout') this.cfg.patch('hud', { layout: value === 'bar' ? 'bar' : 'panel' });
+    else if (key === 'optionals') this.cfg.patch('guide', { showOptionals: !!value });
+    else if (key === 'campaignOnly') this.cfg.patch('hud', { hideOutsideCampaign: !!value });
+    else if (key === 'timer') this.cfg.patch('hud', { showTimers: !!value });
+    else if (key in hud.show) this.cfg.patch('hud', { show: { ...hud.show, [key]: !!value } });
   }
 
   snapshot(): HudSnapshot {
@@ -59,23 +71,35 @@ export class HudSyncService {
     const cfg = this.cfg.config();
     // Entered the area of an optional of the step (e.g. Mud Burrow): it becomes the objective until leaving it.
     const here = this.log.areaId();
-    const focus = cfg.guide.showOptionals && here ? (step?.optionals ?? []).find((o) => typeof o !== 'string' && o.area === here) : undefined;
+    const focus =
+      cfg.guide.showOptionals && here
+        ? (step?.optionals ?? []).find((o) => typeof o !== 'string' && o.area === here && (cfg.hud.show.trials || !isTrialText(o.text)))
+        : undefined;
     const focusInfo = focus ? this.rewards.optional(focus) : null;
     const bonuses = step ? this.rewards.bonusesOf(step).filter((b) => !focus || b.area === here) : [];
     const focusItems = focusInfo ? this.rewards.withoutBonuses({ items: focusInfo.reward }, bonuses).items : [];
     const town = !!step && (step.kind === 'town' || /town/i.test(step.area ?? '')) && !focus;
     const favs = cfg.regex.saved.filter((x) => x.fav && x.variants.length).length;
+    const show: HudShow = { ...cfg.hud.show };
+    // Items the player chose to see (Options of the HUD): gems, passive points, other quest items.
+    const keep = (items: RewardItem[]) => items.filter((it) => show[hudRewardKind(it.icon)]);
+    const shownBonuses = bonuses.filter((b) => (b.cat === 'passive' ? show.passives : show.bonuses));
+    const optionals = focus || !cfg.guide.showOptionals ? [] : (step?.optionals ?? []).map((o) => this.rewards.optionalOf(step!, o));
+    const title = focusInfo ? focusInfo.text : step ? this.data.localize(step.title) : '';
+    const tips = here ? (this.tips()[normalizeAreaId(here)] ?? []) : [];
     return {
       actLabel: step ? this.i18n.actLabel(step.act) : '',
       areaName: focus && here ? this.data.areaName(here) : step ? this.data.areaName(step.area) : this.i18n.t('hud.waiting'),
-      stepTitle: focusInfo ? focusInfo.text : step ? this.data.localize(step.title) : '',
+      stepTitle: show.trials ? title : withoutTrial(title),
       stepKind: focus ? 'optional' : (step?.kind ?? 'quest'),
-      stepNotes: focus ? [] : (step?.notes ?? []),
+      stepNotes: (focus ? [] : (step?.notes ?? [])).filter((n) => show.trials || !isTrialText(n)),
       // Only for the area the player is really in (from the game log), never a guess from the step.
-      areaTips: here ? (this.tips()[normalizeAreaId(here)] ?? []) : [],
-      optionals: focus || !cfg.guide.showOptionals ? [] : (step?.optionals ?? []).map((o) => this.rewards.optionalOf(step!, o)),
-      rewards: focusInfo ? (focusItems.length ? [{ items: focusItems }] : []) : step ? this.rewards.forStep(step) : [],
-      bonuses: bonuses.map((b) => ({ title: b.title, where: this.rewards.bonusPlace(b, this.data.areaName(focus && here ? here : step?.area)), items: this.rewards.questItems(b) })),
+      areaTips: show.tips ? tips.filter((t) => show.trials || !isTrialText(t)) : [],
+      optionals: optionals.filter((o) => show.trials || !isTrialText(o.text)).map((o) => ({ ...o, reward: keep(o.reward) })),
+      rewards: (focusInfo ? (focusItems.length ? [{ items: focusItems }] : []) : step ? this.rewards.forStep(step) : [])
+        .map((r) => ({ ...r, items: keep(r.items) }))
+        .filter((r) => r.items.length),
+      bonuses: shownBonuses.map((b) => ({ title: b.title, where: this.rewards.bonusPlace(b, this.data.areaName(focus && here ? here : step?.area)), items: this.rewards.questItems(b) })),
       destination: !focus && step?.target ? this.data.areaName(step.target) : '',
       optionalFocus: !!focus,
       vendorTip: town && favs ? { count: favs, key: cfg.hotkeys.regexMenu || '' } : undefined,
@@ -100,6 +124,13 @@ export class HudSyncService {
       alarms: this.tools.hudAlarms(),
       opacity: cfg.hud.opacity,
       layout: cfg.hud.layout === 'bar' ? 'bar' : 'panel',
+      options: {
+        show,
+        optionals: cfg.guide.showOptionals,
+        campaignOnly: cfg.hud.hideOutsideCampaign,
+        timer: cfg.hud.showTimers,
+        layout: cfg.hud.layout === 'bar' ? 'bar' : 'panel',
+      },
     };
   }
 }

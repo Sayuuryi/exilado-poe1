@@ -76,7 +76,7 @@ export class GameTextService {
       if (TIP_MODS.has(l.kind)) return { ...l, text: this.stat(l.text) };
       if (l.kind === 'state') return { ...l, text: TIP_STATES[l.text] ? this.data.term(TIP_STATES[l.text]) : l.text };
       const label = l.label ? l.label.replace(/^(\s*)(.*?)(:?\s*)$/, (_m, a: string, b: string, c: string) => a + this.label(b) + c) : l.label;
-      if (l.kind === 'req') return { ...l, label, text: l.text.replace(/(Level|Str|Dex|Int)/g, (w) => REQ_WORDS[w] ?? w) };
+      if (l.kind === 'req') return { ...l, label, text: l.text.replace(/\b(Level|Str|Dex|Int)\b/g, (w) => REQ_WORDS[w] ?? w) };
       if (l.kind === 'socket') return { ...l, label, text: l.text.replace(/\((.+)\)$/, (_m, list: string) => '(' + list.split(', ').map((n) => this.name(n)).join(', ') + ')') };
       return { ...l, label };
     };

@@ -1,12 +1,13 @@
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, effect, inject, signal } from '@angular/core';
 import { bridge } from '../background/bridge';
 import { I18n, TPipe } from '../i18n/i18n';
-import type { HudSnapshot } from '../background/models';
+import type { HudOptionKey, HudSnapshot } from '../background/models';
 import { IconComponent } from '../ui/icon.component';
 import { GuideTextComponent, RewardLineComponent } from '../ui/guide-text.component';
 import { HudBarComponent, type HudCommand } from './hud-bar.component';
 import { HudBonusComponent } from './hud-bonus.component';
-import { hudKindIcon, hudTitleParts } from './hud-text';
+import { HudOptionsComponent } from './hud-options.component';
+import { hudArrowParts, hudKindIcon, hudTitleParts } from './hud-text';
 
 /**
  * Compact HUD overlay: transparent window, always on top and click-through.
@@ -15,7 +16,7 @@ import { hudKindIcon, hudTitleParts } from './hud-text';
  */
 @Component({
   selector: 'app-hud',
-  imports: [TPipe, IconComponent, RewardLineComponent, GuideTextComponent, HudBarComponent, HudBonusComponent],
+  imports: [TPipe, IconComponent, RewardLineComponent, GuideTextComponent, HudBarComponent, HudBonusComponent, HudOptionsComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './hud.component.html',
   styleUrl: './hud.component.scss',
@@ -27,6 +28,8 @@ export class HudComponent implements AfterViewInit, OnDestroy {
   protected i18n = inject(I18n);
   protected readonly snap = signal<HudSnapshot | null>(null);
   protected readonly dragging = signal(false);
+  /** The Options screen is open in place of the guide (the "Options" button of the HUD). */
+  protected readonly optsOpen = signal(false);
   private subs: (() => void)[] = [];
 
   constructor() {
@@ -35,6 +38,7 @@ export class HudComponent implements AfterViewInit, OnDestroy {
     bridge.hud.ready();
     effect(() => {
       this.snap();
+      this.optsOpen();
       this.scheduleRects();
     });
   }
@@ -48,7 +52,7 @@ export class HudComponent implements AfterViewInit, OnDestroy {
   private scheduleRects(): void {
     cancelAnimationFrame(this.rectsRaf);
     this.rectsRaf = requestAnimationFrame(() => {
-      const els = (this.host.nativeElement as HTMLElement).querySelectorAll('.grip, .hclose, .chev, button.route');
+      const els = (this.host.nativeElement as HTMLElement).querySelectorAll('.grip, .hclose, .chev, button.route, .hud-opts');
       const rects = Array.from(els).map((e) => {
         const r = e.getBoundingClientRect();
         return { x: r.left, y: r.top, w: r.width, h: r.height };
@@ -63,8 +67,18 @@ export class HudComponent implements AfterViewInit, OnDestroy {
     cancelAnimationFrame(this.rectsRaf);
   }
 
-  protected cmd(type: HudCommand): void {
+  protected cmd(type: Exclude<HudCommand, 'options'>): void {
     bridge.hud.command({ type });
+  }
+
+  /** Commands of the bar look: "Options" opens the same screen as the panel's button. */
+  protected barCmd(type: HudCommand): void {
+    if (type === 'options') this.optsOpen.set(true);
+    else this.cmd(type);
+  }
+
+  protected option(key: HudOptionKey, value: boolean | string): void {
+    bridge.hud.command({ type: 'option', key, value });
   }
 
   protected dragStart(ev: PointerEvent): void {
@@ -83,4 +97,5 @@ export class HudComponent implements AfterViewInit, OnDestroy {
 
   protected readonly titleParts = hudTitleParts;
   protected readonly kindIcon = hudKindIcon;
+  protected readonly arrows = hudArrowParts;
 }

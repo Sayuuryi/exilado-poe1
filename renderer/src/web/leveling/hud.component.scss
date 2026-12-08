@@ -225,12 +225,13 @@
 
 .footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 11px;
+  gap: 3px 8px;
   border-top: 1px solid #3a3027;
   padding: 4px 4px 5px;
-  font-size: 19px;
+  font-size: 17px;
   white-space: nowrap;
 }
 
@@ -403,18 +404,53 @@ button.route {
   }
 }
 
-// How to find the way in this area (exit, boss, waypoint), under the objective.
+// Where to go, right under the objective: the next area and how to find the exit in this area (minimap arrows
+// bigger and in yellow, so they are read at a glance during a league start).
+.way {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 4px 0 3px;
+  padding: 3px 8px 5px;
+  border-left: 3px solid #6fbfae;
+  border-radius: 6px;
+  background: rgba(70, 150, 135, 0.14);
+  .line.dest {
+    font-size: 21px;
+    .muted {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #9fd3c7;
+    }
+    .dest-name {
+      font-weight: 700;
+    }
+  }
+}
 .line.tip {
   font-size: 19px;
   font-weight: 500;
   align-items: flex-start;
-  color: #9fd3c7;
-  .tip-ic {
-    flex: none;
-    margin-top: 2px;
-    color: #6fbfae;
-  }
+  color: #d6efe9;
   .tip-text {
     white-space: normal;
   }
+}
+.arr {
+  display: inline-block;
+  margin: 0 0.08em;
+  text-align: center;
+  font-size: 1.3em;
+  line-height: 0.9;
+  font-weight: 700;
+  color: #ffe08a;
+  vertical-align: -0.06em;
+}
+
+/* Options: a plain button (no icon) that opens the HUD options over the game. */
+button.route.opts-btn {
+  border: 1px solid #6a5238;
+  padding: 1px 10px;
 }

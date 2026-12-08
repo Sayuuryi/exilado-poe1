@@ -20,6 +20,19 @@
   </div>
 
   <div class="row sub">
+    @if (s.destination) {
+      <span class="it dest">
+        <app-icon name="pin" [size]="17" [stroke]="2" class="pin" />
+        <span class="muted">{{ 'hud.destination' | t }}</span>
+        <span class="dest-name">{{ s.destination }}</span>
+      </span>
+    }
+    @for (t of (s.areaTips ?? []).slice(0, 3); track $index) {
+      <span class="it tip">
+        <!-- prettier-ignore -->
+        <span class="txt">@for (p of arrows(t); track $index) {@if (p.arrow) {<b class="arr">{{ p.text }}</b>} @else {<span>{{ p.text }}</span>}}</span>
+      </span>
+    }
     @for (r of s.rewards.slice(0, 2); track $index) {
       <app-reward-line class="it rw" [from]="r.from" [items]="r.items" [iconSize]="17" />
     }
@@ -32,18 +45,8 @@
         }
       </span>
     }
-    @for (t of (s.areaTips ?? []).slice(0, 3); track $index) {
-      <span class="it tip"><app-icon name="compass" [size]="16" [stroke]="2" class="tip-ic" /><span class="txt">{{ t }}</span></span>
-    }
     @for (n of s.stepNotes.slice(0, 2); track $index) {
       <span class="it note"><app-guide-text [text]="n" [iconSize]="16" /></span>
-    }
-    @if (s.destination) {
-      <span class="it dest">
-        <app-icon name="pin" [size]="17" [stroke]="2" class="pin" />
-        <span class="muted">{{ 'hud.destination' | t }} ·</span>
-        <span class="dest-name">{{ s.destination }}</span>
-      </span>
     }
     @if (s.vendorTip; as v) {
       <span class="it vendor">
@@ -94,8 +97,6 @@
       <app-icon name="map" [size]="17" [stroke]="2" />
       <span>{{ 'hud.viewRoute' | t }}</span>
     </button>
-    <button class="route gear" [title]="'hud.settings' | t" [attr.aria-label]="'hud.settings' | t" (click)="cmd.emit('openSettings')">
-      <app-icon name="gear" [size]="17" [stroke]="1.8" />
-    </button>
+    <button class="route opts-btn" (click)="cmd.emit('options')">{{ 'hud.options' | t }}</button>
   </div>
 </div>
