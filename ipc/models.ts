@@ -5,7 +5,7 @@ export interface SavedString {
   name: string;
   category: string;
   variants: string[];
-  kind?: 'tablet' | 'relic' | 'base' | 'beast';
+  kind?: 'tablet' | 'relic' | 'base' | 'beast' | 'heist';
   fav?: boolean;
   // What Create chose to make it; missing = written by hand.
   sel?: SavedVendorSel | SavedModSel;

@@ -162,6 +162,49 @@ for (const o of colors?.options ?? []) {
 }
 if (!colors) fail('vendor: falta o grupo colors');
 
+// Heist: the search (terms joined by AND, each a regex) against contract and blueprint texts.
+const { buildHeistRegex, HEIST_JOBS, HEIST_PORTALS } = await import('../renderer/src/web/stash-search/heist-regex.ts');
+const heistItem = {
+  en: (kind, place, area, jobs) =>
+    `Item Class: ${kind === 'contract' ? 'Contracts' : 'Blueprints'}\nRarity: Rare\nShadow Hunt\n${kind === 'contract' ? 'Contract' : 'Blueprint'}: ${place}\n--------\nArea Level: ${area}\n${jobs.map(([j, n]) => `Requires ${j} (Level ${n})`).join('\n')}\n--------\nItem Level: ${area}`,
+  pt: (kind, place, area, jobs) =>
+    `Classe do Item: ${kind === 'contract' ? 'Contratos' : 'Plantas'}\nRaridade: Raro\nCaçada Sombria\n${kind === 'contract' ? 'Contrato' : 'Planta'}: ${place}\n--------\nNível da Área: ${area}\n${jobs.map(([j, n]) => `Requer ${j} (Nível ${n})`).join('\n')}\n--------\nNível do Item: ${area}`,
+};
+for (const lang of ['en', 'pt']) {
+  const job = (id) => HEIST_JOBS.find((j) => j.id === id)[lang];
+  const place = (id) => HEIST_PORTALS.find((p) => p.id === id)[lang];
+  const item = heistItem[lang]('contract', place('laboratory'), 81, [[job('lockpicking'), 4], [job('agility'), 2]]);
+  const cases = [
+    [{ type: 'contract', portals: [], jobs: {}, mode: 'any', minAreaLevel: 0 }, true],
+    [{ type: 'blueprint', portals: [], jobs: {}, mode: 'any', minAreaLevel: 0 }, false],
+    [{ type: '', portals: ['laboratory'], jobs: {}, mode: 'any', minAreaLevel: 0 }, true],
+    [{ type: '', portals: ['library', 'tunnels'], jobs: {}, mode: 'any', minAreaLevel: 0 }, false],
+    [{ type: '', portals: [], jobs: { lockpicking: 4 }, mode: 'any', minAreaLevel: 0 }, true],
+    [{ type: '', portals: [], jobs: { lockpicking: 3 }, mode: 'any', minAreaLevel: 0 }, false],
+    [{ type: '', portals: [], jobs: { lockpicking: 3, agility: 2 }, mode: 'any', minAreaLevel: 0 }, true],
+    [{ type: '', portals: [], jobs: { lockpicking: 3, agility: 2 }, mode: 'all', minAreaLevel: 0 }, false],
+    [{ type: '', portals: [], jobs: { lockpicking: 0, agility: 3 }, mode: 'all', minAreaLevel: 0 }, true],
+    [{ type: '', portals: [], jobs: { demolition: 0 }, mode: 'any', minAreaLevel: 0 }, false],
+    [{ type: '', portals: [], jobs: {}, mode: 'any', minAreaLevel: 81 }, true],
+    [{ type: '', portals: [], jobs: {}, mode: 'any', minAreaLevel: 82 }, false],
+  ];
+  for (const [sel, want] of cases) {
+    checked++;
+    const text = buildHeistRegex(sel, lang).text;
+    // Each term must find a line of the item (the game ANDs the quoted terms).
+    const got = [...text.matchAll(/"([^"]*)"/g)].every((m) => new RegExp(m[1], 'i').test(item));
+    if (got !== want) fail(`heist ${lang}: ${text} ${want ? 'não acha' : 'acha'} o contrato`);
+  }
+  // Every job and place piece finds only its own name.
+  for (const list of [HEIST_JOBS, HEIST_PORTALS])
+    for (const x of list) {
+      const own = list === HEIST_PORTALS ? `: ${x[lang].toLowerCase()}` : x[lang].toLowerCase();
+      if (!new RegExp(x.token[lang], 'i').test(own)) fail(`heist ${lang}: "${x.token[lang]}" não acha "${x[lang]}"`);
+      for (const o of list) if (o !== x && new RegExp(x.token[lang], 'i').test(list === HEIST_PORTALS ? `: ${o[lang]}` : o[lang])) fail(`heist ${lang}: "${x.token[lang]}" também acha "${o[lang]}"`);
+      checked++;
+    }
+}
+
 for (const text of ['', 'abc', '"foo"', '"s: da" extra', '"s: da" "foo|y: r"']) if (recoverVendorSel(text)) fail(`vendor: "${text}" não devia virar escolhas do Criar`);
 
 const { buildMapTokens } = await import('../renderer/src/web/map-check/map-regex.ts');

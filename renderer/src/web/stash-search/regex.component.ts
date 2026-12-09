@@ -6,6 +6,7 @@ import { MapsComponent } from '../map-check/maps.component';
 import { PageHeadComponent, PageHeadTab } from '../ui/page-head.component';
 import { IconComponent } from '../ui/icon.component';
 import { SideNavComponent, SideNavItem } from '../ui/side-nav.component';
+import { HeistRegexComponent } from './heist-regex.component';
 import { ModRegexComponent } from './mod-regex.component';
 import { ModRegexStore, RegexCategory } from './mod-regex.store';
 import { RegexLibraryComponent } from './regex-library.component';
@@ -24,13 +25,14 @@ const CATEGORIES: (SideNavItem & { id: RegexCategory })[] = (
   { id: 'relic', icon: 'gem', label: 'regex.cat.relic' },
   { id: 'base', icon: 'shield', label: 'regex.cat.base' },
   { id: 'beast', icon: 'skull', label: 'regex.cat.beast' },
+  { id: 'heist', icon: 'target', label: 'regex.cat.heist' },
   ] as (SideNavItem & { id: RegexCategory })[]
 ).filter((c) => !REGEX_OFF.has(c.id));
 
 // Only copies to the clipboard: the player pastes in game, no key is sent to the game.
 @Component({
   selector: 'app-regex',
-  imports: [TPipe, IconComponent, SideNavComponent, PageHeadComponent, MapsComponent, ModRegexComponent, RegexVendorEquipComponent, RegexVendorModsComponent, RegexVendorSummaryComponent, RegexLibraryComponent, RegexSavedComponent],
+  imports: [TPipe, IconComponent, SideNavComponent, PageHeadComponent, MapsComponent, ModRegexComponent, HeistRegexComponent, RegexVendorEquipComponent, RegexVendorModsComponent, RegexVendorSummaryComponent, RegexLibraryComponent, RegexSavedComponent],
   providers: [RegexState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './regex.component.html',
@@ -51,7 +53,7 @@ export class RegexComponent {
   }
 
   constructor() {
-    // Accepts #/regex?type=maps|tablet|relic|base|beast (links, the old Maps address and tests).
+    // Accepts #/regex?type=maps|tablet|relic|base|beast|heist (links, the old Maps address and tests).
     inject(ActivatedRoute)
       .queryParamMap.pipe(takeUntilDestroyed())
       .subscribe((q) => {

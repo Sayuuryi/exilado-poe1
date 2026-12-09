@@ -1,0 +1,63 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.clear-sel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.page:has(app-regex-sum-bar) {
+  padding-bottom: 0;
+}
+
+.types {
+  margin-bottom: var(--space-md);
+}
+
+// Place name with the kind of target it has under it.
+.eq.place {
+  min-height: 52px;
+}
+.pl {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+  small {
+    color: var(--muted);
+    font-size: var(--fs-xs, 0.75rem);
+  }
+}
+
+.jobs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: var(--space-sm);
+}
+.job {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  .ck {
+    flex: 1 1 14rem;
+    min-width: 0;
+  }
+}
+.lv {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  .muted {
+    font-size: var(--fs-sm);
+    margin-right: 2px;
+  }
+  .eq.sm {
+    min-width: 34px;
+    justify-content: center;
+  }
+}

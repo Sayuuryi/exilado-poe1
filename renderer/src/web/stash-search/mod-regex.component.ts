@@ -26,7 +26,7 @@ const BASE_CLASSES: VendorOption[] = [
   { id: 'jewels', en: 'Jewels', pt: 'Joias', pattern: 's: jew', ptPattern: 'm: joias$' },
   { id: 'ajewels', en: 'Abyss Jewels', pt: 'Joias Abissais', pattern: 's: abyss j', ptPattern: 'm: joias ab' },
 ];
-const RARITIES: Record<ModKind, string[]> = { tablet: ['rare', 'magic', 'normal'], relic: [], base: ['rare', 'magic', 'normal'], beast: [] };
+const RARITIES: Record<ModKind, string[]> = { tablet: ['rare', 'magic', 'normal'], relic: [], base: ['rare', 'magic', 'normal'], beast: [], heist: [] };
 /** Flasks and tinctures are never rare in PoE1. */
 const NO_RARE = new Set(['lflasks', 'mflasks', 'uflasks', 'tinctures']);
 

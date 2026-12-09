@@ -18,6 +18,9 @@
       @case ('beast') {
         <app-mod-regex kind="beast" />
       }
+      @case ('heist') {
+        <app-heist-regex />
+      }
       @default {
         <div class="page">
           <app-page-head [tabs]="vendorTabs" [active]="state.tab()" (select)="state.tab.set($any($event))">

@@ -1,0 +1,88 @@
+<div class="page">
+  <app-page-head [tabs]="tabs" [active]="tab()" (select)="tab.set($any($event))">
+    @if (tab() === 'create' && hasSelection()) {
+      <button class="link clear-sel" (click)="reset()"><app-icon name="reset" [size]="15" /> {{ 'regex.clearSel' | t }}</button>
+    }
+  </app-page-head>
+
+  @if (tab() === 'create') {
+    <div class="vendor-create split">
+      <section class="col equip">
+        <div class="col-head">
+          <h2>{{ 'regex.heist.what' | t }}</h2>
+        </div>
+        <div class="chips types">
+          @for (t of types; track t.id) {
+            <button class="eq sm" [class.on]="sel().attr === t.id" (click)="setType(t.id)">{{ name(t) }}</button>
+          }
+        </div>
+
+        <div class="grp">
+          <h3><span>{{ 'regex.heist.place' | t }}</span><i></i></h3>
+          <div class="eq-grid">
+            @for (p of portals; track p.id) {
+              <button class="eq place" [class.on]="sel().bases.includes(p.id)" (click)="togglePortal(p.id)" [title]="name(p.target)">
+                <app-icon name="house" [size]="16" [stroke]="1.6" />
+                <span class="pl"><span>{{ name(p) }}</span><small>{{ name(p.target) }}</small></span>
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="levels">
+          <label>{{ 'regex.heist.minArea' | t }}
+            <input type="number" min="0" max="99" [value]="sel().minItemLevel || ''" (input)="setAreaLevel($any($event.target).value)" placeholder="—" />
+          </label>
+        </div>
+      </section>
+
+      <section class="col mods">
+        <div class="col-head">
+          <h2>{{ 'regex.heist.jobs' | t }}</h2>
+          <div class="seg pill">
+            <button [class.on]="sel().mode !== 'all'" (click)="setMode('any')">{{ 'regex.vendor.any' | t }}</button>
+            <button [class.on]="sel().mode === 'all'" (click)="setMode('all')">{{ 'regex.vendor.all' | t }}</button>
+          </div>
+        </div>
+        <p class="hint">{{ 'regex.heist.jobsHint' | t }}</p>
+        <div class="jobs">
+          @for (j of jobs; track j.id) {
+            @let on = j.id in sel().mods;
+            <div class="job" [class.on]="on">
+              <button class="ck" [class.on]="on" (click)="toggleJob(j.id)">
+                <span class="box">@if (on) {<app-icon name="check" [size]="12" [stroke]="3" />}</span>{{ name(j) }}
+              </button>
+              @if (on) {
+                <div class="lv" role="group" [attr.aria-label]="'regex.heist.upTo' | t">
+                  <span class="muted">{{ 'regex.heist.upTo' | t }}</span>
+                  @for (n of levels; track n) {
+                    <button class="eq sm" [class.on]="sel().mods[j.id] === n" (click)="setJobLevel(j.id, n)">{{ n }}</button>
+                  }
+                  <button class="eq sm" [class.on]="!sel().mods[j.id]" (click)="setJobLevel(j.id, 0)">{{ 'regex.any' | t }}</button>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </section>
+    </div>
+
+    <app-regex-sum-bar
+      [count]="countText()"
+      [chips]="chips()"
+      [text]="result().text"
+      [over]="result().over"
+      [limit]="limit"
+      [hint]="(sel().mode === 'all' ? 'regex.heist.s.all' : 'regex.heist.s.any') | t"
+      [name]="saveName()"
+      [namePlaceholder]="suggestedName()"
+      [done]="done()"
+      (remove)="removeChip($event)"
+      (nameChange)="saveName.set($event)"
+      (copy)="copyNow()"
+      (save)="save($event)"
+    />
+  } @else {
+    <app-mod-regex-saved kind="heist" />
+  }
+</div>
