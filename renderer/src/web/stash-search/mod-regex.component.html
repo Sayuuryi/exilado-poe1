@@ -6,7 +6,7 @@
   </app-page-head>
 
   @if (tab() === 'create') {
-    <div class="vendor-create split">
+    <div class="vendor-create split" [class.single]="!hasMods()">
       <section class="col equip">
         <div class="col-head">
           <h2>{{ 'regex.mod.first.' + kind() | t }}</h2>
@@ -41,8 +41,11 @@
             }
           </div>
         } @else {
+          @if (kind() === 'beast') {
+            <input class="pill-search" type="search" [placeholder]="'regex.beast.search' | t" [value]="baseQuery()" (input)="baseQuery.set($any($event.target).value)" />
+          }
           <div class="eq-grid">
-            @for (b of data()?.bases ?? []; track b.en) {
+            @for (b of kind() === 'beast' ? baseList() : (data()?.bases ?? []); track b.en) {
               <button class="eq" [class.on]="sel().bases.includes(b.en)" (click)="toggle('bases', b.en)" [title]="name(b)">
                 @if (pics.get(b.en); as pic) {
                   <img class="base-pic" [src]="pic" alt="" />
@@ -51,8 +54,13 @@
                 }
                 <span>{{ typeName(b) }}</span>
               </button>
+            } @empty {
+              <p class="muted">{{ (data() ? 'map.noMatch' : 'regex.mod.loading') | t }}</p>
             }
           </div>
+          @if (kind() === 'beast' && data()?.league; as league) {
+            <p class="hint beast-hint">{{ 'regex.beast.hint' | t: { league: league } }}</p>
+          }
         }
 
         @if (rarities().length) {
@@ -81,6 +89,7 @@
         }
       </section>
 
+      @if (hasMods()) {
       <section class="col mods">
         <div class="col-head">
           <h2>{{ 'regex.sec.mods' | t }}</h2>
@@ -123,6 +132,7 @@
           }
         }
       </section>
+      }
     </div>
 
     <app-regex-sum-bar

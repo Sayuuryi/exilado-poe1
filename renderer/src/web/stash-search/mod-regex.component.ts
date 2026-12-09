@@ -26,7 +26,7 @@ const BASE_CLASSES: VendorOption[] = [
   { id: 'jewels', en: 'Jewels', pt: 'Joias', pattern: 's: jew', ptPattern: 'm: joias$' },
   { id: 'ajewels', en: 'Abyss Jewels', pt: 'Joias Abissais', pattern: 's: abyss j', ptPattern: 'm: joias ab' },
 ];
-const RARITIES: Record<ModKind, string[]> = { tablet: ['rare', 'magic', 'normal'], relic: [], base: ['rare', 'magic', 'normal'] };
+const RARITIES: Record<ModKind, string[]> = { tablet: ['rare', 'magic', 'normal'], relic: [], base: ['rare', 'magic', 'normal'], beast: [] };
 /** Flasks and tinctures are never rare in PoE1. */
 const NO_RARE = new Set(['lflasks', 'mflasks', 'uflasks', 'tinctures']);
 
@@ -86,7 +86,7 @@ export class ModRegexComponent implements OnInit {
     return ids.map((id) => group!.options.find((o) => o.id === id)!);
   });
 
-  protected readonly baseIcon = computed(() => (this.kind() === 'base' ? CLASS_ICON[this.sel().cls] || 'bag' : this.kind() === 'tablet' ? 'layers' : 'gem'));
+  protected readonly baseIcon = computed(() => (this.kind() === 'base' ? CLASS_ICON[this.sel().cls] || 'bag' : this.kind() === 'tablet' ? 'layers' : this.kind() === 'beast' ? 'skull' : 'gem'));
 
   protected name(o: { en: string; pt: string }): string {
     return this.lang() === 'pt' ? o.pt : o.en;
@@ -99,6 +99,8 @@ export class ModRegexComponent implements OnInit {
   }
 
   protected readonly baseQuery = signal('');
+  // Beasts have only names to pick: the modifier column is left out.
+  protected readonly hasMods = computed(() => this.kind() !== 'beast');
   protected readonly hasAttrs = computed(() => this.kind() === 'base' && !!this.data()?.bases.some((b) => b.sub));
   protected readonly usedAttrs = computed(() => ATTRS.filter((a) => this.data()?.bases.some((b) => b.sub === a)));
   protected readonly baseList = computed(() => {
@@ -261,7 +263,9 @@ export class ModRegexComponent implements OnInit {
     ];
   });
 
-  protected readonly countText = computed(() => this.i18n.t('regex.sum.mods', { m: this.picked().length }));
+  protected readonly countText = computed(() =>
+    this.hasMods() ? this.i18n.t('regex.sum.mods', { m: this.picked().length }) : this.i18n.t('regex.sum.beasts', { n: this.sel().bases.length }),
+  );
 
   protected removeChip(id: string): void {
     const [type, ...rest] = id.split(':');

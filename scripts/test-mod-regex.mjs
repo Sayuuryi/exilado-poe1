@@ -63,7 +63,10 @@ for (const file of fs.readdirSync(dir)) {
     for (const b of data.bases) {
       const name = lang === 'pt' ? b.pt : b.en;
       const term = tokens.base(b.en);
+      checked++;
       if (!new RegExp(term, 'i').test(name)) fail(`${file} ${lang}: base "${term}" não acha "${name}"`);
+      // Two bases with the same name in the client ("Pele de Urso" is Ursine and Grizzly Pelt) cannot be told apart.
+      for (const o of data.bases) if (o !== b && (lang === 'pt' ? o.pt : o.en).toLowerCase() !== name.toLowerCase() && new RegExp(term, 'i').test(lang === 'pt' ? o.pt : o.en)) fail(`${file} ${lang}: base "${term}" também acha "${lang === 'pt' ? o.pt : o.en}"`);
       if (data.word) {
         const hit = allBases.find((o) => o.file !== file && new RegExp(term, 'i').test(o[lang]));
         if (hit) fail(`${file} ${lang}: base "${term}" também acha "${hit[lang]}"`);

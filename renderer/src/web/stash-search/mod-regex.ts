@@ -16,6 +16,10 @@ export interface RegexModData {
   extra: { en: string[]; pt: string[] };
   // Every base search must include it so it does not hit other items.
   word?: { en: string; pt: string };
+  // League the list was taken from (beasts, ordered by their poe.ninja value).
+  league?: string;
+  // Shortest name piece: the Bestiary search also reads the beasts' modifiers, which are not in the file.
+  minToken?: number;
 }
 
 // "#" marks a number.
@@ -184,8 +188,14 @@ export function modTokens(data: RegexModData, lang: ModLang): ModTokens {
       if (i < 0) return '';
       const name = dotted(names[i], lang);
       const others = wrap([...names.filter((_, j) => j !== i), ...all, ...extra]);
-      const token = shortestToken(name, others, 4, false, data.word?.[lang]);
-      return token ? render(name, token) : toRegex(name);
+      const token = shortestToken(name, others, data.minToken ?? 4, false, data.word?.[lang]);
+      if (token) return render(name, token);
+      // The whole name is inside another one ("Silk Robe" in "Spidersilk Robe", "Placas" in "Placas de Cobre"):
+      // a word start or the end of the line tells them apart.
+      const whole = toRegex(name);
+      const rivals = names.filter((_, j) => j !== i).map((n) => dotted(n, lang));
+      const free = (rx: string) => !rivals.some((n) => new RegExp(rx).test(n));
+      return [`\\b${whole}`, `${whole}$`, `\\b${whole}$`, `^${whole}$`].find(free) ?? whole;
     },
   };
 }

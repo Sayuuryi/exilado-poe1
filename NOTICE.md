@@ -12,10 +12,10 @@ Versão PoE1 (cópia separada do Guia do Exilado, feita com autorização do aut
 - [Exile-UI](https://github.com/Lailloken/Exile-UI) (MIT): áreas da campanha e modificadores de mapa do PoE1
   (`[leveltracker] areas.json`, `map-info.txt`) e as dicas de navegação por área do HUD, traduzidas
   (`[leveltracker] default guide.json` → `area-tips.json`).
-- [poedb.tw](https://poedb.tw): modificadores das bases de itens, nomes em português, livros de habilidade e pontos
+- [poedb.tw](https://poedb.tw): modificadores das bases de itens e das relíquias do Sanctum, nomes em português, livros de habilidade e pontos
   de respec das quests (consultados e resumidos; nenhum texto de guia copiado).
 - Site de trade do Path of Exile e [poe.ninja](https://poe.ninja): filtros, categorias, modificadores e preços (consultados
-  pelo app em tempo real).
+  pelo app em tempo real); a lista de bestas do Regex segue o valor do poe.ninja na liga em que foi gerada.
 
 ## Exile-UI (MIT)
 

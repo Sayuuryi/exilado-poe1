@@ -208,6 +208,18 @@
   align-items: start;
 }
 
+.vendor-create.single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.vendor-create.single .beast-hint {
+  margin-top: var(--space-md);
+}
+
+.vendor-create.single .eq-grid {
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+}
+
 @media (max-width: 900px) {
   .vendor-create {
     grid-template-columns: minmax(0, 1fr);
