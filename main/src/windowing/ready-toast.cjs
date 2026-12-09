@@ -25,8 +25,9 @@ function escapeHtml(s) {
 function keyList() {
   const hk = shared.config?.hotkeys || {};
   const on = (k) => shared.config?.[k]?.enabled !== false;
-  // The Guide over the game (Settings and everything else): Shift+Space, unless the player turned the ESC menu off.
-  const menu = shared.config?.window?.escMenu !== false && [tr('Shift+Espaço', 'Shift+Space'), tr('menu', 'menu')];
+  // The Guide over the game: the player's open key (hotkeys.cjs), none with the ESC menu off or the key cleared.
+  const openKey = shared.config?.window?.escMenu !== false && (hk.openGuide ?? 'Shift+Space');
+  const menu = openKey && [tr(openKey.replace(/\bSpace\b/, 'Espaço'), openKey), tr('menu', 'menu')];
   return [
     menu,
     hk.priceCheck && [hk.priceCheck, tr('preço', 'price')],

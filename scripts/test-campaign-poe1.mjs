@@ -13,6 +13,7 @@ const { CAMPAIGN_ACTS, ENDGAME_ACT, FIRST_AREA, ACT_ROMAN, actFromAreaId } = awa
 
 let checked = 0;
 let errors = 0;
+const { withoutTrial, isTrialText } = await import('../renderer/src/web/leveling/hud-text.ts');
 const test = (name, fn) => {
   checked++;
   try {
@@ -42,14 +43,21 @@ test('ten story acts, the epilogue after them and the run starting on The Twilig
 });
 
 // The 12 Trials of Ascendancy (Exile-UI leveling guide): 6 for the normal Labyrinth, 3 cruel, 3 merciless.
-test('every Trial of Ascendancy is a step of its own, never only an optional detour', () => {
+// A trial off the route (The Catacombs, The Ossuary) is named in the title of the step where its door is.
+test('every Trial of Ascendancy is on the route, never only an optional detour', () => {
   const trials = ['1_1_7_1', '1_2_5_1', '1_2_6_2', '1_3_3_1', '1_3_6', '1_3_15', '2_6_7_1', '2_7_4', '2_7_5_2', '2_8_5', '2_9_7', '2_10_9'];
   for (const area of trials) {
-    const s = steps.find((x) => x.area === area && /Trial of Ascendancy/.test([x.title, ...(x.notes ?? [])].join(' ')));
-    assert.ok(s, `falta o passo da trial em ${area}`);
+    const name = areaById.get(area).name;
+    const s = steps.find((x) => /Trial of Ascendancy/.test([x.title, ...(x.notes ?? [])].join(' ')) && (x.area === area || x.title.includes(`(${name})`)));
+    assert.ok(s, `falta o passo da trial em ${area} (${name})`);
   }
-  const extra = steps.filter((x) => /Faça a Trial of Ascendancy/.test(x.title) && !trials.includes(x.area));
-  assert.deepEqual(extra.map((x) => x.id), [], 'trial fora das 12 áreas');
+});
+
+test('with Trials hidden in the HUD, no step title still mentions a trial', () => {
+  for (const st of [...steps, ...steps.map((x) => ({ ...x, title: guideEn[x.id].title }))]) {
+    const shown = withoutTrial(st.title);
+    assert.ok(!isTrialText(shown), `${st.id}: "${shown}"`);
+  }
 });
 
 test('the act of an area id', () => {

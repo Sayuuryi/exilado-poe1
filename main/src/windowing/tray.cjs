@@ -2,7 +2,7 @@
 /**
  * Tray icon (next to the clock, "Show hidden icons") and interface language of the main process. The app lives here:
  * a click or double click opens the window, the menu opens the Settings (like Awakened PoE Trade); in game the window
- * opens over PoE by holding ESC or with Shift+Space.
+ * opens over PoE by holding ESC or with the open key (Shift+Space by default).
  */
 const { app, Menu, nativeImage, Tray } = require('electron');
 const { setLang, tr } = require('../app/lang.cjs');

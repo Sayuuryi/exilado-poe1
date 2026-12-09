@@ -30,11 +30,11 @@ const UPGRADE_MAX_ATTEMPTS = 8;
 /** poe.ninja types that have exchange prices. PoE1 types confirmed on /poe1/api/economy/exchange/current/overview
  *  (3.30, 2026-12): scarabs were removed from the game (Threads replaced them); uniques, gems and maps are not on it. */
 const NINJA_TYPES = new Set(['Currency', 'Fragment', 'Thread', 'Oil', 'Fossil', 'Resonator', 'Essence', 'DivinationCard', 'Artifact', 'Tattoo', 'Omen', 'Runegraft', 'AllflameEmber', 'Astrolabe', 'DeliriumOrb']);
-/** In PoE1 the trade "static" group ids differ from the poe.ninja types: the screens may ask with either name. */
 /** PoE1 poe.ninja types priced from stash listings (/api/economy/stash/current/item/overview), each row an item and its variant. */
 const NINJA_STASH_TYPES = new Set(['UniqueWeapon', 'UniqueArmour', 'UniqueAccessory', 'UniqueJewel', 'UniqueFlask', 'UniqueMap', 'UniqueRelic', 'SkillGem', 'ClusterJewel', 'Map', 'BlightedMap', 'Invitation', 'Beast', 'IncursionTemple']);
 // Gems come in thousands of level, quality and corruption rows: only the uncorrupted ones with some listings are kept.
 const GEM_MIN_LISTINGS = 5;
+/** In PoE1 the trade "static" group ids differ from the poe.ninja types: the screens may ask with either name. */
 const NINJA_ALIASES = { Threads: 'Thread', Fragments: 'Fragment', Oils: 'Oil', Essences: 'Essence', Cards: 'DivinationCard', Runegrafts: 'Runegraft', DeliriumOrbs: 'DeliriumOrb' };
 
 const { tr } = require('../app/lang.cjs');
@@ -53,6 +53,17 @@ function divineBase(core) {
   const rates = { divine: 1, [primary]: 1 / divPerPrimary };
   for (const [id, r] of Object.entries(raw)) if (id !== 'divine' && Number(r)) rates[id] = Number(r) / divPerPrimary;
   return { toDiv: divPerPrimary, rates };
+}
+
+/** poe.ninja leaves days without data as null: the last known value stands in, so the chart draws no fake points. */
+function fillGaps(data) {
+  if (!Array.isArray(data)) return [];
+  const out = [];
+  for (const v of data) {
+    if (typeof v === 'number') out.push(v);
+    else if (out.length) out.push(out[out.length - 1]);
+  }
+  return out;
 }
 
 class TradeError extends Error {
@@ -530,7 +541,7 @@ class TradeClient {
         volume: l.listingCount ?? null,
         detailsId: l.detailsId,
         image: l.icon || '',
-        spark: Array.isArray(l.sparkLine?.data) ? l.sparkLine.data : [],
+        spark: fillGaps(l.sparkLine?.data),
       };
     }
     return { rates: chaosPerDivine ? { divine: 1, chaos: chaosPerDivine } : {}, primary: 'divine', lines, unpriced: {}, at: Date.now() };

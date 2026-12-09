@@ -64,7 +64,8 @@ export const HELP_PT: HelpSection[] = [
       {
         t: 'keys',
         rows: [
-          { key: 'Segurar ESC · Shift+Espaço', text: 'Abre o Guia por cima do jogo.' },
+          { key: 'Segurar ESC', text: 'Abre o Guia por cima do jogo.' },
+          { hk: 'openGuide', text: 'Também abre o Guia por cima do jogo (troque em Configurações → Atalhos).' },
           { hk: 'toggleHud', text: 'Mostra ou esconde o HUD.' },
         ],
       },

@@ -88,11 +88,6 @@ function registerHotkeys() {
   if (shared.config?.window?.escMenu !== false) {
     // ESC tells a tap from a hold by itself, so it skips the press guard.
     tryRegister('Escape', escapeKey.onEscHotkey);
-    // The open key is the player's choice (Shift+Space by default; empty = only ESC held). Another key of the player
-    // set to the same keys wins, without a conflict warning.
-    const openKey = hk.openGuide ?? OPEN_GUIDE_KEY;
-    const ownKeys = Object.entries(hk).filter(([name]) => name !== 'openGuide').map(([, k]) => String(k || '').toLowerCase());
-    if (openKey && !ownKeys.includes(openKey.toLowerCase())) bindFn(openKey, escapeKey.onOpenHotkey);
   }
   // Logged, so "pressed and nothing opened" can be explained.
   bindFn(hk.macroMenu, () => {
@@ -152,6 +147,15 @@ function registerHotkeys() {
       gameFocus.pollEnv();
     });
   }
+  // The open key (Shift+Space by default; empty = only ESC held) goes last: a key of the player already on wins, without a conflict warning.
+  const openKey = openGuideKey();
+  if (openKey && !globalShortcut.isRegistered(openKey)) bindFn(openKey, escapeKey.onOpenHotkey);
+}
+
+/** The key that opens the Guide over the game, '' when there is none (ESC menu off or the player cleared it). */
+function openGuideKey() {
+  if (shared.config?.window?.escMenu === false) return '';
+  return shared.config?.hotkeys?.openGuide ?? OPEN_GUIDE_KEY;
 }
 
 Object.assign(exports, { registerHotkeys });

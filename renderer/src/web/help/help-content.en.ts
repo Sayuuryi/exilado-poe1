@@ -64,7 +64,8 @@ export const HELP_EN: HelpSection[] = [
       {
         t: 'keys',
         rows: [
-          { key: 'Hold ESC · Shift+Space', text: 'Opens the Guide on top of the game.' },
+          { key: 'Hold ESC', text: 'Opens the Guide on top of the game.' },
+          { hk: 'openGuide', text: 'Also opens the Guide on top of the game (change it in Settings → Hotkeys).' },
           { hk: 'toggleHud', text: 'Shows or hides the HUD.' },
         ],
       },

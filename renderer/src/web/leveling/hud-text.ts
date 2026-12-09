@@ -20,9 +20,9 @@ export function isTrialText(text: string): boolean {
   return /\btrials?\b|labirinto|labyrinth|aspirant/i.test(text);
 }
 
-const TRIAL_LEAD = /^(?:Faça a Trial of Ascendancy|Do the Trial of Ascendancy)(?:, | e | and )/i;
+const TRIAL_LEAD = /^(?:Faça a Trial of Ascendancy(?: \([^)]+\))?|Do the Trial of Ascendancy(?: \([^)]+\))?)(?:, | e | and )/i;
 
-/** "Faça a Trial of Ascendancy e derrote Fidelitas" → "Derrote Fidelitas" (titles that only start with the trial). */
+/** "Faça a Trial of Ascendancy (Catacumbas) e siga para …" or "… e derrote Fidelitas" → "Derrote Fidelitas" (titles that only start with the trial). */
 export function withoutTrial(title: string): string {
   if (!TRIAL_LEAD.test(title)) return title;
   const rest = title.replace(TRIAL_LEAD, '');

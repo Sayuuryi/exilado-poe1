@@ -199,12 +199,11 @@ export function modTokens(data: RegexModData, lang: ModLang): ModTokens {
       const others = wrap([...names.filter((_, j) => j !== i), ...all, ...extra]);
       const token = shortestToken(name, others, data.minToken ?? 4, false, data.word?.[lang]);
       if (token) return render(name, token);
-      // The whole name is inside another one ("Silk Robe" in "Spidersilk Robe", "Placas" in "Placas de Cobre"):
-      // a word start or the end of the line tells them apart.
+      // Name inside another ("Silk Robe" in "Spidersilk Robe"): a word start may tell them apart. No ^ or $: magic items carry affixes on the base line.
       const whole = toRegex(name);
       const rivals = names.filter((_, j) => j !== i).map((n) => dotted(n, lang));
       const free = (rx: string) => !rivals.some((n) => new RegExp(rx).test(n));
-      return [`\\b${whole}`, `${whole}$`, `\\b${whole}$`, `^${whole}$`].find(free) ?? whole;
+      return [`\\b${whole}`, `\\b${whole}\\b`].find(free) ?? whole;
     },
   };
 }

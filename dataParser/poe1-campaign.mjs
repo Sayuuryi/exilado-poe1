@@ -113,10 +113,13 @@ export const ACTS = {
       notes: [['Clarissa dá a Sewer Keys; a grade fica em The Slums.', 'Clarissa gives the Sewer Keys; the grating is in The Slums.']],
     }],
     ['a3-06', '1_3_10_1', 'quest', '1_3_5', ['Pegue os 3 bustos e siga para The Marketplace', 'Take the 3 busts and head to The Marketplace']],
-    ['a3-07', '1_3_5', 'travel', '1_3_6', ['Ative o waypoint e entre em The Catacombs', 'Activate the waypoint and enter The Catacombs']],
     // Not optional: the normal Labyrinth needs all 6 trials of acts 1 to 3 (Exile-UI leveling guide, act 3).
-    ['a3-07t', '1_3_6', 'travel', '1_3_7', ['Faça a Trial of Ascendancy e siga para The Battlefront', 'Do the Trial of Ascendancy and head to The Battlefront'], {
-      notes: [['A trial costuma ficar num canto do mapa. Sem ela o Labirinto do ato 3 não abre. Depois, volte para The Marketplace.', 'The trial is usually in a corner of the map. Without it the act 3 Labyrinth stays closed. Then go back to The Marketplace.']],
+    // The step stays in The Marketplace, on the route: with Trials hidden in the HUD it reads "Head to The Battlefront".
+    ['a3-07', '1_3_5', 'travel', '1_3_7', ['Faça a Trial of Ascendancy (The Catacombs) e siga para The Battlefront', 'Do the Trial of Ascendancy (The Catacombs) and head to The Battlefront'], {
+      notes: [
+        ['Ative o waypoint desta área.', 'Activate the waypoint of this area.'],
+        ['A entrada da trial fica nesta área; dentro, ela costuma estar num canto do mapa. Sem ela o Labirinto do ato 3 não abre.', 'The trial entrance is in this area; inside, it is usually in a corner of the map. Without it the act 3 Labyrinth stays closed.'],
+      ],
     }],
     ['a3-08', '1_3_7', 'quest', '1_3_9', ['Ative o waypoint, pegue o Ribbon Spool e siga para The Docks', 'Activate the waypoint, take the Ribbon Spool and head to The Docks']],
     ['a3-09', '1_3_9', 'quest', '1_3_town', ['Pegue o Thaumetic Sulphite e volte à cidade', 'Take the Thaumetic Sulphite and return to town']],
@@ -294,13 +297,13 @@ export const ACTS = {
       ],
     }],
     ['a10-07', '2_10_7', 'boss', '2_10_town', ['Derrote Vilenta e volte à cidade', 'Defeat Vilenta and return to town']],
-    ['a10-08', '2_10_town', 'quest', '2_10_9', ['Pegue o Book of Skill com Lani e vá para The Ossuary', 'Take the Book of Skill from Lani and go to The Ossuary'], {
+    ['a10-08', '2_10_town', 'quest', '2_10_2', ['Pegue o Book of Skill com Lani e volte a Ravaged Square pelo waypoint', 'Take the Book of Skill from Lani and take the waypoint back to Ravaged Square'], {
       rewards: [{ quest: 'Vilenta\'s Vengeance', items: BOOK, from: 'Lani' }],
-      notes: [['Use o waypoint de Ravaged Square para entrar em The Ossuary.', 'The Ossuary is off Ravaged Square: take the waypoint.']],
     }],
     // Not optional: the last trial of the Merciless Labyrinth (Exile-UI leveling guide, act 10).
-    ['a10-08t', '2_10_9', 'travel', '2_10_5', ['Faça a Trial of Ascendancy e siga para The Canals', 'Do the Trial of Ascendancy and head to The Canals'], {
-      notes: [['É a última trial do Labirinto impiedoso (as outras ficam em Bath House e The Tunnel). Para The Canals, volte a Ravaged Square.', 'It is the last trial of the Merciless Labyrinth (the others are in Bath House and The Tunnel). For The Canals, go back to Ravaged Square.']],
+    // The step stays in Ravaged Square, on the route: with Trials hidden in the HUD it reads "Head to The Canals".
+    ['a10-08t', '2_10_2', 'travel', '2_10_5', ['Faça a Trial of Ascendancy (The Ossuary) e siga para The Canals', 'Do the Trial of Ascendancy (The Ossuary) and head to The Canals'], {
+      notes: [['As duas entradas ficam nesta área. É a última trial do Labirinto impiedoso; as outras duas são as dos atos 8 e 9.', 'Both entrances are in this area. It is the last trial of the Merciless Labyrinth; the other two are in acts 8 and 9.']],
     }],
     ['a10-09', '2_10_5', 'travel', '2_10_6', ['Atravesse The Canals até Feeding Trough', 'Cross The Canals to Feeding Trough']],
     ['a10-10', '2_10_6', 'boss', '2_11_endgame_town', ['Derrote Kitava, the Destroyer', 'Defeat Kitava, the Destroyer'], {

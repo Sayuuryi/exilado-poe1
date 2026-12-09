@@ -222,7 +222,8 @@ export class EconomyState {
   async loadAllForSearch(): Promise<void> {
     if (!this.filter().trim()) return;
     const league = this.league();
-    const missing = KINDS.map((k) => k.id).filter((k) => !this.data()[k]);
+    // Item kinds (thousands of gem and unique rows) join the search once their page was opened: never all at once.
+    const missing = KINDS.filter((k) => k.section === 'exchange').map((k) => k.id).filter((k) => !this.data()[k]);
     if (!missing.length || this.loadingAll === league) return;
     this.loadingAll = league;
     this.busy.set(true);
