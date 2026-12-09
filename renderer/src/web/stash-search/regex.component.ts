@@ -26,6 +26,7 @@ const CATEGORIES: (SideNavItem & { id: RegexCategory })[] = (
   { id: 'base', icon: 'shield', label: 'regex.cat.base' },
   { id: 'beast', icon: 'skull', label: 'regex.cat.beast' },
   { id: 'heist', icon: 'target', label: 'regex.cat.heist' },
+  { id: 'gwennen', icon: 'coins', label: 'regex.cat.gwennen' },
   ] as (SideNavItem & { id: RegexCategory })[]
 ).filter((c) => !REGEX_OFF.has(c.id));
 
@@ -53,7 +54,7 @@ export class RegexComponent {
   }
 
   constructor() {
-    // Accepts #/regex?type=maps|tablet|relic|base|beast|heist (links, the old Maps address and tests).
+    // Accepts #/regex?type=maps|tablet|relic|base|beast|heist|gwennen (links, the old Maps address and tests).
     inject(ActivatedRoute)
       .queryParamMap.pipe(takeUntilDestroyed())
       .subscribe((q) => {

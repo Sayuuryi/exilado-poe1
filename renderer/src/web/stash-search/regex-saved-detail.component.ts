@@ -37,9 +37,9 @@ export class RegexSavedDetailComponent {
           category: String(i.category ?? '').slice(0, 40),
           variants: i.variants.filter((v) => typeof v === 'string').map((v) => v.slice(0, 500)).slice(0, 10),
           fav: !!i.fav,
-          kind: ['tablet', 'relic', 'base', 'beast', 'heist'].includes(i.kind ?? '') ? i.kind : undefined,
+          kind: ['tablet', 'relic', 'base', 'beast', 'heist', 'gwennen'].includes(i.kind ?? '') ? i.kind : undefined,
           // The Create choices travel with the search ("Customize" keeps working after the import).
-          sel: cleanSel(i.sel, ['tablet', 'relic', 'base', 'beast', 'heist'].includes(i.kind ?? '') ? i.kind : undefined),
+          sel: cleanSel(i.sel, ['tablet', 'relic', 'base', 'beast', 'heist', 'gwennen'].includes(i.kind ?? '') ? i.kind : undefined),
         }))
         .filter((i: SavedString) => i.variants.length > 0);
       if (!items.length) throw new Error('empty collection');

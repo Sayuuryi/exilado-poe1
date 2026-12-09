@@ -26,7 +26,9 @@ const BASE_CLASSES: VendorOption[] = [
   { id: 'jewels', en: 'Jewels', pt: 'Joias', pattern: 's: jew', ptPattern: 'm: joias$' },
   { id: 'ajewels', en: 'Abyss Jewels', pt: 'Joias Abissais', pattern: 's: abyss j', ptPattern: 'm: joias ab' },
 ];
-const RARITIES: Record<ModKind, string[]> = { tablet: ['rare', 'magic', 'normal'], relic: [], base: ['rare', 'magic', 'normal'], beast: [], heist: [] };
+/** Builders that are only a list of names to pick (no modifiers). */
+const LIST_KINDS: ReadonlySet<ModKind> = new Set(['beast', 'gwennen']);
+const RARITIES: Record<ModKind, string[]> = { tablet: ['rare', 'magic', 'normal'], relic: [], base: ['rare', 'magic', 'normal'], beast: [], heist: [], gwennen: [] };
 /** Flasks and tinctures are never rare in PoE1. */
 const NO_RARE = new Set(['lflasks', 'mflasks', 'uflasks', 'tinctures']);
 
@@ -100,13 +102,40 @@ export class ModRegexComponent implements OnInit {
 
   protected readonly baseQuery = signal('');
   // Beasts have only names to pick: the modifier column is left out.
-  protected readonly hasMods = computed(() => this.kind() !== 'beast');
+  protected readonly hasMods = computed(() => !LIST_KINDS.has(this.kind()));
+  protected readonly isList = computed(() => LIST_KINDS.has(this.kind()));
+
+  /** Reference value of a listed beast or base (its best unique), in Divine from 1 up. */
+  protected price(b: RegexBase): string {
+    const chaos = b.uniques?.[0]?.chaos ?? b.chaos ?? 0;
+    const rate = this.data()?.chaosPerDivine ?? 0;
+    if (!chaos) return '';
+    if (rate && chaos >= rate) {
+      const div = chaos / rate;
+      return `${div >= 10 ? Math.round(div) : div.toFixed(1).replace(/.0$/, '')} div`;
+    }
+    return `${chaos} c`;
+  }
+
+  protected uniqueNames(b: RegexBase): string {
+    const list = b.uniques ?? [];
+    const shown = list.slice(0, 2).map((u) => this.name(u));
+    return list.length > 2 ? `${shown.join(', ')} +${list.length - 2}` : shown.join(', ');
+  }
+
+  protected readonly listHint = computed(() => {
+    const d = this.data();
+    if (!d?.league) return '';
+    const date = d.date ? new Date(`${d.date}T12:00:00`).toLocaleDateString(this.i18n.locale()) : '';
+    return this.i18n.t(`regex.${this.kind()}.hint`, { league: d.league, date });
+  });
   protected readonly hasAttrs = computed(() => this.kind() === 'base' && !!this.data()?.bases.some((b) => b.sub));
   protected readonly usedAttrs = computed(() => ATTRS.filter((a) => this.data()?.bases.some((b) => b.sub === a)));
   protected readonly baseList = computed(() => {
     const q = this.baseQuery().trim().toLowerCase();
     const attr = this.sel().attr;
-    return (this.data()?.bases ?? []).filter((b) => (!attr || b.sub === attr) && (!q || this.name(b).toLowerCase().includes(q)));
+    const hit = (b: RegexBase) => this.name(b).toLowerCase().includes(q) || !!b.uniques?.some((u) => this.name(u).toLowerCase().includes(q));
+    return (this.data()?.bases ?? []).filter((b) => (!attr || b.sub === attr) && (!q || hit(b)));
   });
   private readonly chosenBases = computed(() => (this.data()?.bases ?? []).filter((b) => this.sel().bases.includes(b.en)));
 
@@ -264,7 +293,7 @@ export class ModRegexComponent implements OnInit {
   });
 
   protected readonly countText = computed(() =>
-    this.hasMods() ? this.i18n.t('regex.sum.mods', { m: this.picked().length }) : this.i18n.t('regex.sum.beasts', { n: this.sel().bases.length }),
+    this.hasMods() ? this.i18n.t('regex.sum.mods', { m: this.picked().length }) : this.i18n.t(`regex.sum.${this.kind()}`, { n: this.sel().bases.length }),
   );
 
   protected removeChip(id: string): void {

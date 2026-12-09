@@ -13,6 +13,15 @@ const UA = 'Mozilla/5.0 (compatible; guia-do-exilado-poe1-import)';
 const league = process.argv[2] || 'Covens';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/** Chaos per Divine in the league (poe.ninja exchange rates: divines per chaos). */
+async function chaosPerDivine() {
+  const res = await fetch(`https://poe.ninja/poe1/api/economy/exchange/current/overview?league=${encodeURIComponent(league)}&type=Currency`, {
+    headers: { 'User-Agent': UA },
+  });
+  const rate = res.ok ? Number((await res.json()).core?.rates?.divine) : 0;
+  return rate > 0 ? Math.round(1 / rate) : 0;
+}
+
 async function poedbTitle(slug) {
   fs.mkdirSync(cacheDir, { recursive: true });
   const file = path.join(cacheDir, `pt_beast_${slug.replace(/[^\w-]/g, '_')}.html`);
@@ -39,9 +48,9 @@ const genus = new Set();
 for (const l of [...lines].sort((a, b) => b.chaosValue - a.chaosValue)) {
   const pt = await poedbTitle(l.name.replace(/ /g, '_'));
   // A beast poedb does not name in Portuguese keeps the English name (the game shows it that way too).
-  bases.push({ en: l.name, pt: pt && pt !== l.name.replace(/_/g, ' ') ? pt : l.name, sub: '' });
+  bases.push({ en: l.name, pt: pt && pt !== l.name.replace(/_/g, ' ') ? pt : l.name, sub: '', chaos: Math.round(l.chaosValue) });
   for (const g of String(l.baseType ?? '').split('|')) if (g && g !== 'undefined') genus.add(g);
   if (!pt) console.log(`no Portuguese name: ${l.name}`);
 }
-fs.writeFileSync(out, JSON.stringify({ bases, mods: [], extra: { en: [...genus], pt: [] }, league, minToken: 6 }));
+fs.writeFileSync(out, JSON.stringify({ bases, mods: [], extra: { en: [...genus], pt: [] }, league, minToken: 6, chaosPerDivine: await chaosPerDivine(), date: new Date().toLocaleDateString('sv-SE') }));
 console.log(`beast: ${bases.length} beasts (${league})`);

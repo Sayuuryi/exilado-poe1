@@ -15,7 +15,9 @@ Versão PoE1 (cópia separada do Guia do Exilado, feita com autorização do aut
 - [poedb.tw](https://poedb.tw): modificadores das bases de itens e das relíquias do Sanctum, nomes em português, livros de habilidade e pontos
   de respec das quests (consultados e resumidos; nenhum texto de guia copiado).
 - Site de trade do Path of Exile e [poe.ninja](https://poe.ninja): filtros, categorias, modificadores e preços (consultados
-  pelo app em tempo real); a lista de bestas do Regex segue o valor do poe.ninja na liga em que foi gerada.
+  pelo app em tempo real); as listas de bestas e do Gwennen no Regex seguem o valor do poe.ninja na liga e no dia em que foram geradas.
+- [Path of Building Community](https://github.com/PathOfBuildingCommunity/PathOfBuilding) (MIT): quais únicos caem em
+  qualquer lugar (linhas "Source:" dos dados de únicos), para a lista do Gwennen.
 
 ## Exile-UI (MIT)
 

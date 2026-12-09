@@ -7,6 +7,9 @@ export interface RegexBase {
   en: string;
   pt: string;
   sub: string;
+  // Lists made from poe.ninja (beasts, Gwennen): value in chaos and, for Gwennen, the uniques of the base.
+  chaos?: number;
+  uniques?: { en: string; pt: string; chaos: number }[];
 }
 
 export interface RegexModData {
@@ -20,6 +23,10 @@ export interface RegexModData {
   league?: string;
   // Shortest name piece: the Bestiary search also reads the beasts' modifiers, which are not in the file.
   minToken?: number;
+  // Rate of the day the list was made, to show values in Divine.
+  chaosPerDivine?: number;
+  // Day the list was made (YYYY-MM-DD).
+  date?: string;
 }
 
 // "#" marks a number.
