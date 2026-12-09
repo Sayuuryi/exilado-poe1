@@ -116,8 +116,24 @@ export const VENDOR_GROUPS: VendorGroup[] = [
     options: [
       o('link3', '3 linked sockets', '3 soquetes ligados', '\\w-\\w-\\w'),
       o('link4', '4 linked sockets', '4 soquetes ligados', '\\w-\\w-\\w-\\w'),
+      o('link5', '5 linked sockets', '5 soquetes ligados', '\\w-\\w-\\w-\\w-\\w'),
+      o('link6', '6 linked sockets', '6 soquetes ligados', '\\w-\\w-\\w-\\w-\\w-\\w'),
       o('rgb', 'Red, green and blue linked (Chromatic)', 'Vermelho, verde e azul ligados (Cromático)', '(r-g-b|r-b-g|g-r-b|g-b-r|b-r-g|b-g-r)'),
       o('quality', 'Quality', 'Qualidade', 'y: \\+', 'de: \\+'),
+    ],
+  },
+  {
+    // Two sockets of these colours in the same link group ("Sockets: R-G-R B"): letters are the same in every client language.
+    id: 'colors',
+    en: 'Linked colours',
+    pt: 'Cores ligadas',
+    options: [
+      o('rr', 'Red + red', 'Vermelho + vermelho', 'r(-\\w)*-r'),
+      o('gg', 'Green + green', 'Verde + verde', 'g(-\\w)*-g'),
+      o('bb', 'Blue + blue', 'Azul + azul', 'b(-\\w)*-b'),
+      o('rg', 'Red + green', 'Vermelho + verde', '(r(-\\w)*-g|g(-\\w)*-r)'),
+      o('rb', 'Red + blue', 'Vermelho + azul', '(r(-\\w)*-b|b(-\\w)*-r)'),
+      o('gb', 'Green + blue', 'Verde + azul', '(g(-\\w)*-b|b(-\\w)*-g)'),
     ],
   },
   {
@@ -140,13 +156,27 @@ export const VENDOR_GROUPS: VendorGroup[] = [
       o('life', 'Maximum Life', 'Vida máxima', 'm life', 'vida m.xima'),
       o('mana', 'Maximum Mana', 'Mana máxima', 'm mana', 'mana m.xim'),
       o('esmod', 'Maximum Energy Shield', 'Escudo de energia máximo', 'm ene', 'escudo de energia m.xim'),
+      o('liferegen', 'Life Regeneration', 'Regeneração de vida', '(life per s|life regen)', '(vida regenerada|regenera..o de vida)'),
+      o('manaregen', 'Mana Regeneration Rate', 'Regeneração de mana', 'mana regen', 'regenera..o de mana'),
+    ],
+  },
+  {
+    id: 'recovery',
+    en: 'Life on hit & leech',
+    pt: 'Vida por acerto e dreno',
+    options: [
+      o('lifehit', 'Life per Enemy Hit', 'Vida por inimigo acertado', 'life per enemy h', 'vida (recebida por cada inimigo|por inimigo acertado)'),
+      o('leech', 'Physical damage leeched as Life', 'Dano físico drenado como vida', 'leeched as l', 'drenado como v'),
     ],
   },
   {
     id: 'other',
     en: 'Other',
     pt: 'Outros',
-    options: [o('rarity', 'Increased Rarity of Items', 'Raridade de itens', 'rarit', 'raridade de itens')],
+    options: [
+      o('rarity', 'Increased Rarity of Items', 'Raridade de itens', 'rarit', 'raridade de itens'),
+      o('minion', 'Minion gems and mods', 'Gemas e mods de lacaios', 'minion', 'lacaio'),
+    ],
   },
   {
     id: 'damage',
@@ -158,7 +188,10 @@ export const VENDOR_GROUPS: VendorGroup[] = [
       o('flatfire', 'Adds Fire Damage', 'Dano de fogo adicional', 'adds.*fire', 'adiciona.*fogo'),
       o('flatcold', 'Adds Cold Damage', 'Dano de gelo adicional', 'adds.*cold', 'adiciona.*(frio|gelo)'),
       o('flatlight', 'Adds Lightning Damage', 'Dano de raio adicional', 'adds.*lig', 'adiciona.*(el.tric|raio)'),
+      o('flatchaos', 'Adds Chaos Damage', 'Dano de caos adicional', 'adds.*chaos', 'adiciona.*caos'),
       o('incphys', 'Increased Physical Damage', 'Dano físico aumentado', 'd phy', 'f.sico aumentado'),
+      o('eleattack', 'Elemental Damage with Attack Skills', 'Dano elemental com ataques', 'l damage with a', 'elemental aumentado.*ataque'),
+      o('dotmulti', 'Damage over Time Multiplier', 'Multiplicador de dano degenerativo', 'over time mul', 'multiplicador.*degenerativ'),
       o('spelldmg', 'Spell Damage', 'Dano de feitiço', 'ell da', 'dano m.gico'),
     ],
   },
@@ -170,6 +203,8 @@ export const VENDOR_GROUPS: VendorGroup[] = [
       o('aspd', 'Attack Speed', 'Velocidade de ataque', 'ck sp', 'velocidade de ataque'),
       o('cspd', 'Cast Speed', 'Velocidade de conjuração', 'st sp', 'velocidade.*conjura'),
       o('crit', 'Critical Strike Chance', 'Chance de crítico', 'ike ch', 'cr.tico.*aumentada'),
+      o('critmulti', 'Critical Strike Multiplier', 'Multiplicador de crítico', 'ike mul', 'multiplicador (global )?de cr.tico'),
+      o('accuracy', 'Accuracy Rating', 'Precisão', 'accur', 'precis'),
     ],
   },
   {
@@ -207,6 +242,8 @@ const MELEEW = ['swords1', 'axes1', 'maces1', 'claws', 'daggers', 'swords2', 'ax
 const RANGEDW = ['bows'];
 const ATTACKW = [...MELEEW, ...RANGEDW];
 const ALLW = [...ATTACKW, ...SPELLW];
+// Only body armours and two-handed weapons have five or six sockets.
+const SIX = ['body', 'bows', 'staves', 'swords2', 'axes2', 'maces2'];
 
 // Classes each option (group:id) can exist on; unlisted = all. Hides mods a chosen class never has.
 const ALLOWED: Record<string, string[]> = {
@@ -216,6 +253,14 @@ const ALLOWED: Record<string, string[]> = {
   'props:link3': [...ARM, ...SH, ...ALLW],
   'props:link4': [...ARM, ...SH, ...ALLW],
   'props:rgb': [...ARM, ...SH, ...ALLW],
+  'props:link5': SIX,
+  'props:link6': SIX,
+  'colors:rr': [...ARM, ...SH, ...ALLW],
+  'colors:gg': [...ARM, ...SH, ...ALLW],
+  'colors:bb': [...ARM, ...SH, ...ALLW],
+  'colors:rg': [...ARM, ...SH, ...ALLW],
+  'colors:rb': [...ARM, ...SH, ...ALLW],
+  'colors:gb': [...ARM, ...SH, ...ALLW],
   'res:fire': [...ARM, ...SH, 'quivers', ...JEW],
   'res:cold': [...ARM, ...SH, 'quivers', ...JEW],
   'res:light': [...ARM, ...SH, 'quivers', ...JEW],
@@ -225,6 +270,16 @@ const ALLOWED: Record<string, string[]> = {
   'defmods:mana': [...ARM, ...SH, ...JEW],
   'defmods:esmod': [...ARM, ...SH, 'amulets'],
   'other:rarity': [...ARM, 'amulets', 'rings'],
+  'other:minion': ['helmets', 'wands'],
+  'defmods:liferegen': [...ARM, ...SH, ...JEW],
+  'defmods:manaregen': [...SH, ...SPELLW, 'claws', 'daggers', 'amulets', 'rings'],
+  'recovery:lifehit': [...ALLW, 'gloves', 'amulets', 'rings'],
+  'recovery:leech': [...ALLW, 'gloves', 'quivers', 'amulets', 'rings'],
+  'damage:flatchaos': [...ALLW, 'quivers'],
+  'damage:eleattack': [...ALLW, 'amulets', 'rings', 'belts'],
+  'damage:dotmulti': [...ALLW, 'quivers', 'amulets'],
+  'speed:critmulti': [...ALLW, 'quivers', 'amulets'],
+  'speed:accuracy': [...ALLW, 'helmets', 'gloves', 'shields', 'quivers', 'amulets', 'rings'],
   'damage:flatphys': [...ALLW, 'gloves', 'quivers', 'rings'],
   'damage:flatele': [...ALLW, 'gloves', 'quivers', 'rings'],
   'damage:flatfire': [...ALLW, 'gloves', 'quivers', 'rings'],
@@ -287,7 +342,7 @@ export interface VendorSelection {
   lang?: RegexLang;
 }
 
-const MOD_GROUPS = new Set(['res', 'defmods', 'damage', 'speed', 'skills', 'attr', 'other']);
+const MOD_GROUPS = new Set(['res', 'defmods', 'recovery', 'damage', 'speed', 'skills', 'attr', 'other']);
 
 export function buildVendorRegex(sel: VendorSelection): { terms: string[]; text: string; over: boolean } {
   const lang: RegexLang = sel.lang ?? 'en';

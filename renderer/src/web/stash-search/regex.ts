@@ -54,5 +54,7 @@ export const GROUP_ICON: Record<string, string> = {
   rarity: 'diamond',
   defence: 'layers',
   props: 'sliders',
+  colors: 'branch',
+  recovery: 'drop',
   move: 'steps',
 };

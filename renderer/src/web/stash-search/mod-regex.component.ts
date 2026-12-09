@@ -27,6 +27,8 @@ const BASE_CLASSES: VendorOption[] = [
   { id: 'ajewels', en: 'Abyss Jewels', pt: 'Joias Abissais', pattern: 's: abyss j', ptPattern: 'm: joias ab' },
 ];
 const RARITIES: Record<ModKind, string[]> = { tablet: ['rare', 'magic', 'normal'], relic: [], base: ['rare', 'magic', 'normal'] };
+/** Flasks and tinctures are never rare in PoE1. */
+const NO_RARE = new Set(['lflasks', 'mflasks', 'uflasks', 'tinctures']);
 
 // Like the other builders it only copies the search to the clipboard.
 @Component({
@@ -80,7 +82,8 @@ export class ModRegexComponent implements OnInit {
 
   protected readonly rarities = computed(() => {
     const group = VENDOR_GROUPS.find((g) => g.id === 'rarity');
-    return RARITIES[this.kind()].map((id) => group!.options.find((o) => o.id === id)!);
+    const ids = RARITIES[this.kind()].filter((id) => !(id === 'rare' && this.kind() === 'base' && NO_RARE.has(this.sel().cls)));
+    return ids.map((id) => group!.options.find((o) => o.id === id)!);
   });
 
   protected readonly baseIcon = computed(() => (this.kind() === 'base' ? CLASS_ICON[this.sel().cls] || 'bag' : this.kind() === 'tablet' ? 'layers' : 'gem'));

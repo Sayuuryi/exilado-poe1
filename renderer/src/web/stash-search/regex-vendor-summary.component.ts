@@ -43,7 +43,7 @@ export class RegexVendorSummaryComponent {
   protected readonly picked = computed(() => {
     const pick = (groups: VendorGroup[], has: (g: string, id: string) => boolean, kind: 'c' | 'm') =>
       groups.flatMap((g) => g.options.filter((o) => has(g.id, o.id)).map((o) => ({ kind, group: g.id, id: o.id, name: this.state.label(o).main })));
-    const props = ['rarity', 'defence', 'props'];
+    const props = ['rarity', 'defence', 'props', 'colors'];
     const all = pick(VENDOR_GROUPS, (g, id) => this.state.isOn(g, id) && this.allowed(g, id), 'm');
     return {
       classes: pick(VENDOR_CLASSES, (_g, id) => this.state.classes().has(id), 'c'),

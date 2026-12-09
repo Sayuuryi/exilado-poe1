@@ -104,6 +104,61 @@ for (const lang of ['en', 'pt']) {
       lang,
     );
 }
+// Vendor modifiers: each pattern finds its own poedb line (en and pt) and no line of another option of the list below.
+const { optPattern, optionAllowed } = await import('../renderer/src/web/stash-search/vendor-regex.ts');
+const vendorLines = { en: [], pt: [] };
+for (const c of allClasses) {
+  const file = path.join(dir, `${c}.json`);
+  if (!fs.existsSync(file)) continue;
+  for (const m of JSON.parse(fs.readFileSync(file, 'utf8')).mods)
+    for (const lang of ['en', 'pt']) for (const l of m[lang]) vendorLines[lang].push({ cls: c, text: sample(l, 12).toLowerCase() });
+}
+const OWN = {
+  'defmods:liferegen': ['regenerate # life per second', '#% increased life regeneration rate'],
+  'defmods:manaregen': ['#% increased mana regeneration rate'],
+  'recovery:lifehit': ['gain # life per enemy hit with attacks', 'grants # life per enemy hit'],
+  'recovery:leech': ['#% of physical attack damage leeched as life'],
+  'damage:flatchaos': ['adds # to # chaos damage', 'adds # to # chaos damage to attacks'],
+  'damage:eleattack': ['#% increased elemental damage with attack skills'],
+  'damage:dotmulti': ['+#% to damage over time multiplier', '+#% to chaos damage over time multiplier', '+#% to cold damage over time multiplier', '+#% to fire damage over time multiplier', '+#% to physical damage over time multiplier', '+#% to damage over time multiplier with attack skills'],
+  'speed:critmulti': ['+#% to global critical strike multiplier', '+#% to critical strike multiplier with bows'],
+  'speed:accuracy': ['+# to accuracy rating', '#% increased global accuracy rating'],
+  'other:minion': ['+# to level of all minion skill gems'],
+};
+for (const [key, own] of Object.entries(OWN)) {
+  const [g, id] = key.split(':');
+  const opt = VENDOR_GROUPS.find((x) => x.id === g)?.options.find((o) => o.id === id);
+  if (!opt) {
+    fail(`vendor: falta a opção ${key}`);
+    continue;
+  }
+  const ownEn = new Set(own.map((l) => sample(l, 12)));
+  const enRows = vendorLines.en.map((r, i) => ({ ...r, i }));
+  for (const lang of ['en', 'pt']) {
+    const rx = new RegExp(optPattern(opt, lang), 'i');
+    // Lines are paired by position (same mod, same line) to know which Portuguese lines are this option's.
+    const mine = new Set(enRows.filter((r) => ownEn.has(r.text)).map((r) => r.i));
+    if (!mine.size) fail(`vendor ${key}: nenhuma linha do poedb`);
+    for (const r of vendorLines[lang].map((x, i) => ({ ...x, i }))) {
+      checked++;
+      const hit = rx.test(r.text);
+      if (mine.has(r.i) && !hit && optionAllowed(new Set([r.cls]), g, id)) fail(`vendor ${key} ${lang}: não acha "${r.text}" (${r.cls})`);
+      if (!mine.has(r.i) && hit) fail(`vendor ${key} ${lang}: acha também "${r.text}" (${r.cls})`);
+    }
+  }
+}
+// Linked colours: two sockets of the colours in the same group, in any order and with others between them.
+const colorCases = { rr: ['R-R', 'R-G-R', 'B-R-B-R'], gg: ['G-G', 'G-B-G'], bb: ['B-B', 'B-R-B'], rg: ['R-G', 'G-R', 'G-B-R'], rb: ['R-B', 'B-G-R'], gb: ['G-B', 'B-R-G'] };
+const colorMiss = { rr: ['R G R', 'R-G R', 'G-B'], gg: ['G B G', 'G-R'], bb: ['B R B'], rg: ['R G', 'R-B G'], rb: ['R B', 'R-R B'], gb: ['G B', 'G-G B'] };
+const colors = VENDOR_GROUPS.find((g) => g.id === 'colors');
+for (const o of colors?.options ?? []) {
+  const rx = new RegExp(optPattern(o, 'en'), 'i');
+  for (const s of colorCases[o.id] ?? []) if ((checked++, !rx.test(`Sockets: ${s}`))) fail(`vendor colors:${o.id}: não acha "${s}"`);
+  for (const s of colorMiss[o.id] ?? []) if ((checked++, rx.test(`Sockets: ${s}`))) fail(`vendor colors:${o.id}: acha "${s}" sem ligação`);
+  for (const r of vendorLines.en) if ((checked++, rx.test(r.text))) fail(`vendor colors:${o.id}: acha o mod "${r.text}"`);
+}
+if (!colors) fail('vendor: falta o grupo colors');
+
 for (const text of ['', 'abc', '"foo"', '"s: da" extra', '"s: da" "foo|y: r"']) if (recoverVendorSel(text)) fail(`vendor: "${text}" não devia virar escolhas do Criar`);
 
 const { buildMapTokens } = await import('../renderer/src/web/map-check/map-regex.ts');
