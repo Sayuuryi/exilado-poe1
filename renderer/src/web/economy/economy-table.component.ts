@@ -3,6 +3,8 @@ import { DataService } from '../background/data.service';
 import { I18n, TPipe } from '../i18n/i18n';
 import { EconomyState, Row, SortKey } from './economy.state';
 
+const ROW_LIMIT = 300;
+
 @Component({
   selector: 'app-economy-table',
   host: { style: 'display: contents' },
@@ -16,7 +18,9 @@ export class EconomyTableComponent {
   private i18n = inject(I18n);
   protected readonly state = inject(EconomyState);
 
-  protected readonly rows = computed(() => {
+  /** Rows the table draws at once: stash kinds have up to thousands (gems), the search reaches the rest. */
+  protected readonly limit = ROW_LIMIT;
+  protected readonly all = computed(() => {
     const q = this.state.filter().trim().toLowerCase();
     const all = this.state.data();
     let list: Row[];
@@ -37,6 +41,8 @@ export class EconomyTableComponent {
       return (x - y) * dir;
     });
   });
+
+  protected readonly rows = computed(() => this.all().slice(0, ROW_LIMIT));
 
   protected readonly searching = this.state.searching;
 

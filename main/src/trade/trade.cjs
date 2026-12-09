@@ -31,6 +31,10 @@ const UPGRADE_MAX_ATTEMPTS = 8;
  *  (3.30, 2026-12): scarabs were removed from the game (Threads replaced them); uniques, gems and maps are not on it. */
 const NINJA_TYPES = new Set(['Currency', 'Fragment', 'Thread', 'Oil', 'Fossil', 'Resonator', 'Essence', 'DivinationCard', 'Artifact', 'Tattoo', 'Omen', 'Runegraft', 'AllflameEmber', 'Astrolabe', 'DeliriumOrb']);
 /** In PoE1 the trade "static" group ids differ from the poe.ninja types: the screens may ask with either name. */
+/** PoE1 poe.ninja types priced from stash listings (/api/economy/stash/current/item/overview), each row an item and its variant. */
+const NINJA_STASH_TYPES = new Set(['UniqueWeapon', 'UniqueArmour', 'UniqueAccessory', 'UniqueJewel', 'UniqueFlask', 'UniqueMap', 'UniqueRelic', 'SkillGem', 'ClusterJewel', 'Map', 'BlightedMap', 'Invitation', 'Beast', 'IncursionTemple']);
+// Gems come in thousands of level, quality and corruption rows: only the uncorrupted ones with some listings are kept.
+const GEM_MIN_LISTINGS = 5;
 const NINJA_ALIASES = { Threads: 'Thread', Fragments: 'Fragment', Oils: 'Oil', Essences: 'Essence', Cards: 'DivinationCard', Runegrafts: 'Runegraft', DeliriumOrbs: 'DeliriumOrb' };
 
 const { tr } = require('../app/lang.cjs');
@@ -441,7 +445,7 @@ class TradeClient {
 
   async ninja(league, type, force = false) {
     type = NINJA_ALIASES[type] || type;
-    if (!NINJA_TYPES.has(type)) return null;
+    if (!NINJA_TYPES.has(type) && !NINJA_STASH_TYPES.has(type)) return null;
     const key = `${league}:${type}`;
     let entry = this.prices.get(key);
     if (!entry) this.prices.set(key, (entry = { league, type, value: null, interest: 0, loading: null }));
@@ -476,6 +480,7 @@ class TradeClient {
   }
 
   async fetchPrices(league, type) {
+    if (NINJA_STASH_TYPES.has(type)) return this.fetchStashPrices(league, type);
     // Always revalidated with the site: our memory is the cache, so `at` is the real time of the prices.
     const j = await this.http(`${NINJA}/${NINJA_GAME}/api/economy/exchange/current/overview?league=${encodeURIComponent(league)}&type=${encodeURIComponent(type)}`, { fresh: true });
     const names = new Map((j.items || []).map((i) => [i.id, i]));
@@ -503,6 +508,32 @@ class TradeClient {
     const unpriced = {};
     for (const [id, it] of names) if (!lines[id]) unpriced[id] = { name: it.name || id, image: it.image || '' };
     return { rates, primary: 'divine', lines, unpriced, at: Date.now() };
+  }
+
+  /** Same answer as fetchPrices, from stash listings: the value comes in Divine already; "variant" tells rows of one item apart. */
+  async fetchStashPrices(league, type) {
+    const j = await this.http(`${NINJA}/${NINJA_GAME}/api/economy/stash/current/item/overview?league=${encodeURIComponent(league)}&type=${encodeURIComponent(type)}`, { fresh: true });
+    const lines = {};
+    let chaosPerDivine = 0;
+    for (const l of j.lines || []) {
+      if (!l?.detailsId || !(Number(l.divineValue) > 0)) continue;
+      if (type === 'SkillGem' && (l.corrupted || (Number(l.listingCount) || 0) < GEM_MIN_LISTINGS)) continue;
+      if (!chaosPerDivine && Number(l.chaosValue) > 0) chaosPerDivine = Number(l.chaosValue) / Number(l.divineValue);
+      const variant = [l.links ? `${l.links}L` : '', l.variant && l.variant !== 'Atlas' ? String(l.variant) : '', l.mapTier ? `T${l.mapTier}` : '', type === 'ClusterJewel' && l.levelRequired ? `ilvl ${l.levelRequired}` : '']
+        .filter(Boolean)
+        .join(' · ');
+      lines[l.detailsId] = {
+        name: l.name,
+        variant,
+        value: Number(l.divineValue),
+        change: l.sparkLine?.totalChange ?? null,
+        volume: l.listingCount ?? null,
+        detailsId: l.detailsId,
+        image: l.icon || '',
+        spark: Array.isArray(l.sparkLine?.data) ? l.sparkLine.data : [],
+      };
+    }
+    return { rates: chaosPerDivine ? { divine: 1, chaos: chaosPerDivine } : {}, primary: 'divine', lines, unpriced: {}, at: Date.now() };
   }
 
   _entryWeight(entry) {

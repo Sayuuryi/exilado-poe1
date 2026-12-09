@@ -124,9 +124,14 @@
   white-space: nowrap;
 }
 
-.kd {
+.kd,
+.var {
   font-size: var(--fs-xs);
   color: var(--muted);
+}
+
+.more {
+  text-align: center;
 }
 
 @media (min-width: 901px) {

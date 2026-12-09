@@ -58,6 +58,21 @@ export const GAME_TERMS: Record<string, GameTerm> = {
   'kind.DeliriumOrb': { en: 'Delirium Orbs', pt: 'Orbes de Delírio' },
   'kind.Astrolabe': { en: 'Astrolabes', pt: 'Astrolábios' },
   'kind.Artifact': { en: 'Artifacts', pt: 'Artefatos' },
+  // poe.ninja stash kinds (PoE1).
+  'kind.UniqueWeapon': { en: 'Unique Weapons', pt: 'Armas Únicas', g: 'f' },
+  'kind.UniqueArmour': { en: 'Unique Armours', pt: 'Armaduras Únicas', g: 'f' },
+  'kind.UniqueAccessory': { en: 'Unique Accessories', pt: 'Acessórios Únicos' },
+  'kind.UniqueJewel': { en: 'Unique Jewels', pt: 'Joias Únicas', g: 'f' },
+  'kind.UniqueFlask': { en: 'Unique Flasks', pt: 'Frascos Únicos' },
+  'kind.UniqueMap': { en: 'Unique Maps', pt: 'Mapas Únicos' },
+  'kind.UniqueRelic': { en: 'Unique Relics', pt: 'Relíquias Únicas', g: 'f' },
+  'kind.SkillGem': { en: 'Skill Gems', pt: 'Gemas', g: 'f' },
+  'kind.ClusterJewel': { en: 'Cluster Jewels', pt: 'Joias Ramificadoras', g: 'f' },
+  'kind.Map': { en: 'Maps', pt: 'Mapas' },
+  'kind.BlightedMap': { en: 'Blighted Maps', pt: 'Mapas Infestados' },
+  'kind.Invitation': { en: 'Invitations', pt: 'Convites' },
+  'kind.Beast': { en: 'Beasts', pt: 'Bestas', g: 'f' },
+  'kind.IncursionTemple': { en: 'Temples', pt: 'Templos' },
   // Game words used inside interface sentences and labels.
   // PoE1: the map item (the PoE2 app called it Waystone; the key stays so the interface texts need no change).
   waystone: { en: 'Map', pt: 'Mapa', enPl: 'Maps', ptPl: 'Mapas' },

@@ -17,7 +17,7 @@
           } @else {
             <i class="ph"></i>
           }
-          <span class="nm">{{ state.nm(r.name) }}@if (searching()) { <small class="kd">{{ state.kindLabel(r.kind) }}</small> }</span>
+          <span class="nm">{{ state.nm(r.name) }}@if (r.variant) { <small class="var">{{ r.variant }}</small> }@if (searching()) { <small class="kd">{{ state.kindLabel(r.kind) }}</small> }</span>
         </span>
         <span class="num gold" [title]="r.noPrice ? ('eco.noPrice' | t) : ''">{{ r.noPrice ? '—' : state.fmt(r.div) }}</span>
         <span class="num">{{ r.ex === null ? '—' : state.fmt(r.ex) }}</span>
@@ -38,6 +38,9 @@
           {{ 'eco.none' | t }}
         }
       </p>
+    }
+    @if (all().length > limit) {
+      <p class="muted pad more">{{ 'eco.limited' | t: { n: limit, total: all().length } }}</p>
     }
   </div>
 </section>

@@ -7,7 +7,7 @@ import { I18n } from '../i18n/i18n';
 import { SelectOption } from '../ui/select.component';
 
 /** PoE1 poe.ninja exchange categories (the same as the price check). slug = part of the site address. */
-export const KINDS: { id: string; label: string; slug: string; icon: string }[] = [
+export const KINDS: { id: string; label: string; slug: string; icon: string; section: 'exchange' | 'items' }[] = ([
   { id: 'Currency', label: 'eco.kind.Currency', slug: 'currency', icon: 'coins' },
   { id: 'Fragment', label: 'eco.kind.Fragment', slug: 'fragments', icon: 'layers' },
   // 3.30: Threads replaced Scarabs.
@@ -24,7 +24,25 @@ export const KINDS: { id: string; label: string; slug: string; icon: string }[] 
   { id: 'DeliriumOrb', label: 'eco.kind.DeliriumOrb', slug: 'delirium-orbs', icon: 'moon' },
   { id: 'Astrolabe', label: 'eco.kind.Astrolabe', slug: 'astrolabes', icon: 'compass' },
   { id: 'Artifact', label: 'eco.kind.Artifact', slug: 'artifacts', icon: 'skull' },
-];
+].map((k) => ({ ...k, section: 'exchange' as const })) as { id: string; label: string; slug: string; icon: string; section: 'exchange' | 'items' }[]).concat(
+  // Priced from stash listings: uniques, gems and other items that only PoE1 has on poe.ninja.
+  [
+    { id: 'UniqueWeapon', slug: 'unique-weapons', icon: 'swords' },
+    { id: 'UniqueArmour', slug: 'unique-armours', icon: 'shield' },
+    { id: 'UniqueAccessory', slug: 'unique-accessories', icon: 'ringIc' },
+    { id: 'UniqueJewel', slug: 'unique-jewels', icon: 'gem' },
+    { id: 'UniqueFlask', slug: 'unique-flasks', icon: 'drop' },
+    { id: 'UniqueMap', slug: 'unique-maps', icon: 'map' },
+    { id: 'UniqueRelic', slug: 'unique-relics', icon: 'library' },
+    { id: 'SkillGem', slug: 'skill-gems', icon: 'gem' },
+    { id: 'ClusterJewel', slug: 'cluster-jewels', icon: 'branch' },
+    { id: 'Map', slug: 'maps', icon: 'map' },
+    { id: 'BlightedMap', slug: 'blighted-maps', icon: 'map' },
+    { id: 'Invitation', slug: 'invitations', icon: 'scroll' },
+    { id: 'Beast', slug: 'beasts', icon: 'skull' },
+    { id: 'IncursionTemple', slug: 'temples', icon: 'house' },
+  ].map((k) => ({ ...k, label: `eco.kind.${k.id}`, section: 'items' as const })),
+);
 
 export interface Row {
   kind: string;
@@ -38,6 +56,8 @@ export interface Row {
   series: number[];
   detailsId: string;
   noPrice?: boolean;
+  // Stash kinds: links, gem level/quality, map tier or cluster passives.
+  variant?: string;
 }
 
 export type SortKey = 'name' | 'div' | 'ex' | 'change';
@@ -154,7 +174,8 @@ export class EconomyState {
       kind,
       id,
       name: l.name,
-      icon: this.icons.get(l.name) || (l.image ? CDN + l.image : ''),
+      icon: this.icons.get(l.name) || (l.image ? (/^https:/.test(l.image) ? l.image : CDN + l.image) : ''),
+      variant: l.variant || undefined,
       div: l.value,
       ex: exRate ? l.value * exRate : null,
       change: l.change,

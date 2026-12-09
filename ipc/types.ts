@@ -707,6 +707,8 @@ export interface ExiladoPriceApi {
         string,
         {
           name: string;
+          // Stash kinds: links, gem level/quality, map tier or cluster passives.
+          variant?: string;
           value: number;
           change: number | null;
           volume: number | null;
