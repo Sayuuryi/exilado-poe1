@@ -188,7 +188,7 @@ export const ACTS = {
       rewards: [{ quest: 'Kitava\'s Torments', items: BOOK, from: 'Lani' }],
     }],
     ['a5-14', '1_5_8', 'boss', '2_6_town', ['Derrote Kitava, the Insatiable', 'Defeat Kitava, the Insatiable'], {
-      notes: [['Depois dele, suas resistências elementais caem 30%. Reforce o equipamento antes do ato 6.', 'After him, your elemental resistances drop by 30%. Upgrade your gear before act 6.']],
+      notes: [['Depois dele, todas as suas resistências (elementais e caos) caem 30%. Reforce o equipamento antes do ato 6.', 'After him, all your resistances (elemental and chaos) drop by 30%. Upgrade your gear before act 6.']],
     }],
   ],
   6: [
@@ -211,7 +211,10 @@ export const ACTS = {
     ['a6-13', '2_6_12', 'travel', '2_6_13', ['Siga para Cavern of Anger', 'Head to Cavern of Anger']],
     ['a6-14', '2_6_13', 'travel', '2_6_14', ['Atravesse a caverna até The Beacon', 'Cross the cavern to The Beacon']],
     ['a6-15', '2_6_14', 'quest', '2_6_15', ['Acenda o farol e navegue até Brine King\'s Reef', 'Light the beacon and sail to Brine King\'s Reef']],
-    ['a6-16', '2_6_15', 'boss', '2_7_1', ['Derrote Tsoagoth, the Brine King', 'Defeat Tsoagoth, the Brine King']],
+    ['a6-16', '2_6_15', 'boss', '2_7_1', ['Derrote Tsoagoth, the Brine King', 'Defeat Tsoagoth, the Brine King'], {
+      // Exile-UI leveling guide: "select pantheons" right after Tsoagoth, back in Lioneye's Watch.
+      notes: [['Volte para Lioneye\'s Watch pelo portal e escolha o Panteão (tecla do Panteão no jogo) antes de ir ao ato 7.', 'Take the portal back to Lioneye\'s Watch and pick your Pantheon (the Pantheon key in game) before going to act 7.']],
+    }],
   ],
   7: [
     ['a7-01', '2_7_1', 'travel', '2_7_town', ['Atravesse Broken Bridge até Bridge Encampment', 'Cross Broken Bridge to Bridge Encampment']],
@@ -295,7 +298,7 @@ export const ACTS = {
     }],
     ['a10-09', '2_10_5', 'travel', '2_10_6', ['Atravesse The Canals até Feeding Trough', 'Cross The Canals to Feeding Trough']],
     ['a10-10', '2_10_6', 'boss', '2_11_endgame_town', ['Derrote Kitava, the Destroyer', 'Defeat Kitava, the Destroyer'], {
-      notes: [['Mais −30% de resistências elementais depois dele (−60% no total). Use o Book of Skill que ele deixa (2 pontos).', 'Another −30% elemental resistance after him (−60% in total). Use the Book of Skill he drops (2 points).']],
+      notes: [['Mais −30% em todas as resistências depois dele (−60% no total). Use o Book of Skill que ele deixa (2 pontos).', 'Another −30% to all resistances after him (−60% in total). Use the Book of Skill he drops (2 points).']],
     }],
   ],
 };
@@ -320,7 +323,7 @@ export const BONUSES = [
   { act: 5, cat: 'passive', value: 1, area: '1_5_2', where: 'Control Blocks', title: ['+1 ponto passivo', '+1 passive point'], how: ['Pegue o Miasmeter em Control Blocks e entregue a Vilenta (In Service to Science).', 'Take the Miasmeter in Control Blocks and hand it to Vilenta (In Service to Science).'] },
   { act: 5, cat: 'passive', value: 1, area: '1_5_7', where: 'The Reliquary', title: ['+1 ponto passivo', '+1 passive point'], how: ['Pegue os 3 tormentos em The Reliquary e entregue a Lani (Kitava\'s Torments).', 'Take the 3 torments in The Reliquary and hand them to Lani (Kitava\'s Torments).'] },
   { act: 5, cat: 'respec', value: 2, area: '1_5_7', where: 'The Reliquary', title: ['+2 pontos de respec', '+2 respec points'], how: ['Vêm junto com o Book of Skill de Lani (Kitava\'s Torments).', 'They come with Lani\'s Book of Skill (Kitava\'s Torments).'] },
-  { act: 5, cat: 'resist', value: -30, area: '1_5_8', where: 'Cathedral Rooftop', title: ['−30% de resistências elementais', '−30% elemental resistances'], how: ['Penalidade permanente ao derrotar Kitava no fim do ato 5.', 'Permanent penalty for defeating Kitava at the end of act 5.'] },
+  { act: 5, cat: 'resist', value: -30, area: '1_5_8', where: 'Cathedral Rooftop', title: ['−30% em todas as resistências', '−30% to all resistances'], how: ['Penalidade permanente ao derrotar Kitava no fim do ato 5 (elementais e caos).', 'Permanent penalty for defeating Kitava at the end of act 5 (elemental and chaos).'] },
   { act: 6, cat: 'passive', value: 1, area: '2_6_5', where: 'Karui Fortress', title: ['+1 ponto passivo', '+1 passive point'], how: ['Derrote Tukohama e use o Book of Skill (The Father of War).', 'Defeat Tukohama and use the Book of Skill (The Father of War).'] },
   { act: 6, cat: 'passive', value: 1, area: '2_6_8', where: "Prisoner's Gate", title: ['+1 ponto passivo', '+1 passive point'], how: ['Derrote Abberath e use o Book of Skill (The Cloven One).', 'Defeat Abberath and use the Book of Skill (The Cloven One).'] },
   { act: 6, cat: 'passive', value: 1, area: '2_6_11', where: 'The Wetlands', title: ['+1 ponto passivo', '+1 passive point'], how: ['Derrote Ryslatha e use o Book of Skill (The Puppet Mistress).', 'Defeat Ryslatha and use the Book of Skill (The Puppet Mistress).'] },
@@ -337,6 +340,6 @@ export const BONUSES = [
   { act: 9, cat: 'passive', value: 1, area: '2_9_8', where: 'The Quarry', title: ['+1 ponto passivo', '+1 passive point'], how: ['Derrote Garukhan e use o Book of Skill (The Ruler of Highgate).', 'Defeat Garukhan and use the Book of Skill (The Ruler of Highgate).'] },
   { act: 10, cat: 'passive', value: 1, area: '2_10_7', where: 'Control Blocks', title: ['+1 ponto passivo', '+1 passive point'], how: ['Derrote Vilenta e fale com Lani (Vilenta\'s Vengeance).', 'Defeat Vilenta and talk to Lani (Vilenta\'s Vengeance).'] },
   { act: 10, cat: 'passive', value: 2, area: '2_10_6', where: 'Feeding Trough', title: ['+2 pontos passivos', '+2 passive points'], how: ['Derrote Kitava e use o Book of Skill (An End to Hunger).', 'Defeat Kitava and use the Book of Skill (An End to Hunger).'] },
-  { act: 10, cat: 'resist', value: -30, area: '2_10_6', where: 'Feeding Trough', title: ['−30% de resistências elementais', '−30% elemental resistances'], how: ['Segunda penalidade permanente, ao derrotar Kitava no fim do ato 10 (−60% no total).', 'Second permanent penalty, for defeating Kitava at the end of act 10 (−60% in total).'] },
+  { act: 10, cat: 'resist', value: -30, area: '2_10_6', where: 'Feeding Trough', title: ['−30% em todas as resistências', '−30% to all resistances'], how: ['Segunda penalidade permanente, ao derrotar Kitava no fim do ato 10 (−60% no total).', 'Second permanent penalty, for defeating Kitava at the end of act 10 (−60% in total).'] },
   { act: 10, cat: 'choice', area: '2_10_6', atEnd: true, where: "Aspirants' Plaza", title: ['Labirinto impiedoso: 2 pontos de ascendência', 'Merciless Labyrinth: 2 ascendancy points'], how: ['Com as Trials of Ascendancy dos atos 8 a 10, complete o Labirinto impiedoso.', 'With the Trials of Ascendancy of acts 8 to 10, complete the Merciless Labyrinth.'] },
 ];
