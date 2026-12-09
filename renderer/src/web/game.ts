@@ -23,5 +23,5 @@ export const FEATURES_OFF: ReadonlySet<string> = new Set(['runes']);
 export const NAV_OFF: ReadonlySet<string> = new Set([]);
 /** Tools tabs not offered in PoE1 (none: the craft simulator follows the PoE1 rules and poedb data). */
 export const TOOLS_OFF: ReadonlySet<string> = new Set([]);
-/** Regex categories not offered in PoE1 yet (waystones, tablets and relics are PoE2 items). */
-export const REGEX_OFF: ReadonlySet<string> = new Set(['tablet', 'relic']);
+/** Regex categories not offered in PoE1 (tablets are PoE2 items; relics are the PoE1 Sanctum ones). */
+export const REGEX_OFF: ReadonlySet<string> = new Set(['tablet']);

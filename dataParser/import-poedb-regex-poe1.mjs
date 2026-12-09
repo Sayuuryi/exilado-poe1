@@ -207,6 +207,54 @@ async function build(id, pages) {
   save(id, data);
 }
 
+/** Sanctum relics: poedb has no ModsView for them, each relic page has a "Relic Mods" table instead. */
+const RELICS = ['Urn_Relic', 'Amphora_Relic', 'Vase_Relic', 'Seal_Relic', 'Coffer_Relic', 'Papyrus_Relic', 'Censer_Relic', 'Tome_Relic', 'Processional_Relic', 'Candlestick_Relic'];
+
+/** Rows of the "Relic Mods" table: [hover id, Prefix|Suffix, description html]. */
+function relicRows(html) {
+  const i = html.indexOf('id="RelicMods"');
+  if (i < 0) return [];
+  const body = html.slice(i, html.indexOf('</tbody>', i));
+  return [...body.matchAll(/<tr><td>[^<]*<\/td><td>\d+<\/td><td>(\w+)<\/td><td>(.*?)<\/td>/g)].map((m) => [
+    /data-hover="([^"]+)"/.exec(m[2])?.[1] ?? '',
+    m[1],
+    m[2].replace(/<i class="fas[^>]*><\/i>/g, ''),
+  ]);
+}
+
+async function buildRelics() {
+  const list = await page('us', 'Relics');
+  const listPt = await page('pt', 'Relics');
+  const names = cards(list).map((c) => c.name);
+  const namesPt = cards(listPt).map((c) => c.name);
+  const bases = [];
+  const mods = new Map();
+  for (const slug of RELICS) {
+    const en = names.indexOf(slug.replace(/_/g, ' '));
+    if (en < 0) continue;
+    bases.push({ en: names[en], pt: namesPt[en] ?? names[en], sub: '' });
+    const us = relicRows(await page('us', slug));
+    const pt = new Map(relicRows(await page('pt', slug)).map((r) => [r[0], r]));
+    for (const [hover, side, html] of us) {
+      // The Portuguese table lists the side in Portuguese ("Prefixo"/"Sufixo"), so the side comes from the English row.
+      const gen = side === 'Prefix' ? 1 : side === 'Suffix' ? 2 : 0;
+      if (!gen) continue;
+      const raw = lines(html);
+      const enLines = raw.map(template);
+      if (!enLines.length) continue;
+      const key = `${gen}|${enLines.join('|')}`;
+      const p = pt.get(hover);
+      const cur = mods.get(key) ?? { gen, en: enLines, pt: p ? lines(p[2]).map(template) : [], max: 0, subs: new Set() };
+      cur.max = Math.max(cur.max, maxOf(raw[0]));
+      const dec = decimals(raw);
+      if (dec.length) cur.dec = [...new Set([...(cur.dec ?? []), ...dec])];
+      mods.set(key, cur);
+    }
+  }
+  if (!bases.length) throw new Error('no relics found');
+  save('relic', { bases, mods: [...mods.values()].map((m) => ({ ...m, subs: [] })), extra: { en: [], pt: [] } });
+}
+
 function save(id, data) {
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, `${id}.json`), JSON.stringify(data));
@@ -222,6 +270,14 @@ for (const [id, pages] of Object.entries(SETS)) {
   } catch (e) {
     failed++;
     console.log(`ERROR ${id}: ${e.message}`);
+  }
+}
+if (!want.length || want.includes('relic')) {
+  try {
+    await buildRelics();
+  } catch (e) {
+    failed++;
+    console.log(`ERROR relic: ${e.message}`);
   }
 }
 if (failed) process.exit(1);

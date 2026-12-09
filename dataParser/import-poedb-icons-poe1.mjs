@@ -21,7 +21,7 @@ const BASE_PAGES = [
   'Claws', 'Daggers', 'Rune_Daggers', 'Wands', 'One_Hand_Swords', 'Thrusting_One_Hand_Swords', 'One_Hand_Axes',
   'One_Hand_Maces', 'Sceptres', 'Bows', 'Staves', 'Warstaves', 'Two_Hand_Swords', 'Two_Hand_Axes', 'Two_Hand_Maces',
   'Fishing_Rods', 'Quivers', 'Shields', 'Gloves', 'Boots', 'Body_Armours', 'Helmets', 'Amulets', 'Rings', 'Belts',
-  'Trinkets', 'Life_Flasks', 'Mana_Flasks', 'Hybrid_Flasks', 'Utility_Flasks', 'Tinctures', 'Jewels', 'Abyss_Jewels',
+  'Trinkets', 'Life_Flasks', 'Mana_Flasks', 'Hybrid_Flasks', 'Utility_Flasks', 'Tinctures', 'Jewels', 'Abyss_Jewels', 'Relics',
 ];
 
 async function page(name) {

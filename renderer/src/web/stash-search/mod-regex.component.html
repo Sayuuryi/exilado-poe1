@@ -44,7 +44,12 @@
           <div class="eq-grid">
             @for (b of data()?.bases ?? []; track b.en) {
               <button class="eq" [class.on]="sel().bases.includes(b.en)" (click)="toggle('bases', b.en)" [title]="name(b)">
-                <app-icon [name]="baseIcon()" [size]="16" [stroke]="1.6" /><span>{{ typeName(b) }}</span>
+                @if (pics.get(b.en); as pic) {
+                  <img class="base-pic" [src]="pic" alt="" />
+                } @else {
+                  <app-icon [name]="baseIcon()" [size]="16" [stroke]="1.6" />
+                }
+                <span>{{ typeName(b) }}</span>
               </button>
             }
           </div>
