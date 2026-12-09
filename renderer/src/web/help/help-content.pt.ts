@@ -188,6 +188,19 @@ export const HELP_PT: HelpSection[] = [
         t: 'p',
         text: 'Selecione o tipo de item, a raridade e os modificadores que deseja encontrar. Essas buscas são úteis tanto para organizar o baú quanto para identificar itens interessantes para sua estratégia de farm ou craft.',
       },
+      { t: 'h', text: 'Mecânicas do PoE1' },
+      {
+        t: 'list',
+        items: [
+          '**Relíquias**: tipo e modificadores das relíquias do Sanctum.',
+          '**Bestiário**: bestas pelo nome, das mais valiosas para as mais baratas. Cole na busca do Bestiário ou do baú.',
+          '**Heist**: contratos e plantas pelo local, pelas funções que seus ladinos fazem (até um nível) e pelo nível da área.',
+          '**Gwennen**: bases dos únicos valiosos que ela pode dar. Únicos de chefe, de Heist ou que saíram do jogo ficam de fora.',
+          '**Tujen**: moedas, fragmentos, essências, fósseis, óleos e outros itens que ele oferece, com o valor de cada um.',
+          '**Rog**: use o **Vendedor**, que acha os mesmos equipamentos e modificadores na janela dele.',
+        ],
+      },
+      { t: 'tip', text: 'Os valores do Bestiário, do Gwennen e do Tujen vêm do poe.ninja no dia em que a lista foi feita; o dia e a liga aparecem embaixo de cada lista.' },
       { t: 'h', text: 'Menu rápido' },
       {
         t: 'p',

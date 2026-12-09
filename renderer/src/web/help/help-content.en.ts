@@ -188,6 +188,19 @@ export const HELP_EN: HelpSection[] = [
         t: 'p',
         text: 'Pick the item type, the rarity and the modifiers you want to find. These searches are useful both to organize your stash and to spot interesting items for your farming or crafting strategy.',
       },
+      { t: 'h', text: 'PoE1 mechanics' },
+      {
+        t: 'list',
+        items: [
+          '**Relics**: type and modifiers of the Sanctum relics.',
+          '**Bestiary**: beasts by name, from the most to the least valuable. Paste it in the Bestiary or stash search.',
+          '**Heist**: contracts and blueprints by place, by the jobs your rogues can do (up to a level) and by area level.',
+          '**Gwennen**: bases of the valuable uniques she can give. Boss, Heist and legacy uniques are left out.',
+          '**Tujen**: currency, fragments, essences, fossils, oils and other items he offers, with the value of each.',
+          '**Rog**: use the **Vendor**, which finds the same gear and modifiers in his window.',
+        ],
+      },
+      { t: 'tip', text: 'Bestiary, Gwennen and Tujen values come from poe.ninja on the day the list was made; the day and the league are shown under each list.' },
       { t: 'h', text: 'Quick menu' },
       {
         t: 'p',
