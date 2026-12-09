@@ -1,0 +1,56 @@
+<div class="betrayal">
+  <header class="top">
+    <div>
+      <h2>{{ 'betrayal.title' | t }}</h2>
+      <p class="muted">{{ 'betrayal.intro' | t }}</p>
+    </div>
+    <div class="tools">
+      <input class="pill-search" type="search" [placeholder]="'betrayal.search' | t" [value]="query()" (input)="query.set($any($event.target).value)" />
+      @if (anyMark()) {
+        <button class="btn ghost small" (click)="clearMarks()"><app-icon name="reset" [size]="15" /> {{ 'betrayal.clear' | t }}</button>
+      }
+    </div>
+  </header>
+
+  <div class="legend">
+    <span><i class="sw m1"></i>{{ 'betrayal.mark.1' | t }}</span>
+    <span><i class="sw m2"></i>{{ 'betrayal.mark.2' | t }}</span>
+    <span><i class="sw m3"></i>{{ 'betrayal.mark.3' | t }}</span>
+    <span class="muted">{{ 'betrayal.howto' | t }}</span>
+  </div>
+
+  @if (failed()) {
+    <p class="hint warn">{{ 'betrayal.failed' | t }}</p>
+  } @else {
+    <div class="grid" role="table" [class.searching]="searching()">
+      <div class="row head" role="row">
+        <span class="who" role="columnheader">{{ 'betrayal.member' | t }}</span>
+        @for (d of divisions; track d) {
+          <span role="columnheader" class="div-{{ d }}">{{ 'betrayal.div.' + d | t }}</span>
+        }
+      </div>
+      @for (m of members(); track m.id) {
+        <div class="row" role="row">
+          <span class="who" role="rowheader">{{ m.name }}</span>
+          @for (d of divisions; track d) {
+            <button
+              class="cell"
+              role="cell"
+              [class.m1]="mark(m, d) === 1"
+              [class.m2]="mark(m, d) === 2"
+              [class.m3]="mark(m, d) === 3"
+              [class.hit]="hit(m, d)"
+              (click)="cycle(m, d)"
+              [title]="'betrayal.howto' | t"
+            >
+              {{ reward(m, d) }}
+            </button>
+          }
+        </div>
+      }
+    </div>
+    @if (source()) {
+      <p class="muted src">{{ 'betrayal.source' | t: { date: source() } }}</p>
+    }
+  }
+</div>

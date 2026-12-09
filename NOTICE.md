@@ -9,7 +9,7 @@
 Versão PoE1 (cópia separada do Guia do Exilado, feita com autorização do autor):
 
 - Guia do Exilado (PoE2), de zahduk: o app original de onde esta cópia partiu.
-- [Exile-UI](https://github.com/Lailloken/Exile-UI) (MIT): áreas da campanha e modificadores de mapa do PoE1
+- [Exile-UI](https://github.com/Lailloken/Exile-UI) (MIT): áreas da campanha, modificadores de mapa e recompensas do Betrayal do PoE1
   (`[leveltracker] areas.json`, `map-info.txt`) e as dicas de navegação por área do HUD, traduzidas
   (`[leveltracker] default guide.json` → `area-tips.json`).
 - [poedb.tw](https://poedb.tw): modificadores das bases de itens e das relíquias do Sanctum, nomes em português, livros de habilidade e pontos

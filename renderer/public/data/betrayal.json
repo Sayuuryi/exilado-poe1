@@ -1,0 +1,379 @@
+{
+ "source": "2026-11-18, 10:30 (utc)",
+ "members": [
+  {
+   "id": "aisling",
+   "name": "Aisling",
+   "rewards": {
+    "transportation": {
+     "en": "Double-veiled items",
+     "pt": "Itens com dois mods velados"
+    },
+    "fortification": {
+     "en": "Crafting bench: veiled exalt",
+     "pt": "Bancada: Orbe Exaltado Velado"
+    },
+    "research": {
+     "en": "Crafting bench: veiled chaos",
+     "pt": "Bancada: Orbe do Caos Velado"
+    },
+    "intervention": {
+     "en": "Trapped chest: unique gloves",
+     "pt": "Baú com armadilha: luvas únicas"
+    }
+   }
+  },
+  {
+   "id": "cameria",
+   "name": "Cameria",
+   "rewards": {
+    "transportation": {
+     "en": "Allflame Embers: toads",
+     "pt": "Brasas da Chama Eterna: Sapos"
+    },
+    "fortification": {
+     "en": "Trapped chest: jewels",
+     "pt": "Baú com armadilha: joias"
+    },
+    "research": {
+     "en": "Crafting bench: jewels",
+     "pt": "Bancada: joias"
+    },
+    "intervention": {
+     "en": "Trapped chest: unique axes",
+     "pt": "Baú com armadilha: machados únicos"
+    }
+   }
+  },
+  {
+   "id": "elreon",
+   "name": "Elreon",
+   "rewards": {
+    "transportation": {
+     "en": "Allflame Embers: divine",
+     "pt": "Brasas da Chama Eterna: Divino"
+    },
+    "fortification": {
+     "en": "Trapped chest: vaaled gear",
+     "pt": "Baú com armadilha: equipamento vaal"
+    },
+    "research": {
+     "en": "Crafting bench: tainted orbs",
+     "pt": "Bancada: orbes corrompidos"
+    },
+    "intervention": {
+     "en": "Trapped chest: unique staves",
+     "pt": "Baú com armadilha: cajados únicos"
+    }
+   }
+  },
+  {
+   "id": "gravicius",
+   "name": "Gravicius",
+   "rewards": {
+    "transportation": {
+     "en": "Div card stack",
+     "pt": "Pilha de cartas de adivinhação"
+    },
+    "fortification": {
+     "en": "Trapped chest: div cards",
+     "pt": "Baú com armadilha: cartas de adivinhação"
+    },
+    "research": {
+     "en": "Trade 1 div card for a random one",
+     "pt": "Troca 1 carta de adivinhação por uma aleatória"
+    },
+    "intervention": {
+     "en": "Trapped chest: unique sceptres/wands",
+     "pt": "Baú com armadilha: cetros e varinhas únicos"
+    }
+   }
+  },
+  {
+   "id": "guff",
+   "name": "Guff",
+   "rewards": {
+    "transportation": {
+     "en": "Random currency",
+     "pt": "Moedas aleatórias"
+    },
+    "fortification": {
+     "en": "Trapped chest: rare gear",
+     "pt": "Baú com armadilha: equipamento raro"
+    },
+    "research": {
+     "en": "Crafting bench: reflecting mist",
+     "pt": "Bancada: Névoa Refletiva"
+    },
+    "intervention": {
+     "en": "Trapped chest: unique shields",
+     "pt": "Baú com armadilha: escudos únicos"
+    }
+   }
+  },
+  {
+   "id": "haku",
+   "name": "Haku",
+   "rewards": {
+    "transportation": {
+     "en": "Unique strongbox",
+     "pt": "Caixa-forte única"
+    },
+    "fortification": {
+     "en": "Allflame Embers: flesh",
+     "pt": "Brasas da Chama Eterna: Carne"
+    },
+    "research": {
+     "en": "Crafting bench: influence exalts",
+     "pt": "Bancada: Exaltados de influência"
+    },
+    "intervention": {
+     "en": "Trapped chest: unique maces",
+     "pt": "Baú com armadilha: maças únicas"
+    }
+   }
+  },
+  {
+   "id": "hillock",
+   "name": "Hillock",
+   "rewards": {
+    "transportation": {
+     "en": "Trapped chest: influenced gear",
+     "pt": "Baú com armadilha: equipamento influenciado"
+    },
+    "fortification": {
+     "en": "Crafting bench: influence exalts",
+     "pt": "Bancada: Exaltados de influência"
+    },
+    "research": {
+     "en": "Crafting bench: eldritch implicit",
+     "pt": "Bancada: implícito eldritch"
+    },
+    "intervention": {
+     "en": "Trapped chest: unique body armor",
+     "pt": "Baú com armadilha: peitorais únicos"
+    }
+   }
+  },
+  {
+   "id": "it",
+   "name": "It That Fled",
+   "rewards": {
+    "transportation": {
+     "en": "Trapped chest: foulborn uniques",
+     "pt": "Baú com armadilha: únicos Foulborn"
+    },
+    "fortification": {
+     "en": "Crafting bench: breach ring",
+     "pt": "Bancada: anel de Breach"
+    },
+    "research": {
+     "en": "Crafting bench: tainted sockets",
+     "pt": "Bancada: soquetes corrompidos"
+    },
+    "intervention": {
+     "en": "Trapped chest: unique amulets",
+     "pt": "Baú com armadilha: amuletos únicos"
+    }
+   }
+  },
+  {
+   "id": "janus",
+   "name": "Janus",
+   "rewards": {
+    "transportation": {
+     "en": "Gold piles",
+     "pt": "Pilhas de ouro"
+    },
+    "fortification": {
+     "en": "Allflame Embers: gilded",
+     "pt": "Brasas da Chama Eterna: Dourado"
+    },
+    "research": {
+     "en": "Unique vendor (gold prices)",
+     "pt": "Vendedor de únicos (preço em ouro)"
+    },
+    "intervention": {
+     "en": "Trapped chest: unique rings",
+     "pt": "Baú com armadilha: anéis únicos"
+    }
+   }
+  },
+  {
+   "id": "jorgin",
+   "name": "Jorgin",
+   "rewards": {
+    "transportation": {
+     "en": "Allflame Embers: resplendence",
+     "pt": "Brasas da Chama Eterna: Resplendor"
+    },
+    "fortification": {
+     "en": "Trapped chest: delve gear",
+     "pt": "Baú com armadilha: equipamento do Delve"
+    },
+    "research": {
+     "en": "Crafting bench: talisman",
+     "pt": "Bancada: talismã"
+    },
+    "intervention": {
+     "en": "Trapped chest: unique belts",
+     "pt": "Baú com armadilha: cintos únicos"
+    }
+   }
+  },
+  {
+   "id": "korell",
+   "name": "Korell",
+   "rewards": {
+    "transportation": {
+     "en": "Allflame Embers: cloister",
+     "pt": "Brasas da Chama Eterna: Claustro"
+    },
+    "fortification": {
+     "en": "Trapped chest: essence gear",
+     "pt": "Baú com armadilha: equipamento com essência"
+    },
+    "research": {
+     "en": "Crafting bench: essences",
+     "pt": "Bancada: essências"
+    },
+    "intervention": {
+     "en": "Trapped chest: unique boots",
+     "pt": "Baú com armadilha: botas únicas"
+    }
+   }
+  },
+  {
+   "id": "leo",
+   "name": "Leo",
+   "rewards": {
+    "transportation": {
+     "en": "Allflame Embers: multitude",
+     "pt": "Brasas da Chama Eterna: Multidão"
+    },
+    "fortification": {
+     "en": "Trapped chest: vaaled uniques",
+     "pt": "Baú com armadilha: únicos vaal"
+    },
+    "research": {
+     "en": "Crafting bench: djinn vaal orb",
+     "pt": "Bancada: Orbe Vaal do Djinn"
+    },
+    "intervention": {
+     "en": "Trapped chest: unique helmets",
+     "pt": "Baú com armadilha: elmos únicos"
+    }
+   }
+  },
+  {
+   "id": "riker",
+   "name": "Riker",
+   "rewards": {
+    "transportation": {
+     "en": "Unique items",
+     "pt": "Itens únicos"
+    },
+    "fortification": {
+     "en": "Ancient orbs",
+     "pt": "Orbes Ancestrais"
+    },
+    "research": {
+     "en": "Crafting bench: ancient orb",
+     "pt": "Bancada: Orbe Ancestral"
+    },
+    "intervention": {
+     "en": "Trapped chest: unique items",
+     "pt": "Baú com armadilha: itens únicos"
+    }
+   }
+  },
+  {
+   "id": "rin",
+   "name": "Rin",
+   "rewards": {
+    "transportation": {
+     "en": "Originator maps",
+     "pt": "Mapas do Originador"
+    },
+    "fortification": {
+     "en": "Threads",
+     "pt": "Segmentos"
+    },
+    "research": {
+     "en": "Trapped chest: threads",
+     "pt": "Baú com armadilha: segmentos"
+    },
+    "intervention": {
+     "en": "Trapped chest: unique maps",
+     "pt": "Baú com armadilha: mapas únicos"
+    }
+   }
+  },
+  {
+   "id": "tora",
+   "name": "Tora",
+   "rewards": {
+    "transportation": {
+     "en": "Qual. gems / facetor's lens",
+     "pt": "Gemas com qualidade ou Lente do Lapidador"
+    },
+    "fortification": {
+     "en": "Trapped chest: gems",
+     "pt": "Baú com armadilha: gemas"
+    },
+    "research": {
+     "en": "Crafting bench: gems",
+     "pt": "Bancada: gemas"
+    },
+    "intervention": {
+     "en": "Trapped chest: unique bows",
+     "pt": "Baú com armadilha: arcos únicos"
+    }
+   }
+  },
+  {
+   "id": "vagan",
+   "name": "Vagan",
+   "rewards": {
+    "transportation": {
+     "en": "Allflame Embers: wildwood",
+     "pt": "Brasas da Chama Eterna: Floresta Selvagem"
+    },
+    "fortification": {
+     "en": "Trapped chest: enshrouded uniques",
+     "pt": "Baú com armadilha: únicos amortalhados"
+    },
+    "research": {
+     "en": "Crafting bench: chaos orb + fracture",
+     "pt": "Bancada: Orbe do Caos + fraturar"
+    },
+    "intervention": {
+     "en": "Trapped chest: unique swords",
+     "pt": "Baú com armadilha: espadas únicas"
+    }
+   }
+  },
+  {
+   "id": "vorici",
+   "name": "Vorici",
+   "rewards": {
+    "transportation": {
+     "en": "Currency stacks",
+     "pt": "Pilhas de moedas"
+    },
+    "fortification": {
+     "en": "Apply jeweller's / chromes / fusings to your item",
+     "pt": "Aplica Joalheiro, Cromático ou Fusão no seu item"
+    },
+    "research": {
+     "en": "Trapped chest: soul core'd qual gems",
+     "pt": "Baú com armadilha: gemas com qualidade e núcleo de alma"
+    },
+    "intervention": {
+     "en": "Trapped chest: unique daggers + claws",
+     "pt": "Baú com armadilha: adagas e garras únicas"
+    }
+   }
+  }
+ ]
+}

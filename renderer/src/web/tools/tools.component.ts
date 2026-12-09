@@ -12,15 +12,16 @@ import { NotesComponent } from '../notes/notes.component';
 import { TradesComponent } from './trades.component';
 // --- slot: anoints --- (import the Anoints tab component here and add it to `imports`)
 import { AnointsComponent } from '../anoints/anoints.component';
+import { BetrayalComponent } from '../betrayal/betrayal.component';
 import { NAV_OFF, TOOLS_OFF } from '../game';
 
 // --- slot: anoints --- (add 'anoints' to Tab and TAB_IDS)
-type Tab = 'alarm' | 'notes' | 'trades' | 'macros' | 'craft' | 'anoints' | 'profit';
-const TAB_IDS: Tab[] = (['macros', 'craft', 'anoints', 'profit', 'alarm', 'notes', 'trades'] as Tab[]).filter((t) => !TOOLS_OFF.has(t));
+type Tab = 'alarm' | 'notes' | 'trades' | 'macros' | 'craft' | 'anoints' | 'betrayal' | 'profit';
+const TAB_IDS: Tab[] = (['macros', 'craft', 'anoints', 'betrayal', 'profit', 'alarm', 'notes', 'trades'] as Tab[]).filter((t) => !TOOLS_OFF.has(t));
 
 @Component({
   selector: 'app-tools',
-  imports: [SideNavComponent, AlarmsComponent, CraftComponent, NotesComponent, TradesComponent, MacrosComponent, ComingSoonComponent, AnointsComponent],
+  imports: [SideNavComponent, AlarmsComponent, CraftComponent, NotesComponent, TradesComponent, MacrosComponent, ComingSoonComponent, AnointsComponent, BetrayalComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './tools.component.html',
   styleUrl: './tools.component.scss',
@@ -36,6 +37,7 @@ export class ToolsComponent {
     { id: 'craft', icon: 'hammer', label: 'tools.tab.craft' },
     // --- slot: anoints --- ({ id: 'anoints', icon: ..., label: 'anoints.title' })
     { id: 'anoints', icon: 'drop', label: 'anoints.title' },
+    { id: 'betrayal', icon: 'users', label: 'tools.tab.betrayal' },
     { id: 'profit', icon: 'spark', label: 'tools.tab.profit' },
     { id: 'alarm', icon: 'timer', label: 'tools.tab.alarm' },
     { id: 'notes', icon: 'book', label: 'tools.tab.notes' },
