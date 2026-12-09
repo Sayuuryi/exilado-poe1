@@ -33,7 +33,7 @@ async function poedbTitle(slug) {
     html = await res.text();
     fs.writeFileSync(file, html);
   }
-  return /<title>([^<]+?) - PoEDB/.exec(html)?.[1]?.trim() ?? '';
+  return /<title>([^<]+?) - PoEDB/.exec(html)?.[1]?.replace(/\s+/g, ' ').trim() ?? '';
 }
 
 const res = await fetch(`https://poe.ninja/poe1/api/economy/stash/current/item/overview?league=${encodeURIComponent(league)}&type=Beast`, {

@@ -10,6 +10,8 @@ export interface RegexBase {
   // Lists made from poe.ninja (beasts, Gwennen): value in chaos and, for Gwennen, the uniques of the base.
   chaos?: number;
   uniques?: { en: string; pt: string; chaos: number }[];
+  // Kind of item shown under the name (Tujen: currency, essence, fossil…).
+  note?: { en: string; pt: string };
 }
 
 export interface RegexModData {

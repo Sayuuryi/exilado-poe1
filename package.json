@@ -39,6 +39,7 @@
     "test:help": "node --no-warnings scripts/test-help.mjs",
     "test:log-paths": "node --no-warnings scripts/test-log-paths.mjs",
     "anoints:data": "node dataParser/build-anoints.mjs",
+    "regex:market": "node dataParser/import-poe1-beasts.mjs && node dataParser/import-poe1-gwennen.mjs && node dataParser/import-poe1-tujen.mjs",
     "regex:data": "node dataParser/import-poe2db-regex.mjs",
     "craft:data": "node dataParser/import-poedb-craft-poe1.mjs",
     "icons": "node dataParser/import-icons.mjs",

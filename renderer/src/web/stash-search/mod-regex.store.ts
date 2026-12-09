@@ -2,7 +2,7 @@ import { Injectable, signal } from '@angular/core';
 import type { ModMode, RegexModData } from './mod-regex';
 import type { SavedModSel } from '../background/models';
 
-export type ModKind = 'tablet' | 'relic' | 'base' | 'beast' | 'heist' | 'gwennen';
+export type ModKind = 'tablet' | 'relic' | 'base' | 'beast' | 'heist' | 'gwennen' | 'tujen';
 export type RegexCategory = 'vendor' | 'maps' | ModKind;
 
 export interface ModSelection {
@@ -22,7 +22,7 @@ export const emptySelection = (cls = 'rings'): ModSelection => ({ cls, bases: []
 @Injectable({ providedIn: 'root' })
 export class ModRegexStore {
   readonly category = signal<RegexCategory>('vendor');
-  readonly selections = signal<Record<ModKind, ModSelection>>({ tablet: emptySelection(), relic: emptySelection(), base: emptySelection(), beast: emptySelection(), heist: emptySelection(), gwennen: emptySelection() });
+  readonly selections = signal<Record<ModKind, ModSelection>>({ tablet: emptySelection(), relic: emptySelection(), base: emptySelection(), beast: emptySelection(), heist: emptySelection(), gwennen: emptySelection(), tujen: emptySelection() });
 
   private readonly files = signal<Record<string, RegexModData>>({});
   private readonly loading = new Set<string>();

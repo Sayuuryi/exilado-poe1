@@ -27,8 +27,8 @@ const BASE_CLASSES: VendorOption[] = [
   { id: 'ajewels', en: 'Abyss Jewels', pt: 'Joias Abissais', pattern: 's: abyss j', ptPattern: 'm: joias ab' },
 ];
 /** Builders that are only a list of names to pick (no modifiers). */
-const LIST_KINDS: ReadonlySet<ModKind> = new Set(['beast', 'gwennen']);
-const RARITIES: Record<ModKind, string[]> = { tablet: ['rare', 'magic', 'normal'], relic: [], base: ['rare', 'magic', 'normal'], beast: [], heist: [], gwennen: [] };
+const LIST_KINDS: ReadonlySet<ModKind> = new Set(['beast', 'gwennen', 'tujen']);
+const RARITIES: Record<ModKind, string[]> = { tablet: ['rare', 'magic', 'normal'], relic: [], base: ['rare', 'magic', 'normal'], beast: [], heist: [], gwennen: [], tujen: [] };
 /** Flasks and tinctures are never rare in PoE1. */
 const NO_RARE = new Set(['lflasks', 'mflasks', 'uflasks', 'tinctures']);
 
@@ -117,7 +117,8 @@ export class ModRegexComponent implements OnInit {
     return `${chaos} c`;
   }
 
-  protected uniqueNames(b: RegexBase): string {
+  protected subLine(b: RegexBase): string {
+    if (b.note) return this.name(b.note);
     const list = b.uniques ?? [];
     const shown = list.slice(0, 2).map((u) => this.name(u));
     return list.length > 2 ? `${shown.join(', ')} +${list.length - 2}` : shown.join(', ');

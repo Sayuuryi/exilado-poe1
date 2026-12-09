@@ -55,8 +55,8 @@
                 @if (isList()) {
                   <span class="nm">
                     <span>{{ typeName(b) }}</span>
-                    @if (b.uniques?.length) {
-                      <small>{{ uniqueNames(b) }}</small>
+                    @if (subLine(b); as line) {
+                      <small>{{ line }}</small>
                     }
                   </span>
                   <span class="val">{{ price(b) }}</span>
